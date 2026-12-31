@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lampiran C. C++ untuk Arduino – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./lampiran-b.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Lampiran</a></li><li class="breadcrumb-item"><a href="./lampiran-c.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ untuk Arduino</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ untuk Arduino</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-c-pakai" id="toc-sec-c-pakai" class="nav-link active" data-scroll-target="#sec-c-pakai"><span class="header-section-number">C.1</span> Cara memakai lampiran ini</a></li>
+  <li><a href="#sec-c-banding" id="toc-sec-c-banding" class="nav-link" data-scroll-target="#sec-c-banding"><span class="header-section-number">C.2</span> Kalau bahasa pertamamu Python atau Java</a></li>
+  <li><a href="#sec-c-baca" id="toc-sec-c-baca" class="nav-link" data-scroll-target="#sec-c-baca"><span class="header-section-number">C.3</span> Membaca program dari atas ke bawah</a></li>
+  <li><a href="#sec-c-variabel" id="toc-sec-c-variabel" class="nav-link" data-scroll-target="#sec-c-variabel"><span class="header-section-number">C.4</span> Variabel dan tipe data</a>
+  <ul class="collapse">
+  <li><a href="#sec-c-lingkup" id="toc-sec-c-lingkup" class="nav-link" data-scroll-target="#sec-c-lingkup"><span class="header-section-number">C.4.1</span> Di mana sebuah nama dikenal</a></li>
+  </ul></li>
+  <li><a href="#sec-c-hitung" id="toc-sec-c-hitung" class="nav-link" data-scroll-target="#sec-c-hitung"><span class="header-section-number">C.5</span> Berhitung dan membandingkan</a></li>
+  <li><a href="#sec-c-cabang" id="toc-sec-c-cabang" class="nav-link" data-scroll-target="#sec-c-cabang"><span class="header-section-number">C.6</span> Memilih dengan if dan switch</a></li>
+  <li><a href="#sec-c-ulang" id="toc-sec-c-ulang" class="nav-link" data-scroll-target="#sec-c-ulang"><span class="header-section-number">C.7</span> Mengulang dengan for dan while</a></li>
+  <li><a href="#sec-c-fungsi" id="toc-sec-c-fungsi" class="nav-link" data-scroll-target="#sec-c-fungsi"><span class="header-section-number">C.8</span> Membuat fungsi sendiri</a></li>
+  <li><a href="#sec-c-larik" id="toc-sec-c-larik" class="nav-link" data-scroll-target="#sec-c-larik"><span class="header-section-number">C.9</span> Banyak nilai dalam satu nama: larik</a>
+  <ul class="collapse">
+  <li><a href="#sec-c-telusur" id="toc-sec-c-telusur" class="nav-link" data-scroll-target="#sec-c-telusur"><span class="header-section-number">C.9.1</span> Telusuri sendiri</a></li>
+  </ul></li>
+  <li><a href="#sec-c-teks" id="toc-sec-c-teks" class="nav-link" data-scroll-target="#sec-c-teks"><span class="header-section-number">C.10</span> Huruf, teks, dan mencetak angka</a></li>
+  <li><a href="#sec-c-pustaka" id="toc-sec-c-pustaka" class="nav-link" data-scroll-target="#sec-c-pustaka"><span class="header-section-number">C.11</span> Pustaka dan objek</a></li>
+  <li><a href="#sec-c-galat" id="toc-sec-c-galat" class="nav-link" data-scroll-target="#sec-c-galat"><span class="header-section-number">C.12</span> Membaca pesan galat</a></li>
+  <li><a href="#sec-c-ringkas" id="toc-sec-c-ringkas" class="nav-link" data-scroll-target="#sec-c-ringkas"><span class="header-section-number">C.13</span> Satu halaman untuk ditempel di meja</a></li>
+  <li><a href="#sec-latihan-c" id="toc-sec-latihan-c" class="nav-link" data-scroll-target="#sec-latihan-c"><span class="header-section-number">C.14</span> Latihan</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Lampiran</a></li><li class="breadcrumb-item"><a href="./lampiran-c.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ untuk Arduino</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-lampiran-c" class="quarto-section-identifier">Lampiran C. C++ untuk Arduino</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Semua program di buku ini ditulis dalam bahasa C++. Lampiran ini bukan kursus C++ yang lengkap. Isinya hanya bagian yang benar-benar dipakai di buku ini, dan sebagian besar contohnya diambil dari program di bab-bab sebelumnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lembar program di samping papan ESP32 yang menjalankannya"><img src="assets/img/cpp-buka.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Kamu sudah pernah menulis program di mata kuliah Algoritma dan Pemrograman, jadi cara berpikirnya tidak baru. Yang baru adalah cara menulisnya. Ada satu perbedaan lagi yang penting. Di mikrokontroler, banyak kesalahan tidak memunculkan pesan apa pun, dan programnya hanya bertingkah aneh.</p>
+<section id="sec-c-pakai" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="sec-c-pakai"><span class="header-section-number">C.1</span> Cara memakai lampiran ini</h2>
+<p>Bacalah Subbab <a href="#sec-c-banding" class="quarto-xref"><span>C.2</span></a> sampai <a href="#sec-c-hitung" class="quarto-xref"><span>C.5</span></a> sebelum pertemuan ke-2. Sisanya boleh dibaca saat babnya tiba, dengan panduan <a href="#tbl-c-kapan" class="quarto-xref">Tabel&nbsp;<span>C.1</span></a>.</p>
+<div id="tbl-c-kapan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-kapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.1: Bagian yang dibaca sebelum setiap bab
+</figcaption>
+<div aria-describedby="tbl-c-kapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sebelum</th>
+<th style="text-align: left;">Baca dahulu</th>
+<th style="text-align: left;">Yang akan kamu temui di bab itu</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Bab 2 dan Bab 3</td>
+<td style="text-align: left;">Subbab <a href="#sec-c-banding" class="quarto-xref"><span>C.2</span></a> sampai <a href="#sec-c-hitung" class="quarto-xref"><span>C.5</span></a></td>
+<td style="text-align: left;">program pendek yang tinggal diganti nomor pin dan angkanya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bab 4</td>
+<td style="text-align: left;">Subbab <a href="#sec-c-cabang" class="quarto-xref"><span>C.6</span></a> dan <a href="#sec-c-ulang" class="quarto-xref"><span>C.7</span></a></td>
+<td style="text-align: left;"><code>bool</code>, <code>unsigned long</code>, <code>static</code>, <code>for</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Bab 5 dan Bab 6</td>
+<td style="text-align: left;">Subbab <a href="#sec-c-fungsi" class="quarto-xref"><span>C.8</span></a>, <a href="#sec-c-teks" class="quarto-xref"><span>C.10</span></a>, dan <a href="#sec-c-pustaka" class="quarto-xref"><span>C.11</span></a></td>
+<td style="text-align: left;">fungsi buatan sendiri, <code>Serial.printf</code>, <code>#include</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bab 9 dan Bab 10</td>
+<td style="text-align: left;">Subbab <a href="#sec-c-larik" class="quarto-xref"><span>C.9</span></a>, lalu ulangi <code>switch</code></td>
+<td style="text-align: left;">nama keadaan, penyangga data</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Setiap kali program ditolak</td>
+<td style="text-align: left;">Subbab <a href="#sec-c-galat" class="quarto-xref"><span>C.12</span></a></td>
+<td style="text-align: left;">pesan galat</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Cara tercepat untuk belajar adalah menebak dahulu. Tulis dugaanmu di kertas, jalankan programnya, lalu bandingkan. Dugaan yang meleset lebih berharga daripada sepuluh halaman yang hanya dibaca.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tebak dahulu, jalankan, lalu bandingkan"><img src="assets/img/cpp-tebak.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Semua contoh di lampiran ini bisa dicoba di Wokwi tanpa merangkai apa pun. Buat proyek ESP32 baru, pakai kerangka berikut, lalu baca hasilnya di Serial Monitor.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Kerangka percobaan: tidak perlu rangkaian</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// tulis baris yang ingin kamu coba di sini</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Untuk pendalaman, bacalah Bab 1 dan Bab 2 buku <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022</a>)</span>, yang ditulis oleh pencipta bahasa C++.</p>
+</section>
+<section id="sec-c-banding" class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="sec-c-banding"><span class="header-section-number">C.2</span> Kalau bahasa pertamamu Python atau Java</h2>
+<p>Cari bahasa yang pernah kamu pakai di <a href="#tbl-c-banding" class="quarto-xref">Tabel&nbsp;<span>C.2</span></a>, lalu perhatikan baris yang berbeda. Kalau bahasa pertamamu C atau C++, langsung saja ke subbab berikutnya.</p>
+<div id="tbl-c-banding" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-banding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.2: Hal yang sama ditulis dalam tiga bahasa
+</figcaption>
+<div aria-describedby="tbl-c-banding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hal</th>
+<th style="text-align: left;">Python</th>
+<th style="text-align: left;">Java</th>
+<th style="text-align: left;">C++ untuk Arduino</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">akhir satu perintah</td>
+<td style="text-align: left;">baris baru</td>
+<td style="text-align: left;">titik koma</td>
+<td style="text-align: left;">titik koma</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mengelompokkan perintah</td>
+<td style="text-align: left;">jarak masuk baris</td>
+<td style="text-align: left;">kurung kurawal</td>
+<td style="text-align: left;">kurung kurawal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">membuat variabel</td>
+<td style="text-align: left;"><code>x = 5</code></td>
+<td style="text-align: left;"><code>int x = 5;</code></td>
+<td style="text-align: left;"><code>int x = 5;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">nilai benar dan salah</td>
+<td style="text-align: left;"><code>True</code>, <code>False</code></td>
+<td style="text-align: left;"><code>true</code>, <code>false</code></td>
+<td style="text-align: left;"><code>true</code>, <code>false</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">dan, atau, bukan</td>
+<td style="text-align: left;"><code>and</code>, <code>or</code>, <code>not</code></td>
+<td style="text-align: left;"><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+<td style="text-align: left;"><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pilihan kedua</td>
+<td style="text-align: left;"><code>elif</code></td>
+<td style="text-align: left;"><code>else if</code></td>
+<td style="text-align: left;"><code>else if</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hasil <code>5 / 2</code></td>
+<td style="text-align: left;">2,5</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mencetak</td>
+<td style="text-align: left;"><code>print(x)</code></td>
+<td style="text-align: left;"><code>System.out.println(x);</code></td>
+<td style="text-align: left;"><code>Serial.println(x);</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">catatan</td>
+<td style="text-align: left;"><code># catatan</code></td>
+<td style="text-align: left;"><code>// catatan</code></td>
+<td style="text-align: left;"><code>// catatan</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">program mulai dari</td>
+<td style="text-align: left;">baris pertama</td>
+<td style="text-align: left;"><code>main()</code></td>
+<td style="text-align: left;"><code>setup()</code>, lalu <code>loop()</code> berulang</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">indeks di luar larik</td>
+<td style="text-align: left;">berhenti dengan pesan</td>
+<td style="text-align: left;">berhenti dengan pesan</td>
+<td style="text-align: left;">tetap berjalan tanpa pesan</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dua baris paling sering menjebak. Pertama, <code>5 / 2</code> menghasilkan 2. Kedua, tidak ada yang menegurmu saat membaca laci yang tidak ada. Keduanya dibahas di Subbab <a href="#sec-c-hitung" class="quarto-xref"><span>C.5</span></a> dan <a href="#sec-c-larik" class="quarto-xref"><span>C.9</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima dibagi dua menjadi dua, dan laci keenam yang tidak ada tetap dibuka"><img src="assets/img/cpp-duabeda.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-c-baca" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sec-c-baca"><span class="header-section-number">C.3</span> Membaca program dari atas ke bawah</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi C.1 (Kompiler)</span></div><div class="kotak-isi">
+<p><strong>Kompiler</strong> (<em>compiler</em>) adalah program yang menerjemahkan seluruh teks program menjadi instruksi mesin sebelum program itu dijalankan. Teks yang kamu tulis disebut <strong>kode sumber</strong> (<em>source code</em>).</p>
+<p>Sumber: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022</a>, Subbab 1.2)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Papan ESP32 tidak pernah melihat tulisanmu. Yang diunggah adalah hasil terjemahannya. Karena itu, satu titik koma yang hilang menghentikan semuanya di laptop, sebelum papannya menerima apa pun.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Teks program masuk ke mesin penerjemah, lalu keluar instruksi untuk papan"><img src="assets/img/cpp-kompiler.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Arduino IDE membantu dua hal sebelum kompiler bekerja <span class="citation" data-cites="arduino-build">(<a href="bab01.html#ref-arduino-build" role="doc-biblioref">Arduino, t.t.-b</a>)</span>. IDE menambahkan baris <code>#include &lt;Arduino.h&gt;</code>, sehingga nama seperti <code>pinMode</code> dan <code>HIGH</code> sudah dikenal. IDE juga mendaftarkan semua fungsi di dalam berkas <code>.ino</code>, sehingga sebuah fungsi boleh ditulis di bawah baris yang memakainya.</p>
+<p>Baca program ini pelan-pelan, satu baris demi satu baris:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Penghitung sederhana</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> BATAS <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>                <span class="co">// nilai yang tidak akan berubah</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> hitungan <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                   <span class="co">// nilai yang akan berubah</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span>                      <span class="co">// dijalankan satu kali</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span>                       <span class="co">// diulang terus</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  hitungan <span class="op">=</span> hitungan <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>hitungan <span class="op">&gt;</span> BATAS<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    hitungan <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span>hitungan<span class="op">);</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">1000</span><span class="op">);</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lima aturan berikut cukup untuk membaca hampir semua program di buku ini:</p>
+<ol>
+<li>Setiap perintah diakhiri titik koma. Baris yang membuka kurung kurawal, seperti <code>void loop() {</code>, tidak diakhiri titik koma.</li>
+<li>Kurung kurawal mengelompokkan perintah. Setiap kurung buka punya satu kurung tutup.</li>
+<li>Tulisan sesudah <code>//</code> diabaikan oleh kompiler. Tulisan itu hanya untuk manusia.</li>
+<li>Huruf besar dan huruf kecil dibedakan. <code>Serial</code> dan <code>serial</code> adalah dua nama yang berbeda.</li>
+<li>Tanda <code>=</code> dibaca dari kanan ke kiri. Hitung sisi kanannya dahulu, lalu simpan hasilnya di nama yang ada di sisi kiri.</li>
+</ol>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Aturan kelima menjelaskan baris <code>hitungan = hitungan + 1;</code>. Sebagai persamaan matematika, baris itu mustahil. Sebagai perintah, artinya sederhana: ambil isinya, tambah satu, lalu simpan kembali.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sisi kanan dihitung dahulu, hasilnya masuk ke kotak di sisi kiri"><img src="assets/img/cpp-kanankiri.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.1 (Menelusuri program dengan tangan)</span></div><div class="kotak-isi">
+<p>Apa yang dicetak program penghitung tadi selama lima putaran pertama?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Buat tabel dengan satu kolom untuk setiap nilai yang berubah, lalu isi satu baris untuk setiap putaran. Tabel seperti ini bernama <strong>tabel telusur</strong> (<em>trace table</em>).</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pensil mengisi tabel telusur baris demi baris"><img src="assets/img/cpp-telusur.svg" alt="" width="346" height="259"></div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Putaran</th>
+<th style="text-align: center;"><code>hitungan</code> sesudah ditambah</th>
+<th style="text-align: center;"><code>hitungan &gt; BATAS</code>?</th>
+<th style="text-align: center;">Yang dicetak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">tidak</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">tidak</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">tidak</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">ya, lalu diisi 1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">tidak</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p>Jadi yang tampak adalah 1, 2, 3, 1, 2, dan seterusnya. Angka 4 sempat ada di memori, tetapi tidak pernah dicetak.</p>
+</div></div>
+</section>
+<section id="sec-c-variabel" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="sec-c-variabel"><span class="header-section-number">C.4</span> Variabel dan tipe data</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi C.2 (Tipe data dan variabel)</span></div><div class="kotak-isi">
+<p><strong>Tipe data</strong> (<em>data type</em>) menentukan nilai apa saja yang boleh disimpan dan operasi apa saja yang boleh dilakukan. <strong>Variabel</strong> (<em>variable</em>) adalah tempat bernama di memori yang menyimpan satu nilai bertipe tertentu.</p>
+<p>Sumber: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022</a>, Subbab 1.4)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bayangkan variabel sebagai kotak berlabel. Tipenya menentukan bentuk kotak itu, dan bentuknya tidak bisa diganti di tengah jalan. Nilai 36,7 yang dimasukkan ke kotak <code>int</code> akan kehilangan bagian di belakang komanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga kotak berlabel dengan ukuran berbeda: bool, int, dan float"><img src="assets/img/cpp-kotak.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-c-tipe" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-tipe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.3: Tipe data yang dipakai di buku ini. Ukuran <code>int</code> mengikuti <span class="citation" data-cites="arduino-int">Arduino (<a href="bab01.html#ref-arduino-int" role="doc-biblioref">t.t.-a</a>)</span>, dan kolom ESP32 diperiksa dengan kompilernya.
+</figcaption>
+<div aria-describedby="tbl-c-tipe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 24%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tipe</th>
+<th style="text-align: left;">Isinya</th>
+<th style="text-align: center;">Bita di Uno</th>
+<th style="text-align: center;">Bita di ESP32</th>
+<th style="text-align: left;">Contoh dari buku ini</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>true</code> atau <code>false</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>bool menyala = false;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>byte</code></td>
+<td style="text-align: left;">0 sampai 255</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>const byte SENSOR = 0x23;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>char</code></td>
+<td style="text-align: left;">satu huruf</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>char huruf = Serial.read();</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">bilangan bulat</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>int hitungan = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>long</code></td>
+<td style="text-align: left;">bilangan bulat yang besar</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>long jumlah = 0;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>unsigned long</code></td>
+<td style="text-align: left;">bilangan bulat besar tanpa tanda negatif</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>unsigned long terakhir = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">bilangan desimal, sekitar 7 angka penting</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>const float R25 = 10000.0;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sesekali kamu akan bertemu nama seperti <code>uint8_t</code> dan <code>int16_t</code>. Angkanya adalah banyaknya bit, dan huruf <code>u</code> berarti tidak ada nilai negatif. Jadi <code>uint8_t</code> sama dengan <code>byte</code>, dan <code>int16_t</code> berukuran 2 bita di papan mana pun.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.2 (Memilih tipe)</span></div><div class="kotak-isi">
+<p>Tentukan tipe untuk (i) hasil <code>digitalRead</code>, (ii) suhu 36,7&nbsp;°C, (iii) hasil <code>millis()</code>, (iv) keadaan pintu terbuka atau tidak, dan (v) hasil <code>analogRead</code>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Tanyakan tiga hal berurutan. Apakah jawabannya hanya ya atau tidak? Apakah ada angka di belakang koma? Seberapa besar nilainya?</p>
+<p>(i) Pakai <code>int</code>, karena <code>digitalRead</code> menghasilkan bilangan bulat, yaitu <code>HIGH</code> atau <code>LOW</code>. (ii) Pakai <code>float</code>, karena ada angka di belakang koma. (iii) Pakai <code>unsigned long</code>, karena nilainya bisa mencapai miliaran. (iv) Pakai <code>bool</code>. (v) Pakai <code>int</code>, karena nilainya paling besar 4095.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pintu, angka 4095, dan termometer masuk ke kotak bool, int, dan float"><img src="assets/img/cpp-pilihtipe.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Nilai yang tidak boleh berubah diberi kata <code>const</code>, misalnya <code>const int PIN_LED = 23;</code>. Kompiler akan menolak baris mana pun yang mencoba mengubahnya. Di buku ini, nama nilai tetap selalu ditulis dengan huruf besar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak bergembok berisi angka 23"><img src="assets/img/cpp-const.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="sec-c-lingkup" class="level3" data-number="C.4.1">
+<h3 data-number="C.4.1" class="anchored" data-anchor-id="sec-c-lingkup"><span class="header-section-number">C.4.1</span> Di mana sebuah nama dikenal</h3>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi C.3 (Lingkup)</span></div><div class="kotak-isi">
+<p><strong>Lingkup</strong> (<em>scope</em>) adalah bagian program tempat sebuah nama dikenal. Variabel yang dibuat di dalam kurung kurawal hanya dikenal sampai kurung tutupnya. Variabel yang dibuat di luar semua fungsi dikenal di seluruh berkas.</p>
+<p>Sumber: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022</a>, Subbab 1.5)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.3 (Penghitung yang tidak pernah naik)</span></div><div class="kotak-isi">
+<p>Program ini seharusnya menghitung berapa putaran tombolnya ditekan. Yang tampil hanya 0 atau 1. Mengapa?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> tekan <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                    <span class="co">// dibuat baru di setiap putaran</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>digitalRead<span class="op">(</span><span class="dv">4</span><span class="op">)</span> <span class="op">==</span> LOW<span class="op">)</span> tekan <span class="op">=</span> tekan <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span>tekan<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Variabel <code>tekan</code> dibuat di dalam <code>loop()</code>. Setiap putaran, variabel itu dibuat lagi dengan isi 0. Hitungan putaran sebelumnya sudah hilang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan tulis berisi 0 yang dihapus lagi pada setiap putaran loop"><img src="assets/img/cpp-lupa.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Ada dua perbaikan. Pertama, pindahkan <code>int tekan = 0;</code> ke atas <code>setup()</code>, sehingga variabelnya dibuat satu kali saja. Kedua, tulis <code>static int tekan = 0;</code> di tempat yang sama. Kata <code>static</code> membuat isinya bertahan dari satu putaran ke putaran berikutnya. Bab 4 memakai kedua cara ini.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menulis tipenya dua kali</span></div><div class="kotak-isi">
+<p>Menulis tipe di depan nama berarti membuat variabel baru. Kalau <code>float suhu = 0;</code> sudah ada di atas, lalu di dalam <code>if</code> kamu menulis <code>float suhu = bacaSuhu();</code>, sekarang ada dua variabel bernama sama. Yang terisi adalah yang di dalam, dan variabel itu hilang di kurung tutup. Yang di atas tetap 0. Kompiler tidak memberi pesan apa pun. Untuk mengisi variabel yang sudah ada, tulis <code>suhu = bacaSuhu();</code> tanpa tipe.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-c-hitung" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="sec-c-hitung"><span class="header-section-number">C.5</span> Berhitung dan membandingkan</h2>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat C.1 (Pembagian bilangan bulat)</span></div><div class="kotak-isi">
+<p>Kalau <code>a</code> dan <code>b</code> bertipe bulat dan <code>b</code> tidak nol, <code>a / b</code> menghasilkan bagian bulatnya saja, sedangkan bagian di belakang koma dibuang. Sisa pembagiannya diperoleh dengan <code>a % b</code>.</p>
+<p>Sumber: <span class="citation" data-cites="cpp17">ISO/IEC JTC1/SC22/WG21 (<a href="bab01.html#ref-cpp17" role="doc-biblioref">2017</a>, klausa expr.mul)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tujuh apel dibagikan ke tiga kotak. Setiap kotak berisi 2 apel, dan tersisa 1. Maka <code>7 / 3</code> adalah 2, dan <code>7 % 3</code> adalah 1. Bagian desimalnya dibuang, bukan dibulatkan, jadi <code>11 / 4</code> tetap 2 walaupun nilainya 2,75.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tujuh apel dibagi ke tiga kotak: masing-masing dua, sisa satu"><img src="assets/img/cpp-bagi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.4 (Persen yang selalu nol)</span></div><div class="kotak-isi">
+<p>Sebuah potensiometer terbaca 3071 dari 4095. Seorang mahasiswa menulis <code>int persen = baca / 4095 * 100;</code>, dan hasilnya selalu 0. Mengapa, dan bagaimana memperbaikinya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Komputer menghitung dari kiri. <code>3071 / 4095</code> adalah pembagian bilangan bulat, dan bagian bulatnya 0. Lalu <code>0 * 100</code> tetap 0. Ini terjadi untuk semua bacaan kecuali 4095.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Urutan pembagian dahulu menghasilkan nol, perkalian dahulu menghasilkan 74"><img src="assets/img/cpp-persen.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Cara pertama adalah mengalikan dahulu: <code>100 * baca / 4095</code>, yaitu <code>307100 / 4095</code>, menghasilkan 74. Cara kedua adalah memakai bilangan desimal: <code>100.0 * baca / 4095</code> menghasilkan 74,99. Satu angka yang memakai titik sudah cukup, karena seluruh hitungan sesudahnya ikut menjadi desimal. Cara kedua lebih aman, sebab di Arduino Uno hasil kali <code>100 * baca</code> bisa melewati batas <code>int</code>, yaitu 32.767.</p>
+</div></div>
+<div id="tbl-c-operator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-operator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.4: Tanda yang sering dipakai
+</figcaption>
+<div aria-describedby="tbl-c-operator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Ditulis</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>x += 3;</code></td>
+<td style="text-align: left;">tambahkan 3 ke <code>x</code></td>
+<td style="text-align: left;"><code>jumlah += analogRead(34);</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>i++;</code></td>
+<td style="text-align: left;">tambahkan 1 ke <code>i</code></td>
+<td style="text-align: left;"><code>ketemu++;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>a % b</code></td>
+<td style="text-align: left;">sisa pembagian <code>a</code> oleh <code>b</code></td>
+<td style="text-align: left;"><code>10 % 4</code> menghasilkan 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>a == b</code></td>
+<td style="text-align: left;">apakah <code>a</code> sama dengan <code>b</code>?</td>
+<td style="text-align: left;"><code>tombol == LOW</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>a != b</code></td>
+<td style="text-align: left;">apakah <code>a</code> berbeda dari <code>b</code>?</td>
+<td style="text-align: left;"><code>keadaan != AMAN</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>a &gt;= b</code></td>
+<td style="text-align: left;">apakah <code>a</code> lebih besar atau sama dengan <code>b</code>?</td>
+<td style="text-align: left;"><code>suhu &gt;= 37.5</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>p &amp;&amp; q</code></td>
+<td style="text-align: left;">apakah <code>p</code> dan <code>q</code> keduanya benar?</td>
+<td style="text-align: left;"><code>gelap &amp;&amp; adaOrang</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>p || q</code></td>
+<td style="text-align: left;">apakah sekurang-kurangnya satu benar?</td>
+<td style="text-align: left;"><code>terlaluPanas || pintuTerbuka</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>!p</code></td>
+<td style="text-align: left;">kebalikan dari <code>p</code></td>
+<td style="text-align: left;"><code>menyala = !menyala;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.5 (Nomor yang berputar)</span></div><div class="kotak-isi">
+<p>Bab 10 menyimpan lima bacaan terakhir di laci nomor 0 sampai 4. Nomor laci berikutnya dihitung dengan <code>tulis = (tulis + 1) % 5;</code>. Tuliskan nilai <code>tulis</code> selama enam langkah, mulai dari 0.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Dari 0, nilainya menjadi 1, 2, 3, lalu 4. Pada langkah kelima, <code>(4 + 1) % 5</code> adalah sisa pembagian 5 oleh 5, yaitu 0. Pada langkah keenam nilainya 1 lagi. Tanda <code>%</code> membuat nomor itu berputar tanpa satu pun <code>if</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima laci melingkar dengan jarum yang kembali dari laci 4 ke laci 0"><img src="assets/img/cpp-putar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: meniru cara menulis matematika</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Di buku matematika dan di Python, <code>30 &lt; suhu &lt; 35</code> berarti suhunya di antara 30 dan 35. Di C++, bagian <code>30 &lt; suhu</code> dihitung dahulu, dan hasilnya hanya 0 atau 1. Keduanya selalu lebih kecil dari 35, jadi syaratnya selalu benar, bahkan pada 50&nbsp;°C. Tulis <code>suhu &gt; 30 &amp;&amp; suhu &lt; 35</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rantai pertidaksamaan dicoret, diganti dua perbandingan yang disambung"><img src="assets/img/cpp-rantai.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-c-cabang" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="sec-c-cabang"><span class="header-section-number">C.6</span> Memilih dengan if dan switch</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rangkaian <code>if</code>, <code>else if</code>, dan <code>else</code> diperiksa dari atas. Begitu satu syarat benar, isinya dijalankan, dan semua pilihan di bawahnya dilewati. Jadi urutannya ikut menentukan hasil.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jalan bercabang tiga, hanya satu yang dilalui"><img src="assets/img/cpp-cabang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.6 (Urutan yang salah)</span></div><div class="kotak-isi">
+<p>Suhunya 38&nbsp;°C. Apa yang dicetak, dan apa yang perlu diperbaiki?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>suhu <span class="op">&gt;</span> <span class="dv">30</span><span class="op">)</span>       Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"hangat"</span><span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>suhu <span class="op">&gt;</span> <span class="dv">35</span><span class="op">)</span>  Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"panas"</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>                 Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"sejuk"</span><span class="op">);</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Karena 38 lebih besar dari 30, yang dicetak adalah “hangat”, dan pemeriksaannya berhenti di situ. Tulisan “panas” tidak akan pernah muncul pada suhu berapa pun. Perbaikannya adalah memeriksa batas yang paling tinggi dahulu, yaitu <code>suhu &gt; 35</code>, baru <code>suhu &gt; 30</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 38 tertangkap di pintu pertama dan tidak pernah sampai ke pintu kedua"><img src="assets/img/cpp-urutan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat C.2 (Pemeriksaan yang berhenti lebih awal)</span></div><div class="kotak-isi">
+<p>Pada <code>p &amp;&amp; q</code>, bagian <code>q</code> tidak diperiksa kalau <code>p</code> sudah salah. Pada <code>p || q</code>, bagian <code>q</code> tidak diperiksa kalau <code>p</code> sudah benar.</p>
+<p>Sumber: <span class="citation" data-cites="cpp17">ISO/IEC JTC1/SC22/WG21 (<a href="bab01.html#ref-cpp17" role="doc-biblioref">2017</a>, klausa expr.log.and dan expr.log.or)</span>.</p>
+</div></div>
+<p>Sifat ini dipakai untuk menjaga hitungan yang berbahaya. Pada <code>if (isi &gt; 0 &amp;&amp; jumlah / isi &gt; 30)</code>, pembagiannya hanya dilakukan kalau <code>isi</code> tidak nol. Kalau urutannya dibalik, program membagi dengan nol ketika belum ada satu pun data yang masuk.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.7 (Pilihan dalam satu baris)</span></div><div class="kotak-isi">
+<p>Apa arti baris <code>Serial.println(menyala ? "LED menyala" : "LED padam");</code> dari Bab 5?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Baca tanda tanya sebagai pertanyaan, dan titik dua sebagai “kalau tidak”. Apakah <code>menyala</code> benar? Kalau ya, ambil teks pertama. Kalau tidak, ambil teks kedua. Bentuk ini dipakai untuk memilih satu dari dua nilai. Untuk memilih pekerjaan yang lebih panjang, <code>if</code> dan <code>else</code> lebih mudah dibaca.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pertanyaan di tengah, jawaban ya di kiri dan jawaban tidak di kanan"><img src="assets/img/cpp-tanya.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Kalau yang dibandingkan selalu satu nilai yang sama, <code>switch</code> lebih rapi. Bab 9 memakainya untuk memilih pekerjaan menurut keadaan mesin.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.8 (Lupa menulis break)</span></div><div class="kotak-isi">
+<p>Pada program ini, perintah 1 seharusnya menyalakan LED, tetapi LED-nya hanya berkedip sangat singkat. Apa sebabnya?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">switch</span> <span class="op">(</span>perintah<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">case</span> <span class="ch">'1'</span><span class="op">:</span> digitalWrite<span class="op">(</span>PIN_LED<span class="op">,</span> HIGH<span class="op">);</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">case</span> <span class="ch">'0'</span><span class="op">:</span> digitalWrite<span class="op">(</span>PIN_LED<span class="op">,</span> LOW<span class="op">);</span>  <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kata <code>case</code> hanya menandai tempat mulai. Kata itu tidak menghentikan program di <code>case</code> berikutnya <span class="citation" data-cites="cpp17">(<a href="bab01.html#ref-cpp17" role="doc-biblioref">ISO/IEC JTC1/SC22/WG21 2017</a>, klausa stmt.switch)</span>. Setelah menyalakan LED, program terus turun dan memadamkannya. Tambahkan <code>break;</code> di akhir setiap <code>case</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bola jatuh dari anak tangga satu ke anak tangga nol karena tidak ada penahan"><img src="assets/img/cpp-jatuh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-c-ulang" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="sec-c-ulang"><span class="header-section-number">C.7</span> Mengulang dengan for dan while</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Baris <code>for (int i = 0; i &lt; 16; i++)</code> punya tiga bagian yang dipisahkan titik koma, yaitu mulai dari mana, berlanjut selama apa, dan apa yang berubah setiap kali. Bacalah “untuk <code>i</code> dari 0, selama kurang dari 16, naik satu setiap kali”. Isinya dijalankan 16&nbsp;kali, untuk <code>i</code> bernilai 0 sampai 15.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga bagian perulangan for: mulai, syarat, dan langkah"><img src="assets/img/cpp-for.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.9 (Rata-rata beberapa bacaan)</span></div><div class="kotak-isi">
+<p>Fungsi <code>bacaRata</code> di Bab 6 menjumlahkan 16 bacaan, lalu membaginya dengan 16. Telusuri versi 4 bacaan berikut, dengan bacaan 2010, 2014, 2006, dan 2011.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  jumlah <span class="op">+=</span> analogRead<span class="op">(</span><span class="dv">34</span><span class="op">);</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> rata <span class="op">=</span> jumlah <span class="op">/</span> <span class="dv">4</span><span class="op">;</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Nilai <code>jumlah</code> menjadi 2010, lalu 4024, lalu 6030, lalu 8041. Ketika <code>i</code> menjadi 4, syarat <code>i &lt; 4</code> tidak lagi benar, dan perulangannya selesai. Hasil baginya <span class="math inline">\(8041 : 4 = 2010{,}25\)</span>, dan yang disimpan di <code>rata</code> adalah 2010.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat kelereng angka masuk ke satu wadah"><img src="assets/img/cpp-jumlah.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Perhatikan bahwa <code>jumlah</code> diisi 0 di luar perulangan. Kalau baris itu dipindahkan ke dalam, jumlahnya kembali ke nol di setiap langkah, dan yang tersisa hanya bacaan terakhir.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Perulangan <code>while</code> hanya punya syarat. Isinya diulang selama syarat itu benar, dan banyaknya tidak perlu diketahui lebih dahulu. Kata <code>break</code> keluar dari perulangan saat itu juga, sedangkan <code>continue</code> melompati sisa isinya dan langsung ke langkah berikutnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gelas diisi terus selama belum penuh"><img src="assets/img/cpp-while.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menunggu di dalam while</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Baris <code>while (digitalRead(4) == HIGH) { }</code> memang menunggu tombol ditekan. Selama itu <code>loop()</code> berhenti, jadi sensor tidak dibaca dan pengaman tidak diperiksa. Fungsi <code>loop()</code> sendiri sudah berulang. Lebih baik setiap putaran memeriksa satu kali dengan <code>if</code>, lalu melanjutkan pekerjaan lain. Alasannya sama dengan jebakan <code>delay()</code> di Subbab <a href="bab04.html#sec-jeda" class="quarto-xref"><span>4.6</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Program terkurung di dalam lingkaran, sensor dan tombol tidak terbaca"><img src="assets/img/cpp-macet.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-c-fungsi" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="sec-c-fungsi"><span class="header-section-number">C.8</span> Membuat fungsi sendiri</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi C.4 (Fungsi, parameter, dan nilai kembali)</span></div><div class="kotak-isi">
+<p><strong>Fungsi</strong> (<em>function</em>) adalah sekumpulan perintah yang diberi nama dan dijalankan dengan memanggil namanya. <strong>Parameter</strong> (<em>parameter</em>) adalah nilai yang diserahkan saat memanggil, dan <strong>nilai kembali</strong> (<em>return value</em>) adalah hasil yang diserahkan kembali kepada pemanggilnya.</p>
+<p>Sumber: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022</a>, Subbab 1.3)</span>.</p>
+</div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> keVolt<span class="op">(</span><span class="dt">int</span> a<span class="op">)</span> <span class="op">{</span>               <span class="co">// masukan: angka ADC. hasil: volt</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fl">3.3</span> <span class="op">*</span> a <span class="op">/</span> <span class="dv">4095</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-c-fungsi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-fungsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.5: Empat bagian sebuah fungsi
+</figcaption>
+<div aria-describedby="tbl-c-fungsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bagian</th>
+<th style="text-align: left;">Pada contoh</th>
+<th style="text-align: left;">Artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">tipe hasil</td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">yang dikembalikan adalah bilangan desimal</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">nama</td>
+<td style="text-align: left;"><code>keVolt</code></td>
+<td style="text-align: left;">dipakai saat memanggil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">parameter</td>
+<td style="text-align: left;"><code>int a</code></td>
+<td style="text-align: left;">pemanggil harus menyerahkan satu bilangan bulat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>return</code></td>
+<td style="text-align: left;"><code>return 3.3 * a / 4095;</code></td>
+<td style="text-align: left;">serahkan hasilnya, lalu keluar dari fungsi</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.10 (Menelusuri sebuah panggilan)</span></div><div class="kotak-isi">
+<p>Berapa isi <code>v</code> setelah baris <code>float v = keVolt(1365);</code>?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Angka 1365 disalin ke <code>a</code>. Lalu <span class="math inline">\(3{,}3 \cdot 1365 = 4504{,}5\)</span>, dan <span class="math inline">\(4504{,}5 : 4095 = 1{,}1\)</span>. Hasil itu diserahkan kembali, dan disimpan di <code>v</code>. Karena hitungannya dimulai dengan 3.3, tidak ada bagian desimal yang terbuang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 1365 masuk ke mesin keVolt dan keluar 1,10"><img src="assets/img/cpp-mesin.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Fungsi yang tidak mengembalikan apa pun diberi tipe hasil <code>void</code>. Itulah arti kata <code>void</code> di depan <code>setup()</code> dan <code>loop()</code>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kata <code>return</code> langsung mengakhiri fungsi. Karena itu, pemeriksaan ditulis paling atas. Fungsi <code>hambatan</code> di Bab 6 dimulai dengan <code>if (a &lt;= 0 || a &gt;= 4095) return NAN;</code>. Data yang rusak keluar di baris itu, dan rumus di bawahnya hanya menerima data yang baik. Nilai <code>NAN</code> berarti “bukan bilangan”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pintu keluar di awal lorong untuk data yang rusak"><img src="assets/img/cpp-keluar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Untuk parameter seperti <code>int a</code>, fungsi menerima salinan. Kalau di dalam fungsi kamu menulis <code>a = 0;</code>, variabel milik pemanggil tidak berubah. Tanda <code>&amp;</code>, seperti pada <code>String &amp;isi</code> di Bab 11, membuat fungsi memakai variabel aslinya, bukan salinannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lembar asli tetap di meja, fungsi mencoret salinannya"><img src="assets/img/cpp-salinan.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Kapan sebaiknya membuat fungsi? Buatlah ketika baris yang sama muncul dua kali, atau ketika sekelompok baris bisa diberi nama yang jelas. Program yang bagian <code>loop()</code>-nya terbaca seperti kalimat, misalnya <code>bacaSensor(); putuskan(); tampilkan();</code>, jauh lebih mudah diperiksa.</p>
+</section>
+<section id="sec-c-larik" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="sec-c-larik"><span class="header-section-number">C.9</span> Banyak nilai dalam satu nama: larik</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi C.5 (Larik)</span></div><div class="kotak-isi">
+<p><strong>Larik</strong> (<em>array</em>) adalah deretan nilai bertipe sama yang disimpan berurutan di bawah satu nama. Larik dengan <span class="math inline">\(N\)</span> elemen dinomori dari 0 sampai <span class="math inline">\(N - 1\)</span>, dan nomor itu disebut <strong>indeks</strong> (<em>index</em>).</p>
+<p>Sumber: <span class="citation" data-cites="cpp17">ISO/IEC JTC1/SC22/WG21 (<a href="bab01.html#ref-cpp17" role="doc-biblioref">2017</a>, klausa dcl.array)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Baris <code>int data[5];</code> membuat lima laci. Laci pertama bernama <code>data[0]</code>, dan laci terakhir bernama <code>data[4]</code>. Tidak ada laci bernama <code>data[5]</code>. Angka 5 saat membuat berarti banyaknya, sedangkan angka saat memakai berarti nomornya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima laci bernomor 0 sampai 4"><img src="assets/img/cpp-laci.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.11 (Mencari yang tertinggi)</span></div><div class="kotak-isi">
+<p>Empat bacaan suhu adalah 29, 31, 33, dan 30. Tulis program untuk mencari yang tertinggi.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> suhu<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">29</span><span class="op">,</span> <span class="dv">31</span><span class="op">,</span> <span class="dv">33</span><span class="op">,</span> <span class="dv">30</span><span class="op">};</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> tertinggi <span class="op">=</span> suhu<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>suhu<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> tertinggi<span class="op">)</span> tertinggi <span class="op">=</span> suhu<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Anggap laci pertama sebagai juara sementara, lalu tantang satu per satu. Nilai <code>tertinggi</code> berawal dari 29, menjadi 31, lalu 33. Pada laci terakhir, 30 tidak lebih besar dari 33, jadi juaranya tetap. Perulangannya dimulai dari 1, karena laci 0 sudah dipakai sebagai juara pertama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bendera juara berpindah dari 29 ke 31 lalu ke 33"><img src="assets/img/cpp-tertinggi.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Mengapa tidak mulai dari <code>int tertinggi = 0;</code>? Untuk suhu di dalam lemari pembeku, semua bacaannya negatif, dan hasilnya akan salah, yaitu 0.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: satu laci terlalu jauh</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Perulangan <code>for (int i = 0; i &lt;= 5; i++)</code> pada larik berisi 5 membuka <code>data[5]</code>, yaitu memori milik variabel lain. Membacanya memberi angka sembarang, dan menulisinya merusak variabel lain itu. Programnya tetap terunggah, dan gejalanya bisa muncul di tempat yang sama sekali berbeda. Biasakan memakai tanda <code>&lt;</code>, bukan <code>&lt;=</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tangan membuka laci keenam milik tetangga"><img src="assets/img/cpp-lewat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Larik juga dipakai untuk memberi nama pada nomor. Di Bab 9, <code>NAMA[kini]</code> mengubah nomor keadaan menjadi teks yang bisa dibaca, karena urutan nama di dalam larik sama dengan urutan keadaannya.</p>
+<section id="sec-c-telusur" class="level3" data-number="C.9.1">
+<h3 data-number="C.9.1" class="anchored" data-anchor-id="sec-c-telusur"><span class="header-section-number">C.9.1</span> Telusuri sendiri</h3>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Telusur Program (sekitar 15 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Pilih program Rata-rata. Sebelum menekan Maju, tebak isi <code>rata</code> pada akhirnya.</li>
+<li>Jalankan baris demi baris. Pada baris mana <code>i</code> berubah, dan pada baris mana syaratnya diperiksa?</li>
+<li>Pilih program Suhu. Berapa kali <code>panas</code> bertambah?</li>
+<li>Pilih program Volt. Dua rumus itu terlihat sama. Mengapa hasilnya berbeda jauh?</li>
+</ol>
+<div class="sim" data-sim="telusur"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-c-teks" class="level2" data-number="C.10">
+<h2 data-number="C.10" class="anchored" data-anchor-id="sec-c-teks"><span class="header-section-number">C.10</span> Huruf, teks, dan mencetak angka</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Petik tunggal untuk satu huruf, misalnya <code>'A'</code>, dan petik ganda untuk teks, misalnya <code>"AMAN"</code>. Keduanya tidak bisa ditukar. Huruf disimpan sebagai angka, dan itulah sebabnya <code>'1'</code> berbeda dari <code>1</code>, seperti pada Contoh 5.14.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Petik tunggal untuk satu huruf, petik ganda untuk teks"><img src="assets/img/cpp-petik.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-c-teks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-teks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.6: Tiga cara menyimpan huruf dan teks
+</figcaption>
+<div aria-describedby="tbl-c-teks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bentuk</th>
+<th style="text-align: left;">Kapan dipakai</th>
+<th style="text-align: left;">Contoh dari buku ini</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>char</code></td>
+<td style="text-align: left;">satu huruf</td>
+<td style="text-align: left;"><code>char huruf = Serial.read();</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">teks yang isinya tidak diubah</td>
+<td style="text-align: left;"><code>const char* BROKER = "broker.hivemq.com";</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>String</code></td>
+<td style="text-align: left;">teks yang dirangkai, dipotong, atau dibandingkan</td>
+<td style="text-align: left;"><code>if (isi == "nyala")</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Untuk membandingkan isi dua teks, pakailah <code>String</code>. Tanda <code>==</code> di antara dua <code>const char*</code> membandingkan tempat penyimpanannya, bukan isinya. Kompiler menutup setiap teks dengan satu bita bernilai nol <span class="citation" data-cites="cpp17">(<a href="bab01.html#ref-cpp17" role="doc-biblioref">ISO/IEC JTC1/SC22/WG21 2017</a>, klausa lex.string)</span>. Program di Bab 10 memanfaatkannya: <code>alasan[0] != 0</code> berarti teksnya tidak kosong.</p>
+<p>Perintah <code>Serial.printf</code> mencetak teks yang di dalamnya ada tempat kosong untuk diisi. Setiap tempat kosong diawali tanda persen, dan hurufnya harus cocok dengan tipe nilainya.</p>
+<div id="tbl-c-printf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-printf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.7: Tanda di dalam printf
+</figcaption>
+<div aria-describedby="tbl-c-printf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 23%">
+<col style="width: 36%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Tanda</th>
+<th style="text-align: left;">Untuk</th>
+<th style="text-align: left;">Contoh</th>
+<th style="text-align: left;">Yang tercetak</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>%d</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>printf("%d", 42)</code></td>
+<td style="text-align: left;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>%lu</code></td>
+<td style="text-align: left;"><code>unsigned long</code></td>
+<td style="text-align: left;"><code>printf("%lu ms", millis())</code></td>
+<td style="text-align: left;">1530&nbsp;ms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>%.1f</code></td>
+<td style="text-align: left;"><code>float</code>, satu angka di belakang koma</td>
+<td style="text-align: left;"><code>printf("%.1f", 27.34)</code></td>
+<td style="text-align: left;">27.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>%s</code></td>
+<td style="text-align: left;">teks</td>
+<td style="text-align: left;"><code>printf("%s", "AMAN")</code></td>
+<td style="text-align: left;">AMAN</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>%c</code></td>
+<td style="text-align: left;">satu huruf</td>
+<td style="text-align: left;"><code>printf("%c", 'A')</code></td>
+<td style="text-align: left;">A</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>%02X</code></td>
+<td style="text-align: left;">bilangan heksadesimal dua angka</td>
+<td style="text-align: left;"><code>printf("0x%02X", 60)</code></td>
+<td style="text-align: left;">0x3C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>\n</code></td>
+<td style="text-align: left;">pindah baris</td>
+<td style="text-align: left;"><code>printf("selesai\n")</code></td>
+<td style="text-align: left;">selesai</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.12 (Mengisi tempat kosong)</span></div><div class="kotak-isi">
+<p>Apa yang dicetak <code>Serial.printf("Lantai %d: %.2f m, %s\n", 3, 1.5, "penuh");</code>?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Isilah berurutan dari kiri. Tempat pertama menerima 3, tempat kedua menerima 1.5 yang ditulis dengan dua angka di belakang koma, dan tempat ketiga menerima teks. Yang tercetak adalah <code>Lantai 3: 1.50 m, penuh</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga nilai masuk ke tiga tempat kosong di dalam satu kalimat"><img src="assets/img/cpp-printf.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Arduino Uno tidak mengenal <code>Serial.printf</code>. Di papan itu, pakailah beberapa <code>Serial.print</code> berurutan. Bilangan desimal di C++ selalu memakai titik, bukan koma, baik di dalam program maupun di layar.</p>
+</section>
+<section id="sec-c-pustaka" class="level2" data-number="C.11">
+<h2 data-number="C.11" class="anchored" data-anchor-id="sec-c-pustaka"><span class="header-section-number">C.11</span> Pustaka dan objek</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Pustaka</strong> (<em>library</em>) adalah kumpulan fungsi yang sudah ditulis orang lain. Baris <code>#include &lt;Wire.h&gt;</code> membuka pustaka I2C. Nama di antara kurung sudut dicari di folder pustaka, sedangkan nama di antara petik ganda, seperti <code>#include "rahasia.h"</code>, dicari dahulu di folder programmu sendiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rak pustaka, satu buku dipinjam oleh program"><img src="assets/img/cpp-rak.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Banyak pustaka menyediakan sebuah kelas, seperti yang kamu pelajari di Pemrograman Berorientasi Objek. Kelas adalah cetakannya, dan objek adalah benda yang dibuat dari cetakan itu.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.13 (Membaca baris yang memakai objek)</span></div><div class="kotak-isi">
+<p>Jelaskan tiga baris dari Bab 5 ini.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Adafruit_SSD1306 layar<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">64</span><span class="op">,</span> <span class="op">&amp;</span>Wire<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>layar<span class="op">.</span>setCursor<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">24</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>layar<span class="op">.</span>print<span class="op">(</span>lux<span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Baris pertama membuat objek bernama <code>layar</code> dari kelas <code>Adafruit_SSD1306</code>, dengan lebar 128, tinggi 64, dan bus I2C. Angka terakhir berarti kaki reset tidak dipakai. Dua baris berikutnya memanggil fungsi milik <code>layar</code>, dan tandanya adalah titik. Bacalah “<code>layar</code>, pindahkan kursor ke kolom 0 baris 24”, lalu “<code>layar</code>, cetak <code>lux</code> tanpa angka di belakang koma”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sebuah cetakan, dan layar yang dibuat dari cetakan itu"><img src="assets/img/cpp-objek.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Nama <code>Serial</code> juga sebuah objek. Bedanya, objek itu sudah dibuatkan sejak awal, jadi kamu tinggal memakainya.</p>
+</section>
+<section id="sec-c-galat" class="level2" data-number="C.12">
+<h2 data-number="C.12" class="anchored" data-anchor-id="sec-c-galat"><span class="header-section-number">C.12</span> Membaca pesan galat</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pesan galat terlihat menakutkan karena panjang dan berbahasa Inggris. Padahal isinya hampir selalu sama, yaitu nama berkas, nomor baris, nomor kolom, lalu masalahnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaca pembesar menunjuk nomor baris di dalam pesan"><img src="assets/img/cpp-galat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh C.14 (Membongkar satu pesan)</span></div><div class="kotak-isi">
+<p>Kompiler menulis pesan berikut. Di mana kesalahannya?</p>
+<pre class="text"><code>sketsa.ino:3:27: error: expected ';' before 'digitalWrite'</code></pre>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Berkasnya <code>sketsa.ino</code>, barisnya 3, dan kolomnya 27. Masalahnya, sebuah titik koma ditunggu sebelum kata <code>digitalWrite</code>. Kata itu ada di baris 4, jadi yang hilang adalah titik koma di akhir baris 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik koma yang hilang di akhir baris 3, tepat sebelum baris 4"><img src="assets/img/cpp-baris.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Kerjakan tiga langkah ini setiap kali ada pesan galat:</p>
+<ol>
+<li>Naik ke pesan paling atas yang memuat kata <code>error</code>, dan perbaiki yang itu saja. Pesan di bawahnya sering hanya akibat dari yang pertama.</li>
+<li>Buka baris yang ditunjuk. Kalau baris itu terlihat benar, periksa baris tepat di atasnya.</li>
+<li>Kompilasi lagi sebelum mengubah hal lain.</li>
+</ol>
+<div id="tbl-c-galat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-galat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.8: Pesan dari kompiler ESP32 dan artinya
+</figcaption>
+<div aria-describedby="tbl-c-galat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Potongan pesan</th>
+<th style="text-align: left;">Sebab yang paling sering</th>
+<th style="text-align: left;">Perbaikan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>expected ';' before …</code></td>
+<td style="text-align: left;">titik koma hilang di perintah sebelumnya</td>
+<td style="text-align: left;">tambahkan titik koma</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>'serial' was not declared in this scope; did you mean 'Serial'?</code></td>
+<td style="text-align: left;">salah ketik, atau huruf besar dan kecil tertukar</td>
+<td style="text-align: left;">ikuti nama yang disarankan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>'bacaSuhu' was not declared in this scope</code></td>
+<td style="text-align: left;">fungsi atau variabelnya belum ditulis, atau dibuat di dalam kurung kurawal lain</td>
+<td style="text-align: left;">tulis fungsinya, atau pindahkan variabelnya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>expected '}' at end of input</code></td>
+<td style="text-align: left;">kurung tutup kurang satu</td>
+<td style="text-align: left;">rapikan jarak masuk barisnya, lalu cari pasangannya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>too few arguments to function …</code></td>
+<td style="text-align: left;">fungsi dipanggil tanpa parameter yang diminta</td>
+<td style="text-align: left;">isi parameternya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>invalid conversion from 'const char*' to 'int'</code></td>
+<td style="text-align: left;">teks disimpan ke variabel bilangan</td>
+<td style="text-align: left;">sesuaikan tipenya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>assignment of read-only variable 'BATAS'</code></td>
+<td style="text-align: left;">nilai <code>const</code> dicoba diubah</td>
+<td style="text-align: left;">hapus <code>const</code>, atau pakai variabel lain</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>redefinition of 'int skor'</code></td>
+<td style="text-align: left;">variabel yang sama dibuat dua kali</td>
+<td style="text-align: left;">hapus tipe pada baris kedua</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>… .h: No such file or directory</code></td>
+<td style="text-align: left;">pustakanya belum dipasang</td>
+<td style="text-align: left;">pasang lewat Library Manager</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Program yang berhasil diunggah belum tentu benar. Tanda <code>=</code> yang seharusnya <code>==</code>, laci yang terlalu jauh, dan pembagian bilangan bulat semuanya lolos dari kompiler. Untuk kesalahan seperti itu, cetak isi variabelnya di Serial Monitor, lalu bandingkan dengan tabel telusurmu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan terunggah dengan baik, tetapi hasilnya tetap salah"><img src="assets/img/cpp-diam.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Kompiler sebenarnya bisa memperingatkan sebagian dari kesalahan itu, tetapi Arduino IDE tidak menampilkannya sejak awal. Buka Preferences, lalu ubah Compiler warnings dari None menjadi More. Kalau sesudah itu sebuah pustaka malah ditolak, ubahlah menjadi Default.</p>
+</section>
+<section id="sec-c-ringkas" class="level2" data-number="C.13">
+<h2 data-number="C.13" class="anchored" data-anchor-id="sec-c-ringkas"><span class="header-section-number">C.13</span> Satu halaman untuk ditempel di meja</h2>
+<div id="tbl-c-ringkas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-ringkas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;C.9: Pola yang paling sering dipakai
+</figcaption>
+<div aria-describedby="tbl-c-ringkas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kalau ingin</th>
+<th style="text-align: left;">Tulislah</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">menyimpan nilai tetap</td>
+<td style="text-align: left;"><code>const int PIN_LED = 23;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">menyimpan nilai yang berubah</td>
+<td style="text-align: left;"><code>int hitungan = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">menyimpan waktu</td>
+<td style="text-align: left;"><code>unsigned long terakhir = 0;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mengingat nilai di dalam fungsi</td>
+<td style="text-align: left;"><code>static int kali = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">memilih</td>
+<td style="text-align: left;"><code>if (suhu &gt; 35) { … } else { … }</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">memilih satu dari dua nilai</td>
+<td style="text-align: left;"><code>menyala ? "ON" : "OFF"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">memeriksa rentang</td>
+<td style="text-align: left;"><code>suhu &gt; 30 &amp;&amp; suhu &lt; 35</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mengulang 10&nbsp;kali</td>
+<td style="text-align: left;"><code>for (int i = 0; i &lt; 10; i++) { … }</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">membuat 5 laci</td>
+<td style="text-align: left;"><code>float data[5];</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">menghitung dengan desimal</td>
+<td style="text-align: left;"><code>100.0 * baca / 4095</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">membuat fungsi</td>
+<td style="text-align: left;"><code>float keVolt(int a) { return 3.3 * a / 4095; }</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">memeriksa data rusak</td>
+<td style="text-align: left;"><code>if (isnan(suhu)) return;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">melihat isi variabel</td>
+<td style="text-align: left;"><code>Serial.println(suhu);</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-latihan-c" class="level2" data-number="C.14">
+<h2 data-number="C.14" class="anchored" data-anchor-id="sec-latihan-c"><span class="header-section-number">C.14</span> Latihan</h2>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: tiga pemanasan di Wokwi (sekitar 30 menit)</span></div><div class="kotak-isi">
+<p>Pakai kerangka percobaan di Subbab <a href="#sec-c-pakai" class="quarto-xref"><span>C.1</span></a>. Tidak ada rangkaian yang perlu dipasang.</p>
+<ol>
+<li>Cetak bilangan genap dari 2 sampai 20, satu bilangan per baris.</li>
+<li>Cetak tabel suhu 0, 10, 20, sampai 100&nbsp;°C beserta nilainya dalam fahrenheit. Pakai fungsi <code>float keFahrenheit(float c)</code> dengan rumus <span class="math inline">\(F = 1{,}8\,C + 32\)</span>. Baris terakhirnya harus 212.</li>
+<li>Buat larik berisi tujuh angka pilihanmu, lalu cetak jumlah, rata-rata, dan nilai terendahnya.</li>
+</ol>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Lampiran C</span></div><div class="kotak-isi">
+<ol>
+<li><p>Tentukan tipe data untuk banyaknya orang yang masuk, tinggi air 12,5&nbsp;cm, waktu tombol terakhir ditekan, dan satu huruf perintah dari Serial Monitor.</p></li>
+<li><p>Hitung <code>7 / 2</code>, <code>7 % 2</code>, <code>7 / 2.0</code>, <code>1 / 4 * 100</code>, dan <code>100 * 1 / 4</code>.</p></li>
+<li><p>Mulai dari <code>int x = 10;</code>, berapa isi <code>x</code> setelah <code>x += 5;</code>, lalu <code>x = x / 4;</code>, lalu <code>x++;</code>?</p></li>
+<li><p>Variabel <code>lux</code> berisi 900. Apa yang dicetak <code>if (lux &gt; 100) Serial.println("terang"); else if (lux &gt; 500) Serial.println("sangat terang");</code>? Perbaiki urutannya.</p></li>
+<li><p>Berapa isi <code>n</code> setelah <code>int n = 0; for (int i = 1; i &lt;= 4; i++) n += i;</code>?</p></li>
+<li><p>Tuliskan semua nilai <code>i</code> yang dicetak oleh <code>for (int i = 0; i &lt; 10; i += 3) Serial.println(i);</code>.</p></li>
+<li><p>Tulis fungsi <code>keCm</code> yang mengubah inci menjadi sentimeter. Satu inci adalah 2,54&nbsp;cm. Berapa hasil <code>keCm(10)</code>?</p></li>
+<li><p>Program ini punya tiga kesalahan. Dua di antaranya ditolak kompiler, dan satu lolos. Temukan semuanya.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> tombol <span class="op">=</span> digitalRead<span class="op">(</span><span class="dv">4</span><span class="op">)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>tombol <span class="op">=</span> LOW<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  serial<span class="op">.</span>println<span class="op">(</span><span class="st">"ditekan"</span><span class="op">);</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>Larik <code>int d[4] = {5, 9, 2, 7};</code> sudah dibuat. Berapa <code>d[0]</code> dan <code>d[3]</code>? Apa yang terjadi kalau kamu membaca <code>d[4]</code>?</p></li>
+<li><p>Pada penyangga berisi tiga laci, <code>tulis</code> mulai dari 0 dan berputar dengan <code>(tulis + 1) % 3</code>. Bacaan 4, 8, 6, lalu 10 masuk berurutan. Apa isi ketiga lacinya pada akhirnya, dan berapa rata-ratanya?</p></li>
+<li><p>Apa yang dicetak <code>Serial.printf("%s %d%%, %.1f V\n", "Aki", 80, 12.46);</code>? Dua tanda persen berurutan mencetak satu tanda persen.</p></li>
+<li><p>Kompiler menulis <code>sketsa.ino:12:14: error: 'jarak' was not declared in this scope</code>, padahal <code>float jarak</code> ada di baris 9, di dalam sebuah <code>if</code>. Apa sebabnya, dan apa perbaikannya?</p></li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan</span></summary><div class="kotak-isi">
+<ol>
+<li><code>int</code> untuk banyaknya orang, <code>float</code> untuk tinggi air, <code>unsigned long</code> untuk waktu, dan <code>char</code> untuk satu huruf.</li>
+<li>Hasilnya 3, 1, 3,5, 0, dan 25. Pada yang keempat, <code>1 / 4</code> sudah menjadi 0 sebelum dikalikan 100.</li>
+<li>Isinya 15, lalu 3, lalu 4. Nilai <span class="math inline">\(15 : 4 = 3{,}75\)</span> dibuang bagian desimalnya.</li>
+<li>Yang dicetak adalah “terang”, karena 900 lebih besar dari 100 dan pemeriksaannya berhenti di situ. Periksa <code>lux &gt; 500</code> lebih dahulu.</li>
+<li>Isinya <span class="math inline">\(1 + 2 + 3 + 4 = 10\)</span>.</li>
+<li>Yang dicetak adalah 0, 3, 6, dan 9. Nilai berikutnya 12, dan 12 tidak kurang dari 10.</li>
+<li><code>float keCm(float inci) { return 2.54 * inci; }</code>. Hasilnya 25,4.</li>
+<li>Baris pertama kehilangan titik koma, dan <code>serial</code> seharusnya <code>Serial</code>. Keduanya ditolak. Yang lolos adalah <code>tombol = LOW</code>, yang seharusnya <code>tombol == LOW</code>.</li>
+<li><code>d[0]</code> adalah 5, dan <code>d[3]</code> adalah 7. Laci <code>d[4]</code> tidak ada, jadi angkanya sembarang dan tidak ada pesan apa pun.</li>
+<li>Bacaan 10 menimpa bacaan 4, jadi isinya 10, 8, dan 6. Rata-ratanya <span class="math inline">\(24 : 3 = 8\)</span>.</li>
+<li>Yang dicetak adalah <code>Aki 80%, 12.5 V</code>.</li>
+<li>Variabel <code>jarak</code> dibuat di dalam kurung kurawal <code>if</code>, jadi namanya tidak dikenal di baris 12. Buat variabelnya sebelum <code>if</code>, lalu isi di dalamnya tanpa menulis tipenya lagi.</li>
+</ol>
+</div></details>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-arduino-int" class="csl-entry" role="listitem">
+Arduino. t.t.-a. <span>“int.”</span> Arduino Language Reference. Diakses 1 Januari 2027. <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/int/">https://docs.arduino.cc/language-reference/en/variables/data-types/int/</a>.
+</div>
+<div id="ref-arduino-build" class="csl-entry" role="listitem">
+Arduino. t.t.-b. <span>“Sketch build process.”</span> Dokumentasi Arduino CLI. Diakses 1 Januari 2027. <a href="https://docs.arduino.cc/arduino-cli/sketch-build-process">https://docs.arduino.cc/arduino-cli/sketch-build-process</a>.
+</div>
+<div id="ref-cpp17" class="csl-entry" role="listitem">
+ISO/IEC JTC1/SC22/WG21. 2017. <em>Working Draft, Standard for Programming Language C++</em>. No. N4659. International Organization for Standardization. <a href="https://timsong-cpp.github.io/cppwp/n4659/">https://timsong-cpp.github.io/cppwp/n4659/</a>.
+</div>
+<div id="ref-stroustrup2022" class="csl-entry" role="listitem">
+Stroustrup, Bjarne. 2022. <em>A Tour of C++</em>. 3 ed. Addison-Wesley.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/telusur.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./lampiran-b.html" class="pagination-link" aria-label="Kamus Sensor dan Aktuator">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,2290 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix C. C++ for Arduino – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./lampiran-b.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./lampiran-c.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ for Arduino</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ for Arduino</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-c-pakai" id="toc-sec-c-pakai" class="nav-link active" data-scroll-target="#sec-c-pakai"><span class="header-section-number">C.1</span> How to use this appendix</a></li>
+  <li><a href="#sec-c-banding" id="toc-sec-c-banding" class="nav-link" data-scroll-target="#sec-c-banding"><span class="header-section-number">C.2</span> If your first language was Python or Java</a></li>
+  <li><a href="#sec-c-baca" id="toc-sec-c-baca" class="nav-link" data-scroll-target="#sec-c-baca"><span class="header-section-number">C.3</span> Reading a program from top to bottom</a></li>
+  <li><a href="#sec-c-variabel" id="toc-sec-c-variabel" class="nav-link" data-scroll-target="#sec-c-variabel"><span class="header-section-number">C.4</span> Variables and data types</a>
+  <ul class="collapse">
+  <li><a href="#sec-c-lingkup" id="toc-sec-c-lingkup" class="nav-link" data-scroll-target="#sec-c-lingkup"><span class="header-section-number">C.4.1</span> Where a name is known</a></li>
+  </ul></li>
+  <li><a href="#sec-c-hitung" id="toc-sec-c-hitung" class="nav-link" data-scroll-target="#sec-c-hitung"><span class="header-section-number">C.5</span> Calculating and comparing</a></li>
+  <li><a href="#sec-c-cabang" id="toc-sec-c-cabang" class="nav-link" data-scroll-target="#sec-c-cabang"><span class="header-section-number">C.6</span> Choosing with if and switch</a></li>
+  <li><a href="#sec-c-ulang" id="toc-sec-c-ulang" class="nav-link" data-scroll-target="#sec-c-ulang"><span class="header-section-number">C.7</span> Repeating with for and while</a></li>
+  <li><a href="#sec-c-fungsi" id="toc-sec-c-fungsi" class="nav-link" data-scroll-target="#sec-c-fungsi"><span class="header-section-number">C.8</span> Making your own functions</a></li>
+  <li><a href="#sec-c-larik" id="toc-sec-c-larik" class="nav-link" data-scroll-target="#sec-c-larik"><span class="header-section-number">C.9</span> Many values under one name: arrays</a>
+  <ul class="collapse">
+  <li><a href="#sec-c-telusur" id="toc-sec-c-telusur" class="nav-link" data-scroll-target="#sec-c-telusur"><span class="header-section-number">C.9.1</span> Trace it yourself</a></li>
+  </ul></li>
+  <li><a href="#sec-c-teks" id="toc-sec-c-teks" class="nav-link" data-scroll-target="#sec-c-teks"><span class="header-section-number">C.10</span> Letters, text, and printing numbers</a></li>
+  <li><a href="#sec-c-pustaka" id="toc-sec-c-pustaka" class="nav-link" data-scroll-target="#sec-c-pustaka"><span class="header-section-number">C.11</span> Libraries and objects</a></li>
+  <li><a href="#sec-c-galat" id="toc-sec-c-galat" class="nav-link" data-scroll-target="#sec-c-galat"><span class="header-section-number">C.12</span> Reading error messages</a></li>
+  <li><a href="#sec-c-ringkas" id="toc-sec-c-ringkas" class="nav-link" data-scroll-target="#sec-c-ringkas"><span class="header-section-number">C.13</span> One page to stick on your desk</a></li>
+  <li><a href="#sec-latihan-c" id="toc-sec-latihan-c" class="nav-link" data-scroll-target="#sec-latihan-c"><span class="header-section-number">C.14</span> Exercises</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./lampiran-c.html"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ for Arduino</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-lampiran-c" class="quarto-section-identifier">Appendix C. C++ for Arduino</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Every program in this book is written in C++. This appendix is not a complete C++ course. It holds only the parts that this book really uses, and most of its examples come from the programs in the earlier chapters.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sheet of program text next to the ESP32 board that runs it"><img src="assets/img/cpp-buka.svg" alt="" width="346" height="259"></div>
+</div>
+<p>You have already written programs in the course Algorithms and Programming, so the way of thinking is not new. What is new is the way of writing. There is one more important difference. On a microcontroller, many mistakes produce no message at all, and the program just behaves strangely.</p>
+<section id="sec-c-pakai" class="level2" data-number="C.1">
+<h2 data-number="C.1" class="anchored" data-anchor-id="sec-c-pakai"><span class="header-section-number">C.1</span> How to use this appendix</h2>
+<p>Read Section <a href="#sec-c-banding" class="quarto-xref"><span>C.2</span></a> to Section <a href="#sec-c-hitung" class="quarto-xref"><span>C.5</span></a> before the second meeting. You may read the rest when its chapter arrives, with <a href="#tbl-c-kapan" class="quarto-xref">Table&nbsp;<span>C.1</span></a> as a guide.</p>
+<div id="tbl-c-kapan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-kapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.1: Parts to read before each chapter
+</figcaption>
+<div aria-describedby="tbl-c-kapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Before</th>
+<th style="text-align: left;">Read first</th>
+<th style="text-align: left;">What you will meet in that chapter</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Chapter 2 and Chapter 3</td>
+<td style="text-align: left;">Section <a href="#sec-c-banding" class="quarto-xref"><span>C.2</span></a> to Section <a href="#sec-c-hitung" class="quarto-xref"><span>C.5</span></a></td>
+<td style="text-align: left;">short programs in which you only change pin numbers and values</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chapter 4</td>
+<td style="text-align: left;">Section <a href="#sec-c-cabang" class="quarto-xref"><span>C.6</span></a> and Section <a href="#sec-c-ulang" class="quarto-xref"><span>C.7</span></a></td>
+<td style="text-align: left;"><code>bool</code>, <code>unsigned long</code>, <code>static</code>, <code>for</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Chapter 5 and Chapter 6</td>
+<td style="text-align: left;">Section <a href="#sec-c-fungsi" class="quarto-xref"><span>C.8</span></a>, <a href="#sec-c-teks" class="quarto-xref"><span>C.10</span></a>, and <a href="#sec-c-pustaka" class="quarto-xref"><span>C.11</span></a></td>
+<td style="text-align: left;">functions of your own, <code>Serial.printf</code>, <code>#include</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Chapter 9 and Chapter 10</td>
+<td style="text-align: left;">Section <a href="#sec-c-larik" class="quarto-xref"><span>C.9</span></a>, and then repeat <code>switch</code></td>
+<td style="text-align: left;">state names, a data buffer</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Every time a program is refused</td>
+<td style="text-align: left;">Section <a href="#sec-c-galat" class="quarto-xref"><span>C.12</span></a></td>
+<td style="text-align: left;">error messages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The fastest way to learn is to guess first. Write your guess on paper, run the program, and then compare. A wrong guess is worth more than ten pages that are only read.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Guess first, run, and then compare"><img src="assets/img/cpp-tebak.svg" alt="" width="346" height="259"></div>
+</div>
+<p>You can try every example in this appendix in Wokwi without wiring anything. Make a new ESP32 project, use the following frame, and then read the result in the Serial Monitor. The names and comments in the programs stay in Indonesian, as in the rest of this book.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Kerangka percobaan: tidak perlu rangkaian</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="co">// tulis baris yang ingin kamu coba di sini</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To go deeper, read Chapter 1 and Chapter 2 of the book by <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022</a>)</span>, the creator of the C++ language.</p>
+</section>
+<section id="sec-c-banding" class="level2" data-number="C.2">
+<h2 data-number="C.2" class="anchored" data-anchor-id="sec-c-banding"><span class="header-section-number">C.2</span> If your first language was Python or Java</h2>
+<p>Find the language that you have used in <a href="#tbl-c-banding" class="quarto-xref">Table&nbsp;<span>C.2</span></a>, and then look at the rows that differ. If your first language was C or C++, go straight to the next section.</p>
+<div id="tbl-c-banding" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-banding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.2: The same things written in three languages
+</figcaption>
+<div aria-describedby="tbl-c-banding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Python</th>
+<th style="text-align: left;">Java</th>
+<th style="text-align: left;">C++ for Arduino</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">end of one statement</td>
+<td style="text-align: left;">new line</td>
+<td style="text-align: left;">semicolon</td>
+<td style="text-align: left;">semicolon</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">grouping statements</td>
+<td style="text-align: left;">indentation</td>
+<td style="text-align: left;">curly braces</td>
+<td style="text-align: left;">curly braces</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">making a variable</td>
+<td style="text-align: left;"><code>x = 5</code></td>
+<td style="text-align: left;"><code>int x = 5;</code></td>
+<td style="text-align: left;"><code>int x = 5;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">true and false</td>
+<td style="text-align: left;"><code>True</code>, <code>False</code></td>
+<td style="text-align: left;"><code>true</code>, <code>false</code></td>
+<td style="text-align: left;"><code>true</code>, <code>false</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">and, or, not</td>
+<td style="text-align: left;"><code>and</code>, <code>or</code>, <code>not</code></td>
+<td style="text-align: left;"><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+<td style="text-align: left;"><code>&amp;&amp;</code>, <code>||</code>, <code>!</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">second choice</td>
+<td style="text-align: left;"><code>elif</code></td>
+<td style="text-align: left;"><code>else if</code></td>
+<td style="text-align: left;"><code>else if</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">result of <code>5 / 2</code></td>
+<td style="text-align: left;">2.5</td>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">printing</td>
+<td style="text-align: left;"><code>print(x)</code></td>
+<td style="text-align: left;"><code>System.out.println(x);</code></td>
+<td style="text-align: left;"><code>Serial.println(x);</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">comment</td>
+<td style="text-align: left;"><code># comment</code></td>
+<td style="text-align: left;"><code>// comment</code></td>
+<td style="text-align: left;"><code>// comment</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the program starts at</td>
+<td style="text-align: left;">the first line</td>
+<td style="text-align: left;"><code>main()</code></td>
+<td style="text-align: left;"><code>setup()</code>, and then <code>loop()</code> repeats</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">index outside an array</td>
+<td style="text-align: left;">stops with a message</td>
+<td style="text-align: left;">stops with a message</td>
+<td style="text-align: left;">keeps running without a message</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Two rows trap people most often. First, <code>5 / 2</code> gives 2. Second, nothing warns you when you read a drawer that does not exist. Both are discussed in Section <a href="#sec-c-hitung" class="quarto-xref"><span>C.5</span></a> and Section <a href="#sec-c-larik" class="quarto-xref"><span>C.9</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five divided by two becomes two, and the sixth drawer that does not exist is still opened"><img src="assets/img/cpp-duabeda.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-c-baca" class="level2" data-number="C.3">
+<h2 data-number="C.3" class="anchored" data-anchor-id="sec-c-baca"><span class="header-section-number">C.3</span> Reading a program from top to bottom</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition C.1 (Compiler)</span></div><div class="kotak-isi">
+<p>A <strong>compiler</strong> is a program that translates the whole program text into machine instructions before that program runs. The text that you write is called <strong>source code</strong>.</p>
+<p>Source: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022, sec. 1.2</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The ESP32 board never sees your text. What is uploaded is the translation. So one missing semicolon stops everything on the laptop, before the board receives anything.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Program text goes into a translating machine, and instructions for the board come out"><img src="assets/img/cpp-kompiler.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The Arduino IDE helps with two things before the compiler works <span class="citation" data-cites="arduino-build">(<a href="bab01.html#ref-arduino-build" role="doc-biblioref">Arduino, n.d.-b</a>)</span>. It adds the line <code>#include &lt;Arduino.h&gt;</code>, so names such as <code>pinMode</code> and <code>HIGH</code> are already known. It also registers every function in the <code>.ino</code> file, so a function may be written below the line that uses it.</p>
+<p>Read this program slowly, one line at a time:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Penghitung sederhana</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> BATAS <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>                <span class="co">// nilai yang tidak akan berubah</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> hitungan <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                   <span class="co">// nilai yang akan berubah</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span>                      <span class="co">// dijalankan satu kali</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span>                       <span class="co">// diulang terus</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  hitungan <span class="op">=</span> hitungan <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>hitungan <span class="op">&gt;</span> BATAS<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>    hitungan <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span>hitungan<span class="op">);</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">1000</span><span class="op">);</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The following five rules are enough to read almost every program in this book:</p>
+<ol>
+<li>Every statement ends with a semicolon. A line that opens a curly brace, such as <code>void loop() {</code>, does not end with a semicolon.</li>
+<li>Curly braces group statements. Every opening brace has one closing brace.</li>
+<li>The compiler ignores everything after <code>//</code>. That text is only for people.</li>
+<li>Upper case and lower case letters are different. <code>Serial</code> and <code>serial</code> are two different names.</li>
+<li>The sign <code>=</code> is read from right to left. Calculate the right side first, and then store the result in the name on the left side.</li>
+</ol>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The fifth rule explains the line <code>hitungan = hitungan + 1;</code>, where <code>hitungan</code> means count. As a mathematical equation, that line is impossible. As a command, its meaning is simple: take the value, add one, and store it again.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The right side is calculated first, and its result goes into the box on the left side"><img src="assets/img/cpp-kanankiri.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.1 (Tracing a program by hand)</span></div><div class="kotak-isi">
+<p>What does the counter program above print during its first five rounds?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Make a table with one column for every value that changes, and then fill in one row for every round. Such a table is called a <strong>trace table</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A pencil fills in a trace table line by line"><img src="assets/img/cpp-telusur.svg" alt="" width="346" height="259"></div>
+</div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Round</th>
+<th style="text-align: center;"><code>hitungan</code> after adding</th>
+<th style="text-align: center;"><code>hitungan &gt; BATAS</code>?</th>
+<th style="text-align: center;">What is printed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">yes, then set to 1</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: center;">2</td>
+</tr>
+</tbody>
+</table>
+<p>So what appears is 1, 2, 3, 1, 2, and so on. The number 4 is in memory for a moment, but it is never printed.</p>
+</div></div>
+</section>
+<section id="sec-c-variabel" class="level2" data-number="C.4">
+<h2 data-number="C.4" class="anchored" data-anchor-id="sec-c-variabel"><span class="header-section-number">C.4</span> Variables and data types</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition C.2 (Data type and variable)</span></div><div class="kotak-isi">
+<p>A <strong>data type</strong> determines which values may be stored and which operations may be done. A <strong>variable</strong> is a named place in memory that stores one value of a certain type.</p>
+<p>Source: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022, sec. 1.4</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Think of a variable as a labeled box. Its type determines the shape of the box, and the shape cannot be changed along the way. The value 36.7 loses everything after the decimal point when it is put into an <code>int</code> box.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three labeled boxes of different sizes: bool, int, and float"><img src="assets/img/cpp-kotak.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-c-tipe" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-tipe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.3: Data types used in this book. The size of <code>int</code> follows <span class="citation" data-cites="arduino-int">Arduino (<a href="bab01.html#ref-arduino-int" role="doc-biblioref">n.d.-a</a>)</span>, and the ESP32 column was checked with its compiler.
+</figcaption>
+<div aria-describedby="tbl-c-tipe-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 18%">
+<col style="width: 24%">
+<col style="width: 13%">
+<col style="width: 13%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Its content</th>
+<th style="text-align: center;">Bytes on the Uno</th>
+<th style="text-align: center;">Bytes on the ESP32</th>
+<th style="text-align: left;">Example from this book</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>true</code> or <code>false</code></td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>bool menyala = false;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>byte</code></td>
+<td style="text-align: left;">0 to 255</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>const byte SENSOR = 0x23;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>char</code></td>
+<td style="text-align: left;">one letter</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: left;"><code>char huruf = Serial.read();</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;">whole number</td>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>int hitungan = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>long</code></td>
+<td style="text-align: left;">large whole number</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>long jumlah = 0;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>unsigned long</code></td>
+<td style="text-align: left;">large whole number without a negative sign</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>unsigned long terakhir = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">decimal number, about 7 significant digits</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">4</td>
+<td style="text-align: left;"><code>const float R25 = 10000.0;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Now and then you will meet names such as <code>uint8_t</code> and <code>int16_t</code>. The number is the count of bits, and the letter <code>u</code> means that there are no negative values. So <code>uint8_t</code> is the same as <code>byte</code>, and <code>int16_t</code> takes 2 bytes on any board.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.2 (Choosing a type)</span></div><div class="kotak-isi">
+<p>Choose the type for (i) the result of <code>digitalRead</code>, (ii) a temperature of 36.7&nbsp;°C, (iii) the result of <code>millis()</code>, (iv) whether a door is open or not, and (v) the result of <code>analogRead</code>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Ask three things in order. Is the answer only yes or no? Are there digits after the decimal point? How large is the value?</p>
+<p>(i) Use <code>int</code>, because <code>digitalRead</code> returns a whole number, namely <code>HIGH</code> or <code>LOW</code>. (ii) Use <code>float</code>, because there are digits after the decimal point. (iii) Use <code>unsigned long</code>, because the value can reach billions. (iv) Use <code>bool</code>. (v) Use <code>int</code>, because the largest value is 4095.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A door, the number 4095, and a thermometer go into the boxes bool, int, and float"><img src="assets/img/cpp-pilihtipe.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A value that must not change gets the word <code>const</code>, for example <code>const int PIN_LED = 23;</code>. The compiler refuses any line that tries to change it. In this book, the names of fixed values are always written in capital letters.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A locked box that holds the number 23"><img src="assets/img/cpp-const.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="sec-c-lingkup" class="level3" data-number="C.4.1">
+<h3 data-number="C.4.1" class="anchored" data-anchor-id="sec-c-lingkup"><span class="header-section-number">C.4.1</span> Where a name is known</h3>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition C.3 (Scope)</span></div><div class="kotak-isi">
+<p>The <strong>scope</strong> of a name is the part of the program where that name is known. A variable made inside curly braces is known only up to the closing brace. A variable made outside all functions is known in the whole file.</p>
+<p>Source: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022, sec. 1.5</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.3 (The counter that never goes up)</span></div><div class="kotak-isi">
+<p>This program should count during how many rounds the button is pressed. It only shows 0 or 1. Why?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> tekan <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                    <span class="co">// dibuat baru di setiap putaran</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>digitalRead<span class="op">(</span><span class="dv">4</span><span class="op">)</span> <span class="op">==</span> LOW<span class="op">)</span> tekan <span class="op">=</span> tekan <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span>tekan<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The variable <code>tekan</code> is made inside <code>loop()</code>. In every round it is made again with the value 0. The count of the previous round is already gone.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A blackboard showing 0 that is erased again in every round of the loop"><img src="assets/img/cpp-lupa.svg" alt="" width="346" height="259"></div>
+</div>
+<p>There are two repairs. First, move <code>int tekan = 0;</code> above <code>setup()</code>, so that the variable is made only once. Second, write <code>static int tekan = 0;</code> in the same place. The word <code>static</code> keeps the value from one round to the next. Chapter 4 uses both ways.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: writing the type twice</span></div><div class="kotak-isi">
+<p>Writing a type in front of a name means making a new variable. If <code>float suhu = 0;</code> already stands at the top, and inside an <code>if</code> you write <code>float suhu = bacaSuhu();</code>, there are now two variables with the same name. The inner one is filled, and it disappears at the closing brace. The one at the top stays 0. The compiler gives no message at all. To fill a variable that already exists, write <code>suhu = bacaSuhu();</code> without the type.</p>
+</div></div>
+</section>
+</section>
+<section id="sec-c-hitung" class="level2" data-number="C.5">
+<h2 data-number="C.5" class="anchored" data-anchor-id="sec-c-hitung"><span class="header-section-number">C.5</span> Calculating and comparing</h2>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property C.1 (Division of whole numbers)</span></div><div class="kotak-isi">
+<p>If <code>a</code> and <code>b</code> are whole number types and <code>b</code> is not zero, <code>a / b</code> gives only the whole part, and the part after the decimal point is dropped. The remainder of the division is given by <code>a % b</code>.</p>
+<p>Source: <span class="citation" data-cites="cpp17">ISO/IEC JTC1/SC22/WG21 (<a href="bab01.html#ref-cpp17" role="doc-biblioref">2017</a>, clause expr.mul)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Seven apples are divided over three boxes. Every box gets 2 apples, and 1 is left. So <code>7 / 3</code> is 2, and <code>7 % 3</code> is 1. The decimal part is dropped, not rounded, so <code>11 / 4</code> is still 2 although the value is 2.75.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Seven apples divided over three boxes: two each, one left"><img src="assets/img/cpp-bagi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.4 (The percentage that is always zero)</span></div><div class="kotak-isi">
+<p>A potentiometer reads 3071 out of 4095. A student writes <code>int persen = baca / 4095 * 100;</code>, and the result is always 0. Why, and how can it be repaired?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The computer calculates from the left. <code>3071 / 4095</code> is a division of whole numbers, and its whole part is 0. Then <code>0 * 100</code> is still 0. This happens for every reading except 4095.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dividing first gives zero, multiplying first gives 74"><img src="assets/img/cpp-persen.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The first way is to multiply first: <code>100 * baca / 4095</code>, which is <code>307100 / 4095</code>, gives 74. The second way is to use decimal numbers: <code>100.0 * baca / 4095</code> gives 74.99. One number with a decimal point is enough, because the rest of the calculation then becomes decimal too. The second way is safer, because on an Arduino Uno the product <code>100 * baca</code> can pass the limit of <code>int</code>, which is 32,767.</p>
+</div></div>
+<div id="tbl-c-operator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-operator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.4: Signs that are used often
+</figcaption>
+<div aria-describedby="tbl-c-operator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 33%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Written</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>x += 3;</code></td>
+<td style="text-align: left;">add 3 to <code>x</code></td>
+<td style="text-align: left;"><code>jumlah += analogRead(34);</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>i++;</code></td>
+<td style="text-align: left;">add 1 to <code>i</code></td>
+<td style="text-align: left;"><code>ketemu++;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>a % b</code></td>
+<td style="text-align: left;">remainder of <code>a</code> divided by <code>b</code></td>
+<td style="text-align: left;"><code>10 % 4</code> gives 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>a == b</code></td>
+<td style="text-align: left;">is <code>a</code> equal to <code>b</code>?</td>
+<td style="text-align: left;"><code>tombol == LOW</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>a != b</code></td>
+<td style="text-align: left;">is <code>a</code> different from <code>b</code>?</td>
+<td style="text-align: left;"><code>keadaan != AMAN</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>a &gt;= b</code></td>
+<td style="text-align: left;">is <code>a</code> greater than or equal to <code>b</code>?</td>
+<td style="text-align: left;"><code>suhu &gt;= 37.5</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>p &amp;&amp; q</code></td>
+<td style="text-align: left;">are <code>p</code> and <code>q</code> both true?</td>
+<td style="text-align: left;"><code>gelap &amp;&amp; adaOrang</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>p || q</code></td>
+<td style="text-align: left;">is at least one of them true?</td>
+<td style="text-align: left;"><code>terlaluPanas || pintuTerbuka</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>!p</code></td>
+<td style="text-align: left;">the opposite of <code>p</code></td>
+<td style="text-align: left;"><code>menyala = !menyala;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.5 (The number that goes around)</span></div><div class="kotak-isi">
+<p>Chapter 10 stores the last five readings in drawers 0 to 4. The number of the next drawer is calculated with <code>tulis = (tulis + 1) % 5;</code>. Write down the values of <code>tulis</code> during six steps, starting from 0.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> From 0, the value becomes 1, 2, 3, and then 4. In the fifth step, <code>(4 + 1) % 5</code> is the remainder of 5 divided by 5, which is 0. In the sixth step the value is 1 again. The sign <code>%</code> makes the number go around without a single <code>if</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five drawers in a circle with a pointer that returns from drawer 4 to drawer 0"><img src="assets/img/cpp-putar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: copying the way mathematics is written</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In a mathematics book and in Python, <code>30 &lt; suhu &lt; 35</code> means that the temperature is between 30 and 35. In C++, the part <code>30 &lt; suhu</code> is calculated first, and its result is only 0 or 1. Both are always less than 35, so the condition is always true, even at 50&nbsp;°C. Write <code>suhu &gt; 30 &amp;&amp; suhu &lt; 35</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A chained inequality is crossed out and replaced by two joined comparisons"><img src="assets/img/cpp-rantai.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-c-cabang" class="level2" data-number="C.6">
+<h2 data-number="C.6" class="anchored" data-anchor-id="sec-c-cabang"><span class="header-section-number">C.6</span> Choosing with if and switch</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A chain of <code>if</code>, <code>else if</code>, and <code>else</code> is checked from the top. As soon as one condition is true, its content runs, and all the choices below it are skipped. So the order also determines the result.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A road with three branches, and only one is taken"><img src="assets/img/cpp-cabang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.6 (The wrong order)</span></div><div class="kotak-isi">
+<p>The temperature is 38&nbsp;°C. What is printed, and what needs to be repaired? The words mean warm, hot, and cool.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>suhu <span class="op">&gt;</span> <span class="dv">30</span><span class="op">)</span>       Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"hangat"</span><span class="op">);</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>suhu <span class="op">&gt;</span> <span class="dv">35</span><span class="op">)</span>  Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"panas"</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">else</span>                 Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"sejuk"</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Because 38 is greater than 30, “hangat” is printed, and the checking stops there. The word “panas” will never appear at any temperature. The repair is to check the highest limit first, which is <code>suhu &gt; 35</code>, and only then <code>suhu &gt; 30</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 38 is caught at the first door and never reaches the second door"><img src="assets/img/cpp-urutan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property C.2 (Checking that stops early)</span></div><div class="kotak-isi">
+<p>In <code>p &amp;&amp; q</code>, the part <code>q</code> is not checked if <code>p</code> is already false. In <code>p || q</code>, the part <code>q</code> is not checked if <code>p</code> is already true.</p>
+<p>Source: <span class="citation" data-cites="cpp17">ISO/IEC JTC1/SC22/WG21 (<a href="bab01.html#ref-cpp17" role="doc-biblioref">2017</a>, clauses expr.log.and and expr.log.or)</span>.</p>
+</div></div>
+<p>This property is used to guard a dangerous calculation. In <code>if (isi &gt; 0 &amp;&amp; jumlah / isi &gt; 30)</code>, the division is done only if <code>isi</code> is not zero. If the order is reversed, the program divides by zero when no data have come in yet.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.7 (A choice in one line)</span></div><div class="kotak-isi">
+<p>What does the line <code>Serial.println(menyala ? "LED menyala" : "LED padam");</code> from Chapter 5 mean?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Read the question mark as a question, and the colon as “otherwise”. Is <code>menyala</code> true? If yes, take the first text. If not, take the second text. This form is used to choose one of two values. To choose between longer jobs, <code>if</code> and <code>else</code> are easier to read.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A question in the middle, the answer yes on the left and the answer no on the right"><img src="assets/img/cpp-tanya.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>If the same value is compared every time, <code>switch</code> is tidier. Chapter 9 uses it to choose a job according to the state of the machine.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.8 (Forgetting break)</span></div><div class="kotak-isi">
+<p>In this program, command 1 should turn the LED on, but the LED only flashes very briefly. What is the cause?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">switch</span> <span class="op">(</span>perintah<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">case</span> <span class="ch">'1'</span><span class="op">:</span> digitalWrite<span class="op">(</span>PIN_LED<span class="op">,</span> HIGH<span class="op">);</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">case</span> <span class="ch">'0'</span><span class="op">:</span> digitalWrite<span class="op">(</span>PIN_LED<span class="op">,</span> LOW<span class="op">);</span>  <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The word <code>case</code> only marks where to start. It does not stop the program at the next <code>case</code> <span class="citation" data-cites="cpp17">(<a href="bab01.html#ref-cpp17" role="doc-biblioref">ISO/IEC JTC1/SC22/WG21 2017</a>, clause stmt.switch)</span>. After turning the LED on, the program keeps going down and turns it off. Add <code>break;</code> at the end of every <code>case</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A ball falls from step one to step zero because nothing stops it"><img src="assets/img/cpp-jatuh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-c-ulang" class="level2" data-number="C.7">
+<h2 data-number="C.7" class="anchored" data-anchor-id="sec-c-ulang"><span class="header-section-number">C.7</span> Repeating with for and while</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The line <code>for (int i = 0; i &lt; 16; i++)</code> has three parts separated by semicolons: where to start, how long to go on, and what changes each time. Read it as “for <code>i</code> from 0, as long as it is less than 16, up by one each time”. The content runs 16&nbsp;times, for <code>i</code> from 0 to 15.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The three parts of a for loop: start, condition, and step"><img src="assets/img/cpp-for.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.9 (The average of several readings)</span></div><div class="kotak-isi">
+<p>The function <code>bacaRata</code> in Chapter 6 adds 16 readings and then divides by 16. Trace the following version with 4 readings, namely 2010, 2014, 2006, and 2011.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  jumlah <span class="op">+=</span> analogRead<span class="op">(</span><span class="dv">34</span><span class="op">);</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> rata <span class="op">=</span> jumlah <span class="op">/</span> <span class="dv">4</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The value of <code>jumlah</code> becomes 2010, then 4024, then 6030, then 8041. When <code>i</code> becomes 4, the condition <code>i &lt; 4</code> is no longer true, and the loop ends. The quotient is <span class="math inline">\(8041 \div 4 = 2010.25\)</span>, and what is stored in <code>rata</code> is 2010.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four numbered marbles go into one container"><img src="assets/img/cpp-jumlah.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Notice that <code>jumlah</code> is set to 0 outside the loop. If that line is moved inside, the sum returns to zero in every step, and only the last reading is left.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A <code>while</code> loop has only a condition. Its content repeats as long as the condition is true, and the number of repetitions does not have to be known beforehand. The word <code>break</code> leaves the loop at once, while <code>continue</code> skips the rest of the content and goes straight to the next step.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A glass is filled as long as it is not full"><img src="assets/img/cpp-while.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: waiting inside a while</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The line <code>while (digitalRead(4) == HIGH) { }</code> does wait for the button. During that time <code>loop()</code> stops, so the sensors are not read and the safety devices are not checked. The function <code>loop()</code> already repeats by itself. It is better to check once in every round with <code>if</code>, and then go on with other work. The reason is the same as for the <code>delay()</code> trap in Section <a href="bab04.html#sec-jeda" class="quarto-xref"><span>4.6</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The program is trapped inside a circle, and the sensor and the button are not read"><img src="assets/img/cpp-macet.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-c-fungsi" class="level2" data-number="C.8">
+<h2 data-number="C.8" class="anchored" data-anchor-id="sec-c-fungsi"><span class="header-section-number">C.8</span> Making your own functions</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition C.4 (Function, parameter, and return value)</span></div><div class="kotak-isi">
+<p>A <strong>function</strong> is a set of statements that has a name and runs when its name is called. A <strong>parameter</strong> is a value handed over in the call, and the <strong>return value</strong> is the result handed back to the caller.</p>
+<p>Source: <span class="citation" data-cites="stroustrup2022">Stroustrup (<a href="bab01.html#ref-stroustrup2022" role="doc-biblioref">2022, sec. 1.3</a>)</span>.</p>
+</div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> keVolt<span class="op">(</span><span class="dt">int</span> a<span class="op">)</span> <span class="op">{</span>               <span class="co">// masukan: angka ADC. hasil: volt</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fl">3.3</span> <span class="op">*</span> a <span class="op">/</span> <span class="dv">4095</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-c-fungsi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-fungsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.5: The four parts of a function
+</figcaption>
+<div aria-describedby="tbl-c-fungsi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">In the example</th>
+<th style="text-align: left;">Its meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">result type</td>
+<td style="text-align: left;"><code>float</code></td>
+<td style="text-align: left;">a decimal number is returned</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">name</td>
+<td style="text-align: left;"><code>keVolt</code></td>
+<td style="text-align: left;">used in the call; it means to volts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">parameter</td>
+<td style="text-align: left;"><code>int a</code></td>
+<td style="text-align: left;">the caller must hand over one whole number</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>return</code></td>
+<td style="text-align: left;"><code>return 3.3 * a / 4095;</code></td>
+<td style="text-align: left;">hand over the result, and then leave the function</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.10 (Tracing a call)</span></div><div class="kotak-isi">
+<p>What is the value of <code>v</code> after the line <code>float v = keVolt(1365);</code>?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The number 1365 is copied into <code>a</code>. Then <span class="math inline">\(3.3 \cdot 1365 = 4504.5\)</span>, and <span class="math inline">\(4504.5 \div 4095 = 1.1\)</span>. That result is handed back and stored in <code>v</code>. Because the calculation starts with 3.3, no decimal part is dropped.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 1365 goes into the keVolt machine and 1.10 comes out"><img src="assets/img/cpp-mesin.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>A function that returns nothing gets the result type <code>void</code>. That is the meaning of the word <code>void</code> in front of <code>setup()</code> and <code>loop()</code>.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The word <code>return</code> ends the function at once. So the checks are written at the very top. The function <code>hambatan</code> in Chapter 6 starts with <code>if (a &lt;= 0 || a &gt;= 4095) return NAN;</code>. Damaged data leave at that line, and the formula below it receives only good data. The value <code>NAN</code> means “not a number”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An exit at the start of the corridor for damaged data"><img src="assets/img/cpp-keluar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>For a parameter such as <code>int a</code>, the function receives a copy. If you write <code>a = 0;</code> inside the function, the variable of the caller does not change. The sign <code>&amp;</code>, as in <code>String &amp;isi</code> in Chapter 11, makes the function use the original variable, not a copy of it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The original sheet stays on the desk, and the function writes on its copy"><img src="assets/img/cpp-salinan.svg" alt="" width="346" height="259"></div>
+</div>
+<p>When should you make a function? Make one when the same lines appear twice, or when a group of lines can get a clear name. A program whose <code>loop()</code> reads like a sentence, for example <code>bacaSensor(); putuskan(); tampilkan();</code> (read the sensors, decide, show), is much easier to check.</p>
+</section>
+<section id="sec-c-larik" class="level2" data-number="C.9">
+<h2 data-number="C.9" class="anchored" data-anchor-id="sec-c-larik"><span class="header-section-number">C.9</span> Many values under one name: arrays</h2>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition C.5 (Array)</span></div><div class="kotak-isi">
+<p>An <strong>array</strong> is a row of values of the same type, stored one after another under one name. An array with <span class="math inline">\(N\)</span> elements is numbered from 0 to <span class="math inline">\(N - 1\)</span>, and that number is called the <strong>index</strong>.</p>
+<p>Source: <span class="citation" data-cites="cpp17">ISO/IEC JTC1/SC22/WG21 (<a href="bab01.html#ref-cpp17" role="doc-biblioref">2017</a>, clause dcl.array)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The line <code>int data[5];</code> makes five drawers. The first drawer is called <code>data[0]</code>, and the last drawer is called <code>data[4]</code>. There is no drawer called <code>data[5]</code>. The number 5 at the making means how many, while the number in use means which one.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five drawers numbered 0 to 4"><img src="assets/img/cpp-laci.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.11 (Finding the highest)</span></div><div class="kotak-isi">
+<p>Four temperature readings are 29, 31, 33, and 30. Write a program that finds the highest.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> suhu<span class="op">[</span><span class="dv">4</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">29</span><span class="op">,</span> <span class="dv">31</span><span class="op">,</span> <span class="dv">33</span><span class="op">,</span> <span class="dv">30</span><span class="op">};</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> tertinggi <span class="op">=</span> suhu<span class="op">[</span><span class="dv">0</span><span class="op">];</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">4</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>suhu<span class="op">[</span>i<span class="op">]</span> <span class="op">&gt;</span> tertinggi<span class="op">)</span> tertinggi <span class="op">=</span> suhu<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Take the first drawer as the winner for now, and then challenge it one by one. The value of <code>tertinggi</code> starts at 29, becomes 31, and then 33. At the last drawer, 30 is not greater than 33, so the winner stays. The loop starts at 1, because drawer 0 has already been used as the first winner.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The winner's flag moves from 29 to 31 and then to 33"><img src="assets/img/cpp-tertinggi.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Why not start from <code>int tertinggi = 0;</code>? For temperatures inside a freezer, all the readings are negative, and the result would be wrong, namely 0.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: one drawer too far</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The loop <code>for (int i = 0; i &lt;= 5; i++)</code> on an array of 5 opens <code>data[5]</code>, which is memory that belongs to another variable. Reading it gives some arbitrary number, and writing to it damages that other variable. The program still uploads, and the symptom can appear in a completely different place. Make it a habit to use the sign <code>&lt;</code>, not <code>&lt;=</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A hand opens the sixth drawer, which belongs to a neighbor"><img src="assets/img/cpp-lewat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Arrays are also used to give names to numbers. In Chapter 9, <code>NAMA[kini]</code> turns a state number into a text that can be read, because the order of the names in the array is the same as the order of the states.</p>
+<section id="sec-c-telusur" class="level3" data-number="C.9.1">
+<h3 data-number="C.9.1" class="anchored" data-anchor-id="sec-c-telusur"><span class="header-section-number">C.9.1</span> Trace it yourself</h3>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Program Tracer (about 15 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Choose the program Average. Before you press Next, guess the final value of <code>rata</code>.</li>
+<li>Run it line by line. On which line does <code>i</code> change, and on which line is the condition checked?</li>
+<li>Choose the program Temperature. How many times does <code>panas</code> go up?</li>
+<li>Choose the program Volts. The two formulas look the same. Why are the results so different?</li>
+</ol>
+<div class="sim" data-sim="telusur"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-c-teks" class="level2" data-number="C.10">
+<h2 data-number="C.10" class="anchored" data-anchor-id="sec-c-teks"><span class="header-section-number">C.10</span> Letters, text, and printing numbers</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Single quotes are for one letter, for example <code>'A'</code>, and double quotes are for text, for example <code>"AMAN"</code>. They cannot be exchanged. A letter is stored as a number, and that is why <code>'1'</code> differs from <code>1</code>, as in Example 5.14.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Single quotes for one letter, double quotes for text"><img src="assets/img/cpp-petik.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-c-teks" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-teks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.6: Three ways to store letters and text
+</figcaption>
+<div aria-describedby="tbl-c-teks-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Form</th>
+<th style="text-align: left;">When to use it</th>
+<th style="text-align: left;">Example from this book</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>char</code></td>
+<td style="text-align: left;">one letter</td>
+<td style="text-align: left;"><code>char huruf = Serial.read();</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>const char*</code></td>
+<td style="text-align: left;">text whose content does not change</td>
+<td style="text-align: left;"><code>const char* BROKER = "broker.hivemq.com";</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>String</code></td>
+<td style="text-align: left;">text that is joined, cut, or compared</td>
+<td style="text-align: left;"><code>if (isi == "nyala")</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>To compare the contents of two texts, use <code>String</code>. The sign <code>==</code> between two <code>const char*</code> compares where they are stored, not what they hold. The compiler closes every text with one byte that holds zero <span class="citation" data-cites="cpp17">(<a href="bab01.html#ref-cpp17" role="doc-biblioref">ISO/IEC JTC1/SC22/WG21 2017</a>, clause lex.string)</span>. The program in Chapter 10 makes use of this: <code>alasan[0] != 0</code> means that the text is not empty.</p>
+<p>The command <code>Serial.printf</code> prints a text with blank places to be filled in. Every blank place starts with a percent sign, and its letter must match the type of the value.</p>
+<div id="tbl-c-printf" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-printf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.7: Signs inside printf
+</figcaption>
+<div aria-describedby="tbl-c-printf-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 23%">
+<col style="width: 36%">
+<col style="width: 23%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Sign</th>
+<th style="text-align: left;">For</th>
+<th style="text-align: left;">Example</th>
+<th style="text-align: left;">What is printed</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;"><code>%d</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>printf("%d", 42)</code></td>
+<td style="text-align: left;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>%lu</code></td>
+<td style="text-align: left;"><code>unsigned long</code></td>
+<td style="text-align: left;"><code>printf("%lu ms", millis())</code></td>
+<td style="text-align: left;">1530&nbsp;ms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>%.1f</code></td>
+<td style="text-align: left;"><code>float</code>, one digit after the decimal point</td>
+<td style="text-align: left;"><code>printf("%.1f", 27.34)</code></td>
+<td style="text-align: left;">27.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>%s</code></td>
+<td style="text-align: left;">text</td>
+<td style="text-align: left;"><code>printf("%s", "AMAN")</code></td>
+<td style="text-align: left;">AMAN</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>%c</code></td>
+<td style="text-align: left;">one letter</td>
+<td style="text-align: left;"><code>printf("%c", 'A')</code></td>
+<td style="text-align: left;">A</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"><code>%02X</code></td>
+<td style="text-align: left;">two-digit hexadecimal number</td>
+<td style="text-align: left;"><code>printf("0x%02X", 60)</code></td>
+<td style="text-align: left;">0x3C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;"><code>\n</code></td>
+<td style="text-align: left;">new line</td>
+<td style="text-align: left;"><code>printf("selesai\n")</code></td>
+<td style="text-align: left;">selesai</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.12 (Filling in the blanks)</span></div><div class="kotak-isi">
+<p>What does <code>Serial.printf("Lantai %d: %.2f m, %s\n", 3, 1.5, "penuh");</code> print?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Fill them in from the left. The first place receives 3, the second place receives 1.5 written with two digits after the decimal point, and the third place receives the text. What is printed is <code>Lantai 3: 1.50 m, penuh</code>, which means floor 3, 1.50&nbsp;m, full.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three values go into three blank places in one sentence"><img src="assets/img/cpp-printf.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>The Arduino Uno does not know <code>Serial.printf</code>. On that board, use several <code>Serial.print</code> commands in a row. Decimal numbers in C++ always use a point, not a comma, both in the program and on the screen.</p>
+</section>
+<section id="sec-c-pustaka" class="level2" data-number="C.11">
+<h2 data-number="C.11" class="anchored" data-anchor-id="sec-c-pustaka"><span class="header-section-number">C.11</span> Libraries and objects</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A <strong>library</strong> is a collection of functions that other people have already written. The line <code>#include &lt;Wire.h&gt;</code> opens the I2C library. A name between angle brackets is looked up in the library folders, while a name between double quotes, such as <code>#include "rahasia.h"</code>, is looked up first in the folder of your own program.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A shelf of libraries, and the program borrows one book"><img src="assets/img/cpp-rak.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Many libraries offer a class, as you learned in Object-Oriented Programming. The class is the mold, and an object is a thing made from that mold.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.13 (Reading lines that use an object)</span></div><div class="kotak-isi">
+<p>Explain these three lines from Chapter 5.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Adafruit_SSD1306 layar<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">64</span><span class="op">,</span> <span class="op">&amp;</span>Wire<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>layar<span class="op">.</span>setCursor<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">24</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>layar<span class="op">.</span>print<span class="op">(</span>lux<span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The first line makes an object called <code>layar</code> (screen) from the class <code>Adafruit_SSD1306</code>, with a width of 128, a height of 64, and the I2C bus. The last number means that the reset pin is not used. The next two lines call functions that belong to <code>layar</code>, and the sign for that is the dot. Read them as “<code>layar</code>, move the cursor to column 0 row 24”, and then “<code>layar</code>, print <code>lux</code> without digits after the decimal point”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A mold, and the screen made from that mold"><img src="assets/img/cpp-objek.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>The name <code>Serial</code> is also an object. The difference is that it has been made for you from the start, so you can simply use it.</p>
+</section>
+<section id="sec-c-galat" class="level2" data-number="C.12">
+<h2 data-number="C.12" class="anchored" data-anchor-id="sec-c-galat"><span class="header-section-number">C.12</span> Reading error messages</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Error messages look frightening because they are long and full of technical words. But their content is almost always the same: the file name, the line number, the column number, and then the problem.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A magnifying glass points at the line number inside the message"><img src="assets/img/cpp-galat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example C.14 (Taking one message apart)</span></div><div class="kotak-isi">
+<p>The compiler writes the following message. Where is the mistake?</p>
+<pre class="text"><code>sketsa.ino:3:27: error: expected ';' before 'digitalWrite'</code></pre>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The file is <code>sketsa.ino</code>, the line is 3, and the column is 27. The problem is that a semicolon was expected before the word <code>digitalWrite</code>. That word is on line 4, so what is missing is the semicolon at the end of line 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The missing semicolon at the end of line 3, right before line 4"><img src="assets/img/cpp-baris.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Do these three steps every time there is an error message:</p>
+<ol>
+<li>Go up to the topmost message that contains the word <code>error</code>, and repair only that one. The messages below it are often just a result of the first.</li>
+<li>Open the line that is pointed at. If that line looks right, check the line just above it.</li>
+<li>Compile again before you change anything else.</li>
+</ol>
+<div id="tbl-c-galat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-galat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.8: Messages from the ESP32 compiler and what they mean
+</figcaption>
+<div aria-describedby="tbl-c-galat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 40%">
+<col style="width: 29%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part of the message</th>
+<th style="text-align: left;">The most common cause</th>
+<th style="text-align: left;">The repair</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>expected ';' before …</code></td>
+<td style="text-align: left;">a semicolon is missing in the previous statement</td>
+<td style="text-align: left;">add the semicolon</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>'serial' was not declared in this scope; did you mean 'Serial'?</code></td>
+<td style="text-align: left;">a typing mistake, or upper and lower case are mixed up</td>
+<td style="text-align: left;">follow the suggested name</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>'bacaSuhu' was not declared in this scope</code></td>
+<td style="text-align: left;">the function or variable has not been written, or it was made inside other curly braces</td>
+<td style="text-align: left;">write the function, or move the variable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>expected '}' at end of input</code></td>
+<td style="text-align: left;">one closing brace is missing</td>
+<td style="text-align: left;">tidy up the indentation, and then look for the partner</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>too few arguments to function …</code></td>
+<td style="text-align: left;">a function is called without the parameters it asks for</td>
+<td style="text-align: left;">fill in the parameters</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>invalid conversion from 'const char*' to 'int'</code></td>
+<td style="text-align: left;">text is stored in a number variable</td>
+<td style="text-align: left;">make the types match</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>assignment of read-only variable 'BATAS'</code></td>
+<td style="text-align: left;">the program tries to change a <code>const</code> value</td>
+<td style="text-align: left;">remove <code>const</code>, or use another variable</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>redefinition of 'int skor'</code></td>
+<td style="text-align: left;">the same variable is made twice</td>
+<td style="text-align: left;">remove the type on the second line</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>… .h: No such file or directory</code></td>
+<td style="text-align: left;">the library has not been installed</td>
+<td style="text-align: left;">install it with the Library Manager</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A program that uploads is not necessarily right. A sign <code>=</code> that should be <code>==</code>, a drawer too far, and the division of whole numbers all pass the compiler. For mistakes like those, print the variables in the Serial Monitor, and then compare them with your trace table.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The board uploads well, but the result is still wrong"><img src="assets/img/cpp-diam.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The compiler can in fact warn about some of those mistakes, but the Arduino IDE does not show the warnings at first. Open Preferences, and then change Compiler warnings from None to More. If a library is refused after that, change it to Default.</p>
+</section>
+<section id="sec-c-ringkas" class="level2" data-number="C.13">
+<h2 data-number="C.13" class="anchored" data-anchor-id="sec-c-ringkas"><span class="header-section-number">C.13</span> One page to stick on your desk</h2>
+<div id="tbl-c-ringkas" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-c-ringkas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;C.9: The patterns that are used most often
+</figcaption>
+<div aria-describedby="tbl-c-ringkas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">If you want to</th>
+<th style="text-align: left;">Write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">store a fixed value</td>
+<td style="text-align: left;"><code>const int PIN_LED = 23;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">store a value that changes</td>
+<td style="text-align: left;"><code>int hitungan = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">store a time</td>
+<td style="text-align: left;"><code>unsigned long terakhir = 0;</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">remember a value inside a function</td>
+<td style="text-align: left;"><code>static int kali = 0;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">choose</td>
+<td style="text-align: left;"><code>if (suhu &gt; 35) { … } else { … }</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">choose one of two values</td>
+<td style="text-align: left;"><code>menyala ? "ON" : "OFF"</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">check a range</td>
+<td style="text-align: left;"><code>suhu &gt; 30 &amp;&amp; suhu &lt; 35</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">repeat 10&nbsp;times</td>
+<td style="text-align: left;"><code>for (int i = 0; i &lt; 10; i++) { … }</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">make 5 drawers</td>
+<td style="text-align: left;"><code>float data[5];</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">calculate with decimals</td>
+<td style="text-align: left;"><code>100.0 * baca / 4095</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">make a function</td>
+<td style="text-align: left;"><code>float keVolt(int a) { return 3.3 * a / 4095; }</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">check for damaged data</td>
+<td style="text-align: left;"><code>if (isnan(suhu)) return;</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">see a variable</td>
+<td style="text-align: left;"><code>Serial.println(suhu);</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-latihan-c" class="level2" data-number="C.14">
+<h2 data-number="C.14" class="anchored" data-anchor-id="sec-latihan-c"><span class="header-section-number">C.14</span> Exercises</h2>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: three warm-ups in Wokwi (about 30 minutes)</span></div><div class="kotak-isi">
+<p>Use the frame in Section <a href="#sec-c-pakai" class="quarto-xref"><span>C.1</span></a>. There is no circuit to build.</p>
+<ol>
+<li>Print the even numbers from 2 to 20, one number per line.</li>
+<li>Print a table of the temperatures 0, 10, 20, up to 100&nbsp;°C with their values in Fahrenheit. Use a function <code>float keFahrenheit(float c)</code> with the formula <span class="math inline">\(F = 1.8\,C + 32\)</span>. The last line must be 212.</li>
+<li>Make an array with seven numbers of your choice, and then print the sum, the average, and the lowest value.</li>
+</ol>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Appendix C</span></div><div class="kotak-isi">
+<ol>
+<li><p>Choose the data type for the number of people who came in, a water height of 12.5&nbsp;cm, the time of the last button press, and one command letter from the Serial Monitor.</p></li>
+<li><p>Calculate <code>7 / 2</code>, <code>7 % 2</code>, <code>7 / 2.0</code>, <code>1 / 4 * 100</code>, and <code>100 * 1 / 4</code>.</p></li>
+<li><p>Starting from <code>int x = 10;</code>, what is <code>x</code> after <code>x += 5;</code>, then <code>x = x / 4;</code>, then <code>x++;</code>?</p></li>
+<li><p>The variable <code>lux</code> holds 900. What is printed by <code>if (lux &gt; 100) Serial.println("terang"); else if (lux &gt; 500) Serial.println("sangat terang");</code>? Repair the order.</p></li>
+<li><p>What is <code>n</code> after <code>int n = 0; for (int i = 1; i &lt;= 4; i++) n += i;</code>?</p></li>
+<li><p>Write down all the values of <code>i</code> that are printed by <code>for (int i = 0; i &lt; 10; i += 3) Serial.println(i);</code>.</p></li>
+<li><p>Write a function <code>keCm</code> that changes inches into centimeters. One inch is 2.54&nbsp;cm. What is the result of <code>keCm(10)</code>?</p></li>
+<li><p>This program has three mistakes. Two of them are refused by the compiler, and one passes. Find them all.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> tombol <span class="op">=</span> digitalRead<span class="op">(</span><span class="dv">4</span><span class="op">)</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>tombol <span class="op">=</span> LOW<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  serial<span class="op">.</span>println<span class="op">(</span><span class="st">"ditekan"</span><span class="op">);</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p>The array <code>int d[4] = {5, 9, 2, 7};</code> has been made. What are <code>d[0]</code> and <code>d[3]</code>? What happens if you read <code>d[4]</code>?</p></li>
+<li><p>In a buffer with three drawers, <code>tulis</code> starts at 0 and goes around with <code>(tulis + 1) % 3</code>. The readings 4, 8, 6, and then 10 come in one after another. What do the three drawers hold in the end, and what is their average?</p></li>
+<li><p>What does <code>Serial.printf("%s %d%%, %.1f V\n", "Aki", 80, 12.46);</code> print? Two percent signs in a row print one percent sign.</p></li>
+<li><p>The compiler writes <code>sketsa.ino:12:14: error: 'jarak' was not declared in this scope</code>, although <code>float jarak</code> is on line 9, inside an <code>if</code>. What is the cause, and what is the repair?</p></li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers to the exercises</span></summary><div class="kotak-isi">
+<ol>
+<li><code>int</code> for the number of people, <code>float</code> for the water height, <code>unsigned long</code> for the time, and <code>char</code> for one letter.</li>
+<li>The results are 3, 1, 3.5, 0, and 25. In the fourth one, <code>1 / 4</code> has already become 0 before it is multiplied by 100.</li>
+<li>It holds 15, then 3, then 4. The decimal part of <span class="math inline">\(15 \div 4 = 3.75\)</span> is dropped.</li>
+<li>“terang” is printed, because 900 is greater than 100 and the checking stops there. Check <code>lux &gt; 500</code> first.</li>
+<li>It holds <span class="math inline">\(1 + 2 + 3 + 4 = 10\)</span>.</li>
+<li>The numbers 0, 3, 6, and 9 are printed. The next value is 12, and 12 is not less than 10.</li>
+<li><code>float keCm(float inci) { return 2.54 * inci; }</code>. The result is 25.4.</li>
+<li>The first line has lost its semicolon, and <code>serial</code> should be <code>Serial</code>. Both are refused. The one that passes is <code>tombol = LOW</code>, which should be <code>tombol == LOW</code>.</li>
+<li><code>d[0]</code> is 5, and <code>d[3]</code> is 7. There is no drawer <code>d[4]</code>, so the number is arbitrary and there is no message at all.</li>
+<li>The reading 10 overwrites the reading 4, so they hold 10, 8, and 6. Their average is <span class="math inline">\(24 \div 3 = 8\)</span>.</li>
+<li>What is printed is <code>Aki 80%, 12.5 V</code>.</li>
+<li>The variable <code>jarak</code> was made inside the curly braces of the <code>if</code>, so its name is not known on line 12. Make the variable before the <code>if</code>, and then fill it inside without writing its type again.</li>
+</ol>
+</div></details>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-arduino-int" class="csl-entry" role="listitem">
+Arduino. n.d.-a. <span>“Int.”</span> Arduino Language Reference. Accessed January 1, 2027. <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/int/">https://docs.arduino.cc/language-reference/en/variables/data-types/int/</a>.
+</div>
+<div id="ref-arduino-build" class="csl-entry" role="listitem">
+Arduino. n.d.-b. <span>“Sketch Build Process.”</span> Arduino CLI documentation. Accessed January 1, 2027. <a href="https://docs.arduino.cc/arduino-cli/sketch-build-process">https://docs.arduino.cc/arduino-cli/sketch-build-process</a>.
+</div>
+<div id="ref-cpp17" class="csl-entry" role="listitem">
+ISO/IEC JTC1/SC22/WG21. 2017. <em>Working Draft, Standard for Programming Language c++</em>. No. N4659. International Organization for Standardization. <a href="https://timsong-cpp.github.io/cppwp/n4659/">https://timsong-cpp.github.io/cppwp/n4659/</a>.
+</div>
+<div id="ref-stroustrup2022" class="csl-entry" role="listitem">
+Stroustrup, Bjarne. 2022. <em>A Tour of c++</em>. 3rd ed. Addison-Wesley.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/telusur.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./lampiran-b.html" class="pagination-link" aria-label="Dictionary of Sensors and Actuators">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

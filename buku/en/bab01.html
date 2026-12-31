@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-404622b5cde3b59e6c8a53656f9707a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -492,6 +492,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ for Arduino</span></span></a>
   </div>
 </li>
       </ul>
@@ -1292,6 +1298,7 @@ Table&nbsp;1.3: Wiring of toy version 0
 </div>
 <div class="visual-gambar" role="img" aria-label="The sign = means is set to, the sign == asks whether two values are equal"><img src="assets/img/il01-tanda.svg" alt="" width="346" height="259"></div>
 </div>
+<p>If the way the program is written still feels strange, <a href="lampiran-c.html" class="quarto-xref"><span>Appendix C</span></a> explains C++ from the beginning. Read Section <a href="lampiran-c.html#sec-c-banding" class="quarto-xref"><span>C.2</span></a> to Section <a href="lampiran-c.html#sec-c-hitung" class="quarto-xref"><span>C.5</span></a> before the second meeting.</p>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
 <p>You may wonder why a pressed button reads <code>LOW</code>. The reason is <code>INPUT_PULLUP</code>. It switches on a small resistor inside the ESP32 that pulls pin D4 up to 3.3&nbsp;V, so the pin reads <code>HIGH</code> while the button is released. This resistor is called a <strong>pull-up resistor</strong> (<em>resistor penarik ke atas</em>). When the button is pressed, pin D4 is connected directly to GND, so it reads <code>LOW</code>. This saves one resistor in the circuit. We will discuss in week 4 why an input pin must not be left floating without a pull resistor.</p>
@@ -1948,16 +1955,24 @@ Reference. Accessed December 30, 2026. <a href="https://docs.arduino.cc/language
 Arduino. n.d.-b. <span>“attachInterrupt().”</span> Arduino Language
 Reference. Accessed December 30, 2026. <a href="https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/">https://docs.arduino.cc/language-reference/en/functions/external-interrupts/attachInterrupt/</a>.
 </div>
+<div id="ref-arduino-int" class="csl-entry" role="listitem">
+Arduino. n.d.-c. <span>“Int.”</span> Arduino Language Reference.
+Accessed January 1, 2027. <a href="https://docs.arduino.cc/language-reference/en/variables/data-types/int/">https://docs.arduino.cc/language-reference/en/variables/data-types/int/</a>.
+</div>
 <div id="ref-arduino-millis" class="csl-entry" role="listitem">
-Arduino. n.d.-c. <span>“Millis().”</span> Arduino Language Reference.
+Arduino. n.d.-d. <span>“Millis().”</span> Arduino Language Reference.
 Accessed December 30, 2026. <a href="https://docs.arduino.cc/language-reference/en/functions/time/millis/">https://docs.arduino.cc/language-reference/en/functions/time/millis/</a>.
 </div>
 <div id="ref-arduino-pulsein" class="csl-entry" role="listitem">
-Arduino. n.d.-d. <span>“<span class="nocase">pulseIn()</span>.”</span>
+Arduino. n.d.-e. <span>“<span class="nocase">pulseIn()</span>.”</span>
 Accessed December 30, 2026. <a href="https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/">https://docs.arduino.cc/language-reference/en/functions/advanced-io/pulseIn/</a>.
 </div>
+<div id="ref-arduino-build" class="csl-entry" role="listitem">
+Arduino. n.d.-f. <span>“Sketch Build Process.”</span> Arduino CLI
+documentation. Accessed January 1, 2027. <a href="https://docs.arduino.cc/arduino-cli/sketch-build-process">https://docs.arduino.cc/arduino-cli/sketch-build-process</a>.
+</div>
 <div id="ref-arduino-plotter" class="csl-entry" role="listitem">
-Arduino. n.d.-e. <span>“<span class="nocase">Using the Serial Plotter
+Arduino. n.d.-g. <span>“<span class="nocase">Using the Serial Plotter
 Tool</span>.”</span> Accessed December 31, 2026. <a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter">https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter</a>.
 </div>
 <div id="ref-jsn-sr04t" class="csl-entry" role="listitem">
@@ -2254,6 +2269,11 @@ Register Map and Descriptions</span></em>.
 IPC. 2024. <em>IPC-a-610J: Acceptability of Electronic Assemblies</em>.
 IPC.
 </div>
+<div id="ref-cpp17" class="csl-entry" role="listitem">
+ISO/IEC JTC1/SC22/WG21. 2017. <em>Working Draft, Standard for
+Programming Language c++</em>. No. N4659. International Organization for
+Standardization. <a href="https://timsong-cpp.github.io/cppwp/n4659/">https://timsong-cpp.github.io/cppwp/n4659/</a>.
+</div>
 <div id="ref-vim2012" class="csl-entry" role="listitem">
 JCGM. 2012. <em><span class="nocase">International Vocabulary of
 Metrology: Basic and General Concepts and Associated Terms (VIM), JCGM
@@ -2465,6 +2485,10 @@ Methodist University. Accessed December 30, 2026. <a href="https://www.physics.s
 STMicroelectronics. 2024. <em><span class="nocase">VL53L0X
 Time-of-Flight Ranging Sensor</span></em>. <a href="https://www.st.com/en/imaging-and-photonics-solutions/vl53l0x.html">https://www.st.com/en/imaging-and-photonics-solutions/vl53l0x.html</a>.
 </div>
+<div id="ref-stroustrup2022" class="csl-entry" role="listitem">
+Stroustrup, Bjarne. 2022. <em>A Tour of c++</em>. 3rd ed.
+Addison-Wesley.
+</div>
 <div id="ref-sumaedi2025" class="csl-entry" role="listitem">
 Sumaedi, Ade. 2025. <span>“<span class="nocase">Sistem Kontrol Suhu
 Ruangan Server Berbasis Internet of Things (IoT) Menggunakan
@@ -2590,6 +2614,7 @@ Atlas</span>.”</span> Accessed December 31, 2026. <a href="https://globalsolar
 <script src="../assets/js/analisis.js" defer=""></script>
 <script src="../assets/js/ujilapangan.js" defer=""></script>
 <script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/telusur.js" defer=""></script>
 <script src="../assets/js/kuis-umum.js" defer=""></script>
 <script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">

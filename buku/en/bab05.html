@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-404622b5cde3b59e6c8a53656f9707a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -492,6 +492,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ for Arduino</span></span></a>
   </div>
 </li>
       </ul>
@@ -1006,7 +1012,7 @@ Figure&nbsp;5.4: An I2C conversation in which an ESP32 reads two bytes from the 
 <div class="visual-teks">
 <p>I2C saves wires, but it is not fast. Memory cards, color displays, and RFID readers need a much wider road. That is what SPI is for.</p>
 </div>
-<div class="visual-gambar" role="img" aria-label="An RFID reader and a memory card with three data lines"><img src="assets/img/il05-spicepat.svg" alt="" width="346" height="259"></div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 and a memory card joined by three data lines"><img src="assets/img/il05-spicepat.svg" alt="" width="346" height="259"></div>
 </div>
 <div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.4 (SPI)</span></div><div class="kotak-isi">
 <p><strong>SPI</strong> (<em>serial peripheral interface</em>) is a synchronous serial bus that can send and receive at the same time. It uses three shared lines: <strong>SCK</strong> for the clock, <strong>MOSI</strong> for data from the controller, and <strong>MISO</strong> for data to the controller. Every device needs one extra line named <strong>CS</strong> (<em>chip select</em>) that points out who is being spoken to.</p>
@@ -1297,6 +1303,7 @@ Figure&nbsp;5.6: The circuit of Practice 2 and 3. The light sensor and the OLED 
 </div>
 <div class="visual-gambar" role="img" aria-label="A magnifying glass finds 0x23 and 0x3C"><img src="assets/img/il05-pindai.svg" alt="" width="346" height="259"></div>
 </div>
+<p>The command <code>Serial.printf</code> and signs such as <code>%02X</code> are explained in Section <a href="lampiran-c.html#sec-c-teks" class="quarto-xref"><span>C.10</span></a>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pemindai I2C</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -2015,6 +2022,7 @@ Wokwi. n.d. <span>“<span>Wokwi Docs: Supported Hardware</span>.”</span> Acce
 <script src="../assets/js/analisis.js" defer=""></script>
 <script src="../assets/js/ujilapangan.js" defer=""></script>
 <script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/telusur.js" defer=""></script>
 <script src="../assets/js/kuis-umum.js" defer=""></script>
 <script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">

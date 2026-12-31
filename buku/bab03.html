@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-404622b5cde3b59e6c8a53656f9707a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -503,6 +503,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ untuk Arduino</span></span></a>
   </div>
 </li>
       </ul>
@@ -1338,10 +1344,10 @@ Tabel&nbsp;3.3: Perbandingan tiga sakelar
 <section id="lima-langkah-satu-sambungan" class="level3" data-number="3.7.1">
 <h3 data-number="3.7.1" class="anchored" data-anchor-id="lima-langkah-satu-sambungan"><span class="header-section-number">3.7.1</span> Lima langkah satu sambungan</h3>
 <p>Suhu yang dianjurkan untuk timah 60/40, yaitu campuran timah dan timbal, adalah sekitar 370&nbsp;°C. Untuk timah bebas timbal, suhunya sekitar 400&nbsp;°C <span class="citation" data-cites="adafruit-solder">(<a href="bab01.html#ref-adafruit-solder" role="doc-biblioref">Earl, t.t.</a>)</span>. Setelah suhunya tercapai, setiap sambungan dikerjakan dengan urutan yang sama.</p>
-<div id="fig-solder" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lima gambar berurutan: ujung solder menempel di bantalan dan kaki pin; timah disentuhkan dari sisi seberang; timah mengalir mengelilingi pin; timah lalu solder diangkat; sambungan mendingin tanpa digerakkan.">
+<div id="fig-solder" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Lima gambar berurutan: ujung solder dibersihkan di spons basah; ujungnya menempel di bantalan dan kaki pin; timah disentuhkan dari sisi seberang; timah lalu solder diangkat; sambungan mendingin tanpa digerakkan.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-solder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="assets/img/fig-solder.svg" class="img-fluid figure-img" alt="Lima gambar berurutan: ujung solder menempel di bantalan dan kaki pin; timah disentuhkan dari sisi seberang; timah mengalir mengelilingi pin; timah lalu solder diangkat; sambungan mendingin tanpa digerakkan.">
+<img src="assets/img/fig-solder.svg" class="img-fluid figure-img" alt="Lima gambar berurutan: ujung solder dibersihkan di spons basah; ujungnya menempel di bantalan dan kaki pin; timah disentuhkan dari sisi seberang; timah lalu solder diangkat; sambungan mendingin tanpa digerakkan.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-solder-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 Gambar&nbsp;3.6: Lima langkah satu sambungan solder. Ujung solder memanaskan bantalan dan kaki komponen bersamaan, dan timah disentuhkan ke sambungan, bukan ke ujung solder.
@@ -1658,12 +1664,12 @@ Tabel&nbsp;3.5: Sambungan modul penggerak. Tulisan di setiap modul bisa berbeda,
 </div>
 </div></div>
 <div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 3.12 (Modul MOSFET yang setengah menyala)</span></div><div class="kotak-isi">
-<p>Kipas 120&nbsp;mA digerakkan modul dengan MOSFET IRF520 dari pin ESP32. Kipas berputar, tetapi pelan. Tegangan antara drain dan sumber terukur 1,9&nbsp;V pada arus 74&nbsp;mA. Semua angka ukur ini rekaan. Apa yang terjadi?</p>
+<p>Kipas 5&nbsp;V 120&nbsp;mA digerakkan modul dengan MOSFET IRF520 dari pin ESP32. Kipas berputar, tetapi pelan. Tegangan antara drain dan sumber terukur 1,9&nbsp;V pada arus 74&nbsp;mA. Semua angka ukur ini rekaan. Apa yang terjadi?</p>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
 <p><strong>Penyelesaian.</strong> Hambatan MOSFET saat itu <span class="math inline">\(1{,}9 : 0{,}074 = 26\)</span>&nbsp;Ω, padahal lembar datanya menjanjikan 0,27&nbsp;Ω pada tegangan gerbang 10&nbsp;V. Artinya MOSFET belum menyala penuh. Sebagian tegangan yang seharusnya menjadi milik kipas tertahan di MOSFET, sehingga kipas berputar pelan. Kesimpulan seperti ini lebih kuat daripada “modulnya jelek”, karena didukung angka ukur dan angka lembar data. Perbaikannya adalah memakai modul dengan MOSFET yang diuji pada tegangan gerbang rendah, atau modul relay.</p>
 </div>
-<div class="visual-gambar" role="img" aria-label="Batang tegangan: 1,9 V tertahan di MOSFET, 2,8 V sisa untuk kipas"><img src="assets/img/il03-setengah.svg" alt="" width="346" height="259"></div>
+<div class="visual-gambar" role="img" aria-label="Batang tegangan: 1,9 V tertahan di MOSFET, 3,1 V sisa untuk kipas"><img src="assets/img/il03-setengah.svg" alt="" width="346" height="259"></div>
 </div>
 </div></div>
 <p>Hasil telusur ini menjadi isi Tugas 1 bagian 3, ditambah penjelasan 5 sampai 8 kalimat tentang alasan beban tidak boleh disambung langsung ke pin. Pakai arus bebanmu sendiri dan angka dari lembar data papanmu.</p>
@@ -2386,6 +2392,7 @@ Vishay. t.t.-b. <em>IRF520: Power MOSFET</em>. Vishay Siliconix. Diakses 30 Dese
 <script src="assets/js/analisis.js" defer=""></script>
 <script src="assets/js/ujilapangan.js" defer=""></script>
 <script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/telusur.js" defer=""></script>
 <script src="assets/js/kuis-umum.js" defer=""></script>
 <script src="assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">

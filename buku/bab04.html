@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-404622b5cde3b59e6c8a53656f9707a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -503,6 +503,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ untuk Arduino</span></span></a>
   </div>
 </li>
       </ul>
@@ -1098,6 +1104,7 @@ Gambar&nbsp;4.3: Tiga siklus kerja PWM dengan periode yang sama. Garis putus-put
 </div>
 <div class="visual-gambar" role="img" aria-label="Fungsi setup dijalankan sekali, lalu loop berputar terus"><img src="assets/img/il04-putar.svg" alt="" width="346" height="259"></div>
 </div>
+<p>Program di bab ini mulai memakai perulangan <code>for</code>, syarat ganda seperti <code>||</code>, dan kata <code>static</code>. Penjelasannya ada di Subbab <a href="lampiran-c.html#sec-c-ulang" class="quarto-xref"><span>C.7</span></a>, <a href="lampiran-c.html#sec-c-cabang" class="quarto-xref"><span>C.6</span></a>, dan <a href="lampiran-c.html#sec-c-lingkup" class="quarto-xref"><span>C.4.1</span></a>.</p>
 <p>Sekarang perhatikan program yang membuat mahasiswa di awal bab ini bingung.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Dua hal sekaligus, cara yang bermasalah</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
@@ -1358,7 +1365,7 @@ Gambar&nbsp;4.5: Jalannya sebuah interupsi. CPU menandai tempat berhenti, menjal
 <li>Buat sesingkat mungkin. Biasanya cukup menaikkan sebuah bendera, lalu pekerjaannya diselesaikan di <code>loop()</code>.</li>
 <li>Jangan memakai <code>delay()</code> di dalam ISR. Perintah itu bergantung pada interupsi lain, jadi tidak bekerja di sana <span class="citation" data-cites="arduino-interrupt">(<a href="bab01.html#ref-arduino-interrupt" role="doc-biblioref">Arduino, t.t.-b</a>)</span>.</li>
 <li>Jangan mencetak dengan <code>Serial.println()</code> di dalam ISR.</li>
-<li>Variabel yang diubah ISR dan dibaca <code>loop()</code> harus diberi kata <code>volatile</code>. Kata itu memberi tahu kompilator bahwa nilainya bisa berubah sewaktu-waktu, sehingga harus selalu dibaca ulang dari SRAM.</li>
+<li>Variabel yang diubah ISR dan dibaca <code>loop()</code> harus diberi kata <code>volatile</code>. Kata itu memberi tahu kompiler bahwa nilainya bisa berubah sewaktu-waktu, sehingga harus selalu dibaca ulang dari SRAM.</li>
 <li>Di ESP32, tambahkan <code>IRAM_ATTR</code> di depan nama ISR, supaya fungsinya disimpan di memori kerja yang selalu siap dibaca.</li>
 </ol>
 </div>
@@ -1801,7 +1808,7 @@ Tabel&nbsp;4.5: Kelompok pin ESP32 DevKit V1, disusun dari dokumentasi Espressif
 </div>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>Untuk sensor analog ada satu aturan tambahan. ESP32 punya dua ADC. Pin milik ADC kedua, yaitu D4, D13, D14, D25, D26, dan D27, tidak bisa membaca analog saat Wi-Fi dipakai <span class="citation" data-cites="espressif-gpio">(<a href="bab01.html#ref-espressif-gpio" role="doc-biblioref">Espressif Systems, t.t.-a</a>)</span>. Karena proyek akhirmu akan tersambung ke Wi-Fi, pasang sensor analog di D32, D33, D34, D35, VP, atau VN.</p>
+<p>Untuk sensor analog ada satu aturan tambahan. ESP32 punya dua ADC. Pin milik ADC kedua, yaitu D2, D4, D12 sampai D15, serta D25 sampai D27, tidak bisa membaca analog saat Wi-Fi dipakai <span class="citation" data-cites="espressif-gpio">(<a href="bab01.html#ref-espressif-gpio" role="doc-biblioref">Espressif Systems, t.t.-a</a>)</span>. Karena proyek akhirmu akan tersambung ke Wi-Fi, pasang sensor analog di D32, D33, D34, D35, VP, atau VN.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="Saat Wi-Fi menyala, pin D27 tidak bisa membaca sensor analog"><img src="assets/img/il04-adcwifi.svg" alt="" width="346" height="259"></div>
 </div>
@@ -2265,6 +2272,7 @@ Wokwi. t.t. <span>“wokwi-pushbutton Reference.”</span> Wokwi Docs. Diakses 3
 <script src="assets/js/analisis.js" defer=""></script>
 <script src="assets/js/ujilapangan.js" defer=""></script>
 <script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/telusur.js" defer=""></script>
 <script src="assets/js/kuis-umum.js" defer=""></script>
 <script src="assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">

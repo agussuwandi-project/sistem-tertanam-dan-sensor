@@ -104,9 +104,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-404622b5cde3b59e6c8a53656f9707a6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-9a99eb0b8bcae8bfedc058fa8131eaaf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-d5bfb1d625365997fd4d5fe40f1218c3.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-8775132887d311d8bb87fff38abfafe4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -492,6 +492,12 @@ window.Quarto = {
   <div class="sidebar-item-container"> 
   <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-c.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">C</span>&nbsp; <span class="chapter-title">C++ for Arduino</span></span></a>
   </div>
 </li>
       </ul>
@@ -1087,6 +1093,7 @@ Figure&nbsp;4.3: Three PWM duty cycles with the same period. The dashed line sho
 </div>
 <div class="visual-gambar" role="img" aria-label="The function setup runs once, then loop goes around forever"><img src="assets/img/il04-putar.svg" alt="" width="346" height="259"></div>
 </div>
+<p>The programs in this chapter begin to use <code>for</code> loops, double conditions such as <code>||</code>, and the word <code>static</code>. They are explained in Section <a href="lampiran-c.html#sec-c-ulang" class="quarto-xref"><span>C.7</span></a>, <a href="lampiran-c.html#sec-c-cabang" class="quarto-xref"><span>C.6</span></a>, and <a href="lampiran-c.html#sec-c-lingkup" class="quarto-xref"><span>C.4.1</span></a>.</p>
 <p>Now look at the program that puzzled the student at the beginning of this chapter. In its comments, “CPU menunggu di sini” means that the CPU waits here, and <code>skor</code> means score.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Dua hal sekaligus, cara yang bermasalah</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
@@ -1790,7 +1797,7 @@ Table&nbsp;4.5: Groups of pins on the ESP32 DevKit V1, based on the Espressif do
 </div>
 <div class="visual visual-samping visual-1">
 <div class="visual-teks">
-<p>There is one more rule for analog sensors. The ESP32 has two ADCs. The pins of the second ADC, which are D4, D13, D14, D25, D26, and D27, cannot read analog values while Wi-Fi is used <span class="citation" data-cites="espressif-gpio">(<a href="bab01.html#ref-espressif-gpio" role="doc-biblioref">Espressif Systems, n.d.-a</a>)</span>. Because your final project will be connected to Wi-Fi, put analog sensors on D32, D33, D34, D35, VP, or VN.</p>
+<p>There is one more rule for analog sensors. The ESP32 has two ADCs. The pins of the second ADC, which are D2, D4, D12 to D15, and D25 to D27, cannot read analog values while Wi-Fi is used <span class="citation" data-cites="espressif-gpio">(<a href="bab01.html#ref-espressif-gpio" role="doc-biblioref">Espressif Systems, n.d.-a</a>)</span>. Because your final project will be connected to Wi-Fi, put analog sensors on D32, D33, D34, D35, VP, or VN.</p>
 </div>
 <div class="visual-gambar" role="img" aria-label="While Wi-Fi is on, pin D27 cannot read an analog sensor"><img src="assets/img/il04-adcwifi.svg" alt="" width="346" height="259"></div>
 </div>
@@ -2259,6 +2266,7 @@ Wokwi. n.d. <span>“Wokwi-Pushbutton Reference.”</span> Wokwi Docs. Accessed 
 <script src="../assets/js/analisis.js" defer=""></script>
 <script src="../assets/js/ujilapangan.js" defer=""></script>
 <script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/telusur.js" defer=""></script>
 <script src="../assets/js/kuis-umum.js" defer=""></script>
 <script src="../assets/js/kelas.js" defer=""></script>
 <script id="quarto-html-after-body" type="application/javascript">
