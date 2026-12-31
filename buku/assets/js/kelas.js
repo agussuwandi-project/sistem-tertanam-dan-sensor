@@ -5,7 +5,7 @@
   const EN = (document.documentElement.lang || "").toLowerCase().startsWith("en"), T = (id, en) => (EN ? en : id);
   const main = document.querySelector("main#quarto-document-content"), judulBab = main && main.querySelector("h1.title .chapter-title"), nomorBab = main && main.querySelector("h1.title .chapter-number");
   if (!main || !judulBab || !nomorBab) return;
-  const dasar = document.currentScript ? document.currentScript.src.replace(/js\/[^/]*$/, "") : "assets/", KUNCI = "kelas:" + (EN ? "en:" : "") + nomorBab.textContent;
+  const dasar = document.currentScript ? document.currentScript.src.replace(/js\/[^/]*$/, "") : "assets/", KUNCI = "kelas:sts:" + (EN ? "en:" : "") + nomorBab.textContent;
   let B = [], L = [], kini = 0, jumlah = 0, K = 1, hal = [0], kh = 0, pas = false, aktif = false, siap = false, atas, bawah, daftar, tirai;
   const el = (t, k, isi) => { const e = document.createElement(t); if (k) e.className = k; if (isi !== undefined) e.innerHTML = isi; return e; };
   const bersih = (h) => { const c = h.cloneNode(true); c.querySelectorAll(".header-section-number, .waktu-baca, .anchorjs-link").forEach((x) => x.remove()); return c.innerHTML.trim(); };
