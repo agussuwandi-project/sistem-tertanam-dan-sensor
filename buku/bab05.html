@@ -1,0 +1,2610 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Ngobrol Antar-Chip: UART, I2C, dan SPI – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab06.html" rel="next">
+<link href="./bab04.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab05.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-pameran" id="toc-sec-pameran" class="nav-link active" data-scroll-target="#sec-pameran"><span class="header-section-number">5.1</span> Pameran Mainan</a></li>
+  <li><a href="#sec-serial" id="toc-sec-serial" class="nav-link" data-scroll-target="#sec-serial"><span class="header-section-number">5.2</span> Mengirim data satu per satu</a></li>
+  <li><a href="#sec-uart" id="toc-sec-uart" class="nav-link" data-scroll-target="#sec-uart"><span class="header-section-number">5.3</span> UART: dua pihak dengan jam masing-masing</a>
+  <ul class="collapse">
+  <li><a href="#satu-huruf-di-dalam-bingkainya" id="toc-satu-huruf-di-dalam-bingkainya" class="nav-link" data-scroll-target="#satu-huruf-di-dalam-bingkainya"><span class="header-section-number">5.3.1</span> Satu huruf di dalam bingkainya</a></li>
+  </ul></li>
+  <li><a href="#sec-i2c" id="toc-sec-i2c" class="nav-link" data-scroll-target="#sec-i2c"><span class="header-section-number">5.4</span> I2C: dua kabel untuk banyak perangkat</a>
+  <ul class="collapse">
+  <li><a href="#jalur-yang-ditarik-ke-atas" id="toc-jalur-yang-ditarik-ke-atas" class="nav-link" data-scroll-target="#jalur-yang-ditarik-ke-atas"><span class="header-section-number">5.4.1</span> Jalur yang ditarik ke atas</a></li>
+  <li><a href="#alamat-dan-bilangan-heksadesimal" id="toc-alamat-dan-bilangan-heksadesimal" class="nav-link" data-scroll-target="#alamat-dan-bilangan-heksadesimal"><span class="header-section-number">5.4.2</span> Alamat dan bilangan heksadesimal</a></li>
+  <li><a href="#satu-percakapan-lengkap" id="toc-satu-percakapan-lengkap" class="nav-link" data-scroll-target="#satu-percakapan-lengkap"><span class="header-section-number">5.4.3</span> Satu percakapan lengkap</a></li>
+  </ul></li>
+  <li><a href="#sec-spi" id="toc-sec-spi" class="nav-link" data-scroll-target="#sec-spi"><span class="header-section-number">5.5</span> SPI: cepat, dengan kabel lebih banyak</a></li>
+  <li><a href="#sec-pilihbus" id="toc-sec-pilihbus" class="nav-link" data-scroll-target="#sec-pilihbus"><span class="header-section-number">5.6</span> Memilih bus untuk sensormu</a></li>
+  <li><a href="#sec-perankan" id="toc-sec-perankan" class="nav-link" data-scroll-target="#sec-perankan"><span class="header-section-number">5.7</span> Praktik 1: kelas menjadi bus I2C</a></li>
+  <li><a href="#sec-pindai" id="toc-sec-pindai" class="nav-link" data-scroll-target="#sec-pindai"><span class="header-section-number">5.8</span> Praktik 2: memindai alamat</a></li>
+  <li><a href="#sec-oled" id="toc-sec-oled" class="nav-link" data-scroll-target="#sec-oled"><span class="header-section-number">5.9</span> Praktik 3: cahaya di layar kecil</a></li>
+  <li><a href="#sec-perintah" id="toc-sec-perintah" class="nav-link" data-scroll-target="#sec-perintah"><span class="header-section-number">5.10</span> Praktik 4: memberi perintah lewat UART</a></li>
+  <li><a href="#sec-rekaman" id="toc-sec-rekaman" class="nav-link" data-scroll-target="#sec-rekaman"><span class="header-section-number">5.11</span> Melihat bus dengan penganalisis logika (baca mandiri)</a></li>
+  <li><a href="#sec-bentrok" id="toc-sec-bentrok" class="nav-link" data-scroll-target="#sec-bentrok"><span class="header-section-number">5.12</span> Kalau dua alamat bentrok (baca mandiri)</a></li>
+  <li><a href="#sec-level" id="toc-sec-level" class="nav-link" data-scroll-target="#sec-level"><span class="header-section-number">5.13</span> Menyambung alat 5&nbsp;V dan 3,3&nbsp;V (baca mandiri)</a>
+  <ul class="collapse">
+  <li><a href="#berapa-besar-resistor-penarik-bus" id="toc-berapa-besar-resistor-penarik-bus" class="nav-link" data-scroll-target="#berapa-besar-resistor-penarik-bus"><span class="header-section-number">5.13.1</span> Berapa besar resistor penarik bus?</a></li>
+  </ul></li>
+  <li><a href="#sec-1wire" id="toc-sec-1wire" class="nav-link" data-scroll-target="#sec-1wire"><span class="header-section-number">5.14</span> 1-Wire: satu kabel saja (baca mandiri)</a></li>
+  <li><a href="#sec-rumus4" id="toc-sec-rumus4" class="nav-link" data-scroll-target="#sec-rumus4"><span class="header-section-number">5.15</span> Lembar Rumus 4 (baca mandiri)</a></li>
+  <li><a href="#sec-rangkuman5" id="toc-sec-rangkuman5" class="nav-link" data-scroll-target="#sec-rangkuman5"><span class="header-section-number">5.16</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham5" id="toc-sec-cek-paham5" class="nav-link" data-scroll-target="#sec-cek-paham5"><span class="header-section-number">5.17</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan5" id="toc-sec-latihan5" class="nav-link" data-scroll-target="#sec-latihan5"><span class="header-section-number">5.18</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-6" id="toc-selanjutnya-di-bab-6" class="nav-link" data-scroll-target="#selanjutnya-di-bab-6">Selanjutnya di Bab 6</a></li>
+  <li><a href="#daftar-pustaka-bab-5" id="toc-daftar-pustaka-bab-5" class="nav-link" data-scroll-target="#daftar-pustaka-bab-5">Daftar Pustaka Bab 5</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab5" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab05-pembuka.png" class="img-fluid" alt="Ilustrasi: empat chip berwajah berbagi dua kabel di satu meja panjang. ESP32 memanggil alamat 0x3C, dan chip dengan papan nama 0x3C mengangkat tangan. Seno ikut mendengarkan."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 5</span></div><div class="kotak-isi">
+<p>Setelah membaca bab ini, kamu mampu menjelaskan cara kerja UART, I2C, dan SPI, serta menjelaskan alasan memilih bus untuk sensor yang dipakai di praktikum <em>(Sub-CPMK 120, tingkat C2, memahami)</em>.</p>
+<ul>
+<li>Teori di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-pameran" class="quarto-xref"><span>5.1</span></a> sampai <a href="#sec-pilihbus" class="quarto-xref"><span>5.6</span></a>. Pertemuan dibuka dengan Pameran Mainan selama 15&nbsp;menit.</li>
+<li>Praktik di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-perankan" class="quarto-xref"><span>5.7</span></a> sampai <a href="#sec-perintah" class="quarto-xref"><span>5.10</span></a>, yaitu memerankan bus I2C, memindai alamat, menampilkan sensor di OLED, dan mengirim perintah lewat UART.</li>
+<li>Baca mandiri (sekitar 120&nbsp;menit): Subbab <a href="#sec-rekaman" class="quarto-xref"><span>5.11</span></a> sampai <a href="#sec-rumus4" class="quarto-xref"><span>5.15</span></a>, serta Latihan.</li>
+<li>Hasil minggu ini: Tugas 2 bagian 1A dan 1B.</li>
+</ul>
+</div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menjelaskan cara UART mengirim data tanpa kabel ketukan</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="ESP32 dan laptop tersambung dua kabel"><img src="assets/img/il05-uart-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menjelaskan cara I2C memanggil satu perangkat di antara banyak perangkat</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga sensor berbagi dua kabel"><img src="assets/img/il05-i2c-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memilih bus yang cocok untuk sebuah sensor beserta alasannya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga pilihan: UART, I2C, dan SPI"><img src="assets/img/il05-pilih-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menampilkan data sensor I2C di layar OLED</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Layar OLED menampilkan 417"><img src="assets/img/il05-oled-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sampai minggu ke-4, mainanmu bekerja sendirian. Tombol memberi satu jawaban, ya atau tidak, dan LED menerima satu perintah, nyala atau padam. Untuk itu satu kabel sudah cukup.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tombol dan LED yang hanya mengenal ya atau tidak"><img src="assets/img/il05-yatidak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sekarang bayangkan sensor cahaya yang ingin berkata, “Di sini terangnya 417&nbsp;lux.” Kalimat itu tidak muat di satu kabel yang hanya mengenal nyala dan padam. Layar kecil lebih repot lagi, karena satu gambarnya berisi 8.192 titik. Kalau setiap titik memerlukan satu kabel, papanmu akan tenggelam di dalam kabel.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sensor cahaya berkata 417 lux, dan OLED punya 8.192 titik"><img src="assets/img/il05-lux.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Jalan keluarnya sudah dipakai manusia sejak zaman telegraf. Pesan yang panjang dikirim sedikit demi sedikit lewat kabel yang sama, asalkan kedua pihak sepakat tentang cara membacanya. Bab ini membahas tiga kesepakatan yang paling sering dipakai chip, yaitu UART, I2C, dan SPI.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiang telegraf dengan sandi titik dan garis"><img src="assets/img/il05-telegraf.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="sec-pameran" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-pameran"><span class="header-section-number">5.1</span> Pameran Mainan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pertemuan dibuka dengan Pameran Mainan. Mainan versi 1 yang kamu selesaikan di Tugas 1 diletakkan di meja, lalu dicoba oleh teman sekelas. Pameran ini tidak dinilai.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga meja berisi mainan dan dua pengunjung"><img src="assets/img/il05-pameran.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: Pameran Mainan (sekitar 15 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Letakkan mainanmu bersama Kartu Mainannya. Nyalakan, lalu uji satu kali.</li>
+<li>Pada tujuh menit pertama, mahasiswa bernomor absen ganjil menjaga mainannya, sedangkan yang bernomor genap berkeliling. Setelah itu, perannya ditukar.</li>
+<li>Cobalah sekurang-kurangnya tiga mainan. Untuk setiap mainan, tulis masukan, proses, dan keluarannya tanpa melihat kartunya.</li>
+<li>Pilih satu mainan, lalu tulis satu pertanyaan untuk pembuatnya. Pertanyaan yang baik dimulai dengan “bagaimana kalau”.</li>
+</ol>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setelah pameran, proyek mainan selesai. Mulai hari ini, semua pekerjaanmu mengarah ke proyek akhir. Bekal pertamanya adalah cara menyambungkan sensor yang bisa berbicara.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mainan selesai, lalu beralih ke proyek akhir"><img src="assets/img/il05-berpindah.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-serial" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-serial"><span class="header-section-number">5.2</span> Mengirim data satu per satu</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Di dalam mikrokontroler, semua data berbentuk bit, yaitu angka 0 atau 1. Delapan bit membentuk satu bita (<em>byte</em>). Huruf pun disimpan sebagai angka. Huruf A, misalnya, bernilai 65, dan dalam bentuk biner tertulis 0100 0001.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Huruf A bernilai 65, ditulis dalam delapan bit"><img src="assets/img/il05-hurufa.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Ada dua cara mengirim satu bita. Cara pertama memakai delapan kabel sekaligus, satu kabel untuk setiap bit. Cara ini disebut komunikasi paralel. Cara kedua memakai satu kabel saja, dan bitnya dikirim bergantian. Perbandingannya tampak pada <a href="#fig-paralel" class="quarto-xref">Gambar&nbsp;<span>5.1</span></a>.</p>
+<div id="fig-paralel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua bagian. Kiri: delapan kabel sejajar dari pengirim ke penerima, masing-masing membawa satu bit huruf A. Kanan: satu kabel dari pengirim ke penerima dengan delapan bit berbaris satu demi satu.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paralel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-paralel.svg" class="img-fluid figure-img" alt="Dua bagian. Kiri: delapan kabel sejajar dari pengirim ke penerima, masing-masing membawa satu bit huruf A. Kanan: satu kabel dari pengirim ke penerima dengan delapan bit berbaris satu demi satu.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paralel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.1: Mengirim huruf A dengan dua cara. Paralel memakai delapan kabel dalam satu ketukan. Serial memakai satu kabel dalam delapan ketukan.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.1 (Komunikasi serial)</span></div><div class="kotak-isi">
+<p><strong>Komunikasi serial</strong> adalah cara mengirim data satu bit demi satu bit lewat jalur yang sama. Komunikasi serial disebut <strong>sinkron</strong> kalau ada kabel khusus yang membawa ketukan bersama, dan disebut <strong>asinkron</strong> kalau setiap pihak memakai jamnya sendiri.</p>
+<p>Sumber: <span class="citation" data-cites="leeseshia2017">Lee dan Seshia (<a href="bab01.html#ref-leeseshia2017" role="doc-biblioref">2017</a>, Subbab 10.1)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Aturan yang disepakati kedua pihak disebut protokol (<em>protocol</em>). Protokol menjawab tiga pertanyaan: kapan sebuah pesan dimulai, berapa lama satu bit berlangsung, dan kepada siapa pesan itu ditujukan. UART, I2C, dan SPI menjawab ketiganya dengan cara yang berbeda.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga pertanyaan: kapan, berapa lama, dan siapa"><img src="assets/img/il05-protokol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.1 (Menghemat kaki chip)</span></div><div class="kotak-isi">
+<p>Sebuah layar menerima data 8&nbsp;bit. ESP32 DevKit V1 punya sekitar 25 pin yang bisa dipakai. Berapa bagian pin yang habis kalau layarnya disambung secara paralel, dan berapa kalau secara serial?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Cara paralel memerlukan 8 kabel data dan sekurang-kurangnya 1 kabel ketukan, jadi 9 pin, atau <span class="math inline">\(9 : 25 = 36\%\)</span>. Cara serial dengan I2C memerlukan 2 pin, atau <span class="math inline">\(2 : 25 = 8\%\)</span>. Sisanya masih cukup untuk tombol, relay, dan sensor lain. Harga yang dibayar adalah waktu, karena delapan bit harus bergantian lewat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Paralel memakai 9 pin, I2C memakai 2 pin"><img src="assets/img/il05-kakichip.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-uart" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-uart"><span class="header-section-number">5.3</span> UART: dua pihak dengan jam masing-masing</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setiap kali memanggil <code>Serial.println()</code>, kamu sudah memakai protokol pertama kita. Namanya UART.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="ESP32 berbicara dengan laptop dan modul GPS"><img src="assets/img/il05-tigauart.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.2 (UART)</span></div><div class="kotak-isi">
+<p><strong>UART</strong> (<em>universal asynchronous receiver-transmitter</em>) adalah periferal yang mengirim dan menerima data serial tanpa kabel ketukan. Kedua pihak menyepakati banyaknya bit per detik, yang disebut <strong>laju baud</strong> (<em>baud rate</em>).</p>
+<p>Sumber: <span class="citation" data-cites="leeseshia2017">Lee dan Seshia (<a href="bab01.html#ref-leeseshia2017" role="doc-biblioref">2017</a>, Subbab 10.1)</span>; <span class="citation" data-cites="espressif-esp32">Espressif Systems (<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">2026</a>, Subbab 4.8.3)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>UART memakai dua kabel data. Pin TX (<em>transmit</em>) mengirim, dan pin RX (<em>receive</em>) menerima. Mulut satu pihak harus berhadapan dengan telinga pihak lain, jadi TX disambung ke RX secara bersilang. Ground keduanya juga harus disatukan supaya tegangannya punya acuan yang sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="TX dan RX disambung bersilang"><img src="assets/img/il05-silang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: TX disambung ke TX</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tulisan TX dan RX di papan menunjukkan peran pin itu di papan tersebut. Kalau TX disambung ke TX, kedua pihak sama-sama berbicara dan tidak ada yang mendengar. Sambungkan TX ke RX, lalu RX ke TX. Kalau UART-mu diam saja, periksa ini dahulu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="TX disambung ke TX, diberi tanda silang"><img src="assets/img/il05-txtx.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="satu-huruf-di-dalam-bingkainya" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="satu-huruf-di-dalam-bingkainya"><span class="header-section-number">5.3.1</span> Satu huruf di dalam bingkainya</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tanpa kabel ketukan, penerima perlu tahu kapan sebuah huruf dimulai. Karena itu setiap bita dibungkus di dalam bingkai (<em>frame</em>). Saat menganggur, jalurnya berada di <code>HIGH</code>. Pengirim menurunkannya ke <code>LOW</code> selama satu bit sebagai tanda mulai, mengirim delapan bit data dari bit yang bernilai paling kecil, lalu mengembalikan jalur ke <code>HIGH</code> sebagai tanda selesai. <a href="#fig-bingkai" class="quarto-xref">Gambar&nbsp;<span>5.2</span></a> memperlihatkan bingkai untuk huruf A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penerima membaca sinyal di tengah setiap bit"><img src="assets/img/il05-tengahbit.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-bingkai" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Sinyal kotak. Dimulai dari HIGH, turun untuk bit mulai, lalu bit data 1, 0, 0, 0, 0, 0, 1, 0, kemudian kembali HIGH untuk bit selesai. Titik merah berada di tengah setiap bit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bingkai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-bingkai.svg" class="img-fluid figure-img" alt="Sinyal kotak. Dimulai dari HIGH, turun untuk bit mulai, lalu bit data 1, 0, 0, 0, 0, 0, 1, 0, kemudian kembali HIGH untuk bit selesai. Titik merah berada di tengah setiap bit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bingkai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.2: Bingkai UART untuk huruf A. Satu bit mulai, delapan bit data dari yang bernilai paling kecil, dan satu bit selesai. Titik merah adalah saat penerima membaca.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Begitu melihat jalur turun, penerima menyalakan jamnya sendiri, lalu membaca jalur itu tepat di tengah setiap bit. Cara ini berhasil selama kedua jam hampir sama cepat. Kalau laju baud kedua pihak berbeda, titik bacanya bergeser dan huruf yang terbaca menjadi kacau. Itulah sebabnya Serial Monitor menampilkan huruf aneh ketika laju baud di pojoknya tidak sama dengan yang tertulis di <code>Serial.begin()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop menampilkan huruf-huruf aneh"><img src="assets/img/il05-aneh.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.1 (Lama pengiriman UART)</span></div><div class="kotak-isi">
+<p>Pada laju baud <span class="math inline">\(B\)</span>, pesan sepanjang <span class="math inline">\(n\)</span> bita dengan bingkai 10&nbsp;bit memerlukan waktu</p>
+<p><span class="math display">\[t = \frac{10\,n}{B}.\]</span></p>
+<p>Sumber: penerapan Definisi 5.2. Bingkai baku berisi 1&nbsp;bit mulai, 8&nbsp;bit data, dan 1&nbsp;bit selesai.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.2 (Laporan yang membuat program lambat)</span></div><div class="kotak-isi">
+<p>Program mencetak laporan sepanjang 48 huruf di setiap putaran <code>loop()</code>. Berapa lama pengirimannya pada 9.600 baud dan pada 115.200 baud?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(10 \cdot 48 = 480\)</span>&nbsp;bit</td>
+<td style="text-align: left;">Setiap huruf memerlukan 10&nbsp;bit.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(t = 480 : 9600 = 0{,}05\)</span>&nbsp;s</td>
+<td style="text-align: left;">Pada 9.600 baud, lamanya 50&nbsp;milidetik.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t = 480 : 115\,200 \approx 0{,}0042\)</span>&nbsp;s</td>
+<td style="text-align: left;">Pada 115.200 baud, lamanya sekitar 4,2&nbsp;milidetik.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pada 9.600 baud, satu putaran <code>loop()</code> tidak bisa lebih singkat daripada 50&nbsp;milidetik begitu penyangga pengirimnya penuh. Menurut Bab 4, tombol yang ditekan lebih singkat dari itu bisa terlewat. Karena itu kita memakai 115.200 baud, dan mencetak hanya sesekali dengan bantuan <code>millis()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lama pengiriman 50 milidetik pada 9.600 baud dan 4,2 milidetik pada 115.200 baud"><img src="assets/img/il05-lamauart.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.3 (Berapa lama satu bit?)</span></div><div class="kotak-isi">
+<p>Pada 9.600 baud, berapa lama satu bit berlangsung? Berapa lama pada 115.200 baud?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Satu bit lamanya <span class="math inline">\(1 : 9600 \approx 0{,}000104\)</span>&nbsp;s, yaitu 104&nbsp;µs. Pada 115.200 baud lamanya <span class="math inline">\(1 : 115\,200 \approx 0{,}0000087\)</span>&nbsp;s, yaitu 8,7&nbsp;µs. Kalau pengirim memakai 9.600 baud dan penerima 115.200 baud, penerima sudah selesai membaca satu bingkai penuh ketika bit pertama pengirim belum berakhir.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu bit pada 9.600 baud lebih lama daripada satu bingkai pada 115.200 baud"><img src="assets/img/il05-satubit.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>UART hanya menghubungkan dua pihak. ESP32 punya tiga UART <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>. Yang pertama dipakai untuk berbicara dengan laptop lewat kabel USB. Yang kedua, yang tertulis RX2 dan TX2 di papan, bebas dipakai untuk modul seperti GPS atau sensor debu.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Bingkai UART (sekitar 7 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Pilih huruf A dengan laju yang sama di kedua pihak. Cocokkan bitnya dengan gambar bingkai.</li>
+<li>Ubah laju penerima menjadi sedikit lebih cepat, lalu lebih cepat lagi. Kapan huruf yang terbaca mulai salah?</li>
+<li>Pilih laju 9.600 untuk pengirim dan 19.200 untuk penerima. Mengapa hasilnya bukan huruf yang sama?</li>
+</ol>
+<div class="sim" data-sim="uart"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-i2c" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-i2c"><span class="header-section-number">5.4</span> I2C: dua kabel untuk banyak perangkat</h2>
+<p>UART hanya cocok untuk dua pihak. Kalau kamu punya sensor suhu, sensor cahaya, dan layar, apakah perlu enam kabel? Tidak. I2C menampung semuanya di dua kabel yang sama.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bayangkan sebuah ruang kelas. Dosen memanggil satu nama, dan hanya mahasiswa itu yang menjawab. Mahasiswa lain mendengar, tetapi diam. I2C bekerja dengan cara yang sama. Mikrokontroler menjadi dosennya, setiap sensor punya alamat sebagai namanya, dan hanya perangkat yang alamatnya dipanggil yang boleh menjawab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dosen memanggil Rani, dan hanya Rani yang mengangkat tangan"><img src="assets/img/il05-absen.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.3 (I2C)</span></div><div class="kotak-isi">
+<p><strong>I2C</strong> (<em>inter-integrated circuit</em>) adalah bus serial sinkron dengan dua kabel. Kabel <strong>SDA</strong> (<em>serial data</em>) membawa data, dan kabel <strong>SCL</strong> (<em>serial clock</em>) membawa ketukan. <strong>Pengendali</strong> (<em>controller</em>) membangkitkan ketukan dan memulai setiap percakapan. <strong>Perangkat</strong> (<em>target</em>) menjawab hanya kalau alamatnya dipanggil.</p>
+<p>Sumber: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021</a>, Subbab 3.1)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dokumen lama dan banyak pustaka program masih memakai istilah <em>master</em> dan <em>slave</em> untuk pengendali dan perangkat. Artinya sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Istilah lama master dan slave, istilah baru controller dan target"><img src="assets/img/il05-istilah.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="jalur-yang-ditarik-ke-atas" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="jalur-yang-ditarik-ke-atas"><span class="header-section-number">5.4.1</span> Jalur yang ditarik ke atas</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kedua kabel I2C ditarik ke <code>HIGH</code> oleh resistor penarik, seperti tombol di Bab 4. Setiap perangkat hanya boleh melakukan dua hal, yaitu menarik jalur ke <code>LOW</code> atau melepaskannya. Tidak ada yang boleh mendorong jalur ke <code>HIGH</code>. Dengan aturan ini, dua perangkat yang berbicara bersamaan tidak menimbulkan hubung singkat. Rangkaiannya tampak pada <a href="#fig-busi2c" class="quarto-xref">Gambar&nbsp;<span>5.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jalur ditarik ke atas oleh resistor, dan dua perangkat bisa menariknya ke ground"><img src="assets/img/il05-tarik.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-busi2c" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua garis mendatar bernama SDA dan SCL. ESP32 di kiri, sensor cahaya beralamat 0x23, layar OLED beralamat 0x3C, dan sensor gerak beralamat 0x68 tersambung ke kedua garis. Dua resistor penarik menghubungkan kedua garis ke 3,3 V.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-busi2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-busi2c.svg" class="img-fluid figure-img" alt="Dua garis mendatar bernama SDA dan SCL. ESP32 di kiri, sensor cahaya beralamat 0x23, layar OLED beralamat 0x3C, dan sensor gerak beralamat 0x68 tersambung ke kedua garis. Dua resistor penarik menghubungkan kedua garis ke 3,3 V.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-busi2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.3: Bus I2C. Semua perangkat berbagi kabel SDA dan SCL. Dua resistor penarik mengembalikan kedua jalur ke HIGH.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kebanyakan modul sensor sudah membawa resistor penariknya sendiri di papan kecilnya. Karena itu, di praktikum ini kamu tidak perlu menambahkannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan modul dengan dua resistor 10 kiloohm di atasnya"><img src="assets/img/il05-modulpenarik.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: ground modul tidak tersambung</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tiga kabel sering dipasang dengan benar, yaitu daya, SDA, dan SCL, tetapi kabel ground tertinggal. Tanpa ground bersama, <code>LOW</code> di satu papan bukan <code>LOW</code> di papan lain, dan perangkat tidak pernah menjawab. Sambungkan ground lebih dahulu, lalu daya, baru kedua kabel data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel ground tertinggal di antara ESP32 dan modul"><img src="assets/img/il05-gndlupa.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="alamat-dan-bilangan-heksadesimal" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="alamat-dan-bilangan-heksadesimal"><span class="header-section-number">5.4.2</span> Alamat dan bilangan heksadesimal</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Alamat I2C panjangnya 7&nbsp;bit dan biasanya ditulis dalam bilangan heksadesimal (<em>hexadecimal</em>), yaitu bilangan berbasis 16. Angkanya 0 sampai 9, lalu A sampai F untuk nilai 10 sampai 15. Di dalam program, bilangan ini diawali <code>0x</code>. Bilangan <code>0x23</code> berarti <span class="math inline">\(2 \cdot 16 + 3 = 35\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 2 dikali 16 ditambah 3 menjadi 35"><img src="assets/img/il05-heks.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.4 (Membaca alamat layar)</span></div><div class="kotak-isi">
+<p>Layar OLED di kit punya alamat <code>0x3C</code>. Berapa nilainya dalam bilangan biasa, dan bagaimana bentuk binernya?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C bernilai 12</td>
+<td style="text-align: left;">Urutannya A = 10, B = 11, C = 12.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(3 \cdot 16 + 12 = 60\)</span></td>
+<td style="text-align: left;">Angka kiri bernilai kelipatan 16.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 menjadi 011, dan C menjadi 1100</td>
+<td style="text-align: left;">Setiap angka heksadesimal mewakili 4&nbsp;bit, dan alamat hanya memakai 7&nbsp;bit.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Jadi alamat layarnya 60, dan bentuk binernya 011 1100. Kamu tidak perlu mengubahnya setiap kali. Yang penting, kamu tahu bahwa <code>0x3C</code> dan 60 adalah alamat yang sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="OLED dengan alamat 011 1100, yaitu 0x3C atau 60"><img src="assets/img/il05-enampuluh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.2 (Banyaknya alamat I2C)</span></div><div class="kotak-isi">
+<p>Alamat 7&nbsp;bit memberi <span class="math inline">\(2^7 = 128\)</span> kemungkinan. Sebanyak 16 alamat dicadangkan, yaitu 8 alamat terbawah dan 8 alamat teratas, sehingga tersisa</p>
+<p><span class="math display">\[128 - 16 = 112 \text{ alamat.}\]</span></p>
+<p>Sumber: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021</a>, Subbab 3.1.12)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Alamat yang bisa dipakai adalah <code>0x08</code> sampai <code>0x77</code>. Rentang inilah yang diperiksa oleh pemindai I2C di Subbab <a href="#sec-pindai" class="quarto-xref"><span>5.8</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dari 128 titik, 112 hijau dan 16 abu-abu"><img src="assets/img/il05-seratusduabelas.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="satu-percakapan-lengkap" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="satu-percakapan-lengkap"><span class="header-section-number">5.4.3</span> Satu percakapan lengkap</h3>
+<p>Setiap percakapan I2C mengikuti urutan yang sama, seperti pada <a href="#fig-percakapan" class="quarto-xref">Gambar&nbsp;<span>5.4</span></a>.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Lima langkah: mulai, alamat, ACK, data, selesai"><img src="assets/img/il05-urutan.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
+<ol>
+<li><strong>Mulai.</strong> Pengendali menurunkan SDA ketika SCL masih <code>HIGH</code>. Semua perangkat bersiap mendengarkan.</li>
+<li><strong>Alamat.</strong> Pengendali mengirim 7&nbsp;bit alamat, lalu 1&nbsp;bit arah. Nilai 0 berarti pengendali akan menulis, dan nilai 1 berarti pengendali akan membaca.</li>
+<li><strong>Jawaban.</strong> Perangkat yang dipanggil menurunkan SDA selama satu ketukan. Tanda ini disebut ACK (<em>acknowledge</em>). Kalau tidak ada yang menurunkannya, tidak ada perangkat di alamat itu.</li>
+<li><strong>Data.</strong> Data dikirim per bita, dan setiap bita diikuti satu bit jawaban.</li>
+<li><strong>Selesai.</strong> Pengendali menaikkan SDA ketika SCL <code>HIGH</code>. Bus kembali bebas.</li>
+</ol>
+</div>
+</div>
+<div id="fig-percakapan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Deretan kotak: mulai, alamat 0x23 tujuh bit, bit arah baca, ACK dari sensor, bita pertama dari sensor, ACK dari ESP32, bita kedua dari sensor, tanda cukup dari ESP32, dan selesai.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-percakapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-percakapan.svg" class="img-fluid figure-img" alt="Deretan kotak: mulai, alamat 0x23 tujuh bit, bit arah baca, ACK dari sensor, bita pertama dari sensor, ACK dari ESP32, bita kedua dari sensor, tanda cukup dari ESP32, dan selesai.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-percakapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.4: Percakapan I2C saat ESP32 membaca dua bita dari sensor cahaya. Warna menunjukkan siapa yang sedang mengendalikan SDA.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.3 (Lama percakapan I2C)</span></div><div class="kotak-isi">
+<p>Setiap bita di bus I2C memerlukan 9 ketukan, yaitu 8&nbsp;bit data dan 1&nbsp;bit jawaban. Percakapan yang berisi <span class="math inline">\(n\)</span> bita, termasuk bita alamat, memerlukan waktu sekitar</p>
+<p><span class="math display">\[t \approx \frac{9\,n}{f}\]</span></p>
+<p>dengan <span class="math inline">\(f\)</span> frekuensi SCL. Tanda mulai dan selesai diabaikan karena sangat singkat.</p>
+<p>Sumber: penerapan format bita pada <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021</a>, Subbab 3.1.5 dan 3.1.6)</span>.</p>
+</div></div>
+<p>Dua frekuensi yang paling sering dipakai adalah 100&nbsp;kHz, yang disebut mode standar, dan 400&nbsp;kHz, yang disebut mode cepat <span class="citation" data-cites="nxp-um10204">(<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">NXP Semiconductors 2021</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.5 (Membaca sensor cahaya)</span></div><div class="kotak-isi">
+<p>ESP32 membaca dua bita dari sensor cahaya pada 100&nbsp;kHz. Berapa lama percakapannya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Percakapannya berisi 3 bita, yaitu 1 bita alamat dan 2 bita data. Lamanya <span class="math inline">\(9 \cdot 3 : 100\,000 = 0{,}00027\)</span>&nbsp;s, atau 0,27&nbsp;milidetik. Membaca sensor seperti ini hampir tidak terasa oleh <code>loop()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jam dengan tulisan 0,27 milidetik"><img src="assets/img/il05-bacacepat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.6 (Menggambar satu layar penuh)</span></div><div class="kotak-isi">
+<p>Layar OLED di kit berukuran 128&nbsp;kali 64 titik, dan setiap titik disimpan dalam 1&nbsp;bit. Berapa lama mengirim satu gambar penuh pada 100&nbsp;kHz dan pada 400&nbsp;kHz?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(128 \cdot 64 = 8192\)</span>&nbsp;bit</td>
+<td style="text-align: left;">Satu bit untuk setiap titik.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(8192 : 8 = 1024\)</span> bita</td>
+<td style="text-align: left;">Delapan bit menjadi satu bita.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(9 \cdot 1024 : 100\,000 \approx 0{,}092\)</span>&nbsp;s</td>
+<td style="text-align: left;">Pada 100&nbsp;kHz, lamanya sekitar 92&nbsp;milidetik.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(9 \cdot 1024 : 400\,000 \approx 0{,}023\)</span>&nbsp;s</td>
+<td style="text-align: left;">Pada 400&nbsp;kHz, lamanya sekitar 23&nbsp;milidetik.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kenyataannya sedikit lebih lama, karena pustaka memecah gambar menjadi beberapa percakapan. Selama itu <code>loop()</code> berhenti. Pada 100&nbsp;kHz, tombol yang ditekan kurang dari 92&nbsp;milidetik bisa terlewat. Karena itu layar cukup diperbarui beberapa kali tiap detik, bukan di setiap putaran.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu layar penuh memerlukan 92 milidetik pada 100 kilohertz dan 23 milidetik pada 400 kilohertz"><img src="assets/img/il05-layarpenuh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Tahukah Kamu?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Nama I2C dibaca “ai-kuadrat-ce” atau “ai-tu-ce”, karena singkatannya IIC. Bus ini diterbitkan Philips pada tahun 1982 supaya chip di dalam satu alat bisa berbicara dengan kabel sesedikit mungkin <span class="citation" data-cites="nxp-um10204">(<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">NXP Semiconductors 2021</a>)</span>. Lebih dari empat puluh tahun kemudian, sensor dan layar di kitmu masih memakai aturan yang sama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua IC tersambung dua kabel, sejak 1982"><img src="assets/img/il05-iic.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Memanggil Alamat (sekitar 8 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Pasang sensor cahaya dan layar, lalu panggil <code>0x23</code>. Siapa yang menjawab? Panggil juga alamat yang tidak ada.</li>
+<li>Jalankan pemindai. Cocokkan alamat yang ditemukan dengan perangkat yang terpasang.</li>
+<li>Pasang dua sensor cahaya tanpa mengubah alamatnya. Apa yang terjadi, dan bagaimana mengatasinya?</li>
+</ol>
+<div class="sim" data-sim="i2c"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-spi" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-spi"><span class="header-section-number">5.5</span> SPI: cepat, dengan kabel lebih banyak</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>I2C hemat kabel, tetapi tidak cepat. Kartu memori, layar berwarna, dan pembaca kartu RFID memerlukan jalur yang jauh lebih lebar. Untuk itu ada SPI.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pembaca RFID dan kartu memori dengan tiga jalur data"><img src="assets/img/il05-spicepat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 5.4 (SPI)</span></div><div class="kotak-isi">
+<p><strong>SPI</strong> (<em>serial peripheral interface</em>) adalah bus serial sinkron yang bisa mengirim dan menerima pada saat yang sama. Bus ini memakai tiga jalur bersama, yaitu <strong>SCK</strong> untuk ketukan, <strong>MOSI</strong> untuk data dari pengendali, dan <strong>MISO</strong> untuk data menuju pengendali. Setiap perangkat memerlukan satu jalur tambahan bernama <strong>CS</strong> (<em>chip select</em>) yang menunjuk siapa yang sedang diajak bicara.</p>
+<p>Sumber: <span class="citation" data-cites="dhaker2018">Dhaker (<a href="bab01.html#ref-dhaker2018" role="doc-biblioref">2018</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>SPI tidak memakai alamat. Pengendali menunjuk perangkat dengan menurunkan jalur CS miliknya ke <code>LOW</code>, seperti dosen yang menunjuk langsung dengan jari. Perangkat lain yang CS-nya <code>HIGH</code> mengabaikan percakapan itu. <a href="#fig-spi" class="quarto-xref">Gambar&nbsp;<span>5.5</span></a> memperlihatkan dua perangkat di satu bus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Orang menunjuk satu kotak bertuliskan CS LOW"><img src="assets/img/il05-tunjuk.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-spi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ESP32 di kiri. Tiga garis bersama SCK, MOSI, dan MISO menuju pembaca kartu RFID dan kartu memori. Dari ESP32 keluar dua garis CS yang terpisah, satu untuk setiap perangkat.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-spi.svg" class="img-fluid figure-img" alt="ESP32 di kiri. Tiga garis bersama SCK, MOSI, dan MISO menuju pembaca kartu RFID dan kartu memori. Dari ESP32 keluar dua garis CS yang terpisah, satu untuk setiap perangkat.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.5: Bus SPI dengan dua perangkat. SCK, MOSI, dan MISO dipakai bersama, sedangkan setiap perangkat punya jalur CS sendiri.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Di ESP32, pin bawaan SPI adalah D18 untuk SCK, D19 untuk MISO, D23 untuk MOSI, dan D5 untuk CS. Menurut peta pin di Bab 4, D5 ikut dibaca saat papan mulai menyala. Pemakaiannya sebagai CS tetap aman, karena jalur CS memang <code>HIGH</code> ketika menganggur.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pin D5 berada di HIGH saat menganggur"><img src="assets/img/il05-d5.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.4 (Banyaknya kabel data)</span></div><div class="kotak-isi">
+<p>Untuk <span class="math inline">\(n\)</span> perangkat yang tersambung ke satu mikrokontroler, banyaknya kabel data adalah</p>
+<ul>
+<li><span class="math inline">\(2n\)</span> untuk UART, karena setiap perangkat memerlukan UART sendiri;</li>
+<li>2 untuk I2C, berapa pun banyaknya perangkat;</li>
+<li><span class="math inline">\(3 + n\)</span> untuk SPI.</li>
+</ul>
+<p>Kabel daya dan ground tidak dihitung.</p>
+<p>Sumber: Definisi 5.2, 5.3, dan 5.4.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.7 (Menghitung kabel)</span></div><div class="kotak-isi">
+<p>Sebuah sistem memakai tiga sensor. Berapa kabel data yang diperlukan kalau semuanya UART, semuanya I2C, atau semuanya SPI?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> UART memerlukan <span class="math inline">\(2 \cdot 3 = 6\)</span> kabel, dan itu sudah menghabiskan ketiga UART milik ESP32, termasuk yang dipakai ke laptop. I2C memerlukan 2 kabel. SPI memerlukan <span class="math inline">\(3 + 3 = 6\)</span> kabel. Untuk sensor yang datanya sedikit, I2C jelas paling hemat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="UART enam kabel, I2C dua kabel, SPI enam kabel"><img src="assets/img/il05-hitungkabel.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.8 (Layar berwarna lewat dua bus)</span></div><div class="kotak-isi">
+<p>Sebuah layar berwarna berukuran 320&nbsp;kali 240 titik, dan setiap titik memerlukan 16&nbsp;bit. Berapa lama mengirim satu gambar lewat I2C pada 400&nbsp;kHz, dan berapa lewat SPI pada 40&nbsp;MHz?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(320 \cdot 240 \cdot 16 = 1\,228\,800\)</span>&nbsp;bit</td>
+<td style="text-align: left;">Banyaknya titik dikalikan 16&nbsp;bit.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1\,228\,800 : 8 = 153\,600\)</span> bita</td>
+<td style="text-align: left;">Delapan bit menjadi satu bita.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">I2C: <span class="math inline">\(9 \cdot 153\,600 : 400\,000 \approx 3{,}5\)</span>&nbsp;s</td>
+<td style="text-align: left;">Setiap bita memerlukan 9 ketukan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPI: <span class="math inline">\(1\,228\,800 : 40\,000\,000 \approx 0{,}031\)</span>&nbsp;s</td>
+<td style="text-align: left;">SPI tidak memerlukan bit jawaban.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Lewat I2C, satu gambar memerlukan tiga setengah detik. Lewat SPI hanya sekitar 31&nbsp;milidetik, cukup untuk sekitar 32 gambar tiap detik. Inilah sebabnya layar berwarna hampir selalu memakai SPI.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Layar berwarna: I2C 3,5 detik, SPI 31 milidetik"><img src="assets/img/il05-warnawarni.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Lomba Tiga Bus (sekitar 5 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Pilih kiriman “suhu, 2 bita”. Bus mana yang paling cepat, dan apakah bedanya terasa bagi manusia?</li>
+<li>Pilih “layar OLED penuh”, lalu bandingkan dengan hasil Contoh 5.6.</li>
+<li>Pilih “layar berwarna penuh”. Bus mana yang masih sanggup menampilkan gambar bergerak?</li>
+</ol>
+<div class="sim" data-sim="lomba"></div>
+</div></div>
+</section>
+<section id="sec-pilihbus" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-pilihbus"><span class="header-section-number">5.6</span> Memilih bus untuk sensormu</h2>
+<p>Tidak ada bus yang paling baik untuk semua keadaan. <a href="#tbl-bus" class="quarto-xref">Tabel&nbsp;<span>5.1</span></a> membandingkan ketiganya.</p>
+<div id="tbl-bus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;5.1: Perbandingan UART, I2C, dan SPI
+</figcaption>
+<div aria-describedby="tbl-bus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dibandingkan</th>
+<th style="text-align: left;">UART</th>
+<th style="text-align: left;">I2C</th>
+<th style="text-align: left;">SPI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">kabel data</td>
+<td style="text-align: left;">2 untuk setiap perangkat</td>
+<td style="text-align: left;">2 untuk semua</td>
+<td style="text-align: left;">3 bersama, ditambah 1 untuk setiap perangkat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kabel ketukan</td>
+<td style="text-align: left;">tidak ada</td>
+<td style="text-align: left;">SCL</td>
+<td style="text-align: left;">SCK</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cara memilih perangkat</td>
+<td style="text-align: left;">tidak perlu, hanya dua pihak</td>
+<td style="text-align: left;">alamat 7&nbsp;bit</td>
+<td style="text-align: left;">jalur CS</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kecepatan yang umum</td>
+<td style="text-align: left;">9.600 sampai 115.200 baud</td>
+<td style="text-align: left;">100 sampai 400&nbsp;kHz</td>
+<td style="text-align: left;">beberapa MHz sampai puluhan MHz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cocok untuk</td>
+<td style="text-align: left;">GPS, sensor debu, percakapan dengan laptop</td>
+<td style="text-align: left;">sensor suhu, cahaya, gerak, layar kecil</td>
+<td style="text-align: left;">kartu memori, layar berwarna, pembaca RFID</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Saat memilih, jawab empat pertanyaan ini secara berurutan.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Kaca pembesar di atas tulisan pin modul"><img src="assets/img/il05-tulisanpin.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
+<ol>
+<li>Bus apa yang tersedia di modulnya? Lihat tulisan di sebelah pinnya. SDA dan SCL berarti I2C, TX dan RX berarti UART, sedangkan SCK, MOSI, MISO, dan CS berarti SPI.</li>
+<li>Berapa banyak data yang dikirim setiap detik? Suhu satu kali per detik ringan bagi bus mana pun. Gambar berwarna memerlukan SPI.</li>
+<li>Berapa perangkat lain yang memakai bus itu, dan apakah alamatnya berbeda semua?</li>
+<li>Pin mana yang masih kosong di papanmu?</li>
+</ol>
+</div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.9 (Bus untuk pemantau ruang lab)</span></div><div class="kotak-isi">
+<p>Seorang mahasiswa membuat pemantau suhu ruang lab. Sistemnya memakai sensor suhu, layar OLED kecil, dan kartu memori untuk mencatat data setiap menit. Bus apa yang cocok untuk masing-masing?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Sensor suhu dan OLED memakai I2C. Datanya sedikit, alamatnya berbeda, dan keduanya cukup dengan D21 dan D22. Kartu memori memakai SPI, karena modulnya memang hanya menyediakan SPI. Seluruhnya memerlukan <span class="math inline">\(2 + 4 = 6\)</span> pin. UART pertama tetap bebas untuk melihat pesan di laptop.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sensor dan OLED lewat I2C, kartu memori lewat SPI"><img src="assets/img/il05-ruanglab.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.10 (Seberapa penuh jalurnya?)</span></div><div class="kotak-isi">
+<p>Sensor gerak dibaca 100&nbsp;kali tiap detik. Setiap pembacaan berisi 17 bita, sudah termasuk alamat. Berapa persen waktu bus I2C terpakai pada 100&nbsp;kHz, dan berapa pada 400&nbsp;kHz?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Dalam satu detik ada <span class="math inline">\(100 \cdot 17 \cdot 9 = 15\,300\)</span> ketukan. Pada 100&nbsp;kHz, pemakaiannya <span class="math inline">\(15\,300 : 100\,000 = 15{,}3\%\)</span>. Pada 400&nbsp;kHz, pemakaiannya <span class="math inline">\(15\,300 : 400\,000 \approx 3{,}8\%\)</span>. Keduanya masih longgar. Kalau layar penuh ikut dikirim 10&nbsp;kali tiap detik, barulah 100&nbsp;kHz menjadi sesak, karena layarnya saja memerlukan sekitar 92% waktu bus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang pemakaian bus yang terisi 15 persen"><img src="assets/img/il05-longgar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Bus mana yang cocok?">
+<script type="application/json">
+{"opsi": {"a": "UART", "b": "I2C", "c": "SPI"},
+ "soal": [
+  {"q": "Modul GPS dengan pin bertuliskan TX dan RX", "a": "a", "why": "Tulisan TX dan RX menunjukkan UART. Sambungkan bersilang ke RX2 dan TX2."},
+  {"q": "Sensor suhu, sensor cahaya, dan OLED kecil di satu papan yang pinnya hampir habis", "a": "b", "why": "Ketiganya bisa berbagi dua kabel, asalkan alamatnya berbeda."},
+  {"q": "Layar berwarna 320 kali 240 yang menampilkan animasi", "a": "c", "why": "Datanya sangat banyak. Menurut Contoh 5.8, I2C memerlukan beberapa detik untuk satu gambar."},
+  {"q": "Mencetak pesan pemeriksaan ke laptop", "a": "a", "why": "Serial.println() memakai UART yang tersambung ke USB."},
+  {"q": "Pembaca kartu RFID MFRC522 dengan pin SCK, MOSI, MISO, dan SDA/SS", "a": "c", "why": "SCK, MOSI, dan MISO menunjukkan SPI. Pada modul ini, tulisan SDA berarti CS, bukan kabel data I2C."},
+  {"q": "Dua sensor yang alamatnya sama dan alamat itu tidak bisa diubah, tetapi keduanya juga punya pin SPI", "a": "c", "why": "SPI memilih perangkat lewat jalur CS, jadi alamat yang sama tidak menjadi masalah."},
+  {"q": "Sensor tekanan udara yang dibaca satu kali per menit, sedangkan pin yang tersisa tinggal tiga", "a": "b", "why": "Datanya sedikit dan I2C hanya memerlukan dua pin."},
+  {"q": "Kartu memori yang mencatat suara dari mikrofon tanpa putus", "a": "c", "why": "Suara menghasilkan banyak data tiap detik, dan modul kartu memori memang memakai SPI."}
+ ]}
+</script>
+</div>
+<div class="oto oto-mikir maskot-seno"><span class="oto-ava"><img src="assets/img/seno-mikir.svg" alt="Seno, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Seno</div>
+<p>Baca tulisan di sebelah pin sebelum menyambung kabel. Satu menit membaca tulisan kecil itu lebih murah daripada satu jam mencari kesalahan di program.</p>
+</div></div>
+</section>
+<section id="sec-perankan" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-perankan"><span class="header-section-number">5.7</span> Praktik 1: kelas menjadi bus I2C</h2>
+<p>Sebelum menyentuh kabel, perankan dahulu percakapannya. Kegiatan ini berlangsung sekitar 20&nbsp;menit. Satu kelas menjadi satu bus.</p>
+<div id="tbl-peranbus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-peranbus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;5.2: Peran dalam bus I2C kelas
+</figcaption>
+<div aria-describedby="tbl-peranbus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 28%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Peran</th>
+<th style="text-align: left;">Yang dipegang</th>
+<th style="text-align: left;">Yang dilakukan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pengendali, 1 orang</td>
+<td style="text-align: left;">tongkat atau pulpen sebagai SCL</td>
+<td style="text-align: left;">mengetuk meja, memanggil alamat, dan menutup percakapan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Perangkat, 5 orang</td>
+<td style="text-align: left;">kartu alamat dan kartu data</td>
+<td style="text-align: left;">menjawab hanya kalau alamatnya dipanggil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pengamat, sisanya</td>
+<td style="text-align: left;">lembar jejak</td>
+<td style="text-align: left;">mencatat setiap langkah percakapan</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kelima perangkat memegang alamat <code>0x23</code>, <code>0x3C</code>, <code>0x40</code>, <code>0x68</code>, dan <code>0x76</code>. Di balik kartu alamatnya tertulis satu data, misalnya “417&nbsp;lux” atau “28,4&nbsp;°C”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima orang memegang alamat, dan pemilik 0x68 mengangkat tangan"><img src="assets/img/il05-perankan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: tiga putaran (sekitar 20 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Putaran pertama, percakapan biasa. Pengendali berkata “mulai”, memanggil <code>0x68</code>, lalu menunggu. Perangkat <code>0x68</code> mengangkat tangan sebagai ACK, lalu membacakan datanya. Pengendali berkata “selesai”.</li>
+<li>Putaran kedua, alamat yang tidak ada. Pengendali memanggil <code>0x50</code>. Tidak ada tangan yang terangkat. Pengamat menulis bahwa tidak ada ACK.</li>
+<li>Putaran ketiga, alamat yang bentrok. Dosen menukar kartu <code>0x76</code> menjadi <code>0x68</code> tanpa memberi tahu pengendali. Pengendali memanggil <code>0x68</code>, dan dua orang menjawab bersamaan. Pengamat menulis data yang terdengar.</li>
+<li>Isi lembar jejak, lalu jawab: apa yang harus diubah supaya putaran ketiga berhasil?</li>
+</ol>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.11 (Membaca lembar jejak)</span></div><div class="kotak-isi">
+<p>Pada putaran ketiga, satu perangkat ingin mengirim 0110 dan satu lagi ingin mengirim 0101 pada saat yang sama. Apa yang terbaca oleh pengendali?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Menurut aturan I2C, perangkat hanya bisa menarik jalur ke <code>LOW</code>. Jalur bernilai 1 hanya kalau keduanya melepaskan. Kita bandingkan bit demi bit: 0 dan 0 menjadi 0, 1 dan 1 menjadi 1, 1 dan 0 menjadi 0, serta 0 dan 1 menjadi 0. Yang terbaca adalah 0100. Angka itu bukan milik perangkat mana pun, dan pengendali tidak tahu bahwa ada yang salah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="0110 dan 0101 bercampur menjadi 0100"><img src="assets/img/il05-tabrakan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-pindai" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-pindai"><span class="header-section-number">5.8</span> Praktik 2: memindai alamat</h2>
+<p>Langkah pertama setiap kali memasang perangkat I2C adalah memastikan perangkat itu menjawab. Rangkai dahulu sensor cahaya BH1750 dan layar OLED seperti pada <a href="#fig-rangkaian" class="quarto-xref">Gambar&nbsp;<span>5.6</span></a>. Waktunya sekitar 20&nbsp;menit.</p>
+<div id="fig-rangkaian" class="quarto-float quarto-figure quarto-figure-center anchored" alt="ESP32 DevKit di kiri. Dari pin 3V3 dan GND keluar kabel merah dan hitam ke modul BH1750 dan modul OLED. Dari D21 keluar kabel hijau ke pin SDA kedua modul, dan dari D22 kabel kuning ke pin SCL kedua modul.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rangkaian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rangkaian.svg" class="img-fluid figure-img" alt="ESP32 DevKit di kiri. Dari pin 3V3 dan GND keluar kabel merah dan hitam ke modul BH1750 dan modul OLED. Dari D21 keluar kabel hijau ke pin SDA kedua modul, dan dari D22 kabel kuning ke pin SCL kedua modul.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rangkaian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.6: Rangkaian Praktik 2 dan 3. Sensor cahaya dan OLED berbagi D21 untuk SDA dan D22 untuk SCL. Keduanya memakai 3,3&nbsp;V.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Program berikut memanggil semua alamat dari <code>0x08</code> sampai <code>0x77</code>, lalu mencetak alamat yang menjawab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaca pembesar menemukan 0x23 dan 0x3C"><img src="assets/img/il05-pindai.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pemindai I2C</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>begin<span class="op">();</span>                               <span class="co">// SDA = D21, SCL = D22</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> ketemu <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span>byte alamat <span class="op">=</span> <span class="bn">0x08</span><span class="op">;</span> alamat <span class="op">&lt;=</span> <span class="bn">0x77</span><span class="op">;</span> alamat<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    Wire<span class="op">.</span>beginTransmission<span class="op">(</span>alamat<span class="op">);</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>endTransmission<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span>        <span class="co">// 0 berarti ada ACK</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>      Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"Ada perangkat di 0x</span><span class="sc">%02X\n</span><span class="st">"</span><span class="op">,</span> alamat<span class="op">);</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>      ketemu<span class="op">++;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"Selesai, ketemu </span><span class="sc">%d</span><span class="st"> perangkat</span><span class="sc">\n\n</span><span class="st">"</span><span class="op">,</span> ketemu<span class="op">);</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">5000</span><span class="op">);</span>                                <span class="co">// boleh: program uji</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pada ESP32, <code>Wire.begin()</code> memakai D21 untuk SDA dan D22 untuk SCL. Pada Arduino Uno, pin I2C-nya A4 dan A5, dan <code>Serial.printf()</code> tidak tersedia, jadi gantilah dengan beberapa <code>Serial.print()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pin I2C ESP32 dan pin I2C Arduino Uno"><img src="assets/img/il05-pinuno.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Kalau rangkaianmu benar, Serial Monitor menampilkan dua alamat, yaitu <code>0x23</code> untuk sensor cahaya dan <code>0x3C</code> untuk OLED. Kalau tidak, ikuti <a href="#tbl-macet" class="quarto-xref">Tabel&nbsp;<span>5.3</span></a>.</p>
+<div id="tbl-macet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-macet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;5.3: Kalau pemindaian tidak berhasil
+</figcaption>
+<div aria-describedby="tbl-macet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang terlihat</th>
+<th style="text-align: left;">Periksa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">tidak ada perangkat sama sekali</td>
+<td style="text-align: left;">ground modul, lalu daya, lalu apakah SDA dan SCL tertukar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hanya satu perangkat</td>
+<td style="text-align: left;">kabel perangkat yang hilang, dan apakah kedua alamatnya sama</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">alamat OLED <code>0x3D</code></td>
+<td style="text-align: left;">tidak ada yang salah, modulmu memakai alamat pilihan kedua</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hampir semua alamat terdeteksi, atau program sangat lambat</td>
+<td style="text-align: left;">SDA atau SCL terhubung ke ground atau ke pin yang salah</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.12 (Dari alamat ke tersangka)</span></div><div class="kotak-isi">
+<p>Pemindai menemukan <code>0x23</code> dan <code>0x68</code>, padahal OLED sudah dipasang. OLED tidak menyala. Apa dugaan pertamamu?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Bus-nya berfungsi, karena dua perangkat menjawab. Jadi kabel SDA, SCL, dan ground di papan ESP32 benar. Kesalahannya ada pada kabel yang khusus menuju OLED, yaitu daya, ground, SDA, atau SCL di sisi OLED. Periksa daya lebih dahulu dengan multimeter. Kalau tidak ada 3,3&nbsp;V di pin VCC modulnya, kabel itulah yang lepas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel menuju OLED terlepas"><img src="assets/img/il05-oledlepas.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-oled" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-oled"><span class="header-section-number">5.9</span> Praktik 3: cahaya di layar kecil</h2>
+<p>Sekarang data sensor ditampilkan di layar. Waktunya sekitar 40&nbsp;menit. Pasang dahulu dua pustaka lewat menu Library Manager di Arduino IDE, yaitu Adafruit SSD1306 dan Adafruit GFX.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sensor cahaya BH1750 cukup mudah dibaca tanpa pustaka, dan cara ini memperlihatkan percakapan I2C yang sebenarnya. Pertama, ESP32 menulis satu bita perintah <code>0x10</code>, yang berarti “ukur terus dengan ketelitian 1&nbsp;lux”. Setelah itu, setiap kali diminta, sensor mengirim dua bita.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="ESP32 mengirim 0x10, sensor membalas dua bita"><img src="assets/img/il05-perintah0x10.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.5 (Menggabungkan dua bita)</span></div><div class="kotak-isi">
+<p>Kalau sensor mengirim bita tinggi <span class="math inline">\(H\)</span> lalu bita rendah <span class="math inline">\(L\)</span>, nilainya</p>
+<p><span class="math display">\[N = 256\,H + L.\]</span></p>
+<p>Untuk BH1750 pada mode ketelitian 1&nbsp;lux, terang cahayanya <span class="math inline">\(E = N : 1{,}2\)</span> dalam satuan lux.</p>
+<p>Sumber: <span class="citation" data-cites="rohm-bh1750">ROHM Semiconductor (<a href="bab01.html#ref-rohm-bh1750" role="doc-biblioref">2011</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.13 (Dari dua bita ke lux)</span></div><div class="kotak-isi">
+<p>Sensor mengirim <code>0x01</code> lalu <code>0xF4</code>. Berapa terang cahayanya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Bita <code>0x01</code> bernilai 1. Bita <code>0xF4</code> bernilai <span class="math inline">\(15 \cdot 16 + 4 = 244\)</span>. Nilai gabungannya <span class="math inline">\(256 \cdot 1 + 244 = 500\)</span>. Terangnya <span class="math inline">\(500 : 1{,}2 \approx 417\)</span>&nbsp;lux, kira-kira seterang ruang kelas dengan lampu menyala.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="0x01 dan 0xF4 digabung menjadi 500"><img src="assets/img/il05-gabungbita.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Terang ruangan di OLED, tanpa delay()</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Adafruit_GFX.h&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Adafruit_SSD1306.h&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> byte SENSOR <span class="op">=</span> <span class="bn">0x23</span><span class="op">,</span> LAYAR <span class="op">=</span> <span class="bn">0x3C</span><span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> SELANG <span class="op">=</span> <span class="dv">200</span><span class="op">;</span>             <span class="co">// lima kali tiap detik</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>Adafruit_SSD1306 layar<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">64</span><span class="op">,</span> <span class="op">&amp;</span>Wire<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> terakhir <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaLux<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>requestFrom<span class="op">(</span>SENSOR<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span><span class="dv">2</span><span class="op">);</span>          <span class="co">// minta dua bita</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>available<span class="op">()</span> <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>        <span class="co">// sensor tidak menjawab</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> tinggi <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">(),</span> rendah <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">();</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="fl">256.0</span> <span class="op">*</span> tinggi <span class="op">+</span> rendah<span class="op">)</span> <span class="op">/</span> <span class="fl">1.2</span><span class="op">;</span>     <span class="co">// Sifat 5.5</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>begin<span class="op">();</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span>SENSOR<span class="op">);</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x10</span><span class="op">);</span>                           <span class="co">// ukur terus, ketelitian 1 lux</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">();</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  layar<span class="op">.</span>begin<span class="op">(</span>SSD1306_SWITCHCAPVCC<span class="op">,</span> LAYAR<span class="op">);</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  layar<span class="op">.</span>setTextColor<span class="op">(</span>SSD1306_WHITE<span class="op">);</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> sekarang <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>sekarang <span class="op">-</span> terakhir <span class="op">&gt;=</span> SELANG<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    terakhir <span class="op">=</span> sekarang<span class="op">;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> lux <span class="op">=</span> bacaLux<span class="op">();</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>println<span class="op">(</span>lux<span class="op">);</span>                      <span class="co">// untuk Serial Plotter</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>clearDisplay<span class="op">();</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setTextSize<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setCursor<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>print<span class="op">(</span><span class="st">"Terang ruangan"</span><span class="op">);</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setTextSize<span class="op">(</span><span class="dv">3</span><span class="op">);</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setCursor<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">24</span><span class="op">);</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>lux <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> layar<span class="op">.</span>print<span class="op">(</span><span class="st">"PUTUS"</span><span class="op">);</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>         layar<span class="op">.</span>print<span class="op">(</span>lux<span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>display<span class="op">();</span>                          <span class="co">// kirim gambar ke OLED</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Perhatikan pola waktunya. Program ini memakai cara yang sama dengan Bab 4, sehingga tombol atau sensor lain masih bisa ditambahkan di <code>loop()</code>. Pustaka layarnya menaikkan frekuensi bus menjadi 400&nbsp;kHz selama mengirim gambar, lalu mengembalikannya ke 100&nbsp;kHz <span class="citation" data-cites="adafruit-ssd1306">(<a href="bab01.html#ref-adafruit-ssd1306" role="doc-biblioref">Adafruit Industries, t.t.</a>)</span>. Menurut Contoh 5.6, pengiriman itu lamanya sekitar 23&nbsp;milidetik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima angka berturut-turut di layar dalam satu detik"><img src="assets/img/il05-limakali.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: menguji sensormu (sekitar 25 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Jalankan programnya. Tutup sensor dengan tangan, lalu dekatkan lampu ponsel. Catat angka terendah dan tertinggi.</li>
+<li>Buka Serial Plotter dan lakukan hal yang sama. Rekam video 20&nbsp;detik untuk Tugas 2 bagian 1A.</li>
+<li>Cabut kabel SDA sensor saat program berjalan. Apa yang tampil di layar? Mengapa tulisan itu lebih jujur daripada angka terakhir yang dibiarkan tampil?</li>
+<li>Ukur terang meja belajarmu, koridor, dan luar ruangan. Tulis hasilnya dalam tabel bersatuan lux.</li>
+</ol>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bagi yang memakai Wokwi, sensor BH1750 belum tersedia di sana <span class="citation" data-cites="wokwi-hw">(<a href="bab01.html#ref-wokwi-hw" role="doc-biblioref">Wokwi, t.t.</a>)</span>. Pakailah sensor gerak MPU6050 sebagai gantinya. Alamatnya <code>0x68</code>, dan percepatan ke arah sumbu Z dibaca dari dua bita mulai register <code>0x3F</code>. Pada setelan awalnya, nilai 16.384 berarti 1&nbsp;g <span class="citation" data-cites="invensense-mpu6050">(<a href="bab01.html#ref-invensense-mpu6050" role="doc-biblioref">InvenSense 2013</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop dengan simulasi sensor beralamat 0x68"><img src="assets/img/il05-mpu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pengganti bacaLux() untuk MPU6050 di Wokwi</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> bangunkan<span class="op">()</span> <span class="op">{</span>                            <span class="co">// panggil sekali di setup()</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span><span class="bn">0x68</span><span class="op">);</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x6B</span><span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="dv">0</span><span class="op">);</span>            <span class="co">// keluar dari mode tidur</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">();</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaZ<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span><span class="bn">0x68</span><span class="op">);</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x3F</span><span class="op">);</span>                           <span class="co">// register yang diminta</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">(</span><span class="kw">false</span><span class="op">);</span>                <span class="co">// tetap memegang bus</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>requestFrom<span class="op">((</span>byte<span class="op">)</span><span class="bn">0x68</span><span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>available<span class="op">()</span> <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">99</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int16_t</span> n <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="dv">8</span><span class="op">;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  n <span class="op">|=</span> Wire<span class="op">.</span>read<span class="op">();</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> n <span class="op">/</span> <span class="fl">16384.0</span><span class="op">;</span>                         <span class="co">// satuan g</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: lupa memanggil display()</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Perintah <code>layar.print()</code> hanya menulis ke gambar di dalam SRAM. Layarnya baru berubah setelah <code>layar.display()</code> mengirim gambar itu lewat I2C. Kalau layar tetap gelap padahal alamatnya terdeteksi, periksa baris ini lebih dahulu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gambar di SRAM dikirim ke layar oleh display()"><img src="assets/img/il05-display.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-perintah" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-perintah"><span class="header-section-number">5.10</span> Praktik 4: memberi perintah lewat UART</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Selama ini UART hanya dipakai untuk mencetak. Padahal UART bekerja dua arah, dan laptop juga bisa memberi perintah. Waktunya sekitar 20&nbsp;menit. Pasang LED dengan resistor 220&nbsp;Ω pada D23.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop dan ESP32 saling mengirim"><img src="assets/img/il05-duaarah.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Perintah dari Serial Monitor: 1 menyala, 0 padam, ? bertanya</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> PIN_LED <span class="op">=</span> <span class="dv">23</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> menyala <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>PIN_LED<span class="op">,</span> OUTPUT<span class="op">);</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Serial<span class="op">.</span>available<span class="op">()</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span>               <span class="co">// ada huruf yang datang?</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> huruf <span class="op">=</span> Serial<span class="op">.</span>read<span class="op">();</span>               <span class="co">// ambil satu huruf</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>huruf <span class="op">==</span> <span class="ch">'1'</span><span class="op">)</span> menyala <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>huruf <span class="op">==</span> <span class="ch">'0'</span><span class="op">)</span> menyala <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>huruf <span class="op">==</span> <span class="ch">'?'</span><span class="op">)</span> Serial<span class="op">.</span>println<span class="op">(</span>menyala <span class="op">?</span> <span class="st">"LED menyala"</span> <span class="op">:</span> <span class="st">"LED padam"</span><span class="op">);</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    digitalWrite<span class="op">(</span>PIN_LED<span class="op">,</span> menyala<span class="op">);</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Perintah <code>Serial.available()</code> memberi tahu berapa bita yang sudah tiba dan belum dibaca. Kalau hasilnya nol, program langsung melanjutkan pekerjaan lain. Program tidak pernah menunggu huruf datang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kalau ada huruf, baca; kalau tidak, lanjut"><img src="assets/img/il05-available.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.14 (Angka 1 dan huruf 1)</span></div><div class="kotak-isi">
+<p>Seorang mahasiswa menulis <code>if (huruf == 1)</code> dan LED-nya tidak pernah menyala. Mengapa?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Serial Monitor mengirim huruf, bukan bilangan. Huruf 1 disimpan sebagai angka 49, sedangkan bilangan 1 adalah angka 1. Perbandingan <code>49 == 1</code> tidak pernah benar. Tulisan yang tepat adalah <code>huruf == '1'</code>, dengan tanda petik tunggal, yang berarti huruf 1.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Huruf 1 tidak sama dengan bilangan 1"><img src="assets/img/il05-hurufangka.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kegiatan kelas: dua perintah baru (sekitar 10 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Jalankan programnya, lalu kirim 1, 0, dan ? dari Serial Monitor.</li>
+<li>Tambahkan satu perintah buatanmu, misalnya <code>k</code> untuk berkedip tiga kali. Pastikan perintah <code>0</code> tetap ditanggapi selama LED berkedip.</li>
+<li>Ubah laju baud di Serial Monitor menjadi 9.600. Kirim lagi, lalu jelaskan apa yang terjadi dengan bahasa bingkai UART.</li>
+</ol>
+</div></div>
+<div class="oto oto-bangga maskot-seno"><span class="oto-ava"><img src="assets/img/seno-bangga.svg" alt="Seno, maskot buku ini" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Seno</div>
+<p>Sekarang papanmu bisa mendengar laptop, membaca sensor, dan menulis di layar. Semua itu berlangsung lewat beberapa kabel saja.</p>
+</div></div>
+</section>
+<section id="sec-rekaman" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="sec-rekaman"><span class="header-section-number">5.11</span> Melihat bus dengan penganalisis logika (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 20 menit)</span></div><div class="kotak-isi">
+<p>Bagian ini memperkenalkan alat untuk melihat percakapan yang sebenarnya di kabel. Kamu bisa mencobanya di Wokwi tanpa membeli apa pun.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Multimeter hanya menampilkan rata-rata, jadi percakapan I2C terlihat seperti tegangan yang tidak jelas. Alat yang tepat adalah <strong>penganalisis logika</strong> (<em>logic analyzer</em>). Alat ini mencatat kapan setiap jalur berada di <code>HIGH</code> atau <code>LOW</code>, lalu menggambarkannya sebagai garis waktu. Program pendampingnya bahkan bisa menerjemahkan garis itu menjadi alamat dan data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Multimeter menampilkan 2,9 volt, sedangkan gelombang SDA terlihat jelas di alat yang tepat"><img src="assets/img/il05-dmmbingung.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Wokwi menyediakan penganalisis logika sebagai komponen <span class="citation" data-cites="wokwi-hw">(<a href="bab01.html#ref-wokwi-hw" role="doc-biblioref">Wokwi, t.t.</a>)</span>. Sambungkan saluran D0 ke SDA dan D1 ke SCL, jalankan simulasinya, lalu buka berkas rekamannya dengan program PulseView. Contoh hasilnya tampak pada <a href="#fig-rekaman" class="quarto-xref">Gambar&nbsp;<span>5.7</span></a>.</p>
+<div id="fig-rekaman" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua garis waktu. Garis atas SDA dan garis bawah SCL. SDA turun saat SCL HIGH sebagai tanda mulai. Setelah itu ada sembilan pulsa SCL. Bit SDA berturut-turut 0, 1, 0, 0, 0, 1, 1, lalu 0 untuk arah tulis, lalu 0 untuk ACK.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rekaman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rekaman.svg" class="img-fluid figure-img" alt="Dua garis waktu. Garis atas SDA dan garis bawah SCL. SDA turun saat SCL HIGH sebagai tanda mulai. Setelah itu ada sembilan pulsa SCL. Bit SDA berturut-turut 0, 1, 0, 0, 0, 1, 1, lalu 0 untuk arah tulis, lalu 0 untuk ACK.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rekaman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;5.7: Rekaman saat pemindai memanggil alamat 0x23. Bit dibaca ketika SCL berada di HIGH.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.15 (Menerjemahkan rekaman)</span></div><div class="kotak-isi">
+<p>Pada sembilan pulsa SCL pertama sesudah tanda mulai, SDA bernilai 0, 1, 1, 1, 1, 0, 0, 0, 0. Alamat berapa yang dipanggil, untuk apa, dan apakah ada yang menjawab?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Tujuh bit pertama adalah alamat, yaitu 011 1100. Dalam heksadesimal, 011 adalah 3 dan 1100 adalah C, jadi alamatnya <code>0x3C</code>, layar OLED. Bit kedelapan bernilai 0, artinya pengendali akan menulis. Bit kesembilan bernilai 0, artinya ada yang menarik jalur ke bawah, jadi ada ACK. Layarnya menjawab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sembilan bit diterjemahkan menjadi 0x3C, tulis, ACK"><img src="assets/img/il05-terjemah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-bentrok" class="level2" data-number="5.12">
+<h2 data-number="5.12" class="anchored" data-anchor-id="sec-bentrok"><span class="header-section-number">5.12</span> Kalau dua alamat bentrok (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 15 menit)</span></div><div class="kotak-isi">
+<p>Jawaban dari bagian ini diminta di Tugas 2 bagian 1B.</p>
+</div></div>
+<p>Dua perangkat dengan alamat yang sama akan menjawab bersamaan, dan datanya rusak seperti pada Contoh 5.11. Ada empat jalan keluar. Coba dari yang paling sederhana.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Alamat sensor berubah dari 0x23 menjadi 0x5C"><img src="assets/img/il05-addr.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
+<ol>
+<li><strong>Ubah alamatnya lewat pin.</strong> Banyak modul punya pin alamat. Pada BH1750, pin ADDR yang disambung ke 3,3&nbsp;V mengubah alamat <code>0x23</code> menjadi <code>0x5C</code> <span class="citation" data-cites="rohm-bh1750">(<a href="bab01.html#ref-rohm-bh1750" role="doc-biblioref">ROHM Semiconductor 2011</a>)</span>. Pada MPU6050, pin AD0 mengubah <code>0x68</code> menjadi <code>0x69</code> <span class="citation" data-cites="invensense-mpu6050">(<a href="bab01.html#ref-invensense-mpu6050" role="doc-biblioref">InvenSense 2013</a>)</span>.</li>
+<li><strong>Pakai bus kedua.</strong> ESP32 punya dua periferal I2C <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>. Yang kedua dipakai lewat <code>Wire1.begin(sda, scl)</code> pada dua pin lain.</li>
+<li><strong>Pakai pemilih jalur</strong> (<em>multiplexer</em>). Chip TCA9548A membagi satu bus menjadi delapan cabang <span class="citation" data-cites="ti-tca9548a">(<a href="bab01.html#ref-ti-tca9548a" role="doc-biblioref">Texas Instruments 2024</a>)</span>. Program memilih cabangnya dahulu, baru memanggil sensornya.</li>
+<li><strong>Pakai jenis sensor lain</strong> atau modul yang sama tetapi lewat SPI.</li>
+</ol>
+</div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.16 (Empat sensor cahaya)</span></div><div class="kotak-isi">
+<p>Seorang mahasiswa ingin membandingkan terang di empat sudut ruangan dengan empat BH1750. Bisakah semuanya disambung ke satu ESP32 tanpa pemilih jalur?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Bisa. Setiap bus menampung paling banyak dua BH1750, yaitu satu di <code>0x23</code> dan satu di <code>0x5C</code>. ESP32 punya dua bus, jadi jumlahnya <span class="math inline">\(2 \cdot 2 = 4\)</span> sensor. Sensor kelima baru memerlukan TCA9548A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat sensor cahaya pada dua bus"><img src="assets/img/il05-empatsensor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-level" class="level2" data-number="5.13">
+<h2 data-number="5.13" class="anchored" data-anchor-id="sec-level"><span class="header-section-number">5.13</span> Menyambung alat 5&nbsp;V dan 3,3&nbsp;V (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 20 menit)</span></div><div class="kotak-isi">
+<p>Baca bagian ini sebelum menyambungkan Arduino Uno atau modul 5&nbsp;V ke ESP32.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pin masukan ESP32 dirancang untuk tegangan paling tinggi 0,3&nbsp;V di atas catu dayanya, yaitu sekitar 3,6&nbsp;V <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>, Subbab 5.3)</span>. Arduino Uno mengeluarkan 5&nbsp;V. Kalau TX Uno disambung langsung ke RX ESP32, pinnya bisa rusak, mungkin tidak hari ini, tetapi minggu depan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sinyal 5 volt dari Uno menuju ESP32"><img src="assets/img/il05-limavolt.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Untuk jalur satu arah seperti UART, pembagi tegangan dari Bab 2 sudah cukup. Untuk I2C cara itu tidak bisa dipakai, karena kedua pihak bergantian menarik jalur yang sama. Jalur dua arah memerlukan modul penyesuai level (<em>level shifter</em>), yang isinya satu MOSFET kecil dan dua resistor penarik untuk setiap jalur <span class="citation" data-cites="nxp-an10441">(<a href="bab01.html#ref-nxp-an10441" role="doc-biblioref">NXP Semiconductors 2007</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="MOSFET menghubungkan jalur 3,3 volt dan 5 volt dua arah"><img src="assets/img/il05-duaarahlevel.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.17 (Menurunkan 5 V untuk RX)</span></div><div class="kotak-isi">
+<p>TX Arduino Uno 5&nbsp;V disambung ke RX2 ESP32 lewat resistor 1&nbsp;kΩ, dan dari RX2 dipasang resistor 2&nbsp;kΩ ke ground. Berapa tegangan di RX2? Apakah aman?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Menurut rumus pembagi tegangan, <span class="math inline">\(V = 5 \cdot 2000 : (1000 + 2000) \approx 3{,}33\)</span>&nbsp;V. Nilai itu di bawah 3,6&nbsp;V, jadi aman, dan cukup tinggi untuk dibaca sebagai <code>HIGH</code>. Arah sebaliknya, dari TX ESP32 ke RX Uno, tidak memerlukan apa pun, karena Uno membaca 3,3&nbsp;V sebagai <code>HIGH</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pembagi tegangan 1 kiloohm dan 2 kiloohm menuju RX2"><img src="assets/img/il05-pembagirx.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="berapa-besar-resistor-penarik-bus" class="level3" data-number="5.13.1">
+<h3 data-number="5.13.1" class="anchored" data-anchor-id="berapa-besar-resistor-penarik-bus"><span class="header-section-number">5.13.1</span> Berapa besar resistor penarik bus?</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Resistor penarik yang terlalu besar membuat jalur naik terlalu lambat, karena kabel dan pin bersifat seperti kapasitor kecil. Ini persis pengisian kapasitor di Bab 3. Resistor yang terlalu kecil membuat perangkat tidak sanggup menarik jalur ke <code>LOW</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sinyal yang naik cepat dan sinyal yang naik terlalu lambat"><img src="assets/img/il05-lambatnaik.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 5.6 (Batas resistor penarik I2C)</span></div><div class="kotak-isi">
+<p>Dengan tegangan catu <span class="math inline">\(V_{DD}\)</span>, waktu naik terlama <span class="math inline">\(t_r\)</span>, dan kapasitansi bus <span class="math inline">\(C_b\)</span>,</p>
+<p><span class="math display">\[R_{min} = \frac{V_{DD} - 0{,}4}{0{,}003} \qquad \text{dan} \qquad R_{maks} = \frac{t_r}{0{,}8473\,C_b}.\]</span></p>
+<p>Nilai <span class="math inline">\(t_r\)</span> adalah 1.000 nanodetik pada mode standar dan 300 nanodetik pada mode cepat. Kapasitansi bus paling besar 400&nbsp;pF.</p>
+<p>Sumber: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021</a>, Subbab 7.1)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.18 (Memeriksa resistor modul)</span></div><div class="kotak-isi">
+<p>Dua modul masing-masing membawa resistor penarik 10&nbsp;kΩ. Kapasitansi kabelnya diperkirakan 100&nbsp;pF, dan busnya bekerja pada 400&nbsp;kHz dengan catu 3,3&nbsp;V. Apakah penariknya sesuai?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(10 : 2 = 5\)</span>&nbsp;kΩ</td>
+<td style="text-align: left;">Dua resistor 10&nbsp;kΩ tersambung paralel.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_{min} = (3{,}3 - 0{,}4) : 0{,}003 \approx 967\)</span>&nbsp;Ω</td>
+<td style="text-align: left;">Perangkat sanggup menarik 3&nbsp;mA.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_{maks} = 300 \cdot 10^{-9} : (0{,}8473 \cdot 100 \cdot 10^{-12}) \approx 3{,}5\)</span>&nbsp;kΩ</td>
+<td style="text-align: left;">Waktu naik mode cepat 300 nanodetik.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Penarik 5&nbsp;kΩ masih terlalu besar untuk mode cepat. Pada kabel pendek bus itu sering tetap jalan, tetapi tidak dijamin. Dengan tambahan satu resistor 10&nbsp;kΩ, penariknya menjadi 3,3&nbsp;kΩ dan masuk rentang. Pilihan lainnya adalah turun ke 100&nbsp;kHz, yang batas atasnya sekitar 11,8&nbsp;kΩ.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga resistor 10 kiloohm sejajar menjadi 3,3 kiloohm"><img src="assets/img/il05-tigaresistor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="sec-1wire" class="level2" data-number="5.14">
+<h2 data-number="5.14" class="anchored" data-anchor-id="sec-1wire"><span class="header-section-number">5.14</span> 1-Wire: satu kabel saja (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 10 menit)</span></div><div class="kotak-isi">
+<p>Bacalah bagian ini kalau proyekmu mengukur suhu air, tanah, atau kulkas.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sensor suhu DS18B20 memakai protokol lain bernama <strong>1-Wire</strong>. Data dan ketukannya menyatu di satu kabel, ditambah resistor penarik 4,7&nbsp;kΩ. Setiap sensor membawa nomor seri 64&nbsp;bit yang berbeda sejak dari pabrik, sehingga banyak sensor bisa berbagi satu kabel tanpa mengatur alamat <span class="citation" data-cites="maxim-ds18b20">(<a href="bab01.html#ref-maxim-ds18b20" role="doc-biblioref">Maxim Integrated 2019</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga sensor DS18B20 pada satu kabel data"><img src="assets/img/il05-satukabel.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Ada dua hal yang sering menjebak. Pertama, sensor ini memerlukan waktu sampai 750&nbsp;milidetik untuk satu pengukuran paling teliti. Mintalah pengukuran, lalu ambil hasilnya nanti dengan pola <code>millis()</code>. Kedua, sensor DHT11 dan DHT22 juga memakai satu kabel data, tetapi protokolnya berbeda dan tidak bisa dicampur dengan 1-Wire.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 5.19 (Berapa banyak nomor yang mungkin?)</span></div><div class="kotak-isi">
+<p>Dari 64&nbsp;bit nomor seri DS18B20, 48&nbsp;bit di antaranya berbeda untuk setiap sensor. Berapa banyak sensor yang bisa diberi nomor berbeda? Bandingkan dengan I2C.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Banyaknya <span class="math inline">\(2^{48} \approx 281\)</span> triliun nomor. I2C hanya punya 112 alamat. Itulah sebabnya alamat I2C bisa bentrok, sedangkan nomor DS18B20 tidak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="281 triliun nomor dibandingkan dengan 112 alamat"><img src="assets/img/il05-triliun.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-rumus4" class="level2" data-number="5.15">
+<h2 data-number="5.15" class="anchored" data-anchor-id="sec-rumus4"><span class="header-section-number">5.15</span> Lembar Rumus 4 (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Baca mandiri (sekitar 10 menit)</span></div><div class="kotak-isi">
+<p>Tambahkan lembar ini ke Lembar Rumus 1 sampai 3. Salin dengan tulisan tanganmu sendiri.</p>
+</div></div>
+<div id="tbl-rumus4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rumus4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;5.4: Lembar Rumus 4
+</figcaption>
+<div aria-describedby="tbl-rumus4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lama satu bit</td>
+<td style="text-align: left;"><span class="math inline">\(1 : B\)</span></td>
+<td style="text-align: left;">UART dengan laju baud <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lama pesan UART</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{10\,n}{B}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bita, bingkai 10&nbsp;bit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lama percakapan I2C</td>
+<td style="text-align: left;"><span class="math inline">\(t \approx \dfrac{9\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bita, termasuk bita alamat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lama pengiriman SPI</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{8\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bita, tanpa bit jawaban</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">banyaknya alamat I2C</td>
+<td style="text-align: left;"><span class="math inline">\(2^7 - 16 = 112\)</span></td>
+<td style="text-align: left;">alamat 7&nbsp;bit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kabel data untuk <span class="math inline">\(n\)</span> perangkat</td>
+<td style="text-align: left;"><span class="math inline">\(2n\)</span>; 2; <span class="math inline">\(3 + n\)</span></td>
+<td style="text-align: left;">UART; I2C; SPI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gabungan dua bita</td>
+<td style="text-align: left;"><span class="math inline">\(N = 256\,H + L\)</span></td>
+<td style="text-align: left;">bita tinggi <span class="math inline">\(H\)</span>, bita rendah <span class="math inline">\(L\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pemakaian bus</td>
+<td style="text-align: left;">ketukan yang dipakai dibagi <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;">dihitung untuk satu detik</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-rangkuman5" class="level2" data-number="5.16">
+<h2 data-number="5.16" class="anchored" data-anchor-id="sec-rangkuman5"><span class="header-section-number">5.16</span> Rangkuman</h2>
+<ul>
+<li>Komunikasi serial mengirim data satu bit demi satu bit. Kabelnya sedikit, tetapi pengirimannya perlu waktu.</li>
+<li>UART menghubungkan dua pihak tanpa kabel ketukan. TX dan RX disambung bersilang, dan laju baud keduanya harus sama.</li>
+<li>I2C menghubungkan banyak perangkat lewat dua kabel. Setiap perangkat punya alamat, dan hanya yang dipanggil yang boleh menjawab.</li>
+<li>Jalur I2C ditarik ke <code>HIGH</code> oleh resistor. Perangkat hanya boleh menariknya ke <code>LOW</code> atau melepaskannya.</li>
+<li>SPI memilih perangkat lewat jalur CS. Bus ini jauh lebih cepat, tetapi kabelnya lebih banyak.</li>
+<li>Pilih bus dari pin yang tersedia di modul, banyaknya data, alamat yang dipakai, dan pin yang masih kosong.</li>
+<li>Pemindai I2C adalah pemeriksaan pertama setiap kali perangkat baru dipasang.</li>
+<li>Jangan menyambungkan keluaran 5&nbsp;V langsung ke pin ESP32.</li>
+</ul>
+<p>Semua lambang baru di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang5" class="quarto-xref">Tabel&nbsp;<span>5.5</span></a>.</p>
+<div id="tbl-lambang5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;5.5: Cara membaca lambang di Bab 5
+</figcaption>
+<div aria-describedby="tbl-lambang5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">UART</td>
+<td style="text-align: left;">u-art</td>
+<td style="text-align: left;">komunikasi serial tanpa kabel ketukan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TX, RX</td>
+<td style="text-align: left;">te-iks, er-iks</td>
+<td style="text-align: left;">pin yang mengirim, pin yang menerima</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">laju baud, banyaknya bit tiap detik</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">I2C</td>
+<td style="text-align: left;">ai-kuadrat-ce</td>
+<td style="text-align: left;">bus dua kabel dengan alamat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SDA, SCL</td>
+<td style="text-align: left;">es-de-a, es-ce-el</td>
+<td style="text-align: left;">kabel data, kabel ketukan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ACK</td>
+<td style="text-align: left;">ek</td>
+<td style="text-align: left;">tanda bahwa perangkat menjawab</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>0x23</code></td>
+<td style="text-align: left;">nol iks dua tiga</td>
+<td style="text-align: left;">bilangan heksadesimal, nilainya 35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPI</td>
+<td style="text-align: left;">es-pe-i</td>
+<td style="text-align: left;">bus cepat dengan jalur CS</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MOSI, MISO</td>
+<td style="text-align: left;">mosi, miso</td>
+<td style="text-align: left;">data dari pengendali, data menuju pengendali</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SCK, CS</td>
+<td style="text-align: left;">es-ce-ka, ce-es</td>
+<td style="text-align: left;">ketukan SPI, penunjuk perangkat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(H\)</span>, <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">H, L</td>
+<td style="text-align: left;">bita tinggi, bita rendah</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V_{DD}\)</span></td>
+<td style="text-align: left;">V de-de</td>
+<td style="text-align: left;">tegangan catu daya chip</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: bit, bita, protokol, komunikasi serial, sinkron, asinkron, UART, laju baud, bingkai, I2C, pengendali, perangkat, alamat, heksadesimal, ACK, SPI, CS, penganalisis logika, pemilih jalur, penyesuai level, 1-Wire.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
+<p>Minggu ini kamu mengerjakan Tugas 2 bagian 1A dan 1B. Tugas 2 dikumpulkan sekali dalam satu PDF, sehari sebelum pertemuan ke-7. Petunjuk lengkapnya ada di RTM 02 di Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">1A Hasil pemindai I2C yang menunjukkan alamat sensor dan alamat OLED.</label></li>
+<li><label><input type="checkbox">1A Video 20&nbsp;detik: data sensor I2C tampil di OLED dan di Serial Plotter.</label></li>
+<li><label><input type="checkbox">1B Gambar sambungan bus, lengkap dengan nomor pin, resistor penarik, dan tegangannya.</label></li>
+<li><label><input type="checkbox">1B Penjelasan bus yang cocok untuk sensor proyekmu, dibandingkan dari jumlah kabel, kecepatan, dan banyaknya perangkat.</label></li>
+<li><label><input type="checkbox">1B Penjelasan tentang alamat yang bentrok dan cara mengatasinya.</label></li>
+<li><label><input type="checkbox">0A Studi pustaka proyek akhir: tambahkan satu artikel, lalu catat sensor yang dipakai dan bus yang menghubungkannya.</label></li>
+<li><label><input type="checkbox">Baca Subbab <a href="#sec-rekaman" class="quarto-xref"><span>5.11</span></a> sampai <a href="#sec-rumus4" class="quarto-xref"><span>5.15</span></a>.</label></li>
+<li><label><input type="checkbox">Bawa sensor proyek akhirmu, kalau sudah ada, ke pertemuan ke-6.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham5" class="level2" data-number="5.17">
+<h2 data-number="5.17" class="anchored" data-anchor-id="sec-cek-paham5"><span class="header-section-number">5.17</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa UART memerlukan bit mulai, sedangkan SPI tidak?</li>
+<li>Serial Monitor menampilkan huruf aneh. Apa yang pertama kamu periksa, dan mengapa?</li>
+<li>Dua kabel I2C bisa menampung banyak sensor. Bagaimana mikrokontroler memastikan hanya satu yang menjawab?</li>
+<li>Apa akibatnya kalau sebuah perangkat I2C boleh mendorong jalur ke <code>HIGH</code>?</li>
+<li>Pemindai tidak menemukan perangkat apa pun. Sebutkan tiga hal yang kamu periksa, dimulai dari yang paling mungkin.</li>
+<li>Mengapa layar berwarna memakai SPI, sedangkan sensor suhu memakai I2C?</li>
+<li>Mengapa tulisan “PUTUS” di layar lebih baik daripada membiarkan angka terakhir tetap tampil?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
+<ol>
+<li>UART tidak punya kabel ketukan, jadi penerima perlu tanda kapan harus mulai menghitung waktu. Pada SPI, kabel SCK dan CS sudah memberi tahu kapan data dikirim.</li>
+<li>Laju baud. Kalau laju kedua pihak berbeda, penerima membaca bit pada saat yang salah.</li>
+<li>Setiap percakapan dimulai dengan alamat. Perangkat yang alamatnya tidak dipanggil tetap diam.</li>
+<li>Kalau satu perangkat mendorong ke <code>HIGH</code> sementara yang lain menarik ke <code>LOW</code>, terjadi hubung singkat antara daya dan ground lewat kedua chip itu.</li>
+<li>Ground modul, lalu daya modul, lalu apakah SDA dan SCL tertukar.</li>
+<li>Satu gambar berwarna berisi lebih dari satu juta bit, sedangkan satu pembacaan suhu hanya beberapa bita.</li>
+<li>Angka terakhir terlihat seperti data baru, padahal sensornya sudah lepas. Orang yang melihatnya bisa mengambil keputusan yang salah.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan5" class="level2" data-number="5.18">
+<h2 data-number="5.18" class="anchored" data-anchor-id="sec-latihan5"><span class="header-section-number">5.18</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan sendiri, lalu cocokkan dengan kunci.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 5</span></div><div class="kotak-isi">
+<ol>
+<li>Huruf C bernilai 67. Tulis bentuk binernya, lalu tulis urutan sepuluh bit di dalam bingkai UART, dari bit mulai sampai bit selesai.</li>
+<li>Berapa lama mengirim 120 huruf lewat UART pada 9.600 baud dan pada 115.200 baud?</li>
+<li>Modul GPS mengirim 480 bita setiap detik pada 9.600 baud. Berapa persen waktu jalurnya terpakai?</li>
+<li>Ubah ke bilangan biasa: <code>0x40</code>, <code>0x68</code>, <code>0x76</code>, dan <code>0x5C</code>.</li>
+<li>Ubah 57 menjadi bilangan heksadesimal dan biner 7&nbsp;bit.</li>
+<li>Pengendali memanggil <code>0x68</code> untuk membaca. Tulis delapan bit pertama yang muncul di SDA sesudah tanda mulai.</li>
+<li>Sensor tekanan dibaca dengan 8 bita data dan 1 bita alamat pada 400&nbsp;kHz. Berapa lama satu pembacaan?</li>
+<li>Layar OLED berukuran 128&nbsp;kali 32 titik. Berapa lama mengirim satu gambar penuh pada 100&nbsp;kHz?</li>
+<li>Sebuah sistem memakai empat perangkat. Berapa kabel data untuk UART, I2C, dan SPI? Mana yang tidak mungkin dikerjakan ESP32?</li>
+<li>BH1750 mengirim <code>0x03</code> lalu <code>0x20</code>. Berapa nilai gabungannya, dan berapa lux terangnya?</li>
+<li>Dua perangkat menarik jalur I2C bersamaan. Yang satu mengirim 1101 dan yang lain 1011. Apa yang terbaca?</li>
+<li>TX 5&nbsp;V disambung lewat resistor 2,2&nbsp;kΩ ke RX, lalu dari RX ke ground dipasang 3,3&nbsp;kΩ. Berapa tegangan di RX, dan apakah aman bagi ESP32?</li>
+<li>Hitung batas bawah dan batas atas resistor penarik untuk catu 3,3&nbsp;V, mode standar, dan kapasitansi bus 200&nbsp;pF.</li>
+<li>Program menampilkan suhu di OLED setiap putaran <code>loop()</code>, lalu tombolnya sering tidak ditanggapi. Jelaskan sebabnya dan perbaiki dengan satu perubahan.</li>
+<li>Seorang teman menulis <code>if (Serial.read() == 5)</code> untuk menerima angka 5 dari Serial Monitor. Perbaiki tulisannya dan jelaskan alasannya.</li>
+<li>Pilih bus untuk proyekmu sendiri. Tulis nama modulnya, pin yang dipakai, dan dua alasan.</li>
+<li>Kerjakan juga delapan keadaan “Bus mana yang cocok?” pada Subbab <a href="#sec-pilihbus" class="quarto-xref"><span>5.6</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan</span></summary><div class="kotak-isi">
+<ol>
+<li>Bentuk binernya 0100 0011. Urutan bingkainya 0, 1, 1, 0, 0, 0, 0, 1, 0, 1.</li>
+<li><span class="math inline">\(1200 : 9600 = 0{,}125\)</span>&nbsp;s, yaitu 125&nbsp;milidetik. Pada 115.200 baud, lamanya sekitar 10,4&nbsp;milidetik.</li>
+<li><span class="math inline">\(480 \cdot 10 : 9600 = 50\%\)</span>.</li>
+<li>64, 104, 118, dan 92.</li>
+<li><span class="math inline">\(57 = 3 \cdot 16 + 9\)</span>, jadi <code>0x39</code>. Binernya 011 1001.</li>
+<li>1, 1, 0, 1, 0, 0, 0, lalu 1 untuk membaca.</li>
+<li><span class="math inline">\(9 \cdot 9 : 400\,000 \approx 0{,}0002\)</span>&nbsp;s, yaitu sekitar 0,2&nbsp;milidetik.</li>
+<li><span class="math inline">\(128 \cdot 32 : 8 = 512\)</span> bita, lamanya <span class="math inline">\(9 \cdot 512 : 100\,000 \approx 0{,}046\)</span>&nbsp;s, yaitu sekitar 46&nbsp;milidetik.</li>
+<li>UART memerlukan 8 kabel, I2C 2 kabel, dan SPI 7 kabel. UART tidak mungkin, karena ESP32 hanya punya tiga UART.</li>
+<li><span class="math inline">\(256 \cdot 3 + 32 = 800\)</span>, dan terangnya <span class="math inline">\(800 : 1{,}2 \approx 667\)</span>&nbsp;lux.</li>
+<li>1001, karena jalur bernilai 1 hanya kalau keduanya melepaskan.</li>
+<li><span class="math inline">\(5 \cdot 3{,}3 : 5{,}5 = 3{,}0\)</span>&nbsp;V. Aman, karena di bawah 3,6&nbsp;V.</li>
+<li><span class="math inline">\(R_{min} \approx 967\)</span>&nbsp;Ω dan <span class="math inline">\(R_{maks} = 1000 \cdot 10^{-9} : (0{,}8473 \cdot 200 \cdot 10^{-12}) \approx 5{,}9\)</span>&nbsp;kΩ.</li>
+<li>Mengirim gambar memerlukan puluhan milidetik, dan selama itu tombol tidak dibaca. Perbarui layar hanya beberapa kali tiap detik dengan pola <code>millis()</code>.</li>
+<li>Tulisan yang benar <code>if (Serial.read() == '5')</code>, karena yang dikirim adalah huruf 5 yang bernilai 53, bukan bilangan 5.</li>
+<li>Jawabanmu benar kalau busnya memang tersedia di modul, pinnya aman menurut peta pin Bab 4, dan alasannya menyebut banyaknya data atau banyaknya perangkat.</li>
+<li>(1) UART. (2) I2C. (3) SPI. (4) UART. (5) SPI. (6) SPI. (7) I2C. (8) SPI.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-6">Selanjutnya di Bab 6</h2>
+<p>Kamu sudah bisa mengambil data dari sensor. Minggu depan pertanyaannya berubah: apa sebenarnya yang diukur sensor itu, dan seberapa jauh angkanya bisa dipercaya? Kamu akan berkeliling enam meja sensor, mengubah angka ADC menjadi derajat Celsius, lalu memilih sensor untuk proyek akhirmu.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021</a>, Subbab 3.1)</span> tentang aturan lengkap I2C, <span class="citation" data-cites="dhaker2018">Dhaker (<a href="bab01.html#ref-dhaker2018" role="doc-biblioref">2018</a>)</span> tentang SPI, dan <span class="citation" data-cites="leeseshia2017">Lee dan Seshia (<a href="bab01.html#ref-leeseshia2017" role="doc-biblioref">2017, Bab 10</a>)</span> tentang antarmuka masukan dan keluaran.</p>
+</section>
+<section id="daftar-pustaka-bab-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-5">Daftar Pustaka Bab 5</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-adafruit-ssd1306" class="csl-entry" role="listitem">
+Adafruit Industries. t.t. <span>“<span>Adafruit SSD1306 Library</span>.”</span> Diakses 30 Desember 2026. <a href="https://github.com/adafruit/Adafruit_SSD1306">https://github.com/adafruit/Adafruit_SSD1306</a>.
+</div>
+<div id="ref-dhaker2018" class="csl-entry" role="listitem">
+Dhaker, Piyu. 2018. <span>“Introduction to <span>SPI</span> Interface.”</span> <em>Analog Dialogue</em> 52 (3). <a href="https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html">https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html</a>.
+</div>
+<div id="ref-espressif-esp32" class="csl-entry" role="listitem">
+Espressif Systems. 2026. <em>ESP32 Series Datasheet</em>. Espressif Systems. <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf</a>.
+</div>
+<div id="ref-invensense-mpu6050" class="csl-entry" role="listitem">
+InvenSense. 2013. <em><span>MPU-6000 and MPU-6050 Register Map and Descriptions</span></em>.
+</div>
+<div id="ref-leeseshia2017" class="csl-entry" role="listitem">
+Lee, Edward A., dan Sanjit A. Seshia. 2017. <em>Introduction to Embedded Systems: A Cyber-Physical Systems Approach</em>. 2 ed. MIT Press. <a href="https://ptolemy.org/books/leeseshia/">https://ptolemy.org/books/leeseshia/</a>.
+</div>
+<div id="ref-maxim-ds18b20" class="csl-entry" role="listitem">
+Maxim Integrated. 2019. <em><span>DS18B20 Programmable Resolution 1-Wire Digital Thermometer</span></em>. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf</a>.
+</div>
+<div id="ref-nxp-an10441" class="csl-entry" role="listitem">
+NXP Semiconductors. 2007. <em><span>AN10441: Level Shifting Techniques in I2C-bus Design</span></em>. <a href="https://www.nxp.com/docs/en/application-note/AN10441.pdf">https://www.nxp.com/docs/en/application-note/AN10441.pdf</a>.
+</div>
+<div id="ref-nxp-um10204" class="csl-entry" role="listitem">
+NXP Semiconductors. 2021. <em><span>UM10204: I2C-bus Specification and User Manual</span></em>. <a href="https://www.nxp.com/docs/en/user-guide/UM10204.pdf">https://www.nxp.com/docs/en/user-guide/UM10204.pdf</a>.
+</div>
+<div id="ref-rohm-bh1750" class="csl-entry" role="listitem">
+ROHM Semiconductor. 2011. <em><span>BH1750FVI: Digital 16bit Serial Output Type Ambient Light Sensor IC</span></em>.
+</div>
+<div id="ref-ti-tca9548a" class="csl-entry" role="listitem">
+Texas Instruments. 2024. <em><span>TCA9548A Low-Voltage 8-Channel I2C Switch with Reset</span></em>. <a href="https://www.ti.com/product/TCA9548A">https://www.ti.com/product/TCA9548A</a>.
+</div>
+<div id="ref-wokwi-hw" class="csl-entry" role="listitem">
+Wokwi. t.t. <span>“<span>Wokwi Docs: Supported Hardware</span>.”</span> Diakses 30 Desember 2026. <a href="https://docs.wokwi.com/getting-started/supported-hardware">https://docs.wokwi.com/getting-started/supported-hardware</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab04.html" class="pagination-link" aria-label="Otak Kecil di Papan: Arsitektur Mikrokontroler">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab06.html" class="pagination-link" aria-label="Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

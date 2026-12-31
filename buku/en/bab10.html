@@ -1,0 +1,2710 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Noisy Signal? Filter and Validate! – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab11.html" rel="next">
+<link href="./bab09.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab10.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-derau" id="toc-sec-derau" class="nav-link active" data-scroll-target="#sec-derau"><span class="header-section-number">10.1</span> Noise and spikes</a>
+  <ul class="collapse">
+  <li><a href="#measuring-noise-with-one-number" id="toc-measuring-noise-with-one-number" class="nav-link" data-scroll-target="#measuring-noise-with-one-number"><span class="header-section-number">10.1.1</span> Measuring noise with one number</a></li>
+  </ul></li>
+  <li><a href="#sec-ratabergerak" id="toc-sec-ratabergerak" class="nav-link" data-scroll-target="#sec-ratabergerak"><span class="header-section-number">10.2</span> The moving average</a></li>
+  <li><a href="#sec-median" id="toc-sec-median" class="nav-link" data-scroll-target="#sec-median"><span class="header-section-number">10.3</span> The median</a></li>
+  <li><a href="#sec-ema" id="toc-sec-ema" class="nav-link" data-scroll-target="#sec-ema"><span class="header-section-number">10.4</span> The exponential moving average</a></li>
+  <li><a href="#sec-halusterlambat" id="toc-sec-halusterlambat" class="nav-link" data-scroll-target="#sec-halusterlambat"><span class="header-section-number">10.5</span> Smoother means later</a></li>
+  <li><a href="#sec-validasi" id="toc-sec-validasi" class="nav-link" data-scroll-target="#sec-validasi"><span class="header-section-number">10.6</span> Validation: rejecting what makes no sense</a>
+  <ul class="collapse">
+  <li><a href="#choosing-the-limit-of-the-rate" id="toc-choosing-the-limit-of-the-rate" class="nav-link" data-scroll-target="#choosing-the-limit-of-the-rate"><span class="header-section-number">10.6.1</span> Choosing the limit of the rate</a></li>
+  </ul></li>
+  <li><a href="#sec-datasampaiaman" id="toc-sec-datasampaiaman" class="nav-link" data-scroll-target="#sec-datasampaiaman"><span class="header-section-number">10.7</span> From data to the safe state</a></li>
+  <li><a href="#sec-rekammentah" id="toc-sec-rekammentah" class="nav-link" data-scroll-target="#sec-rekammentah"><span class="header-section-number">10.8</span> Practice 1: seeing noise and three filters</a></li>
+  <li><a href="#sec-tigafilterangka" id="toc-sec-tigafilterangka" class="nav-link" data-scroll-target="#sec-tigafilterangka"><span class="header-section-number">10.9</span> Practice 2: comparing three filters with numbers</a></li>
+  <li><a href="#sec-cabutkabel" id="toc-sec-cabutkabel" class="nav-link" data-scroll-target="#sec-cabutkabel"><span class="header-section-number">10.10</span> Practice 3: pulling out the wire on purpose</a></li>
+  <li><a href="#sec-tauema" id="toc-sec-tauema" class="nav-link" data-scroll-target="#sec-tauema"><span class="header-section-number">10.11</span> The mathematics of the EMA and its time constant (independent reading)</a></li>
+  <li><a href="#sec-filterrc" id="toc-sec-filterrc" class="nav-link" data-scroll-target="#sec-filterrc"><span class="header-section-number">10.12</span> The RC filter: filtering before reading (independent reading)</a></li>
+  <li><a href="#sec-oversampling" id="toc-sec-oversampling" class="nav-link" data-scroll-target="#sec-oversampling"><span class="header-section-number">10.13</span> Oversampling: finer than the ADC itself (independent reading)</a></li>
+  <li><a href="#sec-kalman" id="toc-sec-kalman" class="nav-link" data-scroll-target="#sec-kalman"><span class="header-section-number">10.14</span> An introduction to the Kalman filter (independent reading, enrichment)</a></li>
+  <li><a href="#sec-rangkuman10" id="toc-sec-rangkuman10" class="nav-link" data-scroll-target="#sec-rangkuman10"><span class="header-section-number">10.15</span> Summary</a></li>
+  <li><a href="#sec-cek-paham10" id="toc-sec-cek-paham10" class="nav-link" data-scroll-target="#sec-cek-paham10"><span class="header-section-number">10.16</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan10" id="toc-sec-latihan10" class="nav-link" data-scroll-target="#sec-latihan10"><span class="header-section-number">10.17</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-11" id="toc-next-in-chapter-11" class="nav-link" data-scroll-target="#next-in-chapter-11">Next, in Chapter 11</a></li>
+  <li><a href="#bibliography-of-chapter-10" id="toc-bibliography-of-chapter-10" class="nav-link" data-scroll-target="#bibliography-of-chapter-10">Bibliography of Chapter 10</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab10" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab10-pembuka.png" class="img-fluid" alt="Illustration: a chicken coop with its door closed in the middle of the day. A cat sits calmly in front of the light sensor, so its shadow falls on the sensor. Two chickens outside the coop stare at the door in surprise. Seno carries a large sieve."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Map of Chapter 10</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can put together the chain of reading, validating, filtering, and deciding in your own system, and then prove that the system enters its safe state when its data is not valid <em>(Sub-CPMK 122, level C3, applying)</em>.</p>
+<ul>
+<li>Theory in class (about 100&nbsp;minutes): Sections <a href="#sec-derau" class="quarto-xref"><span>10.1</span></a> to <a href="#sec-datasampaiaman" class="quarto-xref"><span>10.7</span></a>.</li>
+<li>Practice in class (about 100&nbsp;minutes): Sections <a href="#sec-rekammentah" class="quarto-xref"><span>10.8</span></a> to <a href="#sec-cabutkabel" class="quarto-xref"><span>10.10</span></a>, in which you record raw data, compare three filters, and then pull out the sensor wire on purpose.</li>
+<li>Independent reading (about 120&nbsp;minutes): Sections <a href="#sec-tauema" class="quarto-xref"><span>10.11</span></a> to <a href="#sec-kalman" class="quarto-xref"><span>10.14</span></a>, and the Exercises.</li>
+<li>Result of this week: parts 2A and 2B of Assignment 3, and then the whole of Assignment 3 is uploaded.</li>
+</ul>
+</div></div>
+<p>In simpler words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tell noise from spikes, and measure them</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A trembling line with one spike"><img src="assets/img/il10-derau-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose one of three filters with reasons in numbers</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A rough line enters a funnel and comes out smooth"><img src="assets/img/il10-filter-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Reject data that makes no sense</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A guard rejecting the number minus 127"><img src="assets/img/il10-validasi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bring a system to its safe state when its data is lost</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A broken wire and a glowing shield"><img src="assets/img/il10-aman-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Fajar’s grandmother uses the automatic coop door from Chapter 9. It opens when it is light and closes when it is dark. One bright afternoon the door came down, and two chickens were left outside. Fajar checked his log. For two seconds, the light sensor had reported complete darkness.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A cat sitting in front of the light sensor while the coop door comes down"><img src="assets/img/il10-kucing.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The culprit was a cat sitting in front of the sensor. The sensor was not broken, and the program was not wrong. The reading really did drop. The problem is that the program trusted a single reading, and a single reading does not always tell you about the weather.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A trail of cat paw prints leading to the sensor"><img src="assets/img/il10-pelaku.svg" alt="" width="346" height="259"></div>
+</div>
+<p>This chapter places two guards between the sensor and the decision. The first guard rejects data that makes no sense. The second guard smooths the data that remains. After that, we decide when the system must give up and enter its safe state.</p>
+<section id="sec-derau" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-derau"><span class="header-section-number">10.1</span> Noise and spikes</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Put your sensor in a quiet place and read it ten times. The numbers are never exactly the same. In Chapter 6, that random change was called noise. Now we separate it from another kind of disturbance that is often mistaken for it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An object at rest whose number still changes: 60, 62, 61"><img src="assets/img/il10-diamgetar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.1 (Noise and spikes)</span></div><div class="kotak-isi">
+<p><strong>Noise</strong> is a small, random change of the readings around the true value, and it is always there. A <strong>spike</strong> is one or a few readings that jump far away from their neighbors and then return.</p>
+<p>Source: compiled from Definition 6.5 and the spike test in the manual <span class="citation" data-cites="qartod-ts">U.S. Integrated Ocean Observing System (<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">2020</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-duagangguan" class="quarto-xref">Figure&nbsp;<span>10.1</span></a> shows both of them. Noise never stops, but it never goes far. A spike comes rarely, but when it comes it crosses the threshold at once. Their cures are different, so identify the kind of disturbance first.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A trembling line on the left, one sharp spike on the right"><img src="assets/img/il10-duajenis.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-duagangguan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A graph of the light in percent against time for 60 seconds. The line trembles slightly around 60 percent. At second 20 it drops to 12 percent and returns, and at second 42 it drops again for two seconds.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-duagangguan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-duagangguan.svg" class="img-fluid figure-img" alt="A graph of the light in percent against time for 60 seconds. The line trembles slightly around 60 percent. At second 20 it drops to 12 percent and returns, and at second 42 it drops again for two seconds.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-duagangguan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.1: The light in the coop for one minute. Noise makes the line tremble, while the shadow of the cat makes two downward spikes.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Once you know its kind, look for its origin. Notice when the disturbance appears. Is it when a motor turns on, when the table is bumped, or without any pattern at all? <a href="#tbl-asalderau" class="quarto-xref">Table&nbsp;<span>10.1</span></a> connects the signs with their origin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A magnifying glass over five suspects: a chip, a motor, a ground, a socket, and a shadow"><img src="assets/img/il10-detektif.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-asalderau" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-asalderau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.1: Where disturbances come from
+</figcaption>
+<div aria-describedby="tbl-asalderau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 34%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Origin</th>
+<th style="text-align: left;">Its signs</th>
+<th style="text-align: left;">What to try first</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">the sensor and the ADC themselves</td>
+<td style="text-align: left;">a small, constant tremble</td>
+<td style="text-align: left;">an average of several readings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a long wire near a motor or relay</td>
+<td style="text-align: left;">gets worse when the load is on</td>
+<td style="text-align: left;">move the wire away, add a stabilizing capacitor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">a ground shared with the load</td>
+<td style="text-align: left;">shifts together with the load</td>
+<td style="text-align: left;">separate the return paths, as in Chapter 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a loose socket or breadboard</td>
+<td style="text-align: left;">jumps when the table is bumped</td>
+<td style="text-align: left;">repair the connection</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">the surroundings, for example a shadow or an echo</td>
+<td style="text-align: left;">jumps once in a while</td>
+<td style="text-align: left;">a median, or move the sensor</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: filtering a loose wire</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A filter hides the symptom, not the cause. A loose socket that jumps once a minute today may fail completely next week. Deal with the three middle rows of <a href="#tbl-asalderau" class="quarto-xref">Table&nbsp;<span>10.1</span></a> with your hands and a screwdriver. A filter is only for the disturbance that remains after that.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A loose wire covered with a bandage that says filter"><img src="assets/img/il10-longgar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="measuring-noise-with-one-number" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="measuring-noise-with-one-number"><span class="header-section-number">10.1.1</span> Measuring noise with one number</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The sentence “my sensor is noisy” cannot be compared with anything. To make it comparable, we give the noise a number. The most common one is the standard deviation.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dots of readings scattered around the average line"><img src="assets/img/il10-sebaran.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.2 (Standard deviation)</span></div><div class="kotak-isi">
+<p>For <span class="math inline">\(n\)</span> readings <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> with average <span class="math inline">\(\bar{x}\)</span>, the <strong>standard deviation</strong> is</p>
+<p><span class="math display">\[s = \sqrt{\frac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2}{n - 1}}.\]</span></p>
+<p>Its unit is the same as the unit of the readings. The larger <span class="math inline">\(s\)</span> is, the noisier the data.</p>
+<p>Source: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., sec. 1.3.5.6</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.1 (How noisy is the sensor in the coop?)</span></div><div class="kotak-isi">
+<p>While the weather does not change, five readings of the light are 60, 62, 61, 59, and 63 percent. What is their standard deviation?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{x} = (60 + 62 + 61 + 59 + 63) \div 5 = 61\)</span></td>
+<td style="text-align: left;">Calculate the average first.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((-1)^2 + 1^2 + 0^2 + (-2)^2 + 2^2 = 10\)</span></td>
+<td style="text-align: left;">The sum of the squared differences from the average.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s = \sqrt{10 \div 4} \approx 1.6\)</span></td>
+<td style="text-align: left;">Divide by <span class="math inline">\(5 - 1\)</span>, and then take the square root.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The noise of this sensor is about 1.6 percent. That is small compared with the gap between the two thresholds of the door, which are 30 and 50 percent. So it was not noise that closed the door, but a spike.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Readings gathered around 61 within a width of 1.6"><img src="assets/img/il10-satukomaenam.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="sec-ratabergerak" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-ratabergerak"><span class="header-section-number">10.2</span> The moving average</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The oldest cure for noise is the average. Because data keeps arriving, the average is taken over the last few readings only. Every time a new reading comes in, the oldest one is thrown away. Imagine a window that slides over a row of numbers.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A window frame sliding over a row of numbers"><img src="assets/img/il10-jendela.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.3 (Moving average)</span></div><div class="kotak-isi">
+<p>A <strong>moving average</strong> with window width <span class="math inline">\(n\)</span> gives the average of the last <span class="math inline">\(n\)</span> readings:</p>
+<p><span class="math display">\[y_k = \frac{x_k + x_{k-1} + \dots + x_{k-n+1}}{n}.\]</span></p>
+<p><span class="math inline">\(x_k\)</span> is reading number <span class="math inline">\(k\)</span>, and <span class="math inline">\(y_k\)</span> is its filtered result.</p>
+<p>Source: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Chapter 15</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.1 (Averaging shrinks noise)</span></div><div class="kotak-isi">
+<p>If the noise of each reading is random and independent, the standard deviation of the average of <span class="math inline">\(n\)</span> readings is</p>
+<p><span class="math display">\[s_n = \frac{s}{\sqrt{n}}.\]</span></p>
+<p>To halve the noise, the window must be four times as wide.</p>
+<p>Source: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Chapter 15</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.2 (How wide must the window be?)</span></div><div class="kotak-isi">
+<p>The noise of the sensor in the coop is 1.6 percent. Fajar wants at most 0.5 percent. How wide a window does he need?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> From Property 10.1, <span class="math inline">\(\sqrt{n} = 1.6 \div 0.5 = 3.2\)</span>, so <span class="math inline">\(n = 3.2^2 \approx 10.2\)</span>. The width is rounded up to 11 readings. With one reading per second, every result tells a story about the last eleven seconds.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A narrow window and a wide window over the same data"><img src="assets/img/il10-lebarjendela.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.3 (The average and the shadow of the cat)</span></div><div class="kotak-isi">
+<p>The data in the coop is 62, 60, 63, 61, 12, 62, 59, 61, 60, and 62 percent, one reading per second. The door closes when the light is below 30 percent. Calculate the moving average with <span class="math inline">\(n = 5\)</span> from the fifth reading onward. Does the door still close?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reading number</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">raw data</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">59</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">average of 5 readings</td>
+<td style="text-align: center;">51.6</td>
+<td style="text-align: center;">51.6</td>
+<td style="text-align: center;">51.4</td>
+<td style="text-align: center;">51.0</td>
+<td style="text-align: center;">50.8</td>
+<td style="text-align: center;">60.8</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The door no longer closes, because the lowest result is 50.8 percent. Notice one thing. A spike of one second has become a dip of five seconds. The average does not remove a spike. It only dilutes it and spreads it over its neighbors.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One spike spread into a dip five readings wide"><img src="assets/img/il10-noda.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-median" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-median"><span class="header-section-number">10.3</span> The median</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ask five friends to line up by height, and then point at the one in the middle. That height hardly changes, even if the tallest friend is replaced by a basketball player. The number in the middle does not care how far away the ends are.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five children lined up by height, with the one in the middle pointed out"><img src="assets/img/il10-antre.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.4 (Median filter)</span></div><div class="kotak-isi">
+<p>A <strong>median filter</strong> with an odd window width <span class="math inline">\(n\)</span> sorts the last <span class="math inline">\(n\)</span> readings and gives the reading that is exactly in the middle.</p>
+<p>Source: <span class="citation" data-cites="gsl-filter">GNU Project (<a href="bab01.html#ref-gsl-filter" role="doc-biblioref">n.d.</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.2 (The median withstands spikes)</span></div><div class="kotak-isi">
+<p>As long as there are at most <span class="math inline">\(\dfrac{n - 1}{2}\)</span> spikes inside the window, the median stays among the healthy readings, however large the spikes are.</p>
+<p>Source: application of Definition 10.4; the resistance to spikes is mentioned in <span class="citation" data-cites="gsl-filter">GNU Project (<a href="bab01.html#ref-gsl-filter" role="doc-biblioref">n.d.</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.4 (The median and the shadow of the cat)</span></div><div class="kotak-isi">
+<p>Calculate the median with <span class="math inline">\(n = 5\)</span> for the data of Example 10.3, at readings 5 and 9.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Reading number</th>
+<th style="text-align: left;">The last five readings</th>
+<th style="text-align: left;">After sorting</th>
+<th style="text-align: center;">Median</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">62, 60, 63, 61, 12</td>
+<td style="text-align: left;">12, 60, <strong>61</strong>, 62, 63</td>
+<td style="text-align: center;">61</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">12, 62, 59, 61, 60</td>
+<td style="text-align: left;">12, 59, <strong>60</strong>, 61, 62</td>
+<td style="text-align: center;">60</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The spike disappears without a trace. The number 12 is always pushed to the end of the line and is never chosen.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The spike is gone and the line stays flat"><img src="assets/img/il10-hilang.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.5 (A cat that stays longer)</span></div><div class="kotak-isi">
+<p>The cat now sits there for 3&nbsp;seconds, so there are three readings of 12 percent in a row. Does a median with <span class="math inline">\(n = 5\)</span> still help? How wide must the window be to withstand 3 spikes? What if the cat sits there for 10&nbsp;minutes?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> With <span class="math inline">\(n = 5\)</span>, the median withstands at most <span class="math inline">\((5 - 1) \div 2 = 2\)</span> spikes. Three spikes fill more than half of the window, so the median also becomes 12. To withstand 3 spikes, <span class="math inline">\(n \ge 7\)</span>. For a cat of 10&nbsp;minutes, no window makes sense. Move the sensor to a place where a cat cannot sit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A cat sleeping on a cushion in front of the sensor"><img src="assets/img/il10-betah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-ema" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="sec-ema"><span class="header-section-number">10.4</span> The exponential moving average</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The moving average and the median must remember everything inside their window. There is a way that remembers only one number, which is the previous result. Every new reading pulls that result a little toward itself.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small box with one number next to a long shelf full of numbers"><img src="assets/img/il10-satuingatan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.5 (EMA)</span></div><div class="kotak-isi">
+<p>The <strong>exponential moving average</strong> (EMA) calculates the new result from the old result and the new reading:</p>
+<p><span class="math display">\[y_k = y_{k-1} + \alpha\,(x_k - y_{k-1}), \qquad 0 &lt; \alpha \le 1.\]</span></p>
+<p><span class="math inline">\(\alpha\)</span> is the weight of the new reading. The smaller <span class="math inline">\(\alpha\)</span> is, the smoother and slower the result.</p>
+<p>Source: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., sec. 6.3.2.4</a>)</span>, with the symbol <span class="math inline">\(\alpha\)</span> instead of <span class="math inline">\(\lambda\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.6 (The EMA and the shadow of the cat)</span></div><div class="kotak-isi">
+<p>Use <span class="math inline">\(\alpha = 0.25\)</span> and start from <span class="math inline">\(y_1 = 62\)</span>. Calculate the EMA for the readings 60, 63, 61, 12, and 62.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Reading</th>
+<th style="text-align: left;">Calculation</th>
+<th style="text-align: center;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">60</td>
+<td style="text-align: left;"><span class="math inline">\(62 + 0.25 \cdot (60 - 62)\)</span></td>
+<td style="text-align: center;">61.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">63</td>
+<td style="text-align: left;"><span class="math inline">\(61.5 + 0.25 \cdot (63 - 61.5)\)</span></td>
+<td style="text-align: center;">61.9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">61</td>
+<td style="text-align: left;"><span class="math inline">\(61.9 + 0.25 \cdot (61 - 61.9)\)</span></td>
+<td style="text-align: center;">61.7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><span class="math inline">\(61.7 + 0.25 \cdot (12 - 61.7)\)</span></td>
+<td style="text-align: center;">49.2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">62</td>
+<td style="text-align: left;"><span class="math inline">\(49.2 + 0.25 \cdot (62 - 49.2)\)</span></td>
+<td style="text-align: center;">52.4</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A quarter of the spike enters the result, which then recovers slowly. An old reading never disappears completely. Its influence only shrinks over time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The EMA line drops suddenly and then recovers slowly"><img src="assets/img/il10-pulihpelan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>In a program, the EMA needs only one variable and one line.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ema <span class="op">=</span> ema <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> ema<span class="op">);</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: one NAN poisons the EMA forever</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Any calculation with <code>NAN</code> gives <code>NAN</code>. If one failed reading enters the line above, <code>ema</code> becomes <code>NAN</code>, and so do all later results, even after the sensor has recovered. That is why data is checked before it is filtered. The order is discussed in Section <a href="#sec-datasampaiaman" class="quarto-xref"><span>10.7</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One drop of black ink turns the whole glass black"><img src="assets/img/il10-racun.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-halusterlambat" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-halusterlambat"><span class="header-section-number">10.5</span> Smoother means later</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Every filter makes its result from old readings. The more old readings it uses, the smoother the result, and the later its story. No filter is both smooth and immediate. What you can do is calculate how late it is, and then ask whether your problem can wait.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Frosted glass that smooths the view, and a clock that runs late"><img src="assets/img/il10-kacamata.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.3 (The delay of a moving average)</span></div><div class="kotak-isi">
+<p>If a reading is taken every <span class="math inline">\(T\)</span>&nbsp;seconds and the value changes at a constant rate, the result of a moving average with window <span class="math inline">\(n\)</span> is late by</p>
+<p><span class="math display">\[t_{lambat} = \frac{n - 1}{2}\,T.\]</span></p>
+<p>Source: application of Definition 10.3; compare the shift in <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Chapter 15</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.7 (Dusk and a motorcycle)</span></div><div class="kotak-isi">
+<p>Two systems use a moving average. The coop door reads every 1 second with <span class="math inline">\(n = 60\)</span>, and at dusk the light falls by 3 percent per minute. A garage barrier reads the distance every 0.1 second with <span class="math inline">\(n = 10\)</span>, and the motorcycle approaches at 0.5 meter per second. How large is the error caused by the delay in each system?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Coop door</th>
+<th style="text-align: left;">Garage barrier</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">delay</td>
+<td style="text-align: left;"><span class="math inline">\(59 \div 2 \cdot 1 = 29.5\)</span>&nbsp;s</td>
+<td style="text-align: left;"><span class="math inline">\(9 \div 2 \cdot 0.1 = 0.45\)</span>&nbsp;s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rate of change</td>
+<td style="text-align: left;">0.05 percent per second</td>
+<td style="text-align: left;">0.5&nbsp;m per second</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">error</td>
+<td style="text-align: left;">about 1.5 percent</td>
+<td style="text-align: left;">about 0.23&nbsp;m</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A delay of 29.5&nbsp;seconds goes unnoticed in the coop, but 0.45 second in the garage means that the motorcycle has already moved another 23 centimeters. What matters is not how long the delay is, but how fast the world changes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A relaxed dusk on the left, a motorcycle approaching a wall on the right"><img src="assets/img/il10-senjamotor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p><a href="#fig-tigafilter" class="quarto-xref">Figure&nbsp;<span>10.2</span></a> compares the three filters in the same three situations, and <a href="#tbl-pilihfilter" class="quarto-xref">Table&nbsp;<span>10.2</span></a> summarizes how to choose among them.</p>
+<div id="fig-tigafilter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three small graphs. For noise, all three filters are smoother than the raw data. For a spike, the median stays flat, the average forms a square dip, and the EMA drops and then recovers slowly. For a change from 60 to 20, the median jumps after a few readings, the average falls in a straight line, and the EMA approaches more and more slowly.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tigafilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tigafilter.svg" class="img-fluid figure-img" alt="Three small graphs. For noise, all three filters are smoother than the raw data. For a spike, the median stays flat, the average forms a square dip, and the EMA drops and then recovers slowly. For a change from 60 to 20, the median jumps after a few readings, the average falls in a straight line, and the EMA approaches more and more slowly.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tigafilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.2: Three filters in three situations: noise, a spike, and a real change. The gray dots are the raw data.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>No filter is the best for every problem. The median wins against spikes. For ordinary noise at the same delay, the moving average gives the smoothest result <span class="citation" data-cites="smith1999">(<a href="bab01.html#ref-smith1999" role="doc-biblioref">Smith 1999, Chapter 15</a>)</span>. The EMA is the most economical, because it remembers only one number. A median may also be placed in front of an EMA if your data has both disturbances.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three tools in a row: a ruler, a sieve, and a spring"><img src="assets/img/il10-tigaalat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-pilihfilter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pilihfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.2: Choosing a filter
+</figcaption>
+<div aria-describedby="tbl-pilihfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">Moving average</th>
+<th style="text-align: left;">Median</th>
+<th style="text-align: left;">EMA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">against noise</td>
+<td style="text-align: left;">best</td>
+<td style="text-align: left;">good</td>
+<td style="text-align: left;">good</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">against spikes</td>
+<td style="text-align: left;">spreads them</td>
+<td style="text-align: left;">removes them</td>
+<td style="text-align: left;">leaves a tail</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">what it remembers</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> numbers</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> numbers, which must be sorted</td>
+<td style="text-align: left;">one number</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">what you set</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">an odd <span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">suitable for</td>
+<td style="text-align: left;">temperature, current, and weight</td>
+<td style="text-align: left;">ultrasonic distance, light</td>
+<td style="text-align: left;">almost everything that changes slowly</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: the Filter Laboratory (about 12 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Choose the noise situation and the average. Widen the window from 1 to 15. Does the noise shrink as in Property 10.1?</li>
+<li>Choose the situation in which a cat walks by. Compare the average and the median at window width 5.</li>
+<li>Make the cat stay longer by choosing the cat that stays. How wide a median window is needed?</li>
+<li>Choose the situation in which the light goes out. Which filter finds out first, and how many seconds late is it?</li>
+</ol>
+<div class="sim" data-sim="labfilter"></div>
+</div></div>
+</section>
+<section id="sec-validasi" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="sec-validasi"><span class="header-section-number">10.6</span> Validation: rejecting what makes no sense</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A filter processes every number that arrives, including impossible ones. Before that, we need a guard who asks: may this number come in?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A doorkeeper checking the numbers in a queue"><img src="assets/img/il10-penjaga.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.6 (Input validation)</span></div><div class="kotak-isi">
+<p><strong>Input validation</strong> is the checking of every reading against rules that were written beforehand, with the result valid or not valid. A reading that is not valid must not be used to make a decision.</p>
+<p>Source: compiled from the real-time quality tests in the manual <span class="citation" data-cites="qartod-ts">U.S. Integrated Ocean Observing System (<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">2020</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rules like these are not only for student projects. Measuring buoys at sea send data all the time, far from anyone who could check it. The ocean observing program of the United States has compiled a list of automatic tests for such data, among them the arrival time of the data, its range, spikes, its rate of change, and data that stays flat <span class="citation" data-cites="qartod-ts">(<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">U.S. Integrated Ocean Observing System 2020</a>)</span>. The five checks in <a href="#tbl-limauji" class="quarto-xref">Table&nbsp;<span>10.3</span></a> are a small version of that list.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A measuring buoy at sea sending data to land"><img src="assets/img/il10-pelampunglaut.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-limauji" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-limauji-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.3: Five checks of the data
+</figcaption>
+<div aria-describedby="tbl-limauji-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 34%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Its question</th>
+<th style="text-align: left;">Example rule for the hatching box</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">disconnected</td>
+<td style="text-align: left;">Is there a number at all?</td>
+<td style="text-align: left;"><code>NAN</code>, or −127&nbsp;°C from a DS18B20, is rejected</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">range</td>
+<td style="text-align: left;">Can this number occur?</td>
+<td style="text-align: left;">outside 5 to 45&nbsp;°C is rejected</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">rate</td>
+<td style="text-align: left;">Can it change this fast?</td>
+<td style="text-align: left;">a change of more than 2&nbsp;°C in 1 second is rejected</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">frozen</td>
+<td style="text-align: left;">Why is the number so calm?</td>
+<td style="text-align: left;">exactly the same 60&nbsp;times in a row is suspicious</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">timeout</td>
+<td style="text-align: left;">When was the last valid data?</td>
+<td style="text-align: left;">more than 5&nbsp;seconds means the safe state</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.8 (One impossible number inside an average)</span></div><div class="kotak-isi">
+<p>The hatching box uses a DS18B20 and a moving average with <span class="math inline">\(n = 10\)</span>. Its temperature is 37&nbsp;°C. Someone bumps the wire, and one reading becomes −127&nbsp;°C, which is the sign that the sensor did not answer. What is the average, and what does the heater do?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The average is <span class="math inline">\((9 \cdot 37 - 127) \div 10 = 20.6\)</span>&nbsp;°C. The program thinks that the box is cold and turns on the heater for the next ten readings, although the eggs are already warm. The check for a disconnected sensor rejects that number before it can enter the average.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The average falls from 37 to 20.6 because of a single minus 127"><img src="assets/img/il10-minus127.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="choosing-the-limit-of-the-rate" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="choosing-the-limit-of-the-rate"><span class="header-section-number">10.6.1</span> Choosing the limit of the rate</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A range is easy to write. A limit on the rate needs knowledge about the object. Ask how fast the quantity can change in the real world, and then allow several times that much.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A gentle line is accepted, a steep line is rejected"><img src="assets/img/il10-lajubatas.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.9 (A rate limit for the hatching box)</span></div><div class="kotak-isi">
+<p>With the 60&nbsp;W replacement heater from Chapter 9, the temperature of a cold box rises by about 1.4&nbsp;°C per minute at most. The temperature is read every second, and its noise is about 0.1&nbsp;°C. A reading jumps from 37.2 to 41.0&nbsp;°C within one second. Is it valid? Which rate limit makes sense?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> In one second, the true temperature changes by at most <span class="math inline">\(1.4 \div 60 \approx 0.02\)</span>&nbsp;°C, while the noise adds about 0.1&nbsp;°C. A jump of 3.8&nbsp;°C cannot come from the air in the box, so the reading is not valid. A limit of 2&nbsp;°C per reading is already very generous, and it still catches this jump.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A jump of 3.8 degrees in one second, although 0.02 degree is the fastest possible"><img src="assets/img/il10-lompat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>There is one trap. What if the jump is real? Someone moves the sensor to another glass, or turns on the lamp in the coop. If every jump is rejected, the program will reject the new situation forever. The rule is this: a jump that returns quickly is a disturbance, while a jump that lasts for several readings is a new situation.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A jump that returns is crossed out, a jump that lasts is accepted"><img src="assets/img/il10-bertahan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.10 (Wet, or is the wire loose?)</span></div><div class="kotak-isi">
+<p>A soil moisture sensor gives an ADC number of 2600 in dry soil and 1100 in wet soil. Its data wire comes loose, and a resistor pulls the pin to ground, so the program reads 0. What does a program without validation conclude? Which range can catch this?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> A small number means wet, so 0 is taken as very wet. The pump never turns on, and the plant slowly dies without any warning. The only possible numbers are 1100 to 2600. With some allowance, numbers below 900 or above 2900 are rejected. Always ask: if the wire comes loose, which number appears, and does that number look plausible?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A dry pot with a loose sensor wire, and the number 0"><img src="assets/img/il10-tanah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.11 (A number that is too calm)</span></div><div class="kotak-isi">
+<p>An I2C sensor reports 28.4&nbsp;°C 60&nbsp;times without the slightest change. Yesterday its number always trembled between 28.3 and 28.5&nbsp;°C. Has the sensor become better?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Most likely not. The real world is always noisy, so exactly the same number many times in a row usually means that the program is showing an old reading, for example because the I2C bus is stuck. Check whether the new readings really succeed. The frozen check does not suit a sensor with a coarse resolution, because its number rarely changes anyway.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A perfectly flat line covered in ice"><img src="assets/img/il10-beku.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Which check catches it?">
+<script type="application/json">
+{"opsi": {"a": "Disconnected", "b": "Range", "c": "Rate", "d": "Frozen", "e": "Valid"},
+ "soal": [
+  {"q": "The temperature of the hatching box is −127 °C from a DS18B20", "a": "a", "why": "The number −127 is the sign of its library that the sensor did not answer. The range check also catches it, but its meaning is already clear: disconnected."},
+  {"q": "A distance of 1,250 cm from an HC-SR04", "a": "b", "why": "That sensor measures only up to 400 cm, so the number is impossible."},
+  {"q": "A room temperature of 27.9 °C, and 35.2 °C one second later", "a": "c", "why": "Both numbers can occur, but a room cannot change by 7 °C in one second."},
+  {"q": "A humidity of exactly 61.3% for 200 readings", "a": "d", "why": "Readings that do not tremble at all are usually an old reading shown again and again."},
+  {"q": "The light in the coop is 58%, then 60%, then 57%", "a": "e", "why": "That is ordinary noise. It is a job for the filter, not for validation."},
+  {"q": "The reading function returns NAN", "a": "a", "why": "NAN means that there is no number to use."},
+  {"q": "An air humidity of 134%", "a": "b", "why": "The relative humidity reported by a sensor is at most 100%."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-datasampaiaman" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="sec-datasampaiaman"><span class="header-section-number">10.7</span> From data to the safe state</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now we put everything into one chain. Data is read, checked, filtered, and then used to decide. The order is shown in <a href="#fig-alurdata" class="quarto-xref">Figure&nbsp;<span>10.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four stations in order: read, check, filter, decide"><img src="assets/img/il10-urutan.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-alurdata" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Four boxes in order: read, check, filter, and decide. A red arrow leads down from the check box to a box with the age of the last valid reading. From that box an arrow leads to AMAN if the age is more than 5 seconds.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alurdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-alurdata.svg" class="img-fluid figure-img" alt="Four boxes in order: read, check, filter, and decide. A red arrow leads down from the check box to a box with the age of the last valid reading. From that box an arrow leads to AMAN if the age is more than 5 seconds.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alurdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.3: The path of data from sensor to decision. A rejected reading never reaches the filter. If the last valid reading is too old, the system enters its safe state.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Follow two readings in that figure. The reading 37.1&nbsp;°C passes the check, enters the filter, and is then used to decide. The reading −127&nbsp;°C stops at the second box. The filter never sees it, and the previous result stays in use.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 37.1 goes straight into the filter, the number minus 127 turns downward"><img src="assets/img/il10-duajalan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.4 (Check first, filter afterwards)</span></div><div class="kotak-isi">
+<p>Validation must run before the filter. A reading that is not valid is thrown away, and the filter keeps its last result. If the order is reversed, one impossible reading spoils several later results, and the range check no longer recognizes it.</p>
+<p>Source: application of Example 10.8 and Definition 10.6.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>One rejected reading is not a disaster yet. A cat walks by, a wire is bumped, and then everything is normal again. The program may use the last valid data for a while. That while must have a limit, however, because data that is too old is just as dangerous as data that is wrong.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five small lamps lighting up one by one before the danger sign"><img src="assets/img/il10-kesempatan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.12 (How long may we wait?)</span></div><div class="kotak-isi">
+<p>The hatching box gives up when its last valid data is older than 5&nbsp;seconds. Its heater raises the temperature by 0.158&nbsp;°C per minute. By how many degrees can the temperature rise at most before the system enters <code>AMAN</code>? What about a door motor that moves 5&nbsp;cm per second?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> In 5&nbsp;seconds the temperature rises by <span class="math inline">\(0.158 \div 60 \cdot 5 \approx 0.01\)</span>&nbsp;°C, so there is no danger. In the same time the door moves <span class="math inline">\(5 \cdot 5 = 25\)</span>&nbsp;cm, enough to trap a chicken. For a motor, the limit must be much shorter, for example 0.2 second, and the sensor must be read more often.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The temperature rises by 0.01 degree, the door moves by 25 centimeters"><img src="assets/img/il10-limadetik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>One decisive question remains. If the sensor wire breaks, which number does the program read? The answer depends on where it breaks. Look at the voltage divider from Chapter 6 in <a href="#fig-kabelputusanalog" class="quarto-xref">Figure&nbsp;<span>10.4</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three places where a wire can break: the 3V3 side, the ground side, and the pin side"><img src="assets/img/il10-tigacabut.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-kabelputusanalog" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three schematics of a voltage divider with a thermistor on top and a 10 kilohm resistor below. A break on the 3V3 side makes the pin read 0. A break on the ground side makes the pin read 4095. A break in the wire to the pin leaves the pin floating, and its number is unpredictable.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kabelputusanalog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kabelputusanalog.svg" class="img-fluid figure-img" alt="Three schematics of a voltage divider with a thermistor on top and a 10 kilohm resistor below. A break on the 3V3 side makes the pin read 0. A break on the ground side makes the pin read 4095. A break in the wire to the pin leaves the pin floating, and its number is unpredictable.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kabelputusanalog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.4: Three places where a voltage divider can break, and the number that the program reads. Only the third place is unpredictable.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In the third case, the pin is floating. Its number can be anything, including a number that looks plausible. No program can be trusted to find this. What solves it is the position of the resistor.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An unconnected pin floating with balloons that carry random numbers"><img src="assets/img/il10-mengambang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.5 (A broken wire must give an impossible number)</span></div><div class="kotak-isi">
+<p>Place the fixed resistor of the voltage divider close to the ESP32 pin, and leave only the sensor at the end of the cable. Then any sensor wire that breaks lets the pin be pulled to ground, and the number 0 is always rejected.</p>
+<p>Source: application of Property 6.4 to <a href="#fig-kabelputusanalog" class="quarto-xref">Figure&nbsp;<span>10.4</span></a>; compare Property 9.3.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: the Data Guard (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Press the button that bumps the wire, which gives one reading of −127. Watch the filtered result when the order is check first, and then when it is filter first.</li>
+<li>Press the button that unplugs the wire and leave it. How many seconds pass until the state becomes <code>AMAN</code>?</li>
+<li>Reconnect the wire. Does the system start working again by itself? Why is it better if it does not?</li>
+<li>Press the button that moves the sensor to a cool glass. How many readings are rejected before the new temperature is accepted?</li>
+</ol>
+<div class="sim" data-sim="penjagadata"></div>
+</div></div>
+</section>
+<section id="sec-rekammentah" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="sec-rekammentah"><span class="header-section-number">10.8</span> Practice 1: seeing noise and three filters</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now we look at everything with real data. The LDR on D35 from Chapter 6 is the easiest to use, because you can make a spike just by waving your hand. The circuit is the same, with the LDR on top and a 10&nbsp;kΩ resistor below it. This takes about 35&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop showing four colored lines from one sensor"><img src="assets/img/il10-plotter.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The program keeps the last five readings in an array. A new reading is written over the oldest one, and then the writing position moves one step ahead. After the last drawer, the pointer returns to the first. This arrangement is called a <strong>circular buffer</strong>. No data has to be shifted.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five drawers in a circle with a pointer that shows where to write"><img src="assets/img/il10-melingkar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Laboratorium filter: satu sensor, tiga saringan</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> SENSOR <span class="op">=</span> <span class="dv">35</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> N <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>                      <span class="co">// lebar jendela, pakai bilangan ganjil</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">float</span> ALFA <span class="op">=</span> <span class="fl">0.25</span><span class="op">;</span>              <span class="co">// bobot bacaan baru untuk EMA</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> SELANG <span class="op">=</span> <span class="dv">100</span><span class="op">;</span>     <span class="co">// milidetik antara dua bacaan</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> jendela<span class="op">[</span>N<span class="op">];</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> isi <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> tulis <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>               <span class="co">// banyaknya data, dan tempat menulis</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> ema <span class="op">=</span> NAN<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> terakhir <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> masukkan<span class="op">(</span><span class="dt">float</span> x<span class="op">)</span> <span class="op">{</span>              <span class="co">// penyangga melingkar</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  jendela<span class="op">[</span>tulis<span class="op">]</span> <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  tulis <span class="op">=</span> <span class="op">(</span>tulis <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> N<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isi <span class="op">&lt;</span> N<span class="op">)</span> isi<span class="op">++;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> rataRata<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> isi<span class="op">;</span> i<span class="op">++)</span> jumlah <span class="op">+=</span> jendela<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> jumlah <span class="op">/</span> isi<span class="op">;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> median<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> urut<span class="op">[</span>N<span class="op">];</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> isi<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span>     <span class="co">// sisipkan satu per satu ke tempatnya</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> j <span class="op">=</span> i<span class="op">;</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>j <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> urut<span class="op">[</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">&gt;</span> jendela<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span> urut<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> urut<span class="op">[</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">];</span> j<span class="op">--;</span> <span class="op">}</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    urut<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> jendela<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> urut<span class="op">[</span>isi <span class="op">/</span> <span class="dv">2</span><span class="op">];</span>               <span class="co">// yang di tengah</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span> Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> terakhir <span class="op">&lt;</span> SELANG<span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  terakhir <span class="op">+=</span> SELANG<span class="op">;</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> x <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> analogRead<span class="op">(</span>SENSOR<span class="op">)</span> <span class="op">/</span> <span class="dv">4095</span><span class="op">;</span>   <span class="co">// persen dari angka penuh</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  masukkan<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isnan<span class="op">(</span>ema<span class="op">))</span> ema <span class="op">=</span> x<span class="op">;</span>            <span class="co">// bacaan pertama menjadi awal</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> ema <span class="op">+=</span> ALFA <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> ema<span class="op">);</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"mentah:</span><span class="sc">%.1f</span><span class="st">,rata:</span><span class="sc">%.1f</span><span class="st">,median:</span><span class="sc">%.1f</span><span class="st">,ema:</span><span class="sc">%.1f\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>                x<span class="op">,</span> rataRata<span class="op">(),</span> median<span class="op">(),</span> ema<span class="op">);</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Every line contains four pairs of a name and a value, separated by commas. The Serial Plotter recognizes that form and draws one line for each name <span class="citation" data-cites="arduino-plotter">(<a href="bab01.html#ref-arduino-plotter" role="doc-biblioref">Arduino, n.d.</a>)</span>. A name must not contain a space. The graph in Arduino IDE 2 shows only the last few dozen points, so make your movements quickly.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One line of text turning into four colored lines"><img src="assets/img/il10-label.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: four lines from one sensor (about 15 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Upload the program, and then open the Serial Plotter at 115200 baud.</li>
+<li>Leave the sensor alone. Which line trembles the most, and which one is the calmest?</li>
+<li>Wave one finger quickly over the LDR. Which line does not drop with it?</li>
+<li>Cover the LDR with your hand and hold it there. Which line reaches the bottom first?</li>
+<li>Repeat step 3 with a slower wave. When does the median start to be fooled?</li>
+</ol>
+</div></div>
+</section>
+<section id="sec-tigafilterangka" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="sec-tigafilterangka"><span class="header-section-number">10.9</span> Practice 2: comparing three filters with numbers</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Assignment 3 asks for reasons in numbers, not for a visual impression. Three measures are enough: the noise that is left while the sensor is at rest, what is left of a spike after one wave, and the number of readings until the result has followed a change.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three filters on a scale with three measures"><img src="assets/img/il10-timbang.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-bandingfilter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bandingfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.4: Calculated results for comparison, for random noise
+</figcaption>
+<div aria-describedby="tbl-bandingfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What is measured</th>
+<th style="text-align: center;">Raw data</th>
+<th style="text-align: center;">Average of 5</th>
+<th style="text-align: center;">Median of 5</th>
+<th style="text-align: center;">EMA 0.25</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">noise left</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">45%</td>
+<td style="text-align: center;">54%</td>
+<td style="text-align: center;">38%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">what is left of one spike</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">20% for 5 readings</td>
+<td style="text-align: center;">0%</td>
+<td style="text-align: center;">25%, then shrinking</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">readings until 90% of a change</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Your numbers will not match <a href="#tbl-bandingfilter" class="quarto-xref">Table&nbsp;<span>10.4</span></a> exactly. The noise on your board may not be perfectly random. A room lamp, for example, flickers regularly, and a regular flicker does not shrink as in Property 10.1. If the difference is large, write it down, and then look for the cause.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A calculated number and a measured number that are not exactly the same"><img src="assets/img/il10-hasilbeda.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: data for part 2B of Assignment 3 (about 15 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Replace the line <code>float x</code> with a reading of your own project sensor, in its physical unit.</li>
+<li>Close the Serial Plotter, and then open the Serial Monitor. Record 30 readings while the sensor is at rest.</li>
+<li>Copy the lines into a spreadsheet, and then calculate the standard deviation of the four columns with <code>STDEV</code>.</li>
+<li>Record again with one short disturbance and one change that lasts.</li>
+<li>Make a line graph of the four columns. Its axes must have units, for example time in seconds and distance in centimeters.</li>
+</ol>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.13 (Choosing a filter for Wulan’s water tank)</span></div><div class="kotak-isi">
+<p>Wulan measures the distance to the water surface in the tank at her home every 0.1 second. The distance is 20&nbsp;cm, its noise is 0.8&nbsp;cm, and about one in 50 readings jumps to 400&nbsp;cm because the echo is lost. The water rises by 1&nbsp;cm per minute, and the pump stops when the distance is 15&nbsp;cm. Which filter should she choose?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> One spike shifts the average of 5 readings by <span class="math inline">\((400 - 20) \div 5 = 76\)</span>&nbsp;cm, and shifts the EMA by <span class="math inline">\(0.25 \cdot 380 = 95\)</span>&nbsp;cm. Both spoil the decision. The median does not shift. The noise left is <span class="math inline">\(0.54 \cdot 0.8 \approx 0.43\)</span>&nbsp;cm. Its delay is about 2 readings or 0.2 second, and the water hardly rises in that time. The choice is a median of 5, with a range check in front of it, for example 2 to 100&nbsp;cm, so that the number 400&nbsp;cm is rejected.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A water tank with an ultrasonic sensor and one lost echo"><img src="assets/img/il10-tandon.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-cabutkabel" class="level2" data-number="10.10">
+<h2 data-number="10.10" class="anchored" data-anchor-id="sec-cabutkabel"><span class="header-section-number">10.10</span> Practice 3: pulling out the wire on purpose</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now both guards go into the program of the hatching box from Chapter 9. The circuit does not change. The only thing that changes is how the temperature enters the state diagram. This takes about 40&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two guards standing between the sensor and the heater"><img src="assets/img/il10-duapenjaga.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Add the following part above the function <code>bahaya()</code>. The variables <code>N</code>, <code>jendela</code>, <code>isi</code>, and <code>tulis</code>, and the functions <code>masukkan()</code> and <code>median()</code>, are copied from Practice 1.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Penjaga data: periksa dahulu, saring kemudian</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">float</span> TERENDAH <span class="op">=</span> <span class="fl">5.0</span><span class="op">,</span> TERTINGGI <span class="op">=</span> <span class="fl">45.0</span><span class="op">;</span>   <span class="co">// rentang yang mungkin</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">float</span> LOMPAT <span class="op">=</span> <span class="fl">2.0</span><span class="op">;</span>                       <span class="co">// paling jauh tiap bacaan</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> BERTAHAN <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>                         <span class="co">// lompatan yang dipercaya</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> UMUR_DATA <span class="op">=</span> <span class="dv">5000</span><span class="op">;</span>           <span class="co">// batas umur data sah</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> sah <span class="op">=</span> NAN<span class="op">,</span> calon <span class="op">=</span> NAN<span class="op">;</span>                   <span class="co">// data sah terakhir, calon baru</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> ulang <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                  <span class="co">// berapa kali calon bertahan</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> kapanSah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> periksa<span class="op">(</span><span class="dt">float</span> x<span class="op">)</span> <span class="op">{</span>                  <span class="co">// "" berarti sah</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isnan<span class="op">(</span>x<span class="op">))</span> <span class="cf">return</span> <span class="st">"terputus"</span><span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>x <span class="op">&lt;</span> TERENDAH <span class="op">||</span> x <span class="op">&gt;</span> TERTINGGI<span class="op">)</span> <span class="cf">return</span> <span class="st">"di luar rentang"</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isnan<span class="op">(</span>sah<span class="op">)</span> <span class="op">||</span> fabs<span class="op">(</span>x <span class="op">-</span> sah<span class="op">)</span> <span class="op">&lt;=</span> LOMPAT<span class="op">)</span> <span class="op">{</span> ulang <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="cf">return</span> <span class="st">""</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ulang <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> fabs<span class="op">(</span>x <span class="op">-</span> calon<span class="op">)</span> <span class="op">&lt;=</span> LOMPAT<span class="op">)</span> ulang<span class="op">++;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> ulang <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  calon <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ulang <span class="op">&lt;</span> BERTAHAN<span class="op">)</span> <span class="cf">return</span> <span class="st">"melompat"</span><span class="op">;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  ulang <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> isi <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> tulis <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                <span class="co">// keadaan baru, jendela baru</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">""</span><span class="op">;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> ambilSuhu<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> x <span class="op">=</span> bacaSuhu<span class="op">();</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">const</span> <span class="dt">char</span><span class="op">*</span> alasan <span class="op">=</span> periksa<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>alasan<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"ditolak, </span><span class="sc">%s</span><span class="st">: </span><span class="sc">%.1f\n</span><span class="st">"</span><span class="op">,</span> alasan<span class="op">,</span> x<span class="op">);</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span>                                     <span class="co">// suhu yang lama tetap dipakai</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  sah <span class="op">=</span> x<span class="op">;</span> kapanSah <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  masukkan<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  suhu <span class="op">=</span> median<span class="op">();</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>After that, change two places in the old program.</p>
+<div id="tbl-ubahbab9" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ubahbab9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.5: Changes to the program of Chapter 9
+</figcaption>
+<div aria-describedby="tbl-ubahbab9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Place</th>
+<th style="text-align: left;">Before</th>
+<th style="text-align: left;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">in <code>setup()</code> and in <code>loop()</code></td>
+<td style="text-align: left;"><code>suhu = bacaSuhu();</code></td>
+<td style="text-align: left;"><code>ambilSuhu();</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">in <code>bahaya()</code>, after its first line</td>
+<td style="text-align: left;">nothing yet</td>
+<td style="text-align: left;"><code>if (millis() - kapanSah &gt; UMUR_DATA) return true;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Notice two decisions in it. A rejected reading does not change <code>suhu</code>, the temperature, so the heater keeps working with the last valid data. That data has an age limit, however, like milk in a refrigerator. After 5&nbsp;seconds it is no longer trusted, and the state machine enters <code>AMAN</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A data card with an expiry of 5 seconds"><img src="assets/img/il10-umurdata.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-limacabut" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-limacabut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.6: Five tests for the data guard
+</figcaption>
+<div aria-describedby="tbl-limacabut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 40%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Test</th>
+<th style="text-align: left;">What you do</th>
+<th style="text-align: left;">What must happen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">bump the thermistor wire briefly, for less than 2&nbsp;seconds</td>
+<td style="text-align: left;">“ditolak” (rejected) appears, the load does not change</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">unplug the thermistor wire from 3V3 while the load is on, and leave it</td>
+<td style="text-align: left;"><code>AMAN</code> at most 5&nbsp;seconds later</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">reconnect it without pressing the button</td>
+<td style="text-align: left;">still <code>AMAN</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">press the button after reconnecting</td>
+<td style="text-align: left;"><code>SIAGA</code>, and then normal operation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">replace the sensor with another, warmer thermistor</td>
+<td style="text-align: left;">“melompat” (jumped) twice, and then accepted</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.14 (Five seconds counted from when?)</span></div><div class="kotak-isi">
+<p>The temperature is read every second. The wire is unplugged 0.4 second after the last valid reading. How long after the unplugging does the load turn off? When is that time the longest, and how long is it?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The age of the data is counted from the last valid reading, not from the moment the wire is unplugged. So the load turns off <span class="math inline">\(5 - 0.4 = 4.6\)</span>&nbsp;seconds after the unplugging. The longest time is 5&nbsp;seconds, when the wire is unplugged right after a valid reading. The shortest is 4&nbsp;seconds, when it is unplugged right before the next reading.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A timeline from the last valid reading, through the unplugged wire, to AMAN"><img src="assets/img/il10-garisumur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Record test 2 with a phone in a single take, without cutting. The hand, the wire, and the actuator must be visible together. That video is the evidence for part 2B of Assignment 3. If the actuator of your project is a motor, use a shorter age limit, as in Example 10.12.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A phone recording a hand that pulls out a wire and a lamp that goes off"><img src="assets/img/il10-rekam.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Checkpoint in week 10: the graph with four lines from your project sensor exists, one filter has been chosen with reasons in numbers, and the test with the unplugged wire has succeeded. Show all three to your lecturer in the lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A checklist with three check marks"><img src="assets/img/il10-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-tauema" class="level2" data-number="10.11">
+<h2 data-number="10.11" class="anchored" data-anchor-id="sec-tauema"><span class="header-section-number">10.11</span> The mathematics of the EMA and its time constant (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading</span></div><div class="kotak-isi">
+<p>Read this section and the next three at home. All of them are still part of this week’s outcomes.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Look again at the EMA line in <a href="#fig-tigafilter" class="quarto-xref">Figure&nbsp;<span>10.2</span></a>. It has the same shape as a capacitor being charged in Chapter 3: fast at the beginning, and then slower and slower. That is no coincidence. Both of them move in proportion to the distance that remains, so an EMA also has a time constant.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The charge of a capacitor and an EMA line that bend in the same way"><img src="assets/img/il10-emberbocor.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.6 (The time constant of an EMA)</span></div><div class="kotak-isi">
+<p>If the input changes suddenly and then stays, after <span class="math inline">\(k\)</span> readings the EMA has covered the fraction</p>
+<p><span class="math display">\[1 - (1 - \alpha)^k\]</span></p>
+<p>of that change. With a time <span class="math inline">\(T\)</span> between readings, its time constant is <span class="math inline">\(\tau = \dfrac{-T}{\ln(1 - \alpha)}\)</span>. When <span class="math inline">\(\tau\)</span> is much larger than <span class="math inline">\(T\)</span>, it is enough to use <span class="math inline">\(\alpha \approx \dfrac{T}{\tau}\)</span>.</p>
+<p>Source: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Chapter 19</a>)</span>; compare Property 3.1.</p>
+</div></div>
+<p><a href="#fig-langkahema" class="quarto-xref">Figure&nbsp;<span>10.5</span></a> shows that sudden change for three values of <span class="math inline">\(\alpha\)</span>.</p>
+<div id="fig-langkahema" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A graph of the percentage of the change against the number of readings, from 0 to 30. Alpha 0.5 reaches 63 percent after about 1.4 readings, alpha 0.25 after about 3.5 readings, and alpha 0.1 after about 9.5 readings.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-langkahema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-langkahema.svg" class="img-fluid figure-img" alt="A graph of the percentage of the change against the number of readings, from 0 to 30. Alpha 0.5 reaches 63 percent after about 1.4 readings, alpha 0.25 after about 3.5 readings, and alpha 0.1 after about 9.5 readings.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-langkahema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;10.5: The response of an EMA to a sudden change for three values of α. The dashed line marks 63%, which is one time constant.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.15 (Alpha for the coop door)</span></div><div class="kotak-isi">
+<p>The light in the coop is read every 1 second. Fajar chooses an EMA with a time constant of 20&nbsp;seconds. What is its <span class="math inline">\(\alpha\)</span>? The light is 60 percent. For how many seconds must the cat sit there, with readings of 12 percent, until the door closes at 30 percent?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\alpha \approx 1 \div 20 = 0.05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span> is much larger than <span class="math inline">\(T\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(60 - 48\,(1 - 0.95^3) \approx 53.2\)</span></td>
+<td style="text-align: left;">After 3&nbsp;seconds, the door is still safe.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(60 - 48\,(1 - 0.95^k) &lt; 30\)</span></td>
+<td style="text-align: left;">The condition for the door to close after <span class="math inline">\(k\)</span> readings.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0.95^k &lt; 0.375\)</span>, so <span class="math inline">\(k = 20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0.95^{19} \approx 0.377\)</span> and <span class="math inline">\(0.95^{20} \approx 0.358\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The cat must sit there for 20&nbsp;seconds. Dusk is not affected, because its light changes over tens of minutes. For a cat that takes a nap in front of the sensor, the answer of Example 10.5 still holds: move the sensor.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A 20-second hourglass next to a cat"><img src="assets/img/il10-duapuluhdetik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.7 (The noise left by an EMA)</span></div><div class="kotak-isi">
+<p>If the noise of each reading is random with standard deviation <span class="math inline">\(s\)</span>, the standard deviation of the EMA is</p>
+<p><span class="math display">\[s_{EMA} = s\,\sqrt{\frac{\alpha}{2 - \alpha}}.\]</span></p>
+<p>This equals a moving average of <span class="math inline">\(n\)</span> readings if <span class="math inline">\(\alpha = \dfrac{2}{n + 1}\)</span>.</p>
+<p>Source: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., sec. 6.3.2.4</a>)</span> and Property 10.1.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.16 (Replacing an average of 9 readings with an EMA)</span></div><div class="kotak-isi">
+<p>Fajar’s program uses a moving average of 9 readings, with raw noise of 1.6 percent. He wants to replace the array with an EMA that is just as smooth. What are <span class="math inline">\(\alpha\)</span> and the noise that is left?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> <span class="math inline">\(\alpha = 2 \div (9 + 1) = 0.2\)</span>. The noise left is <span class="math inline">\(1.6 \cdot \sqrt{0.2 \div 1.8} \approx 0.53\)</span> percent, the same as <span class="math inline">\(1.6 \div \sqrt{9}\)</span>. Nine variables have become one.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Nine drawers replaced by one drawer with weight 0.2"><img src="assets/img/il10-gantilarik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-filterrc" class="level2" data-number="10.12">
+<h2 data-number="10.12" class="anchored" data-anchor-id="sec-filterrc"><span class="header-section-number">10.12</span> The RC filter: filtering before reading (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>All the filters above work after the reading has become a number. There is also a filter that works earlier, directly on the voltage. Its only ingredients are the resistor and the capacitor from Chapter 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A resistor and a capacitor in front of an ADC pin"><img src="assets/img/il10-rcpin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.7 (RC filter)</span></div><div class="kotak-isi">
+<p>An <strong>RC filter</strong>, more precisely an RC low-pass filter, is a resistor <span class="math inline">\(R\)</span> in series with the signal, followed by a capacitor <span class="math inline">\(C\)</span> to ground. Slow changes pass through, while fast changes are made smaller. Its time constant is <span class="math inline">\(\tau = RC\)</span>.</p>
+<p>Source: <span class="citation" data-cites="scherz2016">Scherz and Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016, Chapter 9</a>)</span> and Property 3.1.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.8 (What an RC filter lets through)</span></div><div class="kotak-isi">
+<p>A sine wave with frequency <span class="math inline">\(f\)</span> leaves an RC filter with a height of</p>
+<p><span class="math display">\[\frac{1}{\sqrt{1 + \left(\dfrac{f}{f_c}\right)^2}}\]</span></p>
+<p>times its original height, where <span class="math inline">\(f_c = \dfrac{1}{2\pi R C}\)</span>. At <span class="math inline">\(f = f_c\)</span>, about 71% is left.</p>
+<p>Source: <span class="citation" data-cites="scherz2016">Scherz and Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016, Chapter 9</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.17 (A 50 Hz hum in the sensor cable)</span></div><div class="kotak-isi">
+<p>The cable of a temperature sensor runs alongside a mains cable, so it picks up a 50&nbsp;Hz hum. The sensor gets an RC filter with <span class="math inline">\(R = 10\)</span>&nbsp;kΩ and <span class="math inline">\(C = 1\)</span>&nbsp;µF. What are its time constant and its <span class="math inline">\(f_c\)</span>? What fraction of the hum is left? Is the temperature reading affected?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\tau = 10{,}000 \cdot 0.000001 = 0.01\)</span>&nbsp;s</td>
+<td style="text-align: left;">Definition 10.7.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f_c = 1 \div (2\pi \cdot 0.01) \approx 15.9\)</span>&nbsp;Hz</td>
+<td style="text-align: left;">Property 10.8.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1 \div \sqrt{1 + (50 \div 15.9)^2} \approx 0.30\)</span></td>
+<td style="text-align: left;">Only 30% of the hum is left.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The temperature changes over minutes, so a delay of 0.01 second means nothing to it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A tall wave enters the RC filter and comes out low"><img src="assets/img/il10-dengung.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Why is a filter in the program not enough? A 50&nbsp;Hz hum repeats exactly five times in 0.1 second. If the sensor is read every 0.1 second, every reading falls on the same part of the wave. The hum disguises itself as a constant, wrong number, and no amount of averaging removes it. This kind of disguise is called <strong>aliasing</strong>. The cure is to filter before reading, or to read much more often.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A fast wave photographed every 0.1 second so that it looks flat"><img src="assets/img/il10-menyamar.svg" alt="" width="346" height="259"></div>
+</div>
+<p>There are no loose capacitors in the kit, so this section is only calculated. Many sensor modules already have a filter like this on their board.</p>
+</section>
+<section id="sec-oversampling" class="level2" data-number="10.13">
+<h2 data-number="10.13" class="anchored" data-anchor-id="sec-oversampling"><span class="header-section-number">10.13</span> Oversampling: finer than the ADC itself (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The function <code>bacaRata()</code> in Chapter 6 reads the ADC 16&nbsp;times. Besides shrinking the noise, this can give a number between two ADC levels, as long as the quotient is not rounded.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A coarse ruler used many times so that the result becomes finer"><img src="assets/img/il10-mistar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.8 (Oversampling)</span></div><div class="kotak-isi">
+<p><strong>Oversampling</strong> means reading much more often than necessary, and then combining those readings into one number with a finer resolution.</p>
+<p>Source: <span class="citation" data-cites="atmel-avr121">Atmel Corporation (<a href="bab01.html#ref-atmel-avr121" role="doc-biblioref">2005</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 10.9 (The price of one extra bit)</span></div><div class="kotak-isi">
+<p>To add <span class="math inline">\(w\)</span> bits of resolution, every result needs <span class="math inline">\(4^w\)</span> readings. The condition is that the readings wobble by at least about one ADC level. Without a wobble, all readings are the same, and nothing can be refined.</p>
+<p>Source: <span class="citation" data-cites="atmel-avr121">Atmel Corporation (<a href="bab01.html#ref-atmel-avr121" role="doc-biblioref">2005</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.18 (From 12 bits to 14 bits)</span></div><div class="kotak-isi">
+<p>The ADC of the ESP32 has 12 bits for 3.3&nbsp;V. How many readings are needed for 14 bits? How many millivolts is one level before and after? Write the code.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> There are 2 extra bits, so <span class="math inline">\(4^2 = 16\)</span> readings are needed. One level is <span class="math inline">\(3300 \div 4096 \approx 0.81\)</span>&nbsp;mV, and becomes <span class="math inline">\(3300 \div 16384 \approx 0.20\)</span>&nbsp;mV.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One level of 0.81 millivolt divided by four into 0.20 millivolt"><img src="assets/img/il10-duabit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">16</span><span class="op">;</span> i<span class="op">++)</span> jumlah <span class="op">+=</span> analogRead<span class="op">(</span><span class="dv">34</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> hasil <span class="op">=</span> jumlah <span class="op">/</span> <span class="dv">4</span><span class="op">;</span>               <span class="co">// 0 sampai 16380, yaitu 14 bit</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: taking finer for truer</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Oversampling improves the resolution, not the accuracy. An offset, and the bend of the ADC near its ends, are present in every reading, so they are also present in the average. Errors like that only disappear with the calibration in Chapter 13.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Arrows close together, but far from the center of the target"><img src="assets/img/il10-halussalah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-kalman" class="level2" data-number="10.14">
+<h2 data-number="10.14" class="anchored" data-anchor-id="sec-kalman"><span class="header-section-number">10.14</span> An introduction to the Kalman filter (independent reading, enrichment)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In an EMA, the weight of a new reading is always <span class="math inline">\(\alpha\)</span>. That weight should really depend on who can be trusted more. If we know nothing yet, trust the sensor. If our estimate is already solid, do not let a single reading shake it. The Kalman filter calculates that weight by itself at every step.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two witnesses being weighed: the old estimate and the new reading"><img src="assets/img/il10-duasaksi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 10.9 (Kalman filter for one quantity)</span></div><div class="kotak-isi">
+<p>A <strong>Kalman filter</strong> keeps two numbers, an estimate <span class="math inline">\(\hat{x}\)</span> and its uncertainty <span class="math inline">\(P\)</span>. Every reading <span class="math inline">\(z\)</span> with noise variance <span class="math inline">\(R = s^2\)</span> is processed with</p>
+<p><span class="math display">\[K = \frac{P}{P + R}, \qquad \hat{x} \leftarrow \hat{x} + K\,(z - \hat{x}), \qquad P \leftarrow (1 - K)\,P.\]</span></p>
+<p>Before every reading, <span class="math inline">\(P\)</span> is increased by <span class="math inline">\(Q\)</span>, which is the size of the change that may have happened since the previous reading.</p>
+<p>Source: <span class="citation" data-cites="welch-kalman">Welch and Bishop (<a href="bab01.html#ref-welch-kalman" role="doc-biblioref">2006</a>)</span>, for one quantity.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.19 (The first five readings)</span></div><div class="kotak-isi">
+<p>The temperature of a liquid is assumed to be constant, so <span class="math inline">\(Q = 0\)</span>. The noise of its sensor is <span class="math inline">\(s = 2\)</span>&nbsp;°C, so <span class="math inline">\(R = 4\)</span>. The first estimate is only a guess, 50&nbsp;°C with <span class="math inline">\(P = 100\)</span>. The readings are 61, 59, 62, 60, and 61&nbsp;°C.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Reading <span class="math inline">\(z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: center;">Estimate <span class="math inline">\(\hat{x}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">0.96</td>
+<td style="text-align: center;">60.6</td>
+<td style="text-align: center;">3.8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">59</td>
+<td style="text-align: center;">0.49</td>
+<td style="text-align: center;">59.8</td>
+<td style="text-align: center;">2.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">60.5</td>
+<td style="text-align: center;">1.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">0.25</td>
+<td style="text-align: center;">60.4</td>
+<td style="text-align: center;">1.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">60.5</td>
+<td style="text-align: center;">0.8</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The first guess of 50 is abandoned at once, because its <span class="math inline">\(P\)</span> is large. After that, every reading has less and less influence. The final result is almost the same as the average of the five readings, which is 60.6&nbsp;°C. For a constant quantity, a Kalman filter does work like an average.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The weight K shrinks from 0.96 to 0.20"><img src="assets/img/il10-kmengecil.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 10.20 (If the quantity changes)</span></div><div class="kotak-isi">
+<p>Now the quantity may change a little at every step, with <span class="math inline">\(Q = 0.04\)</span> and <span class="math inline">\(R = 4\)</span>. After many readings, <span class="math inline">\(K\)</span> stops shrinking at 0.095. Which filter is really at work here?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> If <span class="math inline">\(K\)</span> is constant, the formula of the estimate is exactly the same as an EMA with <span class="math inline">\(\alpha \approx 0.1\)</span>. So for one sensor whose noise does not change, an EMA is enough. A Kalman filter becomes useful when there is extra knowledge, for example the speed of the wheels or a second sensor.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An EMA and a Kalman filter looking into a mirror and appearing the same"><img src="assets/img/il10-kembaran.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rudolf Kalman published his method in 1960 <span class="citation" data-cites="kalman1960">(<a href="bab01.html#ref-kalman1960" role="doc-biblioref">Kalman 1960</a>)</span>. The first publicly known application was made at NASA in the early 1960s, when people were studying how to navigate the Apollo capsule to the moon <span class="citation" data-cites="mcgee-kalman">(<a href="bab01.html#ref-mcgee-kalman" role="doc-biblioref">McGee and Schmidt 1985</a>)</span>. Today the same method is used to estimate the position of robots and aircraft.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A rocket drifting to the moon along an estimated path"><img src="assets/img/il10-apollo.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rangkuman10" class="level2" data-number="10.15">
+<h2 data-number="10.15" class="anchored" data-anchor-id="sec-rangkuman10"><span class="header-section-number">10.15</span> Summary</h2>
+<ul>
+<li>Noise is a small, constant tremble, while a spike jumps and then returns. Their cures are different.</li>
+<li>The standard deviation turns the impression “noisy” into one number that can be compared.</li>
+<li>A moving average shrinks noise by a factor of <span class="math inline">\(1/\sqrt{n}\)</span>, but spreads spikes.</li>
+<li>A median removes spikes as long as they fill less than half of the window.</li>
+<li>An EMA remembers only one number. Its weight <span class="math inline">\(\alpha\)</span> sets how smooth and how slow it is.</li>
+<li>Smoother means later. Calculate the consequence of the delay first.</li>
+<li>Data is checked first and filtered afterwards. The five checks are disconnected, range, rate, frozen, and timeout.</li>
+<li>The last valid data has an age limit. Beyond that limit, the system enters its safe state.</li>
+<li>A broken wire must give an impossible number. Place the fixed resistor close to the pin.</li>
+</ul>
+<p>All new symbols in this chapter and how to read them are summarized in <a href="#tbl-lambang10" class="quarto-xref">Table&nbsp;<span>10.7</span></a>.</p>
+<div id="tbl-lambang10" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10.7: How to read the symbols in Chapter 10
+</figcaption>
+<div aria-describedby="tbl-lambang10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_k\)</span></td>
+<td style="text-align: left;">x k</td>
+<td style="text-align: left;">reading number <span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: left;">x bar</td>
+<td style="text-align: left;">the average of all readings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y_k\)</span></td>
+<td style="text-align: left;">y k</td>
+<td style="text-align: left;">filtered result number <span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span>, <span class="math inline">\(s_n\)</span></td>
+<td style="text-align: left;">s, s n</td>
+<td style="text-align: left;">the standard deviation of the readings, and of the average of <span class="math inline">\(n\)</span> readings</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">n</td>
+<td style="text-align: left;">the window width</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;">alpha</td>
+<td style="text-align: left;">the weight of a new reading in an EMA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">T</td>
+<td style="text-align: left;">the time between two readings</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">tau</td>
+<td style="text-align: left;">the time constant</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_c\)</span></td>
+<td style="text-align: left;">f c</td>
+<td style="text-align: left;">the cutoff frequency of an RC filter, in hertz</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(w\)</span></td>
+<td style="text-align: left;">w</td>
+<td style="text-align: left;">the number of extra bits</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\hat{x}\)</span></td>
+<td style="text-align: left;">x hat</td>
+<td style="text-align: left;">the estimate of the true value</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">K</td>
+<td style="text-align: left;">the weight of a new reading in a Kalman filter</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, <span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">P, Q, R</td>
+<td style="text-align: left;">the uncertainty of the estimate, the change per step, and the variance of the noise</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms: noise, spike, standard deviation, moving average, window, median filter, EMA, delay, input validation, plausible range, rate of change, frozen reading, data age, circular buffer, RC filter, aliasing, oversampling, Kalman filter.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s mission</span></div><div class="kotak-isi">
+<p>This week you finish Assignment 3, with parts 2A and 2B. The whole of Assignment 3 is submitted as one PDF, seven days after meeting 10. The full instructions are in RTM 03 on Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">2A Three filters are tried on the data of your project sensor, and one of them is chosen.</label></li>
+<li><label><input type="checkbox">2A Validation in the code: plausible range, rate of change, disconnected sensor, and timeout.</label></li>
+<li><label><input type="checkbox">2B A graph of the raw data and the three filters, with units on the axes.</label></li>
+<li><label><input type="checkbox">2B A video of the safe-state test: the sensor wire is unplugged while the system is running, and the actuator enters its safe state.</label></li>
+<li><label><input type="checkbox">2B The reasons for choosing the filter, with numbers for the noise left and the delay.</label></li>
+<li><label><input type="checkbox">L A draft of the Methods section on the automation logic, the driver circuit, and the signal processing, then the AI declaration on the last page.</label></li>
+<li><label><input type="checkbox">Read Sections <a href="#sec-tauema" class="quarto-xref"><span>10.11</span></a> to <a href="#sec-kalman" class="quarto-xref"><span>10.14</span></a>, and then do the Exercises of this chapter.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham10" class="level2" data-number="10.16">
+<h2 data-number="10.16" class="anchored" data-anchor-id="sec-cek-paham10"><span class="header-section-number">10.16</span> Check Your Understanding</h2>
+<p>Answer in your own words first, and only then look at the key.</p>
+<ol>
+<li>Why is a moving average less suitable for data that jumps once in a while?</li>
+<li>Why should the window width of a median be odd?</li>
+<li>You widen the averaging window from 5 to 20 readings. What gets better, what gets worse, and by how many times?</li>
+<li>Why is a reading checked before it is filtered, and not afterwards?</li>
+<li>Why is a jump that lasts for several readings finally accepted?</li>
+<li>Why should the fixed resistor be close to the ESP32 pin and not at the end of the sensor cable?</li>
+<li>Why may the last valid data not be used forever?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>The average includes the spike, and then spreads it over all results as long as the spike is inside the window.</li>
+<li>So that exactly one reading is in the middle after sorting.</li>
+<li>The noise left becomes 2&nbsp;times smaller, because <span class="math inline">\(\sqrt{20 \div 5} = 2\)</span>. The delay grows from 2 to 9.5&nbsp;times the time between readings, which is almost 5&nbsp;times.</li>
+<li>One impossible reading that has entered the filter spoils several later results. The mixed result often looks plausible, so it passes the range check.</li>
+<li>Because it is not a disturbance but a situation that has really changed, for example because the sensor was moved. If it is always rejected, the program never learns about the new situation.</li>
+<li>So that a broken sensor wire lets the pin be pulled to ground and read 0. If the resistor is also at the end of the cable, the pin floats and its number is unpredictable.</li>
+<li>The situation may have changed without the program knowing. The older the data, the more likely it is that the decision is wrong.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan10" class="level2" data-number="10.17">
+<h2 data-number="10.17" class="anchored" data-anchor-id="sec-latihan10"><span class="header-section-number">10.17</span> Exercises</h2>
+<p>These exercises are not graded. Do them yourself, and then compare your answers with the key.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 10</span></div><div class="kotak-isi">
+<ol>
+<li>Five distance readings are 14.2, 13.8, 14.0, 14.4, and 13.6&nbsp;cm. Calculate their average and standard deviation.</li>
+<li>The noise of a current sensor is 12&nbsp;mA. How wide must the averaging window be to leave 3&nbsp;mA? What is its delay if the sensor is read every 0.05 second?</li>
+<li>Calculate the moving average and the median with <span class="math inline">\(n = 3\)</span> for the data 20, 21, 20, 95, 21, 22, and 20, starting from the third reading.</li>
+<li>An EMA with <span class="math inline">\(\alpha = 0.2\)</span> currently has the value 30. The next three readings are 35, 35, and 35. Calculate its results.</li>
+<li>An ultrasonic sensor sometimes gives four wrong readings in a row. How wide must the median window be? About how long is its delay if the sensor is read every 0.5 second?</li>
+<li>A gas sensor is read every 2&nbsp;seconds and filtered with an average of 10 readings. During a leak, its number rises by 20 every second. The alarm sounds when the filtered result is 600. What is the true number at that moment? What do you suggest?</li>
+<li>Determine the cause and the first action for: (i) readings that jump every time a relay clicks, (ii) an LDR number that trembles by 1% all the time, (iii) a temperature that shifts by 0.5&nbsp;°C while the fan is on, and (iv) a reading that becomes 0 when the table is bumped.</li>
+<li>The water in a tank rises by 1&nbsp;cm per minute, is measured every 0.5 second, and has a noise of 0.8&nbsp;cm. Which rate limit per reading makes sense: 0.1&nbsp;cm, 4&nbsp;cm, or 100&nbsp;cm? Explain all three.</li>
+<li>Trace the function <code>periksa()</code> for the data 37.0, 37.1, 41.5, 41.6, 41.4, and 41.5&nbsp;°C. Write the result for every reading.</li>
+<li>An EMA with <span class="math inline">\(\alpha = 0.25\)</span> has the value 37&nbsp;°C. One reading of −127 slips into it. What is its result now? How many readings of 37&nbsp;°C are needed until the result is above 36&nbsp;°C again?</li>
+<li>On another soil moisture sensor, a broken wire reads 4095 and dry soil reads 2600. What does the program do without validation? Name two safeguards that stop it.</li>
+<li>A coop door moves 5&nbsp;cm per second and may travel at most 1&nbsp;cm without data. What is the age limit of its data? How often must the sensor be read so that three failed readings can still be forgiven?</li>
+<li>A sensor is read every 0.25 second, and the desired time constant of its EMA is 5&nbsp;seconds. What is <span class="math inline">\(\alpha\)</span>? How many percent of a sudden change has been followed after 15&nbsp;seconds?</li>
+<li>Which <span class="math inline">\(\alpha\)</span> is just as smooth as a moving average of 19 readings? How many percent of the noise is left?</li>
+<li>An RC filter uses 10&nbsp;kΩ and 0.1&nbsp;µF. Calculate its <span class="math inline">\(\tau\)</span> and its <span class="math inline">\(f_c\)</span>. How many percent of a 1,000&nbsp;Hz disturbance is left?</li>
+<li>The ADC of an Arduino Uno has 10 bits for 5&nbsp;V. How many readings are needed to match 12 bits? How many millivolts is one level before and after?</li>
+<li>Also do the seven data items of “Which check catches it?” in Section <a href="#sec-validasi" class="quarto-xref"><span>10.6</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Exercises</span></summary><div class="kotak-isi">
+<ol>
+<li>The average is 14.0&nbsp;cm. The sum of the squared differences is <span class="math inline">\(0.04 + 0.04 + 0 + 0.16 + 0.16 = 0.40\)</span>, so <span class="math inline">\(s = \sqrt{0.40 \div 4} \approx 0.32\)</span>&nbsp;cm.</li>
+<li><span class="math inline">\(\sqrt{n} = 12 \div 3 = 4\)</span>, so <span class="math inline">\(n = 16\)</span>. The delay is <span class="math inline">\(15 \div 2 \cdot 0.05 \approx 0.38\)</span>&nbsp;seconds.</li>
+<li>The averages are 20.3, 45.3, 45.3, 46.0, and 21.0. The medians are 20, 21, 21, 22, and 21.</li>
+<li>The results are 31, 31.8, and 32.44, in that order.</li>
+<li><span class="math inline">\((n - 1) \div 2 \ge 4\)</span>, so <span class="math inline">\(n = 9\)</span>. Its delay is about <span class="math inline">\(4 \cdot 0.5 = 2\)</span>&nbsp;seconds.</li>
+<li>The delay is <span class="math inline">\(9 \div 2 \cdot 2 = 9\)</span>&nbsp;seconds, so the true number is already <span class="math inline">\(600 + 9 \cdot 20 = 780\)</span>. Read more often, narrow the window, or lower the threshold of the alarm.</li>
+<li>(i) A disturbance from the load: move the sensor wire away, check the flyback diode, and add a stabilizing capacitor. (ii) Noise of the sensor and the ADC: an average or an EMA. (iii) A shared ground: separate the return path of the fan current. (iv) A loose connection: repair the socket, not the filter.</li>
+<li>The limit of 4&nbsp;cm, which is five times the noise. A limit of 0.1&nbsp;cm rejects almost every healthy reading, because it is smaller than the noise. A limit of 100&nbsp;cm lets almost every spike through.</li>
+<li>Valid, valid, jumped, jumped, valid because it has lasted 3&nbsp;times, and then valid.</li>
+<li><span class="math inline">\(37 + 0.25 \cdot (-127 - 37) = -4\)</span>&nbsp;°C. The difference <span class="math inline">\(41 \cdot 0.75^k\)</span> must be smaller than 1, so 13 readings are needed.</li>
+<li>The number 4095 is interpreted as very dry, so the pump stays on and the water overflows. The safeguards are a range check that rejects numbers above 2900, and the pump timeout from Chapter 9.</li>
+<li><span class="math inline">\(1 \div 5 = 0.2\)</span> second. To leave room for three failures, the sensor is read at least every <span class="math inline">\(0.2 \div 4 = 0.05\)</span> second.</li>
+<li><span class="math inline">\(\alpha \approx 0.25 \div 5 = 0.05\)</span>. After 15&nbsp;seconds, which is three time constants, about 95%.</li>
+<li><span class="math inline">\(\alpha = 2 \div 20 = 0.1\)</span>. What is left is <span class="math inline">\(\sqrt{0.1 \div 1.9} \approx 23\%\)</span>.</li>
+<li><span class="math inline">\(\tau = 0.001\)</span> second and <span class="math inline">\(f_c \approx 159\)</span>&nbsp;Hz. About 16% is left.</li>
+<li>There are 2 extra bits, so 16 readings. One level is <span class="math inline">\(5000 \div 1024 \approx 4.9\)</span>&nbsp;mV, and becomes about 1.2&nbsp;mV.</li>
+<li>(1) Disconnected. (2) Range. (3) Rate. (4) Frozen. (5) Valid. (6) Disconnected. (7) Range.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-11" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-11">Next, in Chapter 11</h2>
+<p>Your system now works by itself and is not easily fooled. You still have to stand next to it, however, to know how it is doing. In Chapter 11 its data is sent over Wi-Fi to a dashboard, and the automation must keep running even when the internet is down.</p>
+<p>Further reading: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Chapter 15</a> and 19)</span> on moving averages and recursive filters, the manual <span class="citation" data-cites="qartod-ts">U.S. Integrated Ocean Observing System (<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">2020</a>)</span> on checking ocean data, and <span class="citation" data-cites="welch-kalman">Welch and Bishop (<a href="bab01.html#ref-welch-kalman" role="doc-biblioref">2006</a>)</span> for those who want to go deeper into the Kalman filter.</p>
+</section>
+<section id="bibliography-of-chapter-10" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bibliography-of-chapter-10">Bibliography of Chapter 10</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-arduino-plotter" class="csl-entry" role="listitem">
+Arduino. n.d. <span>“<span class="nocase">Using the Serial Plotter Tool</span>.”</span> Accessed December 31, 2026. <a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter">https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter</a>.
+</div>
+<div id="ref-atmel-avr121" class="csl-entry" role="listitem">
+Atmel Corporation. 2005. <em><span class="nocase">AVR121: Enhancing ADC Resolution by Oversampling</span></em>. <a href="https://ww1.microchip.com/downloads/en/appnotes/doc8003.pdf">https://ww1.microchip.com/downloads/en/appnotes/doc8003.pdf</a>.
+</div>
+<div id="ref-gsl-filter" class="csl-entry" role="listitem">
+GNU Project. n.d. <span>“<span>Digital Filtering</span>.”</span> Accessed December 31, 2026. <a href="https://www.gnu.org/software/gsl/doc/html/filter.html">https://www.gnu.org/software/gsl/doc/html/filter.html</a>.
+</div>
+<div id="ref-kalman1960" class="csl-entry" role="listitem">
+Kalman, Rudolf E. 1960. <span>“<span class="nocase">A New Approach to Linear Filtering and Prediction Problems</span>.”</span> <em>Journal of Basic Engineering</em> 82 (1): 35–45.
+</div>
+<div id="ref-mcgee-kalman" class="csl-entry" role="listitem">
+McGee, Leonard A., and Stanley F. Schmidt. 1985. <em><span class="nocase">Discovery of the Kalman Filter as a Practical Tool for Aerospace and Industry</span></em>. NASA TM-86847. National Aeronautics; Space Administration.
+</div>
+<div id="ref-nist-handbook" class="csl-entry" role="listitem">
+NIST/SEMATECH. n.d. <span>“<span class="nocase">e-Handbook of Statistical Methods</span>.”</span> Accessed December 31, 2026. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a>.
+</div>
+<div id="ref-scherz2016" class="csl-entry" role="listitem">
+Scherz, Paul, and Simon Monk. 2016. <em>Practical Electronics for Inventors</em>. 4th ed. McGraw-Hill.
+</div>
+<div id="ref-smith1999" class="csl-entry" role="listitem">
+Smith, Steven W. 1999. <em><span class="nocase">The Scientist and Engineer’s Guide to Digital Signal Processing</span></em>. 2nd ed. California Technical Publishing. <a href="https://www.dspguide.com">https://www.dspguide.com</a>.
+</div>
+<div id="ref-qartod-ts" class="csl-entry" role="listitem">
+U.S. Integrated Ocean Observing System. 2020. <em><span class="nocase">Manual for Real-Time Quality Control of In-situ Temperature and Salinity Data</span></em>. Versi 2.1. <a href="https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf">https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf</a>.
+</div>
+<div id="ref-welch-kalman" class="csl-entry" role="listitem">
+Welch, Greg, and Gary Bishop. 2006. <em><span class="nocase">An Introduction to the Kalman Filter</span></em>. TR 95-041. University of North Carolina at Chapel Hill. <a href="https://techreports.cs.unc.edu/papers/95-041.pdf">https://techreports.cs.unc.edu/papers/95-041.pdf</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab09.html" class="pagination-link" aria-label="From Sensor to Action: Actuators, Drivers, and Automation Logic">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab11.html" class="pagination-link" aria-label="Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

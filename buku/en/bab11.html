@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>11&nbsp; Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab12.html" rel="next">
+<link href="./bab10.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab11.html"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-jendela" id="toc-sec-jendela" class="nav-link active" data-scroll-target="#sec-jendela"><span class="header-section-number">11.1</span> The internet is a window, not a brain</a></li>
+  <li><a href="#sec-stasiun" id="toc-sec-stasiun" class="nav-link" data-scroll-target="#sec-stasiun"><span class="header-section-number">11.2</span> The ESP32 as a Wi-Fi station</a></li>
+  <li><a href="#sec-httpjson" id="toc-sec-httpjson" class="nav-link" data-scroll-target="#sec-httpjson"><span class="header-section-number">11.3</span> HTTP and JSON</a></li>
+  <li><a href="#sec-mqtt" id="toc-sec-mqtt" class="nav-link" data-scroll-target="#sec-mqtt"><span class="header-section-number">11.4</span> MQTT: one post office for everyone</a></li>
+  <li><a href="#sec-jaminan" id="toc-sec-jaminan" class="nav-link" data-scroll-target="#sec-jaminan"><span class="header-section-number">11.5</span> Delivery promises and three services of the broker</a></li>
+  <li><a href="#sec-seberapasering" id="toc-sec-seberapasering" class="nav-link" data-scroll-target="#sec-seberapasering"><span class="header-section-number">11.6</span> How often is data sent?</a></li>
+  <li><a href="#sec-perintahjauh" id="toc-sec-perintahjauh" class="nav-link" data-scroll-target="#sec-perintahjauh"><span class="header-section-number">11.7</span> Remote commands and leaked secrets</a></li>
+  <li><a href="#sec-kelasbroker" id="toc-sec-kelasbroker" class="nav-link" data-scroll-target="#sec-kelasbroker"><span class="header-section-number">11.8</span> Practice 1: the class becomes a broker</a></li>
+  <li><a href="#sec-datapertama" id="toc-sec-datapertama" class="nav-link" data-scroll-target="#sec-datapertama"><span class="header-section-number">11.9</span> Practice 2: the first report from the hatching box</a></li>
+  <li><a href="#sec-wifiputus" id="toc-sec-wifiputus" class="nav-link" data-scroll-target="#sec-wifiputus"><span class="header-section-number">11.10</span> Practice 3: turning off the Wi-Fi on purpose</a></li>
+  <li><a href="#sec-topikjson" id="toc-sec-topikjson" class="nav-link" data-scroll-target="#sec-topikjson"><span class="header-section-number">11.11</span> The structure of topics and reports (independent reading)</a></li>
+  <li><a href="#sec-penjagaprogram" id="toc-sec-penjagaprogram" class="nav-link" data-scroll-target="#sec-penjagaprogram"><span class="header-section-number">11.12</span> Reconnecting and the watchdog (independent reading)</a></li>
+  <li><a href="#sec-layanan" id="toc-sec-layanan" class="nav-link" data-scroll-target="#sec-layanan"><span class="header-section-number">11.13</span> Blynk and Firebase (independent reading)</a></li>
+  <li><a href="#sec-dasborjujur" id="toc-sec-dasborjujur" class="nav-link" data-scroll-target="#sec-dasborjujur"><span class="header-section-number">11.14</span> An honest dashboard (independent reading)</a></li>
+  <li><a href="#sec-rangkuman11" id="toc-sec-rangkuman11" class="nav-link" data-scroll-target="#sec-rangkuman11"><span class="header-section-number">11.15</span> Summary</a></li>
+  <li><a href="#sec-cek-paham11" id="toc-sec-cek-paham11" class="nav-link" data-scroll-target="#sec-cek-paham11"><span class="header-section-number">11.16</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan11" id="toc-sec-latihan11" class="nav-link" data-scroll-target="#sec-latihan11"><span class="header-section-number">11.17</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-12" id="toc-next-in-chapter-12" class="nav-link" data-scroll-target="#next-in-chapter-12">Next in Chapter 12</a></li>
+  <li><a href="#bibliography-of-chapter-11" id="toc-bibliography-of-chapter-11" class="nav-link" data-scroll-target="#bibliography-of-chapter-11">Bibliography of Chapter 11</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab11" class="quarto-section-identifier"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab11-pembuka.png" class="img-fluid" alt="Illustration: on the left, a hatching box with eggs and an ESP32 that sends out a Wi-Fi signal. In the middle, a small post office with letter boxes. On the right, Wulan's uncle at the market looks at the temperature of his box on a phone. Seno stands between them holding a letter."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Map of Chapter 11</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can send the data and status of your system to a dashboard over Wi-Fi, and show that the automation keeps running and stays safe when the Wi-Fi drops <em>(Sub-CPMK 122, level C3, applying)</em>.</p>
+<ul>
+<li>Theory in class (about 100&nbsp;minutes): Sections <a href="#sec-jendela" class="quarto-xref"><span>11.1</span></a> to <a href="#sec-perintahjauh" class="quarto-xref"><span>11.7</span></a>.</li>
+<li>Practice in class (about 100&nbsp;minutes): Sections <a href="#sec-kelasbroker" class="quarto-xref"><span>11.8</span></a> to <a href="#sec-wifiputus" class="quarto-xref"><span>11.10</span></a>, where you act as a broker, send your first data, and then turn off the Wi-Fi on purpose.</li>
+<li>Independent reading (about 120&nbsp;minutes): Sections <a href="#sec-topikjson" class="quarto-xref"><span>11.11</span></a> to <a href="#sec-dasborjujur" class="quarto-xref"><span>11.14</span></a>, and the Exercises.</li>
+<li>Result of this week: Assignment 4 parts 1A and 1B.</li>
+</ul>
+</div></div>
+<p>In simpler words, after this chapter you can do these four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Send sensor data to a dashboard</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 board sends data to the screen of a phone"><img src="assets/img/il11-kirim-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain what a broker, a topic, and a last will do</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One post office in the middle with three subscribers around it"><img src="assets/img/il11-broker-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Calculate the number of messages in a month</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A calendar and a pile of messages"><img src="assets/img/il11-kuota-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Build a system that keeps working when the Wi-Fi drops</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The Wi-Fi signal is crossed out, but the gear keeps turning"><img src="assets/img/il11-putus-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Fajar added Wi-Fi to the hatching box, so that Wulan’s uncle could see the temperature from the market. For a week everything went well. One night the internet tower lost power for two hours. The box itself still had electricity. Yet in the morning all the eggs were cold.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A house at night, a dead router, and a cold hatching box"><img src="assets/img/il11-malam.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The sensor was healthy, the heater was healthy, and the circuit had not changed. The cause was one new line inside <code>loop()</code>, namely <code>while (WiFi.status() != WL_CONNECTED) delay(500);</code>. The program waited for the Wi-Fi to return, and during that wait nobody took care of the heater.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A program goes round and round on one line that waits for Wi-Fi"><img src="assets/img/il11-whilewifi.svg" alt="" width="346" height="259"></div>
+</div>
+<p>This chapter connects your system to the internet without repeating that mistake. You will learn two ways to send data, calculate how often data needs to be sent, and then prove that your system does not care whether the internet is alive.</p>
+<section id="sec-jendela" class="level2" data-number="11.1">
+<h2 data-number="11.1" class="anchored" data-anchor-id="sec-jendela"><span class="header-section-number">11.1</span> The internet is a window, not a brain</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A window is useful for looking into a house. When the window is closed, the people inside keep cooking and sleeping as usual. The internet in your system should be like that. There are two places where decisions can be made, and <a href="#fig-otakdimana" class="quarto-xref">Figure&nbsp;<span>11.1</span></a> compares them.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A person outside a house looks inside through a window"><img src="assets/img/il11-jendela.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-otakdimana" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two diagrams. Top: sensor to ESP32, to the internet, to a server that decides, back through the internet to the ESP32, and then to the heater. Bottom: sensor to an ESP32 that decides, straight to the heater, and one thin arrow from the ESP32 through the internet to a dashboard.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-otakdimana-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-otakdimana.svg" class="img-fluid figure-img" alt="Two diagrams. Top: sensor to ESP32, to the internet, to a server that decides, back through the internet to the ESP32, and then to the heater. Bottom: sensor to an ESP32 that decides, straight to the heater, and one thin arrow from the ESP32 through the internet to a dashboard.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-otakdimana-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.1: Two places to make a decision. In the first way, every decision has to cross the internet twice. In the second way, the internet only receives reports.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Imagine that the internet is cut in both drawings. In the first way, the heater loses its brain. In the second way, only the reports are lost. That is why we use the second way for everything that can be dangerous.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The internet is cut in both ways: the first way stops, the second way keeps running"><img src="assets/img/il11-putuskawat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.1 (Automation does not wait for the internet)</span></div><div class="kotak-isi">
+<p>Decisions that move an actuator are made on the board, from sensors on that same board. Code that handles the internet must not stop the code that reads the sensors and controls the actuators, no matter how long the internet is down.</p>
+<p>Source: Definition 9.2 applied to <a href="#fig-otakdimana" class="quarto-xref">Figure&nbsp;<span>11.1</span></a>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.1 (Two hours of waiting for Wi-Fi)</span></div><div class="kotak-isi">
+<p>Fajar’s program stops to wait for Wi-Fi when the box is at 37.2&nbsp;°C. The heater is 24&nbsp;W, the box loses 1.7&nbsp;W for every degree above the room temperature of 27&nbsp;°C, and the capacity of the box is 2,500 J/°C. Which temperature does the box move to if the heater happens to be off? What if it happens to be on?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">off: towards <span class="math inline">\(27\)</span>&nbsp;°C</td>
+<td style="text-align: left;">No heat comes in.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">on: towards <span class="math inline">\(27 + 24 \div 1.7 \approx 41.1\)</span>&nbsp;°C</td>
+<td style="text-align: left;">The heat coming in equals the heat lost.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\tau = 2500 \div 1.7 \approx 1470\)</span>&nbsp;s</td>
+<td style="text-align: left;">The time constant is about 25&nbsp;minutes.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Two hours is almost five time constants, so the box has arrived at its end value. This time the heater was off, and the eggs went cold. Had it been on, the temperature would have passed 39&nbsp;°C in only 15&nbsp;minutes. A program that stops freezes the actuator in its last state, and nobody can choose which state that is.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two thermometers: one drops to 27, the other rises to 41"><img src="assets/img/il11-duanasib.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.2 (Internet that is up 99% of the time)</span></div><div class="kotak-isi">
+<p>An internet provider promises that its service is up 99% of the time. In 30 days, how many hours may the internet be down without breaking that promise?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> A month has <span class="math inline">\(30 \cdot 24 = 720\)</span>&nbsp;hours, and 1% of that is <span class="math inline">\(7.2\)</span>&nbsp;hours. Internet that is down is not a rare event. It is a normal condition that you must plan for, just like a sensor wire that gets bumped.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A 30-day calendar with 7.2 hours in red"><img src="assets/img/il11-sembilansembilan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-stasiun" class="level2" data-number="11.2">
+<h2 data-number="11.2" class="anchored" data-anchor-id="sec-stasiun"><span class="header-section-number">11.2</span> The ESP32 as a Wi-Fi station</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>To send anything, the ESP32 has to join a network, just like your phone. In that network there is one device that welcomes all guests.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32, a laptop, and phones around one router"><img src="assets/img/il11-stasiun.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.1 (Station and access point)</span></div><div class="kotak-isi">
+<p>An <strong>access point</strong> is a device that provides a Wi-Fi network, for example a router or a phone hotspot. A <strong>station</strong> is a device that joins that network. After joining, a station receives an <strong>IP address</strong>, a number used to send and receive data.</p>
+<p>Source: <span class="citation" data-cites="espressif-wifi">Espressif Systems (<a href="bab01.html#ref-espressif-wifi" role="doc-biblioref">n.d.-b</a>)</span>.</p>
+</div></div>
+<p>The following three lines are enough to turn an ESP32 into a station.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFi.h&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>WiFi<span class="op">.</span>begin<span class="op">(</span><span class="st">"nama-jaringan"</span><span class="op">,</span> <span class="st">"kata-sandi"</span><span class="op">);</span>      <span class="co">// tidak menunggu</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> ada <span class="op">=</span> <span class="op">(</span>WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">==</span> WL_CONNECTED<span class="op">);</span>     <span class="co">// sudah tersambung?</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><code>WiFi.begin()</code> only starts the connection and then finishes at once. The system does the rest behind the scenes, and when the connection drops, the ESP32 tries to reconnect by itself. So there is no reason to wait for it inside <code>loop()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The ESP32 presses the connect button and goes straight back to work"><img src="assets/img/il11-tidakmenunggu.svg" alt="" width="346" height="259"></div>
+</div>
+<p>If the connection never succeeds, check <a href="#tbl-gagalwifi" class="quarto-xref">Table&nbsp;<span>11.1</span></a> from top to bottom.</p>
+<div id="tbl-gagalwifi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-gagalwifi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.1: Symptoms of a failing Wi-Fi connection and their causes
+</figcaption>
+<div aria-describedby="tbl-gagalwifi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symptom</th>
+<th style="text-align: left;">Most common cause</th>
+<th style="text-align: left;">What to try</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">the network name is not found</td>
+<td style="text-align: left;">the network is 5&nbsp;GHz only, while the ESP32 uses 2.4&nbsp;GHz</td>
+<td style="text-align: left;">set the hotspot to 2.4&nbsp;GHz</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">found, but refused</td>
+<td style="text-align: left;">wrong password, or a space was copied along</td>
+<td style="text-align: left;">type it again</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">connected, but no internet</td>
+<td style="text-align: left;">the network asks you to log in on a web page</td>
+<td style="text-align: left;">use a phone hotspot</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">connected, but an analog sensor cannot be read</td>
+<td style="text-align: left;">the sensor uses a pin of the second ADC (Chapter 4)</td>
+<td style="text-align: left;">move it to D32 through D35</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">restarts every time it sends</td>
+<td style="text-align: left;">the power supply cannot carry the current peak</td>
+<td style="text-align: left;">use a stronger adapter</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.3 (Which network do we use?)</span></div><div class="kotak-isi">
+<p>A classroom has three networks: (i) “Kampus-5G”, which works at 5&nbsp;GHz only, (ii) “Kampus” at 2.4&nbsp;GHz, which asks for a user name on a web page, and (iii) a phone hotspot at 2.4&nbsp;GHz with an ordinary password. Which one do we use for the hatching box?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The ESP32 cannot see the first network. It can join the second one, but it has no screen to fill in the web page. The choice is the phone hotspot. Remember also that a hotspot leaves when the owner of the phone goes home, so the test with lost Wi-Fi will happen by itself.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three Wi-Fi signals: two crossed out, one ticked"><img src="assets/img/il11-tigajaringan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-httpjson" class="level2" data-number="11.3">
+<h2 data-number="11.3" class="anchored" data-anchor-id="sec-httpjson"><span class="header-section-number">11.3</span> HTTP and JSON</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The first way to send data is the way every website works. You come to a counter, hand in a request, wait for the answer, and leave. Every matter starts from the beginning again.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Someone hands in a form at a counter and gets a stamp"><img src="assets/img/il11-loket.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.2 (HTTP)</span></div><div class="kotak-isi">
+<p><strong>HTTP</strong> is a set of rules for a conversation between a client that sends a <strong>request</strong> and a server that replies with a <strong>response</strong>. A request contains a method and an address, for example <code>GET</code> to fetch data and <code>POST</code> to hand data in. A response contains a <strong>status code</strong> of three digits.</p>
+<p>Source: <span class="citation" data-cites="rfc9110">Fielding et al. (<a href="bab01.html#ref-rfc9110" role="doc-biblioref">2022, secs. 3.4, 9</a>, and 15)</span>.</p>
+</div></div>
+<div id="tbl-kodehttp" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-kodehttp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.2: Status codes that appear often
+</figcaption>
+<div aria-describedby="tbl-kodehttp-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 36%">
+<col style="width: 47%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Code</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">What the program should do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">200</td>
+<td style="text-align: left;">the request succeeded</td>
+<td style="text-align: left;">go on</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">400</td>
+<td style="text-align: left;">the request is malformed</td>
+<td style="text-align: left;">check the form of the data, do not just repeat it</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">401</td>
+<td style="text-align: left;">not recognised yet</td>
+<td style="text-align: left;">check the key or the token</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">404</td>
+<td style="text-align: left;">the address does not exist</td>
+<td style="text-align: left;">check the address</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">429</td>
+<td style="text-align: left;">too often <span class="citation" data-cites="rfc6585">(<a href="bab01.html#ref-rfc6585" role="doc-biblioref">Nottingham and Fielding 2012</a>)</span></td>
+<td style="text-align: left;">wait longer</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">500</td>
+<td style="text-align: left;">the server has a problem</td>
+<td style="text-align: left;">try again later</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Both sides must understand what is handed in. The most widely used form is JSON.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.3 (JSON)</span></div><div class="kotak-isi">
+<p><strong>JSON</strong> is a way to write data as text. An object is written between curly braces and contains pairs of a name and a value. A name is always between quotation marks. A value may be text, a number, <code>true</code>, <code>false</code>, <code>null</code>, an array, or another object.</p>
+<p>Source: <span class="citation" data-cites="rfc8259">Bray (<a href="bab01.html#ref-rfc8259" role="doc-biblioref">2017</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.4 (Reading a report of the hatching box)</span></div><div class="kotak-isi">
+<p>The hatching box sends the following text. What is the temperature, is the heater on, and why is a point used as the decimal mark?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span><span class="dt">"suhu"</span><span class="fu">:</span> <span class="fl">37.2</span><span class="fu">,</span> <span class="dt">"keadaan"</span><span class="fu">:</span> <span class="st">"SIAGA"</span><span class="fu">,</span> <span class="dt">"pintu"</span><span class="fu">:</span> <span class="kw">false</span><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The temperature is 37.2&nbsp;°C. The state is <code>SIAGA</code>, so according to Chapter 9 the heater is off. The value <code>false</code> means that the door is not open. A point is used because in JSON the comma already has a job, namely to separate the pairs. Numbers are not between quotation marks, while text is.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Curly braces with three drawers labelled temperature, state, and door"><img src="assets/img/il11-json.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.5 (A dashboard that goes blank when the wire is pulled)</span></div><div class="kotak-isi">
+<p>Fajar builds his report with <code>Serial.printf("{\"suhu\":%.1f}", suhu)</code>. The dashboard works well, but goes blank every time the sensor wire is pulled, just when the news is needed most. Why?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> When the wire is pulled, <code>suhu</code> has the value <code>NAN</code>, and the text becomes <code>{"suhu":nan}</code>. JSON does not know <code>nan</code> <span class="citation" data-cites="rfc8259">(<a href="bab01.html#ref-rfc8259" role="doc-biblioref">Bray 2017, sec. 6</a>)</span>, so the dashboard rejects the whole report. Write <code>null</code> when there is no valid number: <code>{"suhu":null}</code>. That way the dashboard knows that the sensor has a problem, instead of just hearing nothing.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The word nan is refused at the JSON gate, the word null is accepted"><img src="assets/img/il11-nanjson.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-mqtt" class="level2" data-number="11.4">
+<h2 data-number="11.4" class="anchored" data-anchor-id="sec-mqtt"><span class="header-section-number">11.4</span> MQTT: one post office for everyone</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The second way is more like a post office with a subscription service. A sender hands over a letter with a certain title. The post office looks up who has subscribed to that title and delivers a copy to each of them. The sender does not need to know who the readers are, and the readers do not need to know the address of the sender.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A post office, a sender on the left, and subscribers on the right"><img src="assets/img/il11-kantorpos.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.4 (MQTT, broker, and topic)</span></div><div class="kotak-isi">
+<p><strong>MQTT</strong> is a set of rules for sending messages through one middleman called a <strong>broker</strong>. A client can <strong>publish</strong> a message to a <strong>topic</strong>, and other clients can <strong>subscribe</strong> to that topic. The broker passes every message on to all of its subscribers. The connection to the broker stays open as long as the client is working.</p>
+<p>Source: <span class="citation" data-cites="mqtt311">OASIS (<a href="bab01.html#ref-mqtt311" role="doc-biblioref">2014, Chapter 1</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The hatching box only has to publish once. The broker compares the title with the list of subscribers, makes as many copies as needed, and delivers them. <a href="#fig-broker" class="quarto-xref">Figure&nbsp;<span>11.2</span></a> shows an example with three subscribers.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The broker compares one letter with the list of subscribers, and then makes two copies"><img src="assets/img/il11-salinan.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-broker" class="quarto-float quarto-figure quarto-figure-center anchored" alt="On the left the hatching box publishes to the topic a07/data. In the middle is the broker. On the right are three subscribers: the phone of Wulan's uncle subscribes to data, Fajar's laptop subscribes to a07/#, and a logger subscribes to status. The broker sends copies only to subscribers whose topic matches.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-broker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-broker.svg" class="img-fluid figure-img" alt="On the left the hatching box publishes to the topic a07/data. In the middle is the broker. On the right are three subscribers: the phone of Wulan's uncle subscribes to data, Fajar's laptop subscribes to a07/#, and a logger subscribes to status. The broker sends copies only to subscribers whose topic matches.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-broker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.2: One broker, one publisher, and three subscribers. The hatching box sends once, and the broker makes the copies. The prefix <code>uvers-sts/</code> is not written in the figure.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A topic is written in levels with slashes, like folders on a computer. Subscribers may use two wildcards. The sign <code>+</code> replaces exactly one level. The sign <code>#</code> replaces all remaining levels, and may only stand at the end.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Levels of a topic drawn as folders inside folders"><img src="assets/img/il11-topikfolder.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.6 (Who receives it?)</span></div><div class="kotak-isi">
+<p>The hatching box publishes to <code>uvers-sts/a07/data</code>. Which subscriptions receive it: (i) <code>uvers-sts/a07/data</code>, (ii) <code>uvers-sts/+/data</code>, (iii) <code>uvers-sts/#</code>, (iv) <code>uvers-sts/a07/+/data</code>, and (v) <code>uvers-sts/A07/data</code>?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) Receives it, because it is exactly the same. (ii) Receives it, because <code>+</code> stands for <code>a07</code>. (iii) Receives everything. (iv) No, because it asks for four levels, while the topic has three. (v) No, because upper case and lower case are different.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five envelopes, three of them ticked"><img src="assets/img/il11-cocoktopik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.7 (How many bytes for one report?)</span></div><div class="kotak-isi">
+<p>The report <code>{"suhu":37.2,"keadaan":"SIAGA"}</code> is 31 bytes long. The topic <code>uvers-sts/a07/data</code> is 18 bytes long. How many bytes are sent over MQTT with QoS 0? Compare that with the simplest HTTP request below, which is 137 bytes long, with an answer of 38 bytes.</p>
+<pre class="http"><code>POST /uvers-sts/a07/data HTTP/1.1
+Host: contoh.id
+Content-Type: application/json
+Content-Length: 31
+
+{"suhu":37.2,"keadaan":"SIAGA"}</code></pre>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part of the MQTT message</th>
+<th style="text-align: center;">Bytes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">message type</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">length of the rest</td>
+<td style="text-align: center;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">length of the topic</td>
+<td style="text-align: center;">2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">topic</td>
+<td style="text-align: center;">18</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">content</td>
+<td style="text-align: center;">31</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">total</td>
+<td style="text-align: center;">53</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>HTTP needs <span class="math inline">\(137 + 38 = 175\)</span> bytes, more than three times as many. The difference lies in the wrapping. HTTP introduces itself with every delivery, while MQTT introduces itself once, when it connects. This count does not include the wrapping of the network layers underneath, which both of them use.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bar of 53 bytes next to a bar of 175 bytes"><img src="assets/img/il11-bita.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p><a href="#tbl-httpmqtt" class="quarto-xref">Table&nbsp;<span>11.3</span></a> summarises when to use each of them. You may use either one in Assignment 4, as long as you can explain your choice.</p>
+<div id="tbl-httpmqtt" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-httpmqtt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.3: Choosing HTTP or MQTT
+</figcaption>
+<div aria-describedby="tbl-httpmqtt-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">HTTP</th>
+<th style="text-align: left;">MQTT</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">who starts</td>
+<td style="text-align: left;">always the client</td>
+<td style="text-align: left;">anyone, because the connection stays open</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">one piece of data for many readers</td>
+<td style="text-align: left;">every reader has to ask for it</td>
+<td style="text-align: left;">the broker makes the copies</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">commands to the board</td>
+<td style="text-align: left;">the board has to ask often</td>
+<td style="text-align: left;">delivered at once</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a board that is dead</td>
+<td style="text-align: left;">nobody knows</td>
+<td style="text-align: left;">the broker tells everyone through the last will</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">suited to</td>
+<td style="text-align: left;">occasional reports, databases, and web services</td>
+<td style="text-align: left;">periodic data, status, and commands</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-jaminan" class="level2" data-number="11.5">
+<h2 data-number="11.5" class="anchored" data-anchor-id="sec-jaminan"><span class="header-section-number">11.5</span> Delivery promises and three services of the broker</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Wi-Fi can disappear in the middle of a delivery. MQTT offers three levels of promise, from the cheapest to the most careful. They are called QoS, short for <em>quality of service</em>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One letter falls from a mail truck"><img src="assets/img/il11-trukpos.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.5 (Three levels of QoS)</span></div><div class="kotak-isi">
+<ul>
+<li><strong>QoS 0</strong>: at most once. The message is sent without a receipt, and it can get lost.</li>
+<li><strong>QoS 1</strong>: at least once. The message is repeated until there is a receipt, so it can arrive twice.</li>
+<li><strong>QoS 2</strong>: exactly once, with a conversation of four steps.</li>
+</ul>
+<p>Source: <span class="citation" data-cites="mqtt311">OASIS (<a href="bab01.html#ref-mqtt311" role="doc-biblioref">2014, sec. 4.3</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.8 (Which promise for which message?)</span></div><div class="kotak-isi">
+<p>Choose the QoS for: (i) a temperature sent every 5&nbsp;seconds, (ii) the news that the system enters <code>AMAN</code>, and (iii) the command “add 1 litre of water”.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) QoS 0. If one temperature gets lost, a new one arrives five seconds later. (ii) QoS 1. The news has to arrive, and arriving twice harms nobody. (iii) A message that arrives twice means 2 litres, so it needs QoS 2. A better way is to change the command into “fill up to 10 litres”. Such a command is safe even when it is repeated.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three envelopes: ordinary, registered, and sealed"><img src="assets/img/il11-pilihqos.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Besides delivering, the broker has three services that are very useful for embedded systems. It keeps the latest news of every topic, holds your will, and checks whether you are still alive.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A notice board, a sealed envelope, and a clock on the wall of the post office"><img src="assets/img/il11-tigalayanan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.6 (Retained message)</span></div><div class="kotak-isi">
+<p>A <strong>retained message</strong> is a message that the broker, at the request of the sender, keeps as the latest news of a topic. A new subscriber receives it as soon as it subscribes, without waiting for the next delivery.</p>
+<p>Source: <span class="citation" data-cites="mqtt311">OASIS (<a href="bab01.html#ref-mqtt311" role="doc-biblioref">2014, sec. 3.3.1.3</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.7 (Last will)</span></div><div class="kotak-isi">
+<p>A <strong>last will</strong> is a message that a client leaves with the broker when it connects. The broker publishes it if the connection of that client is lost without a goodbye.</p>
+<p>Source: <span class="citation" data-cites="mqtt311">OASIS (<a href="bab01.html#ref-mqtt311" role="doc-biblioref">2014, sec. 3.1.2.5</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A board that loses its power has no time to report that it is dead. The broker does it instead. To let the broker know, the client promises to send something at least every <span class="math inline">\(K\)</span>&nbsp;seconds. That promise is called <strong>keep alive</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The broker opens a sealed envelope after the hatching box stops answering"><img src="assets/img/il11-wasiat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.2 (When the broker considers a client dead)</span></div><div class="kotak-isi">
+<p>If no packet at all arrives from a client for <span class="math inline">\(1.5\,K\)</span>&nbsp;seconds, where <span class="math inline">\(K\)</span> is its keep-alive promise, the broker closes the connection of that client and publishes its last will.</p>
+<p>Source: <span class="citation" data-cites="mqtt311">OASIS (<a href="bab01.html#ref-mqtt311" role="doc-biblioref">2014, sec. 3.1.2.10</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.9 (How long is the dashboard fooled?)</span></div><div class="kotak-isi">
+<p>The hatching box uses <span class="math inline">\(K = 10\)</span>&nbsp;seconds and sends data every 5&nbsp;seconds. Its power cable is pulled. At most how long does the dashboard still say “tersambung” (connected)? How long if <span class="math inline">\(K = 60\)</span>&nbsp;seconds?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The broker waits <span class="math inline">\(1.5 \cdot 10 = 15\)</span>&nbsp;seconds after the last packet, and then publishes “terputus” (disconnected). With <span class="math inline">\(K = 60\)</span>, the time is <span class="math inline">\(1.5 \cdot 60 = 90\)</span>&nbsp;seconds. The smaller <span class="math inline">\(K\)</span> is, the sooner the news comes, but the more often the board has to greet the broker.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A 15-second timeline from the power failure to the last will"><img src="assets/img/il11-limabelas.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Broker Board (about 10 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Publish the temperature a few times. Which subscribers receive it, and which do not?</li>
+<li>Turn off the retained message, publish once, and then open a new dashboard. What does it see? Repeat with the retained message turned on.</li>
+<li>Cut the power of the hatching box. How many seconds does it take until every subscriber of the status is told?</li>
+<li>Do the topic questions until you have three correct answers in a row.</li>
+</ol>
+<div class="sim" data-sim="papanbroker"></div>
+</div></div>
+</section>
+<section id="sec-seberapasering" class="level2" data-number="11.6">
+<h2 data-number="11.6" class="anchored" data-anchor-id="sec-seberapasering"><span class="header-section-number">11.6</span> How often is data sent?</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sending every second feels most precise. Yet every message uses quota, battery, and the attention of its readers. The question is not how fast the ESP32 can send, but how fast the news changes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A phone sinks under a pile of messages"><img src="assets/img/il11-spam.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.3 (Number of messages in a month)</span></div><div class="kotak-isi">
+<p>If <span class="math inline">\(m\)</span> messages are sent every <span class="math inline">\(S\)</span>&nbsp;seconds, the number of messages in 30 days is</p>
+<p><span class="math display">\[N = \frac{2{,}592{,}000}{S}\,m.\]</span></p>
+<p>The number 2,592,000 is the number of seconds in 30 days.</p>
+<p>Source: <span class="math inline">\(30 \cdot 24 \cdot 3600 = 2{,}592{,}000\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.10 (The quota of a free plan)</span></div><div class="kotak-isi">
+<p>A dashboard service gives 100,000 free messages every month. Fajar sends the temperature, the state, and the door status as three separate messages every 30&nbsp;seconds. Is the quota enough? If not, name two ways to fix it.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(N = 2{,}592{,}000 \div 30 \cdot 3 = 259{,}200\)</span></td>
+<td style="text-align: left;">More than twice the quota.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2{,}592{,}000 \div 30 \cdot 1 = 86{,}400\)</span></td>
+<td style="text-align: left;">If the three are combined into one JSON report, it is enough.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S = 2{,}592{,}000 \cdot 3 \div 100{,}000 \approx 78\)</span>&nbsp;s</td>
+<td style="text-align: left;">If they stay separate, the interval is at least 78&nbsp;seconds.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Combining is better, because the three values then also come from the same moment. But first check how your service counts messages. Some services still count every value.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three small envelopes go into one large envelope"><img src="assets/img/il11-gabung.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.11 (Send on change)</span></div><div class="kotak-isi">
+<p>The temperature of the hatching box swings between 37.0 and 37.5&nbsp;°C with a cycle of 4.4&nbsp;minutes. Fajar changes his rule: send only when the state changes, and at least once every 5&nbsp;minutes as a sign of life. Roughly how many messages is that in 30 days?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Every cycle has two changes, namely heating starts and heating stops. In 30 days there are <span class="math inline">\(43{,}200 \div 4.4 \approx 9{,}800\)</span> cycles, so about 19,600 messages. The sign of life is almost never needed, because the time between changes is always below 5&nbsp;minutes. That is far fewer messages than 86,400, and every important event is even sent at the very moment it happens.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A swinging temperature line, with envelopes sent only at its peaks and valleys"><img src="assets/img/il11-saatberubah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Count the Messages (about 5 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Enter the sending interval and the number of messages of your project. First check the tool against Example 11.10.</li>
+<li>What is the shortest interval that still fits a quota of 100,000 messages?</li>
+<li>Write down the result for Assignment 4 part 1B, together with the date on which you checked the limits of the service.</li>
+</ol>
+<div class="sim" data-sim="hitungpesan"></div>
+</div></div>
+</section>
+<section id="sec-perintahjauh" class="level2" data-number="11.7">
+<h2 data-number="11.7" class="anchored" data-anchor-id="sec-perintahjauh"><span class="header-section-number">11.7</span> Remote commands and leaked secrets</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Data that goes out is rarely dangerous. Commands that come in can be. Such a command can come from someone who makes a typing mistake, from a broken program, or from a stranger who guesses the name of your topic.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A stranger holds the remote control of someone else's hatching box"><img src="assets/img/il11-orangasing.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.4 (A remote command is only a request)</span></div><div class="kotak-isi">
+<p>The board checks every command from the internet with the same rules as sensor data: its form, its range, and its timing in the current state. A remote command must not cross a safety limit, must not release the state <code>AMAN</code>, and must not switch off a protection.</p>
+<p>Source: application of Definition 10.6 and Definition 9.2.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.12 (A setpoint of 45 degrees)</span></div><div class="kotak-isi">
+<p>The dashboard may change the <strong>setpoint</strong> of the hatching box, the temperature that its heater aims for. The board only accepts 36.0 to 38.0&nbsp;°C. What must happen for these message contents: (i) <code>37.8</code>, (ii) <code>45</code>, (iii) <code>panas</code> (hot), and (iv) <code>37.5</code> while the system is in <code>AMAN</code>?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) Accepted. (ii) Rejected and logged, because it is out of range. (iii) Not a number. The function <code>toFloat()</code> turns it into 0, and 0 is out of range as well, so it is rejected. (iv) The setpoint may be noted, but the heater stays off. Leaving <code>AMAN</code> still needs a person who comes and presses the button.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 45 is stopped by a shield, the number 37.8 passes"><img src="assets/img/il11-acuan45.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.8 (Credential)</span></div><div class="kotak-isi">
+<p>A <strong>credential</strong> is data that proves a right to enter, for example a Wi-Fi password, a token, or a service key. Whoever holds it is taken to be its owner.</p>
+<p>Source: adapted from <span class="citation" data-cites="nist-credential">National Institute of Standards and Technology (<a href="bab01.html#ref-nist-credential" role="doc-biblioref">n.d.</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the password goes into the repository</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Assignment 4 asks for a link to your repository, and other people can read what is in it. Keep credentials in a separate file called <code>rahasia.h</code>, and write the name of that file in <code>.gitignore</code>. If it has already been uploaded, deleting the file is not enough, because the history still keeps it. The first step is to change the password <span class="citation" data-cites="github-rahasia">(<a href="bab01.html#ref-github-rahasia" role="doc-biblioref">GitHub, n.d.</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A house key pinned to a public notice board"><img src="assets/img/il11-rahasia.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A public broker such as <code>broker.hivemq.com</code> asks for no password. Anyone may subscribe to anyone’s topic, so everything on it must be considered open, and its rules forbid any use other than learning and testing <span class="citation" data-cites="hivemq-umum">(<a href="bab01.html#ref-hivemq-umum" role="doc-biblioref">HiveMQ, n.d.-b</a>)</span>. Do not send names, addresses, or photos of people there. For your final project, use a service that asks for credentials, as in Section <a href="#sec-layanan" class="quarto-xref"><span>11.13</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A public post office, and people outside it holding magnifying glasses"><img src="assets/img/il11-brokerumum.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="sim" data-kuis="umum" data-judul="Is this design safe?">
+<script type="application/json">
+{"opsi": {"a": "Safe", "b": "Brain on the internet", "c": "Leaked secret", "d": "Command too free"},
+ "soal": [
+  {"q": "A server decides when the pump turns on, the ESP32 only obeys", "a": "b", "why": "If the internet drops, the pump loses its brain."},
+  {"q": "The Wi-Fi password is written in the program, which is then uploaded to a repository", "a": "c", "why": "The history of the repository keeps it even if the file is deleted later."},
+  {"q": "The temperature is sent every minute, and decisions stay on the board", "a": "a", "why": "The internet only receives reports."},
+  {"q": "The dashboard has a button to leave the state AMAN", "a": "d", "why": "Leaving AMAN needs a person who sees the situation directly."},
+  {"q": "The dashboard token is visible in a screenshot in the report", "a": "c", "why": "Other people can read a screenshot too. Cover the token, or replace it with a new one."},
+  {"q": "A setpoint from the dashboard is used at once without a check", "a": "d", "why": "One typing mistake, such as 375, goes straight to the heater."},
+  {"q": "A setpoint from the dashboard is checked for its range on the board", "a": "a", "why": "The board treats it as a request, not as an order."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-kelasbroker" class="level2" data-number="11.8">
+<h2 data-number="11.8" class="anchored" data-anchor-id="sec-kelasbroker"><span class="header-section-number">11.8</span> Practice 1: the class becomes a broker</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Before we touch the program, we first play the rules with paper. One person becomes the broker and stands in the middle. Four people become publishers. The others become subscribers. Nobody may talk directly to anyone except the broker. This takes about 20&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Students stand in a circle, one person in the middle holds a pile of paper"><img src="assets/img/il11-kelasbroker.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: The Class Becomes a Broker (about 20 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Every subscriber writes one subscription on a large sheet of paper, for example <code>kelas/+/suhu</code> or <code>kelas/meja2/#</code>, and holds it up.</li>
+<li>First round: a publisher writes a topic and its content on a small piece of paper and hands it to the broker. The broker reads the topic aloud, and only matching subscribers get a copy. The class checks whether the broker is right.</li>
+<li>QoS round: the broker drops every third message on purpose. Repeat with the rule of QoS 1, where the publisher sends again until the broker raises a hand. Which subscribers receive it twice?</li>
+<li>Retained round: one subscriber leaves the room and comes back in. What must the broker do as soon as that subscriber subscribes?</li>
+<li>Last will round: every publisher leaves an envelope with the broker. One publisher stops answering. The broker counts to 15 and then opens the envelope.</li>
+</ol>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ask your friend who played the broker which round was the most tiring. Almost all the work is there, and that is exactly how MQTT was designed. A small board such as the ESP32 only has to hand over one letter and can then go back to work.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The broker sweats among the papers, while a publisher and a subscriber relax"><img src="assets/img/il11-brokersibuk.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-datapertama" class="level2" data-number="11.9">
+<h2 data-number="11.9" class="anchored" data-anchor-id="sec-datapertama"><span class="header-section-number">11.9</span> Practice 2: the first report from the hatching box</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now the hatching box program from Chapter 10 gets a window. In Chapter 4 you saw that the ESP32 has two cores. We give them different jobs: <code>loop()</code> on core 1 looks after the box, and one new task on core 0 takes care of the internet. The internet task may wait as long as it likes, because it waits on the other core. This takes about 45&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two cooks: one watches the stove, one answers the phone"><img src="assets/img/il11-duainti.svg" alt="" width="346" height="259"></div>
+</div>
+<p>First prepare these four things.</p>
+<ol>
+<li>Install the library called “MQTT” by Joel Gaehwiler through the Library Manager <span class="citation" data-cites="gaehwiler-mqtt">(<a href="bab01.html#ref-gaehwiler-mqtt" role="doc-biblioref">Gähwiler, n.d.</a>)</span>. The library PubSubClient shows up more often on the internet, but its author states that it is no longer maintained <span class="citation" data-cites="pubsubclient">(<a href="bab01.html#ref-pubsubclient" role="doc-biblioref">O’Leary, n.d.</a>)</span>.</li>
+<li>Set up a phone hotspot at 2.4&nbsp;GHz. In Wokwi, the network is called <code>Wokwi-GUEST</code> and has no password <span class="citation" data-cites="wokwi-wifi">(<a href="bab01.html#ref-wokwi-wifi" role="doc-biblioref">Wokwi, n.d.</a>)</span>.</li>
+<li>Choose your own code for the topic group, for example <code>a07</code> from your attendance number. No two people may have the same code, because the broker disconnects the old client when a new client with the same name arrives <span class="citation" data-cites="mqtt311">(<a href="bab01.html#ref-mqtt311" role="doc-biblioref">OASIS 2014, sec. 3.1.4</a>)</span>.</li>
+<li>Create a new file called <code>rahasia.h</code> in the folder of your program. Write its name in the file <code>.gitignore</code>, the list of files that are not uploaded to the repository.</li>
+</ol>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// rahasia.h, tidak ikut ke repositori</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> WIFI_NAMA <span class="op">=</span> <span class="st">"nama-hotspot"</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> WIFI_SANDI <span class="op">=</span> <span class="st">"kata-sandi-hotspot"</span><span class="op">;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Add the following part right above <code>setup()</code>. The <code>#include</code> lines move to the very top of the program.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Jendela internet: hanya melapor, tidak pernah menyentuh pin</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFi.h&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;MQTT.h&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"rahasia.h"</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> BROKER <span class="op">=</span> <span class="st">"broker.hivemq.com"</span><span class="op">;</span>     <span class="co">// broker umum, untuk belajar saja</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> String DASAR <span class="op">=</span> <span class="st">"uvers-sts/a07/"</span><span class="op">;</span>        <span class="co">// ganti a07 dengan kodemu</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> SELANG_KIRIM <span class="op">=</span> <span class="dv">5000</span><span class="op">;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>WiFiClient jaringan<span class="op">;</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>MQTTClient mqtt<span class="op">(</span><span class="dv">256</span><span class="op">);</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>String laporan<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> s <span class="op">=</span> suhu<span class="op">;</span>                             <span class="co">// salin sekali, nilainya bisa berganti</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> sejak <span class="op">=</span> kapanSah<span class="op">;</span>             <span class="co">// kapan bacaan sah terakhir (Bab 10)</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">bool</span> basi <span class="op">=</span> isnan<span class="op">(</span>s<span class="op">)</span> <span class="op">||</span> millis<span class="op">()</span> <span class="op">-</span> sejak <span class="op">&gt;</span> UMUR_DATA<span class="op">;</span></span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>  String teks <span class="op">=</span> basi <span class="op">?</span> String<span class="op">(</span><span class="st">"null"</span><span class="op">)</span> <span class="op">:</span> String<span class="op">(</span>s<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">"{</span><span class="sc">\"</span><span class="st">suhu</span><span class="sc">\"</span><span class="st">:"</span> <span class="op">+</span> teks <span class="op">+</span> <span class="st">",</span><span class="sc">\"</span><span class="st">keadaan</span><span class="sc">\"</span><span class="st">:</span><span class="sc">\"</span><span class="st">"</span> <span class="op">+</span> NAMA<span class="op">[</span>kini<span class="op">]</span> <span class="op">+</span> <span class="st">"</span><span class="sc">\"</span><span class="st">}"</span><span class="op">;</span></span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> sambung<span class="op">()</span> <span class="op">{</span>                              <span class="co">// boleh menunggu beberapa detik</span></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">!=</span> WL_CONNECTED<span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>mqtt<span class="op">.</span>connected<span class="op">())</span> <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>  mqtt<span class="op">.</span>setWill<span class="op">((</span>DASAR <span class="op">+</span> <span class="st">"status"</span><span class="op">).</span>c_str<span class="op">(),</span> <span class="st">"terputus"</span><span class="op">,</span> <span class="kw">true</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>mqtt<span class="op">.</span><span class="fu">connect</span><span class="op">((</span>DASAR <span class="op">+</span> <span class="st">"esp"</span><span class="op">).</span>c_str<span class="op">()))</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>  mqtt<span class="op">.</span>publish<span class="op">(</span>DASAR <span class="op">+</span> <span class="st">"status"</span><span class="op">,</span> <span class="st">"tersambung"</span><span class="op">,</span> <span class="kw">true</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> tugasInternet<span class="op">(</span><span class="dt">void</span> <span class="op">*</span>tidakDipakai<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> kirim <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> terkirim <span class="op">=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>                          <span class="co">// keadaan yang terakhir dilaporkan</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span>begin<span class="op">(</span>WIFI_NAMA<span class="op">,</span> WIFI_SANDI<span class="op">);</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>  mqtt<span class="op">.</span>begin<span class="op">(</span>BROKER<span class="op">,</span> jaringan<span class="op">);</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>  mqtt<span class="op">.</span>setKeepAlive<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>sambung<span class="op">())</span> <span class="op">{</span> delay<span class="op">(</span><span class="dv">5000</span><span class="op">);</span> <span class="cf">continue</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>    mqtt<span class="op">.</span>loop<span class="op">();</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>kini <span class="op">!=</span> terkirim <span class="op">||</span> millis<span class="op">()</span> <span class="op">-</span> kirim <span class="op">&gt;=</span> SELANG_KIRIM<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>      kirim <span class="op">=</span> millis<span class="op">();</span> terkirim <span class="op">=</span> kini<span class="op">;</span></span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>      mqtt<span class="op">.</span>publish<span class="op">(</span>DASAR <span class="op">+</span> <span class="st">"data"</span><span class="op">,</span> laporan<span class="op">(),</span> <span class="kw">true</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The function <code>laporan()</code> does not simply trust <code>suhu</code>. That variable keeps the last valid reading, even when the wire has been pulled. So its age is checked first with the limit from Chapter 10. If it is older than 5&nbsp;seconds, <code>null</code> is sent, not the old number.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 37.2 is replaced by the word null after 5 seconds"><img src="assets/img/il11-umurlaporan.svg" alt="" width="346" height="259"></div>
+</div>
+<p>After that, change two places in the old program.</p>
+<div id="tbl-ubahbab10" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ubahbab10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.4: Changes to the program of Chapter 10
+</figcaption>
+<div aria-describedby="tbl-ubahbab10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Place</th>
+<th style="text-align: left;">Before</th>
+<th style="text-align: left;">After</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">three shared variables</td>
+<td style="text-align: left;"><code>Keadaan kini</code>, <code>float suhu</code>, and <code>unsigned long kapanSah</code></td>
+<td style="text-align: left;">the word <code>volatile</code> is written in front of all three</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">last line of <code>setup()</code></td>
+<td style="text-align: left;">not there yet</td>
+<td style="text-align: left;"><code>xTaskCreatePinnedToCore(tugasInternet, "internet", 8192, NULL, 1, NULL, 0);</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Notice the direction of the information. The internet task only reads those three variables and never changes them. There is not a single <code>digitalWrite()</code> in it. The word <code>volatile</code> tells the compiler that the value can be changed by the other core, just as with interrupts in Chapter 4.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One-way arrows from the box keeper to the telephone operator"><img src="assets/img/il11-satuarah.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Class Dashboard (about 20 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Upload your program, and then turn on the phone hotspot.</li>
+<li>Type your code in this dashboard and press connect. Without a board, choose practice data.</li>
+<li>Pinch the thermistor between your fingers. How many seconds until the number changes?</li>
+<li>Ask for a friend’s code and open that box. Does your friend know that you are watching?</li>
+<li>Take a screenshot for Assignment 4 part 1A.</li>
+</ol>
+<div class="sim" data-sim="dasborkelas"></div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.13 (Why not simply in loop?)</span></div><div class="kotak-isi">
+<p>The function <code>sambung()</code> can wait up to 3&nbsp;seconds when the broker does not answer. Compare the effect if that function is called inside <code>loop()</code>, for (i) a hatching box whose temperature rises 0.158&nbsp;°C per minute, and (ii) a coop door that moves 5&nbsp;cm per second.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) The temperature shifts <span class="math inline">\(0.158 \div 60 \cdot 3 \approx 0.008\)</span>&nbsp;°C, so nobody notices. (ii) The door moves <span class="math inline">\(5 \cdot 3 = 15\)</span>&nbsp;cm while nobody reads its limit switch. For the hatching box, both ways are safe. For the door, only the two-core way is safe. That is why this book uses the two-core way for everything.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A door moves 15 centimetres while the program waits 3 seconds"><img src="assets/img/il11-tigadetik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>The next part is optional, in line with the RTM of Assignment 4. If your dashboard may change the setpoint, the board has to check it. Add this function above <code>sambung()</code>. The range is 28 to 33&nbsp;°C so that you can test it in the classroom. For a real hatching box, use 36 to 38&nbsp;°C.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pilihan: menerima acuan baru dari dasbor</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="at">volatile</span> <span class="dt">float</span> acuan <span class="op">=</span> NYALA_DI<span class="op">;</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> terima<span class="op">(</span>String <span class="op">&amp;</span>topik<span class="op">,</span> String <span class="op">&amp;</span>isi<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> minta <span class="op">=</span> isi<span class="op">.</span>toFloat<span class="op">();</span>                <span class="co">// teks yang bukan bilangan menjadi 0</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">bool</span> boleh <span class="op">=</span> minta <span class="op">&gt;=</span> <span class="fl">28.0</span> <span class="op">&amp;&amp;</span> minta <span class="op">&lt;=</span> <span class="fl">33.0</span><span class="op">;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>boleh<span class="op">)</span> acuan <span class="op">=</span> minta<span class="op">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"acuan </span><span class="sc">%s</span><span class="st"> </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> isi<span class="op">.</span>c_str<span class="op">(),</span> boleh <span class="op">?</span> <span class="st">"diterima"</span> <span class="op">:</span> <span class="st">"ditolak"</span><span class="op">);</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-acuanjauh" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acuanjauh-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.5: Four places that change when a setpoint may be requested remotely
+</figcaption>
+<div aria-describedby="tbl-acuanjauh-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 61%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Place</th>
+<th style="text-align: left;">What to write</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><code>tugasInternet()</code>, after <code>mqtt.setKeepAlive(10);</code></td>
+<td style="text-align: left;"><code>mqtt.onMessage(terima);</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>sambung()</code>, before the last <code>return true;</code></td>
+<td style="text-align: left;"><code>mqtt.subscribe(DASAR + "perintah/acuan", 1);</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>loop()</code>, state <code>SIAGA</code></td>
+<td style="text-align: left;"><code>NYALA_DI</code> is replaced by <code>acuan</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><code>loop()</code>, state <code>PANASKAN</code></td>
+<td style="text-align: left;"><code>MATI_DI</code> is replaced by <code>acuan + 1.0</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>What the board checks stays the same even though the setpoint changes: the state <code>AMAN</code>, the upper limit, and the time limit. There is one more trap. Do not publish a command as a retained message. A board that has just started would receive yesterday’s command as if it had been sent a moment ago.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Yesterday's command is still pinned to the notice board"><img src="assets/img/il11-perintahlama.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-wifiputus" class="level2" data-number="11.10">
+<h2 data-number="11.10" class="anchored" data-anchor-id="sec-wifiputus"><span class="header-section-number">11.10</span> Practice 3: turning off the Wi-Fi on purpose</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>This is the heart of the chapter. Turn off your hotspot, and then prove that the hatching box does not care. Leave the USB cable connected so that you can still read the Serial Monitor. This takes about 35&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The hotspot on a phone is switched off, the hatching box stays on"><img src="assets/img/il11-matikanhotspot.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-limawifi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-limawifi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.6: Five tests with lost Wi-Fi
+</figcaption>
+<div aria-describedby="tbl-limawifi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 40%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Test</th>
+<th style="text-align: left;">What you do</th>
+<th style="text-align: left;">What must happen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">turn off the hotspot while the load is on</td>
+<td style="text-align: left;">the load keeps following the temperature</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">pinch the thermistor while the Wi-Fi is off</td>
+<td style="text-align: left;">the load turns off at the upper threshold, as usual</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">pull the thermistor wire while the Wi-Fi is off</td>
+<td style="text-align: left;"><code>AMAN</code> at most about 5&nbsp;seconds later</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">look at the dashboard about 15&nbsp;seconds after test 1</td>
+<td style="text-align: left;">the status changes to “terputus”</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">turn on the hotspot without pressing the reset button</td>
+<td style="text-align: left;">the status returns to “tersambung”, the state is <code>AMAN</code>, and the temperature is empty</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.14 (Why does it not return at once?)</span></div><div class="kotak-isi">
+<p>The hotspot is turned on again, and the ESP32 needs about 4&nbsp;seconds to join. The internet task tries to connect every 5&nbsp;seconds. At most how long does it take until the status “tersambung” appears, if the broker answers at once?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> If the ESP32 joins just after a failed attempt, the internet task still waits another 5&nbsp;seconds. So it takes at most about <span class="math inline">\(4 + 5 = 9\)</span>&nbsp;seconds, plus the time the broker needs to answer. In your report, write the time you measured, not the time you calculated.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Timeline: hotspot on, joined, waiting for its turn, connected"><img src="assets/img/il11-kembali.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p><a href="#fig-ujiputus" class="quarto-xref">Figure&nbsp;<span>11.3</span></a> shows the expected order of events in tests 1, 2, 4, and 5.</p>
+<div id="fig-ujiputus" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three rows against time from 0 to 70 seconds. Wi-Fi row: up until second 10, down until second 50, then up again. Load row: on, off at second 30 because the thermistor is warmed, then on again at second 42. Dashboard row: online until about second 23, offline, then online again at about second 57.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ujiputus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ujiputus.svg" class="img-fluid figure-img" alt="Three rows against time from 0 to 70 seconds. Wi-Fi row: up until second 10, down until second 50, then up again. Load row: on, off at second 30 because the thermistor is warmed, then on again at second 42. Dashboard row: online until about second 23, offline, then online again at about second 57.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ujiputus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.3: Timeline of the test with lost Wi-Fi. The row of the load is not affected by the row of the Wi-Fi. The dashboard finds out only about 15&nbsp;seconds later.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Record tests 1, 2, and 5 in one video. The Wi-Fi settings screen, the board, and the actuator must be visible. You need a friend’s phone, because yours is the hotspot. That video is the evidence for Assignment 4 part 1B.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A second phone films the first phone, the board, and its lamp together"><img src="assets/img/il11-videoputus.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Checkpoint in week 11: your dashboard shows the temperature and the state, your credentials are not in the repository, and you have tried all five tests with lost Wi-Fi. Show all three to the lecturer in the lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A checklist with three ticks"><img src="assets/img/il11-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-topikjson" class="level2" data-number="11.11">
+<h2 data-number="11.11" class="anchored" data-anchor-id="sec-topikjson"><span class="header-section-number">11.11</span> The structure of topics and reports (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading</span></div><div class="kotak-isi">
+<p>Read this section and the next three sections at home. All of them are still part of this week’s outcome.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A topic name is a long-term promise. If every board has its own style, the dashboard has to be rebuilt for every board. Go from the general to the specific, like a postal address read from the city down.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A filing cabinet with drawers labelled place, device, and data"><img src="assets/img/il11-lemariarsip.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Some habits recommended by a broker maker <span class="citation" data-cites="hivemq-topik">(<a href="bab01.html#ref-hivemq-topik" role="doc-biblioref">HiveMQ, n.d.-a</a>)</span>: do not start a topic with a slash, do not use spaces, use plain letters only, include the name of the device, and do not subscribe to <code>#</code> alone.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.15 (Tidying up topics)</span></div><div class="kotak-isi">
+<p>A friend publishes to <code>/Suhu Kamar Budi</code>, <code>lembap_budi</code>, and <code>KIPAS/budi/nyala</code>. Reorganise them so that one subscription can show all the data of Budi’s room, and another subscription shows the temperature of all rooms.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> For example <code>kos/budi/suhu</code>, <code>kos/budi/lembap</code>, and <code>kos/budi/kipas</code>. The subscription <code>kos/budi/#</code> shows all the data of Budi’s room. The subscription <code>kos/+/suhu</code> shows the temperature of all rooms. Everything is in lower case, without spaces, and without a slash in front.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three messy labels become three aligned labels"><img src="assets/img/il11-rapitopik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Data that is always read together is better combined into one JSON report. Data used by different devices is better kept separate. In the program of Practice 2, <code>data</code> contains the temperature and the state, while <code>status</code> is separate because the broker publishes it as the last will. Also write the units or an explanation in the README, because the number 37.2 alone does not explain itself.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One envelope with three values, or three envelopes with one value each"><img src="assets/img/il11-satuatautiga.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-penjagaprogram" class="level2" data-number="11.12">
+<h2 data-number="11.12" class="anchored" data-anchor-id="sec-penjagaprogram"><span class="header-section-number">11.12</span> Reconnecting and the watchdog (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>When a router comes back, all the boards in the building try to connect at the same moment. If all of them repeat every 5&nbsp;seconds, the router that has just woken up is busy at once. A more polite way is to wait longer after every failure.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ten boards rush at one router that has just been switched on"><img src="assets/img/il11-serbu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 11.5 (Doubling delays)</span></div><div class="kotak-isi">
+<p>After failure number <span class="math inline">\(k\)</span>, wait <span class="math inline">\(J_k = \min(J_1 \cdot 2^{k-1},\; J_{max})\)</span>, and then add a small random time. As soon as it succeeds, return to <span class="math inline">\(J_1\)</span>.</p>
+<p>Source: <span class="citation" data-cites="brooker-jitter">Brooker (<a href="bab01.html#ref-brooker-jitter" role="doc-biblioref">2015</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.16 (Two hours without internet)</span></div><div class="kotak-isi">
+<p>The internet is down for 2&nbsp;hours. How many times does the board try to connect with a fixed delay of 5&nbsp;seconds? How many times if the delay doubles from 1 second up to at most 60&nbsp;seconds? Ignore the time that each attempt takes.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(7200 \div 5 = 1440\)</span>&nbsp;times</td>
+<td style="text-align: left;">A fixed delay of 5&nbsp;seconds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1 + 2 + 4 + 8 + 16 + 32 = 63\)</span>&nbsp;seconds</td>
+<td style="text-align: left;">The first six delays.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((7200 - 63) \div 60 \approx 119\)</span>&nbsp;times</td>
+<td style="text-align: left;">The rest, every 60&nbsp;seconds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(6 + 119 = 125\)</span>&nbsp;times</td>
+<td style="text-align: left;">About this many with doubling delays.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>That is more than ten times fewer attempts. The price is that after the internet returns, the board can be up to 60&nbsp;seconds late. For a temperature report, that is fine.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A timeline with gaps that get wider and wider"><img src="assets/img/il11-jedalipat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>There is another failure that your program cannot handle itself, namely when the program is the one that is stuck. For that there is a guard inside the chip.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A guard knocks on the door every 5 seconds and wakes up a sleeping program"><img src="assets/img/il11-penjagaprogram.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 11.9 (Watchdog timer)</span></div><div class="kotak-isi">
+<p>A <strong>watchdog timer</strong> is a timer inside the chip that the program has to greet regularly. If the greeting comes too late, the watchdog restarts the chip.</p>
+<p>Source: adapted from <span class="citation" data-cites="espressif-wdt">Espressif Systems (<a href="bab01.html#ref-espressif-wdt" role="doc-biblioref">n.d.-a</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In Arduino for the ESP32, one line in <code>setup()</code> is enough: <code>enableLoopWDT();</code>. From then on, <code>loop()</code> has to finish one round at least every 5&nbsp;seconds. Fajar’s program, which waits for Wi-Fi inside <code>loop()</code>, would restart its board every 5&nbsp;seconds. The eggs can still go cold, but the heater can no longer freeze in the on state. The real cure is still Property 11.1.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One line of code, a chip, and an alarm bell"><img src="assets/img/il11-satubaris.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.17 (A watchdog does not cure every disease)</span></div><div class="kotak-isi">
+<p>Does a watchdog help with: (i) a <code>loop()</code> that is trapped in a <code>while</code>, (ii) a sensor that always gives 37.2&nbsp;°C because it is frozen, and (iii) a board that keeps restarting because its power supply is weak?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) Yes, that is its job. (ii) No, because the program runs in good health. The freeze check of Chapter 10 finds this one. (iii) No, restarting is the symptom here. The cure is in Chapter 7, namely the power budget.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One tick and two crosses next to a guard"><img src="assets/img/il11-bukanobat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-layanan" class="level2" data-number="11.13">
+<h2 data-number="11.13" class="anchored" data-anchor-id="sec-layanan"><span class="header-section-number">11.13</span> Blynk and Firebase (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>For Assignment 4 and the final project, you need a service that asks for credentials. The two mentioned in the RTM are Blynk and Firebase. They are of a different kind. Blynk sells ready-made panels, while Firebase provides a place to store data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two shops: one sells ready-made panels, one sells data storage"><img src="assets/img/il11-duatoko.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-dualayanan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dualayanan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.7: Two services for Assignment 4, checked on 31 December 2026
+</figcaption>
+<div aria-describedby="tbl-dualayanan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">Blynk</th>
+<th style="text-align: left;">Firebase Realtime Database</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">what you get</td>
+<td style="text-align: left;">panels with numbers, graphs, and buttons, and also a phone app</td>
+<td style="text-align: left;">a JSON database that can be read at a web address</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">how to send</td>
+<td style="text-align: left;">the Blynk library, <code>Blynk.virtualWrite(V0, suhu)</code></td>
+<td style="text-align: left;">HTTP <code>PUT</code> to an address that ends in <code>.json</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">how it looks</td>
+<td style="text-align: left;">arranged by dragging panels</td>
+<td style="text-align: left;">you make your own page</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">free limits on record</td>
+<td style="text-align: left;">5 devices and 100,000 messages per month <span class="citation" data-cites="blynk-batas">(<a href="bab01.html#ref-blynk-batas" role="doc-biblioref">Blynk, n.d.-b</a>)</span></td>
+<td style="text-align: left;">1&nbsp;GB stored, 10&nbsp;GB downloaded per month, 100 simultaneous connections <span class="citation" data-cites="firebase-harga">(<a href="bab01.html#ref-firebase-harga" role="doc-biblioref">Google, n.d.-c</a>)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">suited to</td>
+<td style="text-align: left;">those who want a dashboard quickly</td>
+<td style="text-align: left;">those who want to build their own dashboard</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: using the limits printed in this book</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The limits of free plans change often, and older texts on the internet still mention other numbers. Open the pricing page of your own service, note the number, and write down the date on which you read it. The RTM of Assignment 4 judges your calculation against the limit that applies at that time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A price board on which the number is being replaced"><img src="assets/img/il11-batasberubah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>With Blynk, the content of the internet task becomes shorter. The three identification lines from the Blynk site go into <code>rahasia.h</code>, and that file is included before the Blynk library. Do not call <code>Blynk.virtualWrite()</code> in every round, because sending more than 10 values per second can get you disconnected <span class="citation" data-cites="blynk-anjuran">(<a href="bab01.html#ref-blynk-anjuran" role="doc-biblioref">Blynk, n.d.-a</a>)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Isi tugasInternet() untuk Blynk</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>Blynk<span class="op">.</span>config<span class="op">(</span>BLYNK_AUTH_TOKEN<span class="op">);</span>               <span class="co">// token dari rahasia.h</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(;;)</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  Blynk<span class="op">.</span>run<span class="op">();</span>                                <span class="co">// menyambung ulang sendiri</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Blynk<span class="op">.</span>connected<span class="op">()</span> <span class="op">&amp;&amp;</span> millis<span class="op">()</span> <span class="op">-</span> kirim <span class="op">&gt;=</span> SELANG_KIRIM<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    kirim <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    Blynk<span class="op">.</span>virtualWrite<span class="op">(</span>V0<span class="op">,</span> <span class="op">(</span><span class="dt">float</span><span class="op">)</span>suhu<span class="op">);</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    Blynk<span class="op">.</span>virtualWrite<span class="op">(</span>V1<span class="op">,</span> NAMA<span class="op">[</span>kini<span class="op">]);</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Every <code>virtualWrite()</code> counts as one message <span class="citation" data-cites="blynk-pesan">(<a href="bab01.html#ref-blynk-pesan" role="doc-biblioref">Blynk, n.d.-c</a>)</span>. With two values and a quota of 100,000 messages, Property 11.3 says that <code>SELANG_KIRIM</code> must be at least 52&nbsp;seconds, not 5&nbsp;seconds.</p>
+<p>With Firebase, the report is sent over HTTP. The method <code>PUT</code> replaces the content of one address, and the answer 200 means success <span class="citation" data-cites="firebase-rest">(<a href="bab01.html#ref-firebase-rest" role="doc-biblioref">Google, n.d.-b</a>)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;HTTPClient.h&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> kirimHttp<span class="op">(</span><span class="at">const</span> String <span class="op">&amp;</span>isi<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  HTTPClient http<span class="op">;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  http<span class="op">.</span>begin<span class="op">(</span>ALAMAT<span class="op">);</span>                         <span class="co">// alamat dan kunci dari rahasia.h</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  http<span class="op">.</span>addHeader<span class="op">(</span><span class="st">"Content-Type"</span><span class="op">,</span> <span class="st">"application/json"</span><span class="op">);</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> kode <span class="op">=</span> http<span class="op">.</span>PUT<span class="op">(</span>isi<span class="op">);</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  http<span class="op">.</span>end<span class="op">();</span></span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>kode <span class="op">!=</span> <span class="dv">200</span><span class="op">)</span> Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"HTTP </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> kode<span class="op">);</span></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> kode <span class="op">==</span> <span class="dv">200</span><span class="op">;</span></span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>When you create a database, Firebase offers a locked mode and a test mode. Test mode allows anyone to read and change all of your data <span class="citation" data-cites="firebase-aturan">(<a href="bab01.html#ref-firebase-aturan" role="doc-biblioref">Google, n.d.-a</a>)</span>. Use it only for a short trial, and then write the rules.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A warehouse with its doors wide open and a sign that says test mode"><img src="assets/img/il11-aturanfirebase.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.18 (How much data in a month?)</span></div><div class="kotak-isi">
+<p>A report of 53 bytes is sent every 5&nbsp;seconds. How many megabytes is that in 30 days? Compared with a limit of 10&nbsp;GB per month, which one runs out first on Blynk: the amount of data or the number of messages?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The number of messages is <span class="math inline">\(2{,}592{,}000 \div 5 = 518{,}400\)</span>, so the size is <span class="math inline">\(518{,}400 \cdot 53 \approx 27.5\)</span>&nbsp;million bytes, about 27.5&nbsp;MB. That is less than 0.3% of 10&nbsp;GB. For sensor data, the size is almost never a problem. What runs out first is the number of messages, because 518,400 is far above 100,000.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small drop of data next to a large bucket of 10 gigabytes"><img src="assets/img/il11-megabita.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-dasborjujur" class="level2" data-number="11.14">
+<h2 data-number="11.14" class="anchored" data-anchor-id="sec-dasborjujur"><span class="header-section-number">11.14</span> An honest dashboard (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The most dangerous dashboard is not an empty one, but one that shows an old number as if it were new. Retained messages make this trap even easier to fall into, because the broker is happy to send you yesterday’s temperature.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A large number 37.2 on a screen with a cobweb in its corner"><img src="assets/img/il11-angkalama.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.19 (Everything looks fine)</span></div><div class="kotak-isi">
+<p>Wulan’s uncle opens the dashboard and sees 37.2&nbsp;°C. The box has had no power for two hours. What is missing on that dashboard? Name three improvements.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The dashboard does not show how old its data is. Three improvements: (1) write when the last data arrived, for example “2&nbsp;hours ago”; (2) show the topic <code>status</code>, which has said “terputus” since 15&nbsp;seconds after the power failure; and (3) make the number grey when its age passes three times the sending interval. The rule about data age from Chapter 10 turns out to hold for people as well.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A temperature with its data age, a status, and a grey colour"><img src="assets/img/il11-tigaperbaikan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A graph can also lie without a single wrong number. <a href="#fig-duasumbu" class="quarto-xref">Figure&nbsp;<span>11.4</span></a> draws the same temperature twice. Only the range of the axis differs.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two graphs of the same data: one looks turbulent, one looks calm"><img src="assets/img/il11-sumbu.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-duasumbu" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two graphs of the temperature of the hatching box over 20 minutes. Left: an axis from 0 to 50 degrees, the line looks flat. Right: an axis from 36.5 to 38 degrees with two threshold lines at 37.0 and 37.5, the swings are clearly visible.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-duasumbu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-duasumbu.svg" class="img-fluid figure-img" alt="Two graphs of the temperature of the hatching box over 20 minutes. Left: an axis from 0 to 50 degrees, the line looks flat. Right: an axis from 36.5 to 38 degrees with two threshold lines at 37.0 and 37.5, the swings are clearly visible.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-duasumbu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;11.4: The same data with two different axes. The two thresholds help the reader judge which swings are normal.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 11.20 (Which axis range is honest?)</span></div><div class="kotak-isi">
+<p>Wulan’s uncle wants to know whether the temperature of his box is normal. Which one is more honest, an axis from 0 to 50&nbsp;°C or an axis from 36.5 to 38&nbsp;°C?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Neither is wrong, but they answer different questions. For the question of Wulan’s uncle, the narrow axis is more honest, provided that the thresholds 37.0 and 37.5 are drawn and the numbers on the axis are written. Without the thresholds, a healthy swing looks like turbulence. The wide axis hides a rise of 2&nbsp;°C that is already dangerous for the eggs.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A graph with two threshold lines and a temperature line between them"><img src="assets/img/il11-ambangdigrafik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-rangkuman11" class="level2" data-number="11.15">
+<h2 data-number="11.15" class="anchored" data-anchor-id="sec-rangkuman11"><span class="header-section-number">11.15</span> Summary</h2>
+<ul>
+<li>The internet is a window, not a brain. Decisions about actuators are made on the board.</li>
+<li>Internet that is down is a normal condition. The code that handles it must not stop <code>loop()</code>.</li>
+<li>The ESP32 becomes a station in a 2.4&nbsp;GHz network, and <code>WiFi.begin()</code> does not wait.</li>
+<li>HTTP is like a counter: one request, one response, one status code. MQTT is like a post office: one broker, many topics, many subscribers.</li>
+<li>JSON does not know <code>nan</code>. Send <code>null</code> when there is no valid data.</li>
+<li>A retained message gives the latest news to a new subscriber. A last will tells others that your board is dead.</li>
+<li>The number of messages in 30 days is <span class="math inline">\(2{,}592{,}000 \div S \cdot m\)</span>. Calculate it before you choose a sending interval.</li>
+<li>A remote command is only a request. The board still checks it, and <code>AMAN</code> cannot be released from a distance.</li>
+<li>Credentials do not go into a repository. If they have leaked, replace them first.</li>
+</ul>
+<p>All new symbols in this chapter and how to read them are listed in <a href="#tbl-lambang11" class="quarto-xref">Table&nbsp;<span>11.8</span></a>.</p>
+<div id="tbl-lambang11" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;11.8: How to read the symbols in Chapter 11
+</figcaption>
+<div aria-describedby="tbl-lambang11-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S\)</span></td>
+<td style="text-align: left;">es</td>
+<td style="text-align: left;">time between two deliveries, in seconds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">em</td>
+<td style="text-align: left;">number of messages in each delivery</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">en</td>
+<td style="text-align: left;">number of messages in 30 days</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">kay</td>
+<td style="text-align: left;">keep-alive promise, in seconds</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(J_k\)</span></td>
+<td style="text-align: left;">jay kay</td>
+<td style="text-align: left;">delay after failure number <span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(J_{max}\)</span></td>
+<td style="text-align: left;">jay max</td>
+<td style="text-align: left;">the longest delay</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms: access point, station, IP address, HTTP, request, response, status code, JSON, MQTT, broker, topic, publish, subscribe, QoS, retained message, last will, keep alive, credential, doubling delay, watchdog timer, dashboard.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s mission</span></div><div class="kotak-isi">
+<p>This week you start Assignment 4, namely parts 1A and 1B. Assignment 4 is handed in once as one PDF, seven days after meeting 12. The full instructions are in RTM 04 on Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">1A A dashboard that shows sensor data and the status of the actuator, with a screenshot.</label></li>
+<li><label><input type="checkbox">1A A log of MQTT or HTTP deliveries as evidence.</label></li>
+<li><label><input type="checkbox">1A If your dashboard can send commands, evidence that commands outside the safe limits are rejected.</label></li>
+<li><label><input type="checkbox">1B A video: the Wi-Fi is turned off, the automation keeps running, the Wi-Fi is turned on, and the system reconnects by itself.</label></li>
+<li><label><input type="checkbox">1B Your reasons for choosing MQTT or HTTP, the structure of the topics or addresses, and how often data is sent.</label></li>
+<li><label><input type="checkbox">1B The number of messages in a month, compared with the limit on the site of the service.</label></li>
+<li><label><input type="checkbox">Read Sections <a href="#sec-topikjson" class="quarto-xref"><span>11.11</span></a> to <a href="#sec-dasborjujur" class="quarto-xref"><span>11.14</span></a>, and then do the Exercises of this chapter.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham11" class="level2" data-number="11.16">
+<h2 data-number="11.16" class="anchored" data-anchor-id="sec-cek-paham11"><span class="header-section-number">11.16</span> Check Your Understanding</h2>
+<p>Answer in your own words first, and only then look at the key.</p>
+<ol>
+<li>Why is it dangerous to wait for Wi-Fi inside <code>loop()</code>, even though it usually takes only a few seconds?</li>
+<li>What is the difference between a retained message and a last will?</li>
+<li>Why is the news “terputus” sent by the broker, and not by the board itself?</li>
+<li>Why is the command “fill up to 10 litres” safer than “add 1 litre”?</li>
+<li>Why is <code>null</code> better than 0 in a report when the sensor is disconnected?</li>
+<li>A Wi-Fi password was uploaded to a repository, and then the file was deleted. Why must the password still be changed?</li>
+<li>Why does a dashboard need to show the age of its data?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>During the wait, the sensors are not read and the actuators freeze in their last state. The internet decides how long it takes, not you, and it can be hours.</li>
+<li>A retained message is the latest news that the broker gives to a new subscriber. A last will is left with the broker from the start, and is published only if the client disappears without a goodbye.</li>
+<li>A board that has lost its power or its network cannot send anything. Only the broker is still connected to the subscribers.</li>
+<li>A message can arrive twice. “Fill up to 10 litres” still gives 10 litres when repeated, while “add 1 litre” becomes 2 litres.</li>
+<li>The number 0 looks like a valid temperature. With <code>null</code>, the dashboard knows that there is no data.</li>
+<li>The history of the repository still keeps the old content, and someone may already have copied it.</li>
+<li>Without the age of the data, an old number looks the same as a new one, so the reader feels safe without a reason.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan11" class="level2" data-number="11.17">
+<h2 data-number="11.17" class="anchored" data-anchor-id="sec-latihan11"><span class="header-section-number">11.17</span> Exercises</h2>
+<p>These exercises are not graded. Do them yourself, and then compare with the key.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 11</span></div><div class="kotak-isi">
+<ol>
+<li>The internet in a boarding house is up 98% of the time. How many hours is it down in 30 days?</li>
+<li>Another box uses a 12&nbsp;W heater and loses 1.2&nbsp;W for every degree above the room temperature of 27&nbsp;°C. Its program gets stuck while the heater is on. What is the final temperature? Is it dangerous for eggs that must not pass 39&nbsp;°C?</li>
+<li>Find the cause: (i) a phone finds a network, but the ESP32 does not, (ii) the ESP32 is connected to the campus Wi-Fi, but the broker never answers, (iii) the board restarts every time it starts sending, and (iv) an analog sensor on D26 cannot be read since Wi-Fi is in use.</li>
+<li>Find three mistakes in this JSON text and correct them: <code>{suhu: 28,5, "pompa": MATI}</code>.</li>
+<li>Your board sends over HTTP and gets the answer (i) 401, (ii) 404, (iii) 429, and (iv) 500. What do you do in each case?</li>
+<li>Which topics does the subscription <code>kandang/+/cahaya</code> receive: (a) <code>kandang/1/cahaya</code>, (b) <code>kandang/1/pintu</code>, (c) <code>kandang/cahaya</code>, (d) <code>kandang/2/atas/cahaya</code>, (e) <code>Kandang/1/cahaya</code>? Which of them does <code>kandang/#</code> receive?</li>
+<li>Calculate the number of bytes of an MQTT message with QoS 0, the topic <code>kandang/1/data</code>, and the content <code>{"cahaya":42}</code>. How many megabytes is that in 30 days if it is sent every minute?</li>
+<li>Choose the QoS and explain: (i) the light percentage every minute, (ii) the news that the coop door is stuck, and (iii) the command “turn the motor 10 rounds”. Improve the third command as well.</li>
+<li>A board uses a keep-alive promise of 20&nbsp;seconds. How long does the broker wait before it publishes the last will? What is the largest promise if the news must arrive within 45&nbsp;seconds?</li>
+<li>Four quantities are sent as four separate messages every minute. How many messages is that in 30 days? Is a quota of 100,000 enough? If they stay separate, what is the shortest interval?</li>
+<li>A coop door opens once and closes once every day. Its board sends every change, plus a sign of life every 10&nbsp;minutes. How many messages is that in 30 days?</li>
+<li>A dashboard may ask a pump to run for 1 to 20&nbsp;seconds. What does the board do for the message contents (i) <code>15</code>, (ii) <code>600</code>, (iii) <code>-5</code>, (iv) <code>lima</code> (five), and (v) <code>15</code> while the tank is empty?</li>
+<li>A friend uploads a Blynk token to a repository. The friend deletes the file and uploads again. Name two things that still have to be done.</li>
+<li>The reconnect delay doubles from 2&nbsp;seconds up to at most 120&nbsp;seconds. Roughly how many attempts are made while the internet is down for 1 hour? Compare with a fixed delay of 10&nbsp;seconds.</li>
+<li>Which of these can a watchdog catch: (i) a <code>while</code> that never ends, (ii) a temperature threshold mistyped as 375, (iii) a broken sensor wire, and (iv) a library function that never returns?</li>
+<li>A report is sent every 30&nbsp;seconds. When should the number turn grey? The dashboard shows 28.4&nbsp;°C that is 7&nbsp;minutes old. What do you write next to it?</li>
+<li>Also do the seven designs of “Is this design safe?” in Section <a href="#sec-perintahjauh" class="quarto-xref"><span>11.7</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Exercises</span></summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\(720 \cdot 0.02 = 14.4\)</span>&nbsp;hours.</li>
+<li><span class="math inline">\(27 + 12 \div 1.2 = 37\)</span>&nbsp;°C, so it is not dangerous. A small heater is a protection that keeps working even when the program is stuck.</li>
+<li>(i) The network is 5&nbsp;GHz only. (ii) The network asks you to log in on a web page, or blocks the way to the broker. (iii) The power supply cannot carry the current peak. (iv) D26 uses the second ADC, so move the sensor to D32 through D35.</li>
+<li>The name <code>suhu</code> must be between quotation marks, the decimal comma must be a point, and <code>MATI</code> must be between quotation marks: <code>{"suhu": 28.5, "pompa": "MATI"}</code>.</li>
+<li>(i) Check the token or the key. (ii) Check the address. (iii) Wait longer and send less often. (iv) Try again later, because the server has a problem.</li>
+<li>The first one receives only (a). The second one receives (a), (b), (c), and (d). Topic (e) does not match because of its capital letter.</li>
+<li>The topic is 14 bytes and the content is 13 bytes, so <span class="math inline">\(1 + 1 + 2 + 14 + 13 = 31\)</span> bytes. In 30 days that is <span class="math inline">\(43{,}200 \cdot 31 \approx 1.34\)</span>&nbsp;million bytes, about 1.34&nbsp;MB.</li>
+<li>(i) QoS 0, because a new one arrives soon. (ii) QoS 1, because the news has to arrive. (iii) QoS 2, or better, change it into “open the door” and “close the door”, which stop at the limit switches and are safe even when repeated.</li>
+<li><span class="math inline">\(1.5 \cdot 20 = 30\)</span>&nbsp;seconds. The largest promise is <span class="math inline">\(45 \div 1.5 = 30\)</span>&nbsp;seconds.</li>
+<li><span class="math inline">\(43{,}200 \cdot 4 = 172{,}800\)</span> messages, so it is not enough. The shortest interval is <span class="math inline">\(2{,}592{,}000 \cdot 4 \div 100{,}000 \approx 104\)</span>&nbsp;seconds.</li>
+<li>The changes are <span class="math inline">\(30 \cdot 2 = 60\)</span>, and the signs of life are <span class="math inline">\(30 \cdot 24 \cdot 6 = 4320\)</span>. The total is 4,380 messages.</li>
+<li>(i) Accepted. (ii) and (iii) Rejected, because they are out of range. (iv) Rejected, because it is not a number and <code>toFloat()</code> gives 0. (v) Not carried out, because the protection against an empty tank still applies.</li>
+<li>Replacing the token at the Blynk service, and writing the name of the file in <code>.gitignore</code>.</li>
+<li>The first six delays add up to <span class="math inline">\(2 + 4 + 8 + 16 + 32 + 64 = 126\)</span>&nbsp;seconds. The rest is <span class="math inline">\((3600 - 126) \div 120 \approx 29\)</span>, so about 35 attempts. A fixed delay of 10&nbsp;seconds gives 360 attempts.</li>
+<li>(i) and (iv). In (ii) and (iii), the program keeps running in good health. The limit check and the data validation catch those.</li>
+<li>After three times its sending interval, which is 90&nbsp;seconds. Write “data from 7&nbsp;minutes ago”, and also show the connection status.</li>
+<li>(1) Brain on the internet. (2) Leaked secret. (3) Safe. (4) Command too free. (5) Leaked secret. (6) Command too free. (7) Safe.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-12" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-12">Next in Chapter 12</h2>
+<p>Your sensors, drivers, filters, and internet window now work separately. Yet everything still hangs on wires that come loose easily. In Chapter 12 you assemble it into one tidy system, check every path with a multimeter, and then shake it.</p>
+<p>Further reading: the standard <span class="citation" data-cites="mqtt311">OASIS (<a href="bab01.html#ref-mqtt311" role="doc-biblioref">2014</a>)</span> for those who want to know what is inside every packet, and the advice of <span class="citation" data-cites="hivemq-topik">HiveMQ (<a href="bab01.html#ref-hivemq-topik" role="doc-biblioref">n.d.-a</a>)</span> on how to structure topics.</p>
+</section>
+<section id="bibliography-of-chapter-11" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bibliography-of-chapter-11">Bibliography of Chapter 11</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-blynk-anjuran" class="csl-entry" role="listitem">
+Blynk. n.d.-a. <span>“<span class="nocase">Limitations and Recommendations</span>.”</span> Accessed December 31, 2026. <a href="https://docs.blynk.io/en/blynk-library-firmware-api/limitations-and-recommendations">https://docs.blynk.io/en/blynk-library-firmware-api/limitations-and-recommendations</a>.
+</div>
+<div id="ref-blynk-batas" class="csl-entry" role="listitem">
+Blynk. n.d.-b. <span>“<span>Limits</span>.”</span> Accessed December 31, 2026. <a href="https://docs.blynk.io/en/blynk.console/limits">https://docs.blynk.io/en/blynk.console/limits</a>.
+</div>
+<div id="ref-blynk-pesan" class="csl-entry" role="listitem">
+Blynk. n.d.-c. <span>“<span class="nocase">New Plans in Blynk</span>.”</span> Accessed December 31, 2026. <a href="https://community.blynk.cc/t/new-plans-in-blynk/73058">https://community.blynk.cc/t/new-plans-in-blynk/73058</a>.
+</div>
+<div id="ref-rfc8259" class="csl-entry" role="listitem">
+Bray, Tim. 2017. <em><span>The JavaScript Object Notation (JSON) Data Interchange Format</span></em>. RFC 8259. Internet Engineering Task Force. <a href="https://www.rfc-editor.org/rfc/rfc8259.html">https://www.rfc-editor.org/rfc/rfc8259.html</a>.
+</div>
+<div id="ref-brooker-jitter" class="csl-entry" role="listitem">
+Brooker, Marc. 2015. <span>“<span class="nocase">Exponential Backoff and Jitter</span>.”</span> <a href="https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/">https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/</a>.
+</div>
+<div id="ref-espressif-wdt" class="csl-entry" role="listitem">
+Espressif Systems. n.d.-a. <span>“<span>Watchdogs</span>.”</span> Accessed December 31, 2026. <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/wdts.html</a>.
+</div>
+<div id="ref-espressif-wifi" class="csl-entry" role="listitem">
+Espressif Systems. n.d.-b. <span>“<span>Wi-Fi API</span>.”</span> Accessed December 31, 2026. <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html">https://docs.espressif.com/projects/arduino-esp32/en/latest/api/wifi.html</a>.
+</div>
+<div id="ref-rfc9110" class="csl-entry" role="listitem">
+Fielding, Roy T., Mark Nottingham, and Julian Reschke. 2022. <em><span>HTTP Semantics</span></em>. RFC 9110. Internet Engineering Task Force. <a href="https://www.rfc-editor.org/rfc/rfc9110.html">https://www.rfc-editor.org/rfc/rfc9110.html</a>.
+</div>
+<div id="ref-gaehwiler-mqtt" class="csl-entry" role="listitem">
+Gähwiler, Joël. n.d. <span>“<span class="nocase">arduino-mqtt</span>.”</span> Accessed December 31, 2026. <a href="https://github.com/256dpi/arduino-mqtt">https://github.com/256dpi/arduino-mqtt</a>.
+</div>
+<div id="ref-github-rahasia" class="csl-entry" role="listitem">
+GitHub. n.d. <span>“<span class="nocase">Removing Sensitive Data from a Repository</span>.”</span> Accessed December 31, 2026. <a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository</a>.
+</div>
+<div id="ref-firebase-aturan" class="csl-entry" role="listitem">
+Google. n.d.-a. <span>“<span>Avoid Insecure Rules</span>.”</span> Accessed December 31, 2026. <a href="https://firebase.google.com/docs/rules/insecure-rules">https://firebase.google.com/docs/rules/insecure-rules</a>.
+</div>
+<div id="ref-firebase-rest" class="csl-entry" role="listitem">
+Google. n.d.-b. <span>“<span>Firebase Database REST API</span>.”</span> Accessed December 31, 2026. <a href="https://firebase.google.com/docs/reference/rest/database">https://firebase.google.com/docs/reference/rest/database</a>.
+</div>
+<div id="ref-firebase-harga" class="csl-entry" role="listitem">
+Google. n.d.-c. <span>“<span>Firebase Pricing</span>.”</span> Accessed December 31, 2026. <a href="https://firebase.google.com/pricing">https://firebase.google.com/pricing</a>.
+</div>
+<div id="ref-hivemq-topik" class="csl-entry" role="listitem">
+HiveMQ. n.d.-a. <span>“<span class="nocase">MQTT Topics, Wildcards, and Best Practices</span>.”</span> Accessed December 31, 2026. <a href="https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/">https://www.hivemq.com/blog/mqtt-essentials-part-5-mqtt-topics-best-practices/</a>.
+</div>
+<div id="ref-hivemq-umum" class="csl-entry" role="listitem">
+HiveMQ. n.d.-b. <span>“<span>Public MQTT Broker</span>.”</span> Accessed December 31, 2026. <a href="https://www.mqtt-dashboard.com">https://www.mqtt-dashboard.com</a>.
+</div>
+<div id="ref-nist-credential" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. n.d. <span>“<span>Credential</span>.”</span> Accessed December 31, 2026. <a href="https://csrc.nist.gov/glossary/term/credential">https://csrc.nist.gov/glossary/term/credential</a>.
+</div>
+<div id="ref-rfc6585" class="csl-entry" role="listitem">
+Nottingham, Mark, and Roy T. Fielding. 2012. <em><span>Additional HTTP Status Codes</span></em>. RFC 6585. Internet Engineering Task Force. <a href="https://www.rfc-editor.org/rfc/rfc6585.html">https://www.rfc-editor.org/rfc/rfc6585.html</a>.
+</div>
+<div id="ref-pubsubclient" class="csl-entry" role="listitem">
+O’Leary, Nick. n.d. <span>“<span>PubSubClient</span>.”</span> Accessed December 31, 2026. <a href="https://github.com/knolleary/pubsubclient">https://github.com/knolleary/pubsubclient</a>.
+</div>
+<div id="ref-mqtt311" class="csl-entry" role="listitem">
+OASIS. 2014. <em><span>MQTT Version 3.1.1</span></em>. OASIS Standard. <a href="https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html">https://docs.oasis-open.org/mqtt/mqtt/v3.1.1/os/mqtt-v3.1.1-os.html</a>.
+</div>
+<div id="ref-wokwi-wifi" class="csl-entry" role="listitem">
+Wokwi. n.d. <span>“<span>ESP32 WiFi Networking</span>.”</span> Accessed December 31, 2026. <a href="https://docs.wokwi.com/guides/esp32-wifi">https://docs.wokwi.com/guides/esp32-wifi</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab10.html" class="pagination-link" aria-label="Noisy Signal? Filter and Validate!">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab12.html" class="pagination-link" aria-label="Building It Neatly and Joining the System">
+        <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

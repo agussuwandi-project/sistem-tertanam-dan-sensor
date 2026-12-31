@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>8&nbsp; Putting Chapters 1 to 7 Together – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab09.html" rel="next">
+<link href="./bab07.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab08.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-satukotak" id="toc-sec-satukotak" class="nav-link active" data-scroll-target="#sec-satukotak"><span class="header-section-number">8.1</span> One box, seven ways to read it</a></li>
+  <li><a href="#sec-pilihrumus" id="toc-sec-pilihrumus" class="nav-link" data-scroll-target="#sec-pilihrumus"><span class="header-section-number">8.2</span> Choosing a formula from the question</a></li>
+  <li><a href="#sec-petunjuk" id="toc-sec-petunjuk" class="nav-link" data-scroll-target="#sec-petunjuk"><span class="header-section-number">8.3</span> Seven clues</a></li>
+  <li><a href="#sec-gabung8" id="toc-sec-gabung8" class="nav-link" data-scroll-target="#sec-gabung8"><span class="header-section-number">8.4</span> When one formula is not enough</a>
+  <ul class="collapse">
+  <li><a href="#sec-belah" id="toc-sec-belah" class="nav-link" data-scroll-target="#sec-belah"><span class="header-section-number">8.4.1</span> Splitting the chain</a></li>
+  <li><a href="#sec-jumlahwaktu" id="toc-sec-jumlahwaktu" class="nav-link" data-scroll-target="#sec-jumlahwaktu"><span class="header-section-number">8.4.2</span> Adding up time from several chapters</a></li>
+  <li><a href="#sec-selisihkecil" id="toc-sec-selisihkecil" class="nav-link" data-scroll-target="#sec-selisihkecil"><span class="header-section-number">8.4.3</span> A small difference: real or not?</a></li>
+  </ul></li>
+  <li><a href="#sec-tujuhsalah" id="toc-sec-tujuhsalah" class="nav-link" data-scroll-target="#sec-tujuhsalah"><span class="header-section-number">8.5</span> The seven most common mistakes</a>
+  <ul class="collapse">
+  <li><a href="#same-letter-different-meaning" id="toc-same-letter-different-meaning" class="nav-link" data-scroll-target="#same-letter-different-meaning"><span class="header-section-number">8.5.1</span> Same letter, different meaning</a></li>
+  </ul></li>
+  <li><a href="#sec-dokterkit" id="toc-sec-dokterkit" class="nav-link" data-scroll-target="#sec-dokterkit"><span class="header-section-number">8.6</span> Practice: the kit doctor</a>
+  <ul class="collapse">
+  <li><a href="#step-1-wiring" id="toc-step-1-wiring" class="nav-link" data-scroll-target="#step-1-wiring"><span class="header-section-number">8.6.1</span> Step 1: wiring</a></li>
+  <li><a href="#step-2-the-checking-program" id="toc-step-2-the-checking-program" class="nav-link" data-scroll-target="#step-2-the-checking-program"><span class="header-section-number">8.6.2</span> Step 2: the checking program</a></li>
+  <li><a href="#step-3-make-it-sick-then-find-the-cause" id="toc-step-3-make-it-sick-then-find-the-cause" class="nav-link" data-scroll-target="#step-3-make-it-sick-then-find-the-cause"><span class="header-section-number">8.6.3</span> Step 3: make it sick, then find the cause</a></li>
+  </ul></li>
+  <li><a href="#sec-rangkuman8" id="toc-sec-rangkuman8" class="nav-link" data-scroll-target="#sec-rangkuman8"><span class="header-section-number">8.7</span> Summary</a></li>
+  <li><a href="#sec-cek-paham8" id="toc-sec-cek-paham8" class="nav-link" data-scroll-target="#sec-cek-paham8"><span class="header-section-number">8.8</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan8" id="toc-sec-latihan8" class="nav-link" data-scroll-target="#sec-latihan8"><span class="header-section-number">8.9</span> Mixed exercises</a></li>
+  <li><a href="#sec-kasus8" id="toc-sec-kasus8" class="nav-link" data-scroll-target="#sec-kasus8"><span class="header-section-number">8.10</span> Case problems</a>
+  <ul class="collapse">
+  <li><a href="#answers-that-explain" id="toc-answers-that-explain" class="nav-link" data-scroll-target="#answers-that-explain"><span class="header-section-number">8.10.1</span> Answers that explain</a></li>
+  <li><a href="#four-cases" id="toc-four-cases" class="nav-link" data-scroll-target="#four-cases"><span class="header-section-number">8.10.2</span> Four cases</a></li>
+  </ul></li>
+  <li><a href="#coming-up-in-chapter-9" id="toc-coming-up-in-chapter-9" class="nav-link" data-scroll-target="#coming-up-in-chapter-9">Coming up in Chapter 9</a></li>
+  <li><a href="#references-for-chapter-8" id="toc-references-for-chapter-8" class="nav-link" data-scroll-target="#references-for-chapter-8">References for Chapter 8</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab8" class="quarto-section-identifier"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab08-pembuka.png" class="img-fluid" alt="Illustration: an egg-hatching box with a glass window. Three eggs inside are shivering and wearing scarves. The small screen on the box shows 37.5 degrees, while the glass thermometer inside shows 35 degrees. Seno stands next to it with a magnifying glass."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 8 map</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can connect the material of Chapters 1 to 7 to explain one system as a whole, and then choose the right formula from the question <em>(Sub-CPMK 120 and 121, level C2, understand)</em>.</p>
+<ul>
+<li>Read this chapter on your own before the Midterm Exam. There is nothing new to memorize.</li>
+<li>Start from Section <a href="#sec-satukotak" class="quarto-xref"><span>8.1</span></a> if you want to see how the chapters are connected.</li>
+<li>Start from Section <a href="#sec-latihan8" class="quarto-xref"><span>8.9</span></a> if you want to find out right away which part is still weak.</li>
+<li>Section <a href="#sec-kasus8" class="quarto-xref"><span>8.10</span></a> trains longer problems, with answers that must be explained and drawn.</li>
+</ul>
+</div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Read one system from seven points of view</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One box surrounded by seven chapter numbers"><img src="assets/img/il08-tujuhmata.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose a formula from the question</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A question mark pointing to a key"><img src="assets/img/il08-pilihkunci.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Find a fault without guessing</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A chain split exactly in the middle"><img src="assets/img/il08-belahkartu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain your answer with a drawing and reasons</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A block diagram next to a speech bubble"><img src="assets/img/il08-jelaskan.svg" alt="" width="346" height="259"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Wulan’s uncle hatches duck eggs in a heated box that he built himself. The box uses an ESP32, a thermistor, and a 12&nbsp;V heater. Its program keeps the temperature at about 37.5&nbsp;°C. The small screen on the front often shows 37.5 as well.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A hatching box with a heater, eggs, and a thermometer"><img src="assets/img/il08-kotak.svg" alt="" width="346" height="259"></div>
+</div>
+<p>His eggs have failed to hatch twice. One night, Uncle put a glass thermometer between the eggs. It showed 35&nbsp;°C.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>“The sensor is broken,” said Fajar. “Buy a new one.”</p>
+<p>“It has been replaced twice,” answered Wulan. “The result was the same.”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three identical thermistors, two of them already crossed out"><img src="assets/img/il08-gantisensor.svg" alt="" width="346" height="259"></div>
+</div>
+<p>For seven weeks you learned one thing every week, so you always knew which formula was being used. In front of that box, nobody tells you. This chapter trains something different, which is choosing. In Section <a href="#sec-petunjuk" class="quarto-xref"><span>8.3</span></a>, you will find the fault yourself.</p>
+<section id="sec-satukotak" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="sec-satukotak"><span class="header-section-number">8.1</span> One box, seven ways to read it</h2>
+<p>Everything you have learned is inside that box. Its circuit is shown in <a href="#fig-kotaktetas" class="quarto-xref">Figure&nbsp;<span>8.1</span></a>.</p>
+<div id="fig-kotaktetas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Block diagram of the hatching box. The thermistor and a 10 kiloohm resistor go to pin D34 of the ESP32. The ESP32 goes to the MOSFET module through D25 and to the OLED through I2C. The 12 volt adapter goes to the MOSFET module and then to the 24 watt heater. The heater warms the air in the box, and that air is measured by the thermistor again.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kotaktetas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kotaktetas.svg" class="img-fluid figure-img" alt="Block diagram of the hatching box. The thermistor and a 10 kiloohm resistor go to pin D34 of the ESP32. The ESP32 goes to the MOSFET module through D25 and to the OLED through I2C. The 12 volt adapter goes to the MOSFET module and then to the 24 watt heater. The heater warms the air in the box, and that air is measured by the thermistor again.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kotaktetas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.1: The hatching box of Wulan’s uncle. Blue lines carry information, and gold lines carry power.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.1 (Seven questions for one box)</span></div><div class="kotak-isi">
+<p>Which question does each chapter ask the hatching box, and what is the answer?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 34%">
+<col style="width: 55%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Chapter</th>
+<th style="text-align: left;">Its question</th>
+<th style="text-align: left;">The answer in this box</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Who is the sensor, who is the brain, who is the actuator?</td>
+<td style="text-align: left;">the thermistor, the ESP32, and the heater; the loop is closed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">How large is the current?</td>
+<td style="text-align: left;">a 24&nbsp;W heater at 12&nbsp;V uses 2&nbsp;A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Who can switch it on?</td>
+<td style="text-align: left;">a MOSFET module, because one ESP32 pin may give only 10&nbsp;mA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">When does the program work?</td>
+<td style="text-align: left;">once every second, timed with <code>millis()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">How does the number reach the screen?</td>
+<td style="text-align: left;">over I2C to the OLED at address <code>0x3C</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">How does a voltage become degrees?</td>
+<td style="text-align: left;">through the ADC number, the thermistor resistance, and the beta equation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">Do all the parts share the same zero point?</td>
+<td style="text-align: left;">this is what nobody has checked yet</td>
+</tr>
+</tbody>
+</table>
+<p>The same object answers seven questions. If you can make a table like this for your own project, you have mastered the first half of this course.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Try it now. Write the seven questions on a sheet of paper, then answer them for your final project. An empty row shows which chapter you need to read again.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A table of seven rows next to a project"><img src="assets/img/il08-tabelku.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-pilihrumus" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="sec-pilihrumus"><span class="header-section-number">8.2</span> Choosing a formula from the question</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Most problems do not mention the name of the formula. All you get is the question, so the question is what you must read carefully.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One question with three formula sheets to choose from"><img src="assets/img/il08-tanyarumus.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-pilihrumus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pilihrumus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.1: From a question to a formula
+</figcaption>
+<div aria-describedby="tbl-pilihrumus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 44%">
+<col style="width: 37%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">If the question is</th>
+<th style="text-align: left;">Use</th>
+<th style="text-align: left;">Read again</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">How large is the current of this load?</td>
+<td style="text-align: left;">power divided by voltage</td>
+<td style="text-align: left;">Section <a href="bab02.html#sec-daya" class="quarto-xref"><span>2.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Which resistor for this LED?</td>
+<td style="text-align: left;">the remaining voltage divided by the current</td>
+<td style="text-align: left;">Section <a href="bab02.html#sec-led" class="quarto-xref"><span>2.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How do I lower a signal from 5&nbsp;V to 3.3&nbsp;V?</td>
+<td style="text-align: left;">a voltage divider</td>
+<td style="text-align: left;">Section <a href="bab02.html#sec-pembagi" class="quarto-xref"><span>2.7</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">May it be connected straight to a pin?</td>
+<td style="text-align: left;">the current rule, then a driver</td>
+<td style="text-align: left;">Section <a href="bab03.html#sec-beban" class="quarto-xref"><span>3.1</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How hot does the switch get?</td>
+<td style="text-align: left;">current squared times resistance</td>
+<td style="text-align: left;">Section <a href="bab03.html#sec-mosfet" class="quarto-xref"><span>3.5</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How do I run it at half strength?</td>
+<td style="text-align: left;">the PWM duty cycle</td>
+<td style="text-align: left;">Section <a href="bab04.html#sec-timer" class="quarto-xref"><span>4.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Can this button press be missed?</td>
+<td style="text-align: left;">the length of the press compared with one pass of the loop</td>
+<td style="text-align: left;">Section <a href="bab04.html#sec-jeda" class="quarto-xref"><span>4.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How long does it take to send the message?</td>
+<td style="text-align: left;">the number of bits divided by the speed</td>
+<td style="text-align: left;">Section <a href="bab05.html#sec-uart" class="quarto-xref"><span>5.3</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">What does this ADC number mean?</td>
+<td style="text-align: left;">the sensor resistance, then the formula of the sensor</td>
+<td style="text-align: left;">Section <a href="bab06.html#sec-adcsatuan" class="quarto-xref"><span>6.6</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How far can the reading be trusted?</td>
+<td style="text-align: left;">accuracy, not resolution</td>
+<td style="text-align: left;">Section <a href="bab06.html#sec-datasheet" class="quarto-xref"><span>6.7</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Why is it right on its own but wrong when connected?</td>
+<td style="text-align: left;">ground and the power path</td>
+<td style="text-align: left;">Section <a href="bab07.html#sec-tigaskema" class="quarto-xref"><span>7.3</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>If you are still unsure, look at the unit that is asked for. The unit of the answer often points straight to the formula.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four unit labels: ampere, volt, watt, second"><img src="assets/img/il08-satuan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.2 (One lamp, four questions)</span></div><div class="kotak-isi">
+<p>A 12&nbsp;V 6&nbsp;W LED strip is switched by a MOSFET module with a resistance of <span class="math inline">\(R_{DS(on)} = 0.1\)</span>&nbsp;Ω. The pin sends PWM with a duty cycle of 25%. Find the current while it is on, the average voltage across the strip, the average power of the strip, and the heat in the MOSFET while it is on.</p>
+<p><strong>Solution.</strong> The four questions use the same circuit, but their units are different.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 29%">
+<col style="width: 12%">
+<col style="width: 37%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Asked</th>
+<th style="text-align: left;">Unit</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">current while on</td>
+<td style="text-align: left;">A</td>
+<td style="text-align: left;"><span class="math inline">\(I = P \div V = 6 \div 12\)</span></td>
+<td style="text-align: left;">0.5&nbsp;A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">average voltage</td>
+<td style="text-align: left;">V</td>
+<td style="text-align: left;"><span class="math inline">\(V_{avg} = D \cdot V = 0.25 \cdot 12\)</span></td>
+<td style="text-align: left;">3&nbsp;V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">average power</td>
+<td style="text-align: left;">W</td>
+<td style="text-align: left;"><span class="math inline">\(D \cdot P = 0.25 \cdot 6\)</span></td>
+<td style="text-align: left;">1.5&nbsp;W</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">heat while on</td>
+<td style="text-align: left;">W</td>
+<td style="text-align: left;"><span class="math inline">\(I^2 \cdot R_{DS(on)} = 0.5^2 \cdot 0.1\)</span></td>
+<td style="text-align: left;">0.025&nbsp;W</td>
+</tr>
+</tbody>
+</table>
+<p>The last two rows are both in watts, but in different places. One becomes light and heat in the strip, and the other becomes heat in the switch.</p>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: using the average voltage to calculate power</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In the example above, people often calculate the power from 3&nbsp;V and get a number that is too small. The strip never receives 3&nbsp;V. It receives the full 12&nbsp;V for a quarter of the time, so its power is a quarter of 6&nbsp;W.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A PWM wave: full or empty, never one quarter"><img src="assets/img/il08-pwmdaya.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Quick Quiz: which chapter has the answer?">
+<script type="application/json">
+{"opsi": {"a": "Current and power (Chapters 2 and 3)", "b": "Time (Chapters 4 and 5)", "c": "Sensor readings (Chapter 6)", "d": "Schematics and ground (Chapter 7)"},
+ "soal": [
+  {"q": "A 12 V 1 A adapter is used for a 15 W pump. Why does the pump stutter?", "a": "a", "why": "A 15 W pump at 12 V needs 1.25 A, more than the adapter can give."},
+  {"q": "The emergency button sometimes does not react, especially while the screen is being drawn.", "a": "b", "why": "The program is busy when the button is pressed. Compare the length of the press with the length of one pass of the loop."},
+  {"q": "Two digital thermometers show 28.1 and 28.4 degrees in the same room.", "a": "c", "why": "Compare the difference with the accuracy in the datasheet before you blame one of them."},
+  {"q": "A relay module works when tested alone but stays silent when its power comes from a separate adapter.", "a": "d", "why": "This symptom is typical of grounds that have not been joined."},
+  {"q": "The reading of a light sensor jumps every time a motor turns on.", "a": "d", "why": "The motor current and the sensor signal probably share the same ground wire."},
+  {"q": "A 50-character log line is sent at 9600 baud. Is there enough time if the program must return within 20 milliseconds?", "a": "b", "why": "Sending it takes about 52 milliseconds, so there is not."},
+  {"q": "A 0.25 W resistor feels very hot in a 12 V circuit.", "a": "a", "why": "Calculate the power of the resistor from the voltage squared divided by the resistance."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-petunjuk" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="sec-petunjuk"><span class="header-section-number">8.3</span> Seven clues</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now we examine the box of Wulan’s uncle. There are many suspects: the thermistor, the adapter, the MOSFET module, the program, the screen wires, or some other wire. Every clue uses one chapter, and every clue crosses out at least one suspect.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A suspect board: thermistor, module, adapter, screen, program, and wires"><img src="assets/img/il08-tersangka.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Wulan has already collected the data in <a href="#tbl-datakotak" class="quarto-xref">Table&nbsp;<span>8.2</span></a>. Cover the solution of each example first, then try the calculation yourself.</p>
+<div id="tbl-datakotak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datakotak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.2: Data of the hatching box
+</figcaption>
+<div aria-describedby="tbl-datakotak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Data</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">adapter</td>
+<td style="text-align: left;">12&nbsp;V, 3&nbsp;A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">heater</td>
+<td style="text-align: left;">12&nbsp;V, 24&nbsp;W, a power resistor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MOSFET module on D25</td>
+<td style="text-align: left;"><span class="math inline">\(R_{DS(on)} = 0.05\)</span>&nbsp;Ω at 3.3&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">thermistor</td>
+<td style="text-align: left;">10&nbsp;kΩ at 25&nbsp;°C, <span class="math inline">\(B = 3950\)</span>&nbsp;K, on the 3.3&nbsp;V side</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">fixed resistor</td>
+<td style="text-align: left;">10&nbsp;kΩ, on the ground side, with the midpoint going to D34</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">program</td>
+<td style="text-align: left;">reads once per second; the heater turns off at 37.5&nbsp;°C or more and turns on below 37.0&nbsp;°C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">screen</td>
+<td style="text-align: left;">OLED, I2C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">log</td>
+<td style="text-align: left;">UART at 9600 baud, one line per second, with the temperature and the heater state</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">air in the box</td>
+<td style="text-align: left;">needs 2,500&nbsp;J to rise by 1&nbsp;°C, and needs about 18&nbsp;W to stay at 37.5&nbsp;°C</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.3 (First clue: who obeys whom?)</span></div><div class="kotak-isi">
+<p>Is the loop of this box open or closed? If the sensor reports a temperature that is 2.5&nbsp;°C higher than the truth, what happens to the temperature of the box?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The loop is closed, because the thermistor measures the result of the heater again (Definition 1.4). The program turns the heater off when the reading is 37.5&nbsp;°C, although the true temperature is only 35.0&nbsp;°C. So the box stays 2.5&nbsp;°C too cold.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A closed loop: the program obeys the reading, not the true temperature"><img src="assets/img/il08-petunjuk1.svg" alt="" width="346" height="259"></div>
+</div>
+<p>That difference is exactly what Uncle saw on the glass thermometer. The program maintains a number, not a temperature. What we must find now is who changes that number.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.4 (Second clue: is the adapter strong enough?)</span></div><div class="kotak-isi">
+<p>What is the current of the heater, and what is its resistance? Is a 3&nbsp;A adapter enough?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The current is <span class="math inline">\(I = P \div V = 24 \div 12 = 2\)</span>&nbsp;A, and the resistance is <span class="math inline">\(R = V \div I = 12 \div 2 = 6\)</span>&nbsp;Ω. With a margin of 1.5&nbsp;times, the adapter must be able to give <span class="math inline">\(1.5 \cdot 2 = 3\)</span>&nbsp;A. Uncle’s adapter just meets that requirement, so the adapter is crossed off the list of suspects.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A 3 ampere adapter gives 2 amperes to the heater"><img src="assets/img/il08-petunjuk2.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Keep this 2&nbsp;A in mind. It will come back in the last clue.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.5 (Third clue: does the module waste power?)</span></div><div class="kotak-isi">
+<p>The MOSFET module feels warm. How much power is lost in the module, and how much voltage still reaches the heater?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> According to Property 3.4, the power is <span class="math inline">\(P = I^2 \cdot R_{DS(on)} = 2^2 \cdot 0.05 = 0.2\)</span>&nbsp;W. The lost voltage is <span class="math inline">\(2 \cdot 0.05 = 0.1\)</span>&nbsp;V, so the heater still receives 11.9&nbsp;V.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The switch takes only 0.1 volt out of 12 volts"><img src="assets/img/il08-petunjuk3.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The heater works at almost full strength. Warm does not mean broken, and the MOSFET module is crossed off too.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.6 (Fourth clue: traces in the log)</span></div><div class="kotak-isi">
+<p>Wulan opens the log from the Serial Monitor. Part of it looks like this. The number 1 means that the heater is on.</p>
+<pre><code>35.0,0
+37.5,1
+35.0,0
+37.5,1</code></pre>
+<p>Within one minute, 34 lines end with a 1. What is the average power of the heater? Can the temperature rise by 2.5&nbsp;°C in one second?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The heater is on for <span class="math inline">\(34 \div 60 \approx 57\%\)</span> of the time, so its average power is <span class="math inline">\(0.57 \cdot 24 \approx 13.6\)</span>&nbsp;W. That is less than the 18&nbsp;W that is needed, and this is why the box is cold.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A log that jumps up and down every second"><img src="assets/img/il08-petunjuk4.svg" alt="" width="346" height="259"></div>
+</div>
+<p>A rise of 2.5&nbsp;°C takes <span class="math inline">\(2.5 \cdot 2{,}500 = 6{,}250\)</span>&nbsp;J. The 24&nbsp;W heater gives 24&nbsp;J per second, so that rise takes <span class="math inline">\(6{,}250 \div 24 \approx 260\)</span>&nbsp;seconds. A rise within one second cannot happen in the air of the box. The jump happens only inside the reading.</p>
+<p>The program itself is healthy. It turns the heater off when it reads 37.5 and turns it on when it reads 35.0, exactly as written.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Notice one more thing in that log. The high reading always appears while the heater is on. Two things that always happen together are usually connected.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The heater turns on and the reading jumps at the same moment"><img src="assets/img/il08-kebetulan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.7 (Fifth clue: is the number damaged on the way?)</span></div><div class="kotak-isi">
+<p>The OLED screen and the Serial Monitor show the same number. One line of the log has 8 characters, including two characters that end the line. How long does it take to send? Could the number be damaged while it is being sent?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> According to Property 5.1, it takes <span class="math inline">\(8 \cdot 10 \div 9{,}600 \approx 0.0083\)</span>&nbsp;seconds, or 8.3&nbsp;milliseconds. That is less than 1% of the one-second interval, so the line has plenty of room.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One number travels from the ESP32 to the screen and the laptop over two paths"><img src="assets/img/il08-petunjuk5.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The screen uses I2C, while the log uses UART. It is very unlikely that two different paths fail in the same way. The number was already wrong before it was sent, so the screen and its wires are crossed off.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.8 (Sixth clue: what does the raw number say?)</span></div><div class="kotak-isi">
+<p>Wulan changes the program so that the ADC number is logged too. It is 2481 when the heater is off and 2579 when the heater is on. Find the voltage and the temperature.</p>
+<p><strong>Solution.</strong> Use Property 6.4 with the sensor on top, then Property 6.1. A temperature of 25&nbsp;°C is written as 298.15&nbsp;K.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 46%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;"></th>
+<th style="text-align: left;">Heater off</th>
+<th style="text-align: left;">Heater on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">ADC number <span class="math inline">\(A\)</span></td>
+<td style="text-align: left;">2481</td>
+<td style="text-align: left;">2579</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">voltage <span class="math inline">\(3.3 \cdot A \div 4095\)</span></td>
+<td style="text-align: left;">2.00&nbsp;V</td>
+<td style="text-align: left;">2.08&nbsp;V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R = 10 \cdot (4095 \div A - 1)\)</span></td>
+<td style="text-align: left;">6.51&nbsp;kΩ</td>
+<td style="text-align: left;">5.88&nbsp;kΩ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\ln(R \div 10)\)</span></td>
+<td style="text-align: left;">−0.430</td>
+<td style="text-align: left;">−0.531</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1 \div T = 1 \div 298.15 + \ln(R \div 10) \div 3950\)</span></td>
+<td style="text-align: left;">0.003245</td>
+<td style="text-align: left;">0.003220</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temperature</td>
+<td style="text-align: left;">35.0&nbsp;°C</td>
+<td style="text-align: left;">37.5&nbsp;°C</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formula in the program calculates correctly. With the heater off, the result also matches the glass thermometer, so the thermistor is healthy. What jumps is the voltage at D34, by 0.08&nbsp;V. The thermistor and its formula are crossed off.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The voltage at D34 jumps from 2.00 volts to 2.08 volts"><img src="assets/img/il08-petunjuk6.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Only one suspect is left, and that suspect does not appear in any block diagram.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.9 (Seventh clue: where does that resistor leg go?)</span></div><div class="kotak-isi">
+<p>Fajar follows the wires one by one. The lower leg of the 10&nbsp;kΩ resistor turns out not to go to GND of the ESP32. It is screwed into the GND terminal of the MOSFET module. From there, one thin wire with a resistance of 0.1&nbsp;Ω carries everything back to the adapter and to GND of the ESP32. What happens when the heater turns on?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The 2&nbsp;A heater current returns through that wire. The voltage difference is <span class="math inline">\(V_g = I \cdot R_k = 2 \cdot 0.1 = 0.2\)</span>&nbsp;V, so the lower leg of the resistor rises 0.2&nbsp;V above the ESP32 ground.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A current of 2 amperes lifts the sensor ground by 0.2 volts"><img src="assets/img/il08-petunjuk7.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The voltage divider now stands on a floor that is 0.2&nbsp;V high. The voltage at D34 is 0.2&nbsp;V plus the share of the 10&nbsp;kΩ resistor in the remaining voltage:</p>
+<p><span class="math display">\[V = 0.2 + (3.3 - 0.2) \cdot \frac{10}{10 + 6.51} = 0.2 + 1.88 = 2.08 \text{ V}.\]</span></p>
+<p>That is the number in the sixth clue. The calculation from the ground matches the number in the log, so the culprit has been found.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Compare the two circuits in <a href="#fig-duaground" class="quarto-xref">Figure&nbsp;<span>8.2</span></a>. No component is broken in the left drawing. Every part is healthy when tested alone, and that is why replacing the sensor twice did not help.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four components with check marks, and one wire with a cross"><img src="assets/img/il08-semuasehat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-duaground" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two schematics side by side. In the left one, the lower leg of the 10 kiloohm resistor connects to the ground terminal of the MOSFET module, then through a 0.1 ohm wire to the ESP32 ground, and a current of 2 amperes lifts that point by 0.2 volts. In the right one, the lower leg of the resistor goes straight to the ESP32 ground.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-duaground-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-duaground.svg" class="img-fluid figure-img" alt="Two schematics side by side. In the left one, the lower leg of the 10 kiloohm resistor connects to the ground terminal of the MOSFET module, then through a 0.1 ohm wire to the ESP32 ground, and a current of 2 amperes lifts that point by 0.2 volts. In the right one, the lower leg of the resistor goes straight to the ESP32 ground.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-duaground-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: Left: the sensor resistor shares the ground wire with the heater. Right: the sensor resistor has its own way back to the ESP32.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.10 (Two cures for one disease)</span></div><div class="kotak-isi">
+<p>Fajar suggests a thicker ground wire with a resistance of 0.01&nbsp;Ω. Wulan suggests moving the resistor leg to GND of the ESP32. Which cure is better?</p>
+<p><strong>Solution.</strong> With the thick wire, <span class="math inline">\(V_g = 2 \cdot 0.01 = 0.02\)</span>&nbsp;V. The reading is still off by about 0.2&nbsp;°C, and the error grows if the heater is replaced with a larger one.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>With a separate wire, the heater current no longer passes through the sensor ground. The difference becomes almost zero, whatever the power of the heater. Wulan’s idea removes the cause, while Fajar’s idea only makes it smaller. Both may be used together.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thick wire shrinks the problem, a separate wire removes it"><img src="assets/img/il08-duaobat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>The result is shown in <a href="#fig-sebelumsesudah" class="quarto-xref">Figure&nbsp;<span>8.3</span></a>. Both graphs are calculated from the data in <a href="#tbl-datakotak" class="quarto-xref">Table&nbsp;<span>8.2</span></a>. The pink area shows the number on the screen, which jumps every second.</p>
+<div id="fig-sebelumsesudah" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two graphs of temperature against time. In the left graph, the true temperature stops at 35 degrees, while the number on the screen jumps between 35 and 37.5 degrees. In the right graph, the true temperature and the number on the screen coincide and move between 37.0 and 37.5 degrees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sebelumsesudah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-sebelumsesudah.svg" class="img-fluid figure-img" alt="Two graphs of temperature against time. In the left graph, the true temperature stops at 35 degrees, while the number on the screen jumps between 35 and 37.5 degrees. In the right graph, the true temperature and the number on the screen coincide and move between 37.0 and 37.5 degrees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sebelumsesudah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.3: The temperature of the box and the number on the screen for 90&nbsp;minutes. Left: before the wire is moved. Right: after.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In the right graph, the two lines coincide. That is the sign of a measurement you can trust: the number on the screen and the real situation move together.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The screen and the thermometer both show 37.2 degrees"><img src="assets/img/il08-berimpit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="oto oto-bangga maskot-seno"><span class="oto-ava"><img src="../assets/img/seno-bangga.svg" alt="Seno, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Seno</div>
+<p>Wulan’s uncle bought two new sensors. All he really needed was to move one wire by the width of a hand. If a reading changes when a load turns on, check the ground before you open an online shop.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Hatching Box (about 8 minutes)</span></div><div class="kotak-isi">
+<div class="sim" data-sim="penetas"></div>
+<ol>
+<li>Leave the sensor on the shared ground with a 0.10&nbsp;Ω wire. At which temperature does the box stop rising, and what appears on the screen?</li>
+<li>Lower the wire resistance little by little. At which resistance is the difference less than 0.5&nbsp;°C?</li>
+<li>Choose the separate ground. Does the wire resistance still matter?</li>
+</ol>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Seven Clues with new numbers (about 15 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>This tool makes another box with numbers that are always new. Answer its seven questions with paper, a pencil, and the formula sheet.</li>
+<li>Press <strong>Help</strong> only after you have guessed the chapter.</li>
+<li>Note the question that took you the longest. That is the chapter to read again.</li>
+</ol>
+<div class="sim" data-sim="tujuhpetunjuk"></div>
+</div></div>
+</section>
+<section id="sec-gabung8" class="level2" data-number="8.4">
+<h2 data-number="8.4" class="anchored" data-anchor-id="sec-gabung8"><span class="header-section-number">8.4</span> When one formula is not enough</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The case of the hatching box was solved because we combined several chapters. This section shows three other combinations that often appear in student projects.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two keys open one padlock together"><img src="assets/img/il08-duakunci.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="sec-belah" class="level3" data-number="8.4.1">
+<h3 data-number="8.4.1" class="anchored" data-anchor-id="sec-belah"><span class="header-section-number">8.4.1</span> Splitting the chain</h3>
+<p>In Example 7.3 we looked for a broken link by checking them one by one. For a long chain there is a faster way, which is to start in the middle.</p>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 8.1 (Searching by splitting)</span></div><div class="kotak-isi">
+<p>Suppose that exactly one of <span class="math inline">\(n\)</span> links is broken, and every check can tell whether the fault lies before or after the point that is checked. The number of checks that is always enough is the smallest integer <span class="math inline">\(k\)</span> that satisfies</p>
+<p><span class="math display">\[2^k \ge n.\]</span></p>
+<p>Source: every check in the middle throws away half of the suspects, so <span class="math inline">\(k\)</span> checks can tell apart at most <span class="math inline">\(2^k\)</span> suspects.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.11 (Eight suspects, three checks)</span></div><div class="kotak-isi">
+<p>An automatic watering system does not water although the soil is dry. Its chain has eight links, as in <a href="#fig-belahrantai" class="quarto-xref">Figure&nbsp;<span>8.4</span></a>. How many checks are needed, and where?</p>
+<div id="fig-belahrantai" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Eight boxes in a row: sensor, sensor wire, ADC, program, pin D25, signal wire, relay module, and pump. The first check mark is between the program and pin D25, the second between the signal wire and the relay module, and the third between the relay module and the pump.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-belahrantai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-belahrantai.svg" class="img-fluid figure-img" alt="Eight boxes in a row: sensor, sensor wire, ADC, program, pin D25, signal wire, relay module, and pump. The first check mark is between the program and pin D25, the second between the signal wire and the relay module, and the third between the relay module and the pump.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-belahrantai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.4: A watering chain with eight links. The lines below it show which parts each check crosses off.
+</figcaption>
+</figure>
+</div>
+<p><strong>Solution.</strong> Because <span class="math inline">\(2^3 = 8\)</span>, three checks are enough. Suppose the results are as follows.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 47%">
+<col style="width: 19%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+<th style="text-align: left;">Remaining suspects</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Serial Monitor: does the program decide “water”?</td>
+<td style="text-align: left;">yes</td>
+<td style="text-align: left;">pin D25, signal wire, module, pump</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">module input voltage against GND of the module</td>
+<td style="text-align: left;">3.3&nbsp;V</td>
+<td style="text-align: left;">module, pump</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">module output voltage when the relay clicks</td>
+<td style="text-align: left;">12&nbsp;V</td>
+<td style="text-align: left;">pump</td>
+</tr>
+</tbody>
+</table>
+<p>The only suspect left is the pump with its wires. Checking one by one from the sensor would take seven checks to get there.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The middle does not have to be exact. Choose a point that is easy to measure and that divides the suspects into roughly equal halves. The Serial Monitor is usually a good first point, because it sits between all the sensors and all the actuators.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Scissors cut a chain exactly in the middle"><img src="assets/img/il08-tengah.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-jumlahwaktu" class="level3" data-number="8.4.2">
+<h3 data-number="8.4.2" class="anchored" data-anchor-id="sec-jumlahwaktu"><span class="header-section-number">8.4.2</span> Adding up time from several chapters</h3>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.12 (A greeting box that misses hands)</span></div><div class="kotak-isi">
+<p>A box on the lab door greets anyone who waves a hand in front of an HC-SR04 sensor. In every pass, its program does three things in a row: it waits for an echo from at most 4&nbsp;m, draws a full screen of 1,024 bytes over I2C at 100&nbsp;kHz, and sends 20 characters over UART at 9600 baud. The hand is in front of the sensor for 0.1&nbsp;seconds. What is the chance that the wave is read? The room is at 30&nbsp;°C.</p>
+<p><strong>Solution.</strong> Each job uses a formula from a different chapter.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">Time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">waiting for the echo</td>
+<td style="text-align: left;"><span class="math inline">\(2 \cdot 4 \div 349.4\)</span></td>
+<td style="text-align: left;">23&nbsp;ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">drawing the screen</td>
+<td style="text-align: left;"><span class="math inline">\(1{,}024 \cdot 9 \div 100{,}000\)</span></td>
+<td style="text-align: left;">92&nbsp;ms</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sending the log</td>
+<td style="text-align: left;"><span class="math inline">\(20 \cdot 10 \div 9{,}600\)</span></td>
+<td style="text-align: left;">21&nbsp;ms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">one pass</td>
+<td style="text-align: left;">the sum</td>
+<td style="text-align: left;">136&nbsp;ms</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>According to Property 4.4, the chance is <span class="math inline">\(P = 100 \div 136 \approx 74\%\)</span>. One out of four waves is missed.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three time blocks added up to one pass of 136 milliseconds"><img src="assets/img/il08-putaran.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Now raise I2C to 400&nbsp;kHz and UART to 115200 baud. The screen becomes 23&nbsp;ms and the log becomes 1.7&nbsp;ms, so one pass takes about 48&nbsp;ms. That is shorter than the wave, so nothing is missed anymore. The sensor was not replaced, and there is no new component.</p>
+</div></div>
+</section>
+<section id="sec-selisihkecil" class="level3" data-number="8.4.3">
+<h3 data-number="8.4.3" class="anchored" data-anchor-id="sec-selisihkecil"><span class="header-section-number">8.4.3</span> A small difference: real or not?</h3>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 8.13 (Which room is warmer?)</span></div><div class="kotak-isi">
+<p>A DS18B20 in room A shows 28.3&nbsp;°C, and another DS18B20 in room B shows 28.7&nbsp;°C. Their accuracy is 0.5&nbsp;°C. Is room B warmer?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The temperature of room A is between 27.8 and 28.8&nbsp;°C, while that of room B is between 28.2 and 29.2&nbsp;°C. The two ranges overlap, so the data cannot answer the question yet.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two temperature ranges that overlap"><img src="assets/img/il08-rentangsuhu.svg" alt="" width="346" height="259"></div>
+</div>
+<p>There is a cheap way to make sure. Take the same sensor to both rooms, and wait until its reading settles. Its built-in error goes along with both readings, so the error disappears when you subtract them. What remains is only the noise and the resolution, which is 0.0625&nbsp;°C.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>You will use this method again in Chapter 13. To compare two places, one sensor that is slightly off is more useful than two sensors that are off by different amounts.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One sensor carried from room A to room B"><img src="assets/img/il08-satusensor.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+</section>
+<section id="sec-tujuhsalah" class="level2" data-number="8.5">
+<h2 data-number="8.5" class="anchored" data-anchor-id="sec-tujuhsalah"><span class="header-section-number">8.5</span> The seven most common mistakes</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Most wrong answers do not come from a wrong formula. The formula is right, but what goes into it is wrong. Check your answers with <a href="#tbl-tujuhsalah" class="quarto-xref">Table&nbsp;<span>8.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A magnifying glass finds a cross on a calculation sheet"><img src="assets/img/il08-kacapembesar.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-tujuhsalah" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tujuhsalah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.3: Seven mistakes and their corrections
+</figcaption>
+<div aria-describedby="tbl-tujuhsalah-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 41%">
+<col style="width: 17%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What is often written</th>
+<th style="text-align: left;">What it should be</th>
+<th style="text-align: left;">Read again</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">20&nbsp;mA goes into the formula as 20</td>
+<td style="text-align: left;">20&nbsp;mA is first changed to 0.020&nbsp;A</td>
+<td style="text-align: left;">Section <a href="bab02.html#sec-si" class="quarto-xref"><span>2.15</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">the LED resistor is calculated from the full 3.3&nbsp;V</td>
+<td style="text-align: left;">the forward voltage of the LED is subtracted first</td>
+<td style="text-align: left;">Section <a href="bab02.html#sec-led" class="quarto-xref"><span>2.5</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">the resistances of two parallel resistors are added</td>
+<td style="text-align: left;">the result is always smaller than the smallest one</td>
+<td style="text-align: left;">Section <a href="bab02.html#sec-kirchhoff" class="quarto-xref"><span>2.4</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">50% PWM gives the pin a voltage of 1.65&nbsp;V</td>
+<td style="text-align: left;">the pin is still at 0&nbsp;V or 3.3&nbsp;V, and only its average is 1.65&nbsp;V</td>
+<td style="text-align: left;">Section <a href="bab04.html#sec-timer" class="quarto-xref"><span>4.4</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">one UART character counts as 8 bits</td>
+<td style="text-align: left;">10 bits, because there is a start bit and a stop bit</td>
+<td style="text-align: left;">Section <a href="bab05.html#sec-uart" class="quarto-xref"><span>5.3</span></a></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a Celsius temperature goes into the beta equation</td>
+<td style="text-align: left;">the temperature is first changed to kelvin</td>
+<td style="text-align: left;">Section <a href="bab06.html#sec-suhu" class="quarto-xref"><span>6.2</span></a></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">an ultrasonic distance is calculated from the whole echo time</td>
+<td style="text-align: left;">the time is halved, because the sound goes and comes back</td>
+<td style="text-align: left;">Section <a href="bab06.html#sec-jarak" class="quarto-xref"><span>6.5</span></a></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="same-letter-different-meaning" class="level3" data-number="8.5.1">
+<h3 data-number="8.5.1" class="anchored" data-anchor-id="same-letter-different-meaning"><span class="header-section-number">8.5.1</span> Same letter, different meaning</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Some letters are used more than once in this book. You can always tell the meaning from the unit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Twin letters T: one with a clock, one with a thermometer"><img src="assets/img/il08-kembar.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-hurufkembar" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-hurufkembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.4: Letters that are often mixed up
+</figcaption>
+<div aria-describedby="tbl-hurufkembar-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 15%">
+<col style="width: 42%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Letter</th>
+<th style="text-align: left;">One meaning</th>
+<th style="text-align: left;">The other meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">the interval between two readings, in seconds</td>
+<td style="text-align: left;">temperature, in kelvin</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">the duty cycle, without a unit</td>
+<td style="text-align: left;">the name of a pin, for example D25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">the thermistor constant, in kelvin</td>
+<td style="text-align: left;">the baud rate, in bits per second</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">capacitance, in farad</td>
+<td style="text-align: left;">degrees Celsius, written °C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">the safety factor of the base current</td>
+<td style="text-align: left;">the prefix kilo, for example kΩ</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V_g\)</span></td>
+<td style="text-align: left;">the voltage difference between two grounds</td>
+<td style="text-align: left;">not to be confused with <span class="math inline">\(V_{GS}\)</span>, the gate voltage of a MOSFET</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="sec-dokterkit" class="level2" data-number="8.6">
+<h2 data-number="8.6" class="anchored" data-anchor-id="sec-dokterkit"><span class="header-section-number">8.6</span> Practice: the kit doctor</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Do this practice on your own with your kit, in about 40&nbsp;minutes. The result is not collected. You will write one program that examines its own kit, and every check comes from a different chapter.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 board on an examination table with a stethoscope"><img src="assets/img/il08-dokter.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="step-1-wiring" class="level3" data-number="8.6.1">
+<h3 data-number="8.6.1" class="anchored" data-anchor-id="step-1-wiring"><span class="header-section-number">8.6.1</span> Step 1: wiring</h3>
+<p>First disconnect all load modules. This practice does not need 12&nbsp;V.</p>
+<div id="tbl-dokterkit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-dokterkit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.5: Connections for the kit check
+</figcaption>
+<div aria-describedby="tbl-dokterkit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">From</th>
+<th style="text-align: left;">To</th>
+<th style="text-align: left;">To check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">D25</td>
+<td style="text-align: left;">an empty row on the breadboard</td>
+<td style="text-align: left;">where the test signal starts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">that row</td>
+<td style="text-align: left;">D27</td>
+<td style="text-align: left;">whether a pin can send and read</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">that row</td>
+<td style="text-align: left;">D32</td>
+<td style="text-align: left;">whether PWM gives the right average</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">D34</td>
+<td style="text-align: left;">the midpoint of the thermistor and the 10&nbsp;kΩ resistor</td>
+<td style="text-align: left;">whether the analog sensor makes sense</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">D21 and D22</td>
+<td style="text-align: left;">SDA and SCL of an I2C module</td>
+<td style="text-align: left;">whether the bus finds a device</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The signal from D25 splits on the breadboard and then returns to the same board. That way, the board can hear its own voice. If it hears nothing, the fault is in the pin or in that short wire.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One wire from D25 returns to the same board through D27 and D32"><img src="assets/img/il08-kabelbalik.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="step-2-the-checking-program" class="level3" data-number="8.6.2">
+<h3 data-number="8.6.2" class="anchored" data-anchor-id="step-2-the-checking-program"><span class="header-section-number">8.6.2</span> Step 2: the checking program</h3>
+<p>Pin D27 uses <code>INPUT_PULLDOWN</code>, the opposite of <code>INPUT_PULLUP</code>. Its pull resistor goes to ground, so the pin reads <code>LOW</code> when its wire is loose.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Dokter kit: empat pemeriksaan dari empat bab</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> KIRIM <span class="op">=</span> <span class="dv">25</span><span class="op">,</span> DENGAR <span class="op">=</span> <span class="dv">27</span><span class="op">,</span> RATA <span class="op">=</span> <span class="dv">32</span><span class="op">,</span> SUHU <span class="op">=</span> <span class="dv">34</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> lapor<span class="op">(</span><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> nama<span class="op">,</span> <span class="dt">bool</span> sehat<span class="op">,</span> <span class="dt">float</span> angka<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%-10s</span><span class="st"> </span><span class="sc">%-6s</span><span class="st"> </span><span class="sc">%.1f\n</span><span class="st">"</span><span class="op">,</span> nama<span class="op">,</span> sehat <span class="op">?</span> <span class="st">"SEHAT"</span> <span class="op">:</span> <span class="st">"GAGAL"</span><span class="op">,</span> angka<span class="op">);</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> cekPin<span class="op">()</span> <span class="op">{</span>                          <span class="co">// Bab 4: HIGH dan LOW terdengar</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>KIRIM<span class="op">,</span> HIGH<span class="op">);</span> delay<span class="op">(</span><span class="dv">5</span><span class="op">);</span> <span class="dt">bool</span> tinggi <span class="op">=</span> digitalRead<span class="op">(</span>DENGAR<span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>KIRIM<span class="op">,</span> LOW<span class="op">);</span>  delay<span class="op">(</span><span class="dv">5</span><span class="op">);</span> <span class="dt">bool</span> rendah <span class="op">=</span> digitalRead<span class="op">(</span>DENGAR<span class="op">);</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> tinggi <span class="op">&amp;&amp;</span> <span class="op">!</span>rendah<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> cekPWM<span class="op">(</span><span class="dt">int</span> nilai<span class="op">)</span> <span class="op">{</span>                <span class="co">// Bab 4: rata-rata dalam persen</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> analogWrite<span class="op">(</span>KIRIM<span class="op">,</span> nilai<span class="op">);</span> delay<span class="op">(</span><span class="dv">20</span><span class="op">);</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">2000</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    jumlah <span class="op">+=</span> analogRead<span class="op">(</span>RATA<span class="op">);</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    delayMicroseconds<span class="op">(</span>i <span class="op">%</span> <span class="dv">37</span><span class="op">);</span>           <span class="co">// supaya tidak seirama dengan PWM</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="fl">100.0</span> <span class="op">*</span> jumlah <span class="op">/</span> <span class="dv">2000</span> <span class="op">/</span> <span class="dv">4095</span><span class="op">;</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> cekBus<span class="op">()</span> <span class="op">{</span>                           <span class="co">// Bab 5: berapa perangkat menjawab</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> ada <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> a <span class="op">=</span> <span class="dv">1</span><span class="op">;</span> a <span class="op">&lt;</span> <span class="dv">127</span><span class="op">;</span> a<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    Wire<span class="op">.</span>beginTransmission<span class="op">(</span>a<span class="op">);</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>endTransmission<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> ada<span class="op">++;</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> ada<span class="op">;</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span> delay<span class="op">(</span><span class="dv">500</span><span class="op">);</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>KIRIM<span class="op">,</span> OUTPUT<span class="op">);</span> pinMode<span class="op">(</span>DENGAR<span class="op">,</span> INPUT_PULLDOWN<span class="op">);</span> Wire<span class="op">.</span>begin<span class="op">();</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  lapor<span class="op">(</span><span class="st">"pin"</span><span class="op">,</span> cekPin<span class="op">(),</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> persen <span class="op">=</span> cekPWM<span class="op">(</span><span class="dv">128</span><span class="op">);</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  lapor<span class="op">(</span><span class="st">"pwm"</span><span class="op">,</span> persen <span class="op">&gt;</span> <span class="dv">40</span> <span class="op">&amp;&amp;</span> persen <span class="op">&lt;</span> <span class="dv">60</span><span class="op">,</span> persen<span class="op">);</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> n <span class="op">=</span> cekBus<span class="op">();</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  lapor<span class="op">(</span><span class="st">"bus"</span><span class="op">,</span> n <span class="op">&gt;</span> <span class="dv">0</span><span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> a <span class="op">=</span> analogRead<span class="op">(</span>SUHU<span class="op">);</span>              <span class="co">// Bab 6: bukan 0 dan bukan 4095</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  lapor<span class="op">(</span><span class="st">"termistor"</span><span class="op">,</span> a <span class="op">&gt;</span> <span class="dv">400</span> <span class="op">&amp;&amp;</span> a <span class="op">&lt;</span> <span class="dv">3700</span><span class="op">,</span> a<span class="op">);</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Press the EN button to repeat the check. A healthy kit gives four lines of <code>SEHAT</code>, which means healthy, while <code>GAGAL</code> means failed. The PWM number is about 50%, because 128 is roughly half of 255.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A report of four lines, three healthy and one failed"><img src="assets/img/il08-laporan.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="step-3-make-it-sick-then-find-the-cause" class="level3" data-number="8.6.3">
+<h3 data-number="8.6.3" class="anchored" data-anchor-id="step-3-make-it-sick-then-find-the-cause"><span class="header-section-number">8.6.3</span> Step 3: make it sick, then find the cause</h3>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: the secret patient (about 15 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Close your eyes and ask a housemate or a family member to pull out one end of a wire. If you are alone, write the names of four wires on paper, shuffle them, and pull out the chosen wire without looking.</li>
+<li>Run the program. Which line says <code>GAGAL</code>?</li>
+<li>Write down your suspects before you look at the board, then check with a multimeter. How many checks did you need?</li>
+<li>Repeat until you can name the wire from the report alone.</li>
+</ol>
+</div></div>
+<p>If the D27 wire is pulled out, only the <code>pin</code> line fails. If the wire from D25 is pulled out, the <code>pin</code> line and the <code>pwm</code> line fail together. Two symptoms that appear together usually come from one cause, just like the heater and the reading in the box of Wulan’s uncle.</p>
+</section>
+</section>
+<section id="sec-rangkuman8" class="level2" data-number="8.7">
+<h2 data-number="8.7" class="anchored" data-anchor-id="sec-rangkuman8"><span class="header-section-number">8.7</span> Summary</h2>
+<ul>
+<li>One system can be read from seven points of view, and every chapter asks its own question.</li>
+<li>Choose the formula from the question, then check it with the unit of the answer.</li>
+<li>A closed loop maintains the number that the sensor reports. If that number is off, the result is off too.</li>
+<li>A reading that changes together with a load is almost always related to the ground or the power path.</li>
+<li>Check a long chain from the middle, not from the end.</li>
+<li>Two symptoms that appear together usually come from one cause.</li>
+<li>A good answer has a drawing, the steps, a result with its unit, and what it means for the story.</li>
+</ul>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">A suggested study plan</span></div><div class="kotak-isi">
+<ul class="task-list">
+<li><label><input type="checkbox">Do the Chapter 8 exercises with the formula sheet, without opening other chapters.</label></li>
+<li><label><input type="checkbox">Compare with the answer key, then note the sections of the numbers you got wrong.</label></li>
+<li><label><input type="checkbox">Read those sections again, then do three problems from the exercises of that chapter.</label></li>
+<li><label><input type="checkbox">Do the four cases in Section <a href="#sec-kasus8" class="quarto-xref"><span>8.10</span></a> with a timer.</label></li>
+<li><label><input type="checkbox">Prepare the formula sheet from Appendix <a href="lampiran-a.html" class="quarto-xref"><span>A</span></a>, printed or copied by hand.</label></li>
+<li><label><input type="checkbox">Open the Seven Clues tool once more with new numbers.</label></li>
+<li><label><input type="checkbox">Explain the fault in the box of Wulan’s uncle to a friend, without looking at your notes.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham8" class="level2" data-number="8.8">
+<h2 data-number="8.8" class="anchored" data-anchor-id="sec-cek-paham8"><span class="header-section-number">8.8</span> Check Your Understanding</h2>
+<p>Answer in your own words first, then look at the key.</p>
+<ol>
+<li>Why can the program of the hatching box not know that its reading is wrong?</li>
+<li>A question asks for an answer in milliseconds. Which chapter do you open first?</li>
+<li>A sensor reading changes every time a motor turns on. What do you check first, and why?</li>
+<li>The screen and the log show the same number. What does that prove, and what does it not prove yet?</li>
+<li>A chain has 20 links and exactly one of them is broken. How many checks are always enough?</li>
+<li>Why must the power of an LED strip not be calculated from the average PWM voltage?</li>
+<li>To compare the temperature of two rooms, why is one sensor that you move better than two sensors?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>The program knows only the number from its sensor. There was no other source to compare it with until Uncle put in the glass thermometer.</li>
+<li>Chapter 4 for the length of one pass and for timers, or Chapter 5 for the time it takes to send data.</li>
+<li>The ground and the power path. A large motor current causes a voltage difference in the wire it passes through, and an analog sensor shifts with it if it uses the same wire.</li>
+<li>It shows that the sending is healthy, because the two paths are different. Whether the number itself is right has not been proved.</li>
+<li>Five checks, because <span class="math inline">\(2^4 = 16\)</span> is still too few and <span class="math inline">\(2^5 = 32\)</span> is more than 20.</li>
+<li>The strip receives the full voltage or none at all. Its power equals the duty cycle times the full power.</li>
+<li>The built-in error of one sensor is part of both readings, so it disappears when you subtract them. Two sensors bring two different errors.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan8" class="level2" data-number="8.9">
+<h2 data-number="8.9" class="anchored" data-anchor-id="sec-latihan8"><span class="header-section-number">8.9</span> Mixed exercises</h2>
+<p>These exercises are not graded. The numbers carry no chapter names on purpose. Decide on the formula first, then calculate.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 8 Exercises</span></div><div class="kotak-isi">
+<ol>
+<li>A bathroom fan runs for 5&nbsp;minutes every time its lamp is switched on. Name the input, the brain, and the output. Is the loop open or closed?</li>
+<li>A 12&nbsp;V heater has a resistance of 4.8&nbsp;Ω. What are its current and power?</li>
+<li>A yellow LED with a forward voltage of 2.1&nbsp;V is lit from a 3.3&nbsp;V pin with about 6&nbsp;mA. Which resistor does it need? What is the current if only 220&nbsp;Ω is available?</li>
+<li>A 5&nbsp;V signal goes through a voltage divider with 10&nbsp;kΩ on top and 20&nbsp;kΩ at the bottom. What voltage does the ESP32 receive, and is it safe?</li>
+<li>A 12&nbsp;V 1.5&nbsp;A pump is switched by a MOSFET module with a resistance of 0.08&nbsp;Ω. How much heat is produced in the MOSFET? Which component must be added to the pump?</li>
+<li>An 80&nbsp;mA relay is switched by a transistor with <span class="math inline">\(h_{FE} = 100\)</span>, a safety factor of 3, a 3.3&nbsp;V pin, and <span class="math inline">\(V_{BE} = 0.7\)</span>&nbsp;V. What is the base resistor?</li>
+<li>A 4.7&nbsp;kΩ resistor charges a 10&nbsp;µF capacitor from 3.3&nbsp;V. What is the time constant, and what is the capacitor voltage at that moment?</li>
+<li>What is the ESP32 ADC number for a voltage of 1.2&nbsp;V?</li>
+<li>A button is pressed for 60&nbsp;milliseconds, while one pass of the program takes 240&nbsp;milliseconds. What is the chance that the press is read? Name two ways to improve it.</li>
+<li>A program stores 2,000 readings of type <code>float</code>, 4 bytes each. Do they fit in the 2,048 bytes of SRAM of the Arduino Uno? What about the ESP32 with about 520,000 bytes?</li>
+<li>An I2C sensor is read with 8 bytes, address included, at 100&nbsp;kHz. How long does one reading take? What percentage of the bus time is used if the sensor is read 500&nbsp;times per second?</li>
+<li>You want to put two AHT20 sensors on one I2C bus. What is the problem, and what is the way out?</li>
+<li>A 10&nbsp;kΩ thermistor on the top side gives an ADC number of 1800. What is its resistance, and what is its temperature if <span class="math inline">\(B = 3950\)</span>&nbsp;K?</li>
+<li>The echo of an HC-SR04 arrives after 8&nbsp;milliseconds at 26&nbsp;°C. How far away is the object?</li>
+<li>A medicine refrigerator must not be warmer than 8.0&nbsp;°C. The accuracy of its sensor is 0.5&nbsp;°C. At which reading must the alarm sound?</li>
+<li>A 3&nbsp;A motor shares a 0.04&nbsp;Ω ground wire with an analog sensor. By how much does the reading shift, in volts and in ADC numbers?</li>
+<li>A garden lamp has 12 links from the sensor to the lamp. How many checks are always enough, and where is your first check?</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Exercises</span></summary><div class="kotak-isi">
+<ol>
+<li>The input is the lamp switch, the brain is the timer, and the output is the fan. The loop is open, because nothing measures whether the air is fresh yet.</li>
+<li><span class="math inline">\(I = 12 \div 4.8 = 2.5\)</span>&nbsp;A and <span class="math inline">\(P = 12 \cdot 2.5 = 30\)</span>&nbsp;W.</li>
+<li><span class="math inline">\(R = (3.3 - 2.1) \div 0.006 = 200\)</span>&nbsp;Ω. With 220&nbsp;Ω, the current is <span class="math inline">\(1.2 \div 220 \approx 5.5\)</span>&nbsp;mA, and the LED still lights up.</li>
+<li><span class="math inline">\(5 \cdot 20 \div 30 = 3.33\)</span>&nbsp;V. That is still below the limit of about 3.6&nbsp;V, so it is safe.</li>
+<li><span class="math inline">\(1.5^2 \cdot 0.08 = 0.18\)</span>&nbsp;W. The pump contains a coil, so it needs a flyback diode with its band facing the positive side.</li>
+<li>The base current is <span class="math inline">\(3 \cdot 80 \div 100 = 2.4\)</span>&nbsp;mA. The resistor is <span class="math inline">\((3.3 - 0.7) \div 0.0024 \approx 1{,}083\)</span>&nbsp;Ω, so choose 1&nbsp;kΩ.</li>
+<li><span class="math inline">\(\tau = 4{,}700 \cdot 0.00001 = 0.047\)</span>&nbsp;s, or 47&nbsp;milliseconds. The voltage is about 63% of 3.3&nbsp;V, which is 2.1&nbsp;V.</li>
+<li><span class="math inline">\(1.2 \div 3.3 \cdot 4095 \approx 1{,}489\)</span>.</li>
+<li><span class="math inline">\(P = 60 \div 240 = 25\%\)</span>. Write the program without delays using <code>millis()</code>, or read the button with an interrupt.</li>
+<li>They need <span class="math inline">\(2{,}000 \cdot 4 = 8{,}000\)</span> bytes. They do not fit in the Uno, while the ESP32 has plenty of room.</li>
+<li><span class="math inline">\(8 \cdot 9 \div 100{,}000 = 0.72\)</span>&nbsp;milliseconds. Within one second, <span class="math inline">\(500 \cdot 0.72 = 360\)</span>&nbsp;milliseconds are used, which is 36%.</li>
+<li>Both have the same address, <code>0x38</code>, and it cannot be changed. The way out is to use the second I2C bus of the ESP32 or a TCA9548A bus selector.</li>
+<li><span class="math inline">\(R = 10 \cdot (4095 \div 1800 - 1) = 12.75\)</span>&nbsp;kΩ. Because <span class="math inline">\(\ln 1.275 \approx 0.243\)</span>, we get <span class="math inline">\(1 \div T = 0.0033540 + 0.0000615 = 0.0034155\)</span>, so the temperature is about 19.6&nbsp;°C.</li>
+<li><span class="math inline">\(v = 331.4 + 0.6 \cdot 26 = 347\)</span> m/s, so <span class="math inline">\(d = 347 \cdot 0.008 \div 2 \approx 1.39\)</span>&nbsp;m.</li>
+<li>According to Property 6.6, the threshold must be below <span class="math inline">\(8.0 - 0.5 = 7.5\)</span>&nbsp;°C, for example 7.4&nbsp;°C, because the true temperature can be 0.5&nbsp;°C higher than the reading.</li>
+<li><span class="math inline">\(V_g = 3 \cdot 0.04 = 0.12\)</span>&nbsp;V, which is <span class="math inline">\(0.12 \div 3.3 \cdot 4095 \approx 149\)</span> ADC numbers.</li>
+<li>Four checks, because <span class="math inline">\(2^4 = 16\)</span> is more than 12. The first check is around the sixth link, for example in the Serial Monitor.</li>
+</ol>
+<p>Key to the Quick Quiz: 1 current and power; 2 time; 3 sensor readings; 4 schematics and ground; 5 schematics and ground; 6 time; 7 current and power.</p>
+</div></details>
+</section>
+<section id="sec-kasus8" class="level2" data-menit="80" data-number="8.10">
+<h2 data-menit="80" data-number="8.10" class="anchored" data-anchor-id="sec-kasus8"><span class="header-section-number">8.10</span> Case problems</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The problems in the Chapter 8 exercises are short, and their answers are often just one number. In the Midterm Exam, one problem holds one story with several questions, and your answers must explain. The four cases in this section have that form.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A story problem sheet with parts (a), (b), and (c) next to a clock"><img src="assets/img/il08-kasus.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Work on paper with the formula sheet from Appendix <a href="lampiran-a.html" class="quarto-xref"><span>A</span></a>, without opening other chapters. Set aside about 20&nbsp;minutes for each case. If you can solve all four and explain your reasons without opening the key, you are ready for the Midterm Exam.</p>
+<section id="answers-that-explain" class="level3" data-number="8.10.1">
+<h3 data-number="8.10.1" class="anchored" data-anchor-id="answers-that-explain"><span class="header-section-number">8.10.1</span> Answers that explain</h3>
+<p>A problem asks, “May a 12&nbsp;V 200&nbsp;mA fan be connected straight to pin D25? Explain.” Here are three answers whose decision is equally right.</p>
+<div id="tbl-tigajawab" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tigajawab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8.6: Three answers to one question
+</figcaption>
+<div aria-describedby="tbl-tigajawab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 53%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Answer</th>
+<th style="text-align: left;">What the reader sees</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">“No.”</td>
+<td style="text-align: left;">Only the decision. A guess could give the same answer.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">“No, because the current is too large.”</td>
+<td style="text-align: left;">There is a reason, but no number yet.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">“No.&nbsp;One ESP32 pin is limited to 10&nbsp;mA, while the fan asks for 200&nbsp;mA, which is 20&nbsp;times as much. The voltages are different too, 3.3&nbsp;V and 12&nbsp;V. So the pin only gives a command to a MOSFET module, and the fan current comes from the 12&nbsp;V adapter.”</td>
+<td style="text-align: left;">The number, the reason, and the way out.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A complete answer has a drawing if one is asked for, the steps of the calculation, the result with its unit, and what the result means for the story. Diagrams are graded too. Label every box, and make signal lines look different from power lines.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four parts of an answer: drawing, steps, result with unit, and meaning for the story"><img src="assets/img/il08-lengkap.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="four-cases" class="level3" data-number="8.10.2">
+<h3 data-number="8.10.2" class="anchored" data-anchor-id="four-cases"><span class="header-section-number">8.10.2</span> Four cases</h3>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Case 1 (A damp bathroom)</span></div><div class="kotak-isi">
+<p>The bathroom in Rani’s boarding house gets moldy quickly. She installs an ESP32, an AHT20 sensor, an OLED, and a 12&nbsp;V 3&nbsp;W fan switched by a MOSFET module from D25. The fan turns on when the humidity is 75% or more, and turns off when it is 65% or less. The sensor is read every 10&nbsp;seconds.</p>
+<p>(a) Draw the block diagram. Distinguish the signal path from the power path, then explain whether the loop is open or closed.</p>
+<p>(b) Calculate the fan current. How many times larger is it than the rule for one ESP32 pin? Explain the role of the MOSFET module.</p>
+<p>(c) The AHT20 and the OLED use the same two bus wires. Explain why they do not disturb each other, and what must be checked before a third sensor is added.</p>
+<p>(d) The accuracy of the AHT20 is about 2%. If the screen shows 75%, between which values does the true humidity lie? Will this uncertainty make the fan turn on and off all the time? Explain.</p>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Case 2 (The drain behind the campus)</span></div><div class="kotak-isi">
+<p>The drain behind the campus often overflows in heavy rain. Dimas hangs an HC-SR04 sensor exactly 1.20&nbsp;m above the bottom of the drain, facing down. The air is at 28&nbsp;°C.</p>
+<p>(a) One afternoon the echo arrives after 4.6&nbsp;milliseconds. Calculate the distance from the sensor to the water surface, then the water level. Include a drawing.</p>
+<p>(b) A warning must turn on when the water level reaches 0.70&nbsp;m. What is the echo time at that level?</p>
+<p>(c) The Echo leg gives 5&nbsp;V. Design a voltage divider with a 1&nbsp;kΩ and a 2&nbsp;kΩ resistor, then calculate the voltage that the ESP32 receives. Draw where the two resistors go.</p>
+<p>(d) The warning lamp is 12&nbsp;V 18&nbsp;W. Choose an adapter from 1&nbsp;A, 2&nbsp;A, and 3&nbsp;A, with a margin of 1.5&nbsp;times. The current of the other parts may be ignored.</p>
+<p>(e) The screen shows a water level of 0.3987&nbsp;m. The accuracy of the sensor is about 1&nbsp;cm. How should that number be written? Explain.</p>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Case 3 (A futsal scoreboard)</span></div><div class="kotak-isi">
+<p>The scoreboard that Sinta built has two buttons, one for each team. In <code>loop()</code>, her program draws the screen for 90&nbsp;milliseconds and then blinks a lamp with <code>delay(150)</code>. The audience complains that the score often does not go up.</p>
+<p>(a) A button is pressed for 80&nbsp;milliseconds. What is the chance that the press is read? Explain where the problem comes from.</p>
+<p>(b) Write the pattern of a program without delays for the blinking lamp. In addition, suggest one way to avoid drawing the screen in every pass.</p>
+<p>(c) Sinta replaces the button reading with an interrupt. Now one press is sometimes counted as five. Explain the cause and the cure.</p>
+<p>(d) After every goal, the board sends <code>12-09</code> with two characters that end the line to a laptop. How long does it take at 9600 baud, and at 115200 baud?</p>
+<p>(e) After a power cut, the score is back to zero, but the program is still there. Explain by comparing the two kinds of memory in the ESP32.</p>
+</div></div>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Case 4 (Reading the schematic of a seedling waterer)</span></div><div class="kotak-isi">
+<p>Look at <a href="#fig-skemabibit" class="quarto-xref">Figure&nbsp;<span>8.5</span></a>. This waterer measures the water level in a bucket with an HC-SR04, opens a 12&nbsp;V 350&nbsp;mA solenoid valve, and lights a red LED as a signal.</p>
+<div id="fig-skemabibit" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A schematic with the ESP32 in the middle. The HC-SR04 gets 5 volts, and its Echo leg goes straight to D27. A red LED and a 330 ohm resistor are connected from D18 to the ESP32 ground. D26 goes to the input of a MOSFET module. The module switches a 12 volt solenoid valve from an adapter. The module ground and the adapter ground are drawn apart from the ESP32 ground, and there is no diode next to the valve.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-skemabibit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-skemabibit.svg" class="img-fluid figure-img" alt="A schematic with the ESP32 in the middle. The HC-SR04 gets 5 volts, and its Echo leg goes straight to D27. A red LED and a 330 ohm resistor are connected from D18 to the ESP32 ground. D26 goes to the input of a MOSFET module. The module switches a 12 volt solenoid valve from an adapter. The module ground and the adapter ground are drawn apart from the ESP32 ground, and there is no diode next to the valve.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-skemabibit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.5: Schematic of the seedling waterer. Three of its parts have a problem.
+</figcaption>
+</figure>
+</div>
+<p>(a) Do the five checks from Section <a href="bab07.html#sec-periksaskema" class="quarto-xref"><span>7.2</span></a> in a table. Which parts pass, and which do not?</p>
+<p>(b) For every part that fails, explain the symptom you would see or the damage that could happen.</p>
+<p>(c) Calculate the LED current if its forward voltage is 2.0&nbsp;V. Is D18 safe?</p>
+<p>(d) Draw the schematic again so that every check passes.</p>
+<p>(e) Choose a 12&nbsp;V adapter from 0.5&nbsp;A, 1&nbsp;A, and 2&nbsp;A, with a margin of 1.5&nbsp;times. The electronics get their power from USB.</p>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Case 1</span></summary><div class="kotak-isi">
+<p>(a) The chain: air, AHT20, ESP32, MOSFET module, fan, then back to the air. Signal lines: I2C from the AHT20 to the ESP32, I2C from the ESP32 to the OLED, and D25 to the module. Power lines: the 12&nbsp;V adapter to the module, then to the fan, and back through ground. The loop is closed, because the sensor measures the humidity that the fan has lowered.</p>
+<p>(b) <span class="math inline">\(I = 3 \div 12 = 0.25\)</span>&nbsp;A, or 250&nbsp;mA. That is 25&nbsp;times the 10&nbsp;mA rule. The MOSFET module receives a 3.3&nbsp;V command that needs almost no current, then opens the way for the fan current from the adapter.</p>
+<p>(c) Every I2C device has an address, <code>0x38</code> for the AHT20 and usually <code>0x3C</code> for the OLED. Only the device whose address is called answers. Before you add a third sensor, check whether its address is already in use.</p>
+<p>(d) The true humidity is between 73% and 77%. The fan will not turn on and off all the time. The two thresholds are 10% apart, much wider than the 2% uncertainty, so a reading that wobbles a little does not cross both of them.</p>
+</div></details>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Case 2</span></summary><div class="kotak-isi">
+<p>(a) <span class="math inline">\(v = 331.4 + 0.6 \cdot 28 = 348.2\)</span> m/s. The distance is <span class="math inline">\(348.2 \cdot 0.0046 \div 2 \approx 0.80\)</span>&nbsp;m, so the water level is <span class="math inline">\(1.20 - 0.80 = 0.40\)</span>&nbsp;m. The drawing shows the sensor, the bottom of the drain, the water surface, and those three lengths.</p>
+<p>(b) The distance to the water surface becomes <span class="math inline">\(1.20 - 0.70 = 0.50\)</span>&nbsp;m. The echo time is <span class="math inline">\(2 \cdot 0.50 \div 348.2 \approx 0.00287\)</span>&nbsp;s, or 2.87&nbsp;milliseconds. The higher the water, the shorter the echo.</p>
+<p>(c) The 1&nbsp;kΩ resistor goes from Echo to the pin, and the 2&nbsp;kΩ resistor from the pin to ground. The voltage is <span class="math inline">\(5 \cdot 2 \div 3 \approx 3.33\)</span>&nbsp;V. If they are swapped, the pin gets only 1.67&nbsp;V, and <code>HIGH</code> is not recognized with certainty.</p>
+<p>(d) <span class="math inline">\(I = 18 \div 12 = 1.5\)</span>&nbsp;A. With the margin, <span class="math inline">\(1.5 \cdot 1.5 = 2.25\)</span>&nbsp;A, so choose the 3&nbsp;A adapter.</p>
+<p>(e) The number is written as 0.40&nbsp;m, or “0.40&nbsp;m with an uncertainty of 0.01&nbsp;m”. The digits after that come from the calculation, not from the ability of the sensor.</p>
+</div></details>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Case 3</span></summary><div class="kotak-isi">
+<p>(a) One pass takes <span class="math inline">\(90 + 150 = 240\)</span>&nbsp;milliseconds, so the chance is <span class="math inline">\(80 \div 240 \approx 33\%\)</span>. While the program draws and waits, no line of it reads the button.</p>
+<p>(b) The pattern: store the last time, compare <code>millis() - terakhir</code> with the interval, and change the lamp only when the interval has passed. The screen is drawn only when the score changes, for example by comparing the current score with the score that was last drawn.</p>
+<p>(c) The contact of a button bounces several times when it is pressed. An interrupt is very fast, so every bounce is counted. The cure is debouncing: ignore edges that arrive within the quiet time, for example 50&nbsp;milliseconds, after the last accepted edge.</p>
+<p>(d) There are 7 characters, so 70 bits. At 9600 baud this takes <span class="math inline">\(70 \div 9{,}600 \approx 7.3\)</span>&nbsp;milliseconds. At 115200 baud it takes about 0.61&nbsp;milliseconds.</p>
+<p>(e) The program is stored in flash, which keeps its contents without power. The score is stored in SRAM, which loses its contents when the power goes out. To keep the score, write it to flash every time it changes.</p>
+</div></details>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Case 4</span></summary><div class="kotak-isi">
+<p>(a) The results of the checks are as follows.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 66%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Check</th>
+<th style="text-align: left;">Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">voltage</td>
+<td style="text-align: left;">fail: the 5&nbsp;V Echo goes straight into D27</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ground</td>
+<td style="text-align: left;">fail: GND of the module and the adapter is not connected to GND of the ESP32</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pin current</td>
+<td style="text-align: left;">pass: the LED uses about 3.9&nbsp;mA, and the module input needs almost no current</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">load</td>
+<td style="text-align: left;">fail: the solenoid valve has no flyback diode</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">starting state</td>
+<td style="text-align: left;">pass, as long as the module has a pull resistor to ground so that the valve is closed when the board has just been switched on</td>
+</tr>
+</tbody>
+</table>
+<p>(b) Without a voltage divider, pin D27 receives 5&nbsp;V and can be damaged. Without a common ground, the module does not recognize the command from D26, so the valve stays still or behaves unpredictably. Without a diode, a voltage spike appears every time the valve is turned off, and the MOSFET or the ESP32 can be damaged or restart.</p>
+<p>(c) <span class="math inline">\(I = (3.3 - 2.0) \div 330 \approx 3.9\)</span>&nbsp;mA. That is below 10&nbsp;mA, so D18 is safe.</p>
+<p>(d) Add three things: a 1&nbsp;kΩ resistor from Echo to D27 and a 2&nbsp;kΩ resistor from D27 to ground, one wire from GND of the ESP32 to GND of the adapter, and a 1N4007 diode in parallel with the valve with its band facing the 12&nbsp;V side.</p>
+<p>(e) <span class="math inline">\(1.5 \cdot 350 = 525\)</span>&nbsp;mA, so a 0.5&nbsp;A adapter is not enough. The choice is the 1&nbsp;A adapter.</p>
+</div></details>
+</section>
+</section>
+<section id="coming-up-in-chapter-9" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="coming-up-in-chapter-9">Coming up in Chapter 9</h2>
+<p>After the Midterm Exam, your plan starts to move. In Chapter 9, the driver is built, and the two thresholds go into the program.</p>
+<p>Further reading: <span class="citation" data-cites="scherz2016">Scherz and Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016, sec. 7.2</a>)</span> on reading schematics, and <span class="citation" data-cites="horowitz1989">Horowitz and Hill (<a href="bab01.html#ref-horowitz1989" role="doc-biblioref">1989, Chapter 1</a>)</span> on current, voltage, and voltage dividers.</p>
+</section>
+<section id="references-for-chapter-8" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references-for-chapter-8">References for Chapter 8</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-horowitz1989" class="csl-entry" role="listitem">
+Horowitz, Paul, and Winfield Hill. 1989. <em>The Art of Electronics</em>. 2nd ed. Cambridge University Press.
+</div>
+<div id="ref-scherz2016" class="csl-entry" role="listitem">
+Scherz, Paul, and Simon Monk. 2016. <em>Practical Electronics for Inventors</em>. 4th ed. McGraw-Hill.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab07.html" class="pagination-link" aria-label="Progress Expo 1: Plan First, Build Later">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab09.html" class="pagination-link" aria-label="From Sensor to Action: Actuators, Drivers, and Automation Logic">
+        <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

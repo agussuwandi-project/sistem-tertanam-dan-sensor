@@ -1,0 +1,2408 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>14&nbsp; Out of the Lab: Testing in the Real World – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab15.html" rel="next">
+<link href="./bab13.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab14.html"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-mejabaikhati" id="toc-sec-mejabaikhati" class="nav-link active" data-scroll-target="#sec-mejabaikhati"><span class="header-section-number">14.1</span> The lab table is too kind</a></li>
+  <li><a href="#sec-bacaprotokol" id="toc-sec-bacaprotokol" class="nav-link" data-scroll-target="#sec-bacaprotokol"><span class="header-section-number">14.2</span> Reading a standard test protocol</a></li>
+  <li><a href="#sec-limametrik" id="toc-sec-limametrik" class="nav-link" data-scroll-target="#sec-limametrik"><span class="header-section-number">14.3</span> Five metrics for automation systems</a>
+  <ul class="collapse">
+  <li><a href="#decision-accuracy" id="toc-decision-accuracy" class="nav-link" data-scroll-target="#decision-accuracy"><span class="header-section-number">14.3.1</span> Decision accuracy</a></li>
+  <li><a href="#response-time-reports-and-power" id="toc-response-time-reports-and-power" class="nav-link" data-scroll-target="#response-time-reports-and-power"><span class="header-section-number">14.3.2</span> Response time, reports, and power</a></li>
+  </ul></li>
+  <li><a href="#sec-sepuluhkali" id="toc-sec-sepuluhkali" class="nav-link" data-scroll-target="#sec-sepuluhkali"><span class="header-section-number">14.4</span> Why ten trials?</a>
+  <ul class="collapse">
+  <li><a href="#summarizing-ten-numbers" id="toc-summarizing-ten-numbers" class="nav-link" data-scroll-target="#summarizing-ten-numbers"><span class="header-section-number">14.4.1</span> Summarizing ten numbers</a></li>
+  </ul></li>
+  <li><a href="#sec-datamentah" id="toc-sec-datamentah" class="nav-link" data-scroll-target="#sec-datamentah"><span class="header-section-number">14.5</span> Raw data you can trust</a></li>
+  <li><a href="#sec-gladi" id="toc-sec-gladi" class="nav-link" data-scroll-target="#sec-gladi"><span class="header-section-number">14.6</span> Practice 1: rehearsing the protocol in the lab</a></li>
+  <li><a href="#sec-sepuluhlokasi" id="toc-sec-sepuluhlokasi" class="nav-link" data-scroll-target="#sec-sepuluhlokasi"><span class="header-section-number">14.7</span> Practice 2: ten trials on location</a></li>
+  <li><a href="#sec-ringkas14" id="toc-sec-ringkas14" class="nav-link" data-scroll-target="#sec-ringkas14"><span class="header-section-number">14.8</span> Practice 3: summarizing before you go home</a></li>
+  <li><a href="#sec-desaineksperimen" id="toc-sec-desaineksperimen" class="nav-link" data-scroll-target="#sec-desaineksperimen"><span class="header-section-number">14.9</span> Simple experimental design (independent reading)</a></li>
+  <li><a href="#sec-lablapangan" id="toc-sec-lablapangan" class="nav-link" data-scroll-target="#sec-lablapangan"><span class="header-section-number">14.10</span> Lab versus field (independent reading)</a></li>
+  <li><a href="#sec-etikadata" id="toc-sec-etikadata" class="nav-link" data-scroll-target="#sec-etikadata"><span class="header-section-number">14.11</span> Data ethics and privacy (independent reading)</a></li>
+  <li><a href="#sec-rangkuman14" id="toc-sec-rangkuman14" class="nav-link" data-scroll-target="#sec-rangkuman14"><span class="header-section-number">14.12</span> Summary</a></li>
+  <li><a href="#sec-cek-paham14" id="toc-sec-cek-paham14" class="nav-link" data-scroll-target="#sec-cek-paham14"><span class="header-section-number">14.13</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan14" id="toc-sec-latihan14" class="nav-link" data-scroll-target="#sec-latihan14"><span class="header-section-number">14.14</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-15" id="toc-next-in-chapter-15" class="nav-link" data-scroll-target="#next-in-chapter-15">Next in Chapter 15</a></li>
+  <li><a href="#bibliography-of-chapter-14" id="toc-bibliography-of-chapter-14" class="nav-link" data-scroll-target="#bibliography-of-chapter-14">Bibliography of Chapter 14</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab14" class="quarto-section-identifier"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab14-pembuka.png" class="img-fluid" alt="Illustration: on the left, the hatching box on a quiet lab table. On the right, the same box in a shed next to a chicken coop, with the large fan of the coop, two chickens, and Fajar writing on a clipboard. Seno walks from the lab to the coop, carrying a stopwatch."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Map of Chapter 14</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can test your system in the place where the problem really happens by following a standard test protocol, analyze its performance with suitable metrics, and look for the cause of early failures in your own data <em>(Sub-CPMK 123, level C4, analyzing)</em>.</p>
+<ul>
+<li>Theory in class (about 100&nbsp;minutes): Sections <a href="#sec-mejabaikhati" class="quarto-xref"><span>14.1</span></a> to <a href="#sec-datamentah" class="quarto-xref"><span>14.5</span></a>.</li>
+<li>Practice in class (about 100&nbsp;minutes): Sections <a href="#sec-gladi" class="quarto-xref"><span>14.6</span></a> to <a href="#sec-ringkas14" class="quarto-xref"><span>14.8</span></a>, in which you rehearse in the lab, run ten trials on location, and then summarize the data.</li>
+<li>Independent reading (about 120&nbsp;minutes): Sections <a href="#sec-desaineksperimen" class="quarto-xref"><span>14.9</span></a> to <a href="#sec-etikadata" class="quarto-xref"><span>14.11</span></a>, and the Exercises.</li>
+<li>Result of this week: Assignment 5, parts 2A, 2B, and 2C.</li>
+</ul>
+</div></div>
+<p>In simpler words, after this chapter you can do these four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Run every trial in exactly the same way</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sheet of numbered steps with check marks"><img src="assets/img/il14-protokol-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose the numbers that answer “does my system work?”</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A stopwatch and a thermometer"><img src="assets/img/il14-metrik-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Record all trials, including the ones that failed</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A table with one red row that is kept"><img src="assets/img/il14-catat-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Look for the cause of one failure in its data</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A magnifying glass over one point far away from the others"><img src="assets/img/il14-sebab-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>On the table in Fajar’s bedroom, the hatching box has no flaws left. The wiring is neat, the sensor is calibrated, and a report comes in every minute. Each time the lid is opened to turn the eggs, the temperature is back at 37&nbsp;°C in less than three minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The hatching box on a table in a quiet bedroom, with a check mark"><img src="assets/img/il14-sempurna.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Then the box moves to the shed next to the chicken coop of Wulan’s uncle. The first day goes well. On the second day, the temperature sometimes needs almost six minutes to come back. “Sometimes it is slow,” says the uncle. Fajar cannot repair “sometimes”. He needs to know when, how slow, and what was different at that moment.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The hatching box in a dark shed next to the coop, with a large fan on the wall"><img src="assets/img/il14-gudang.svg" alt="" width="346" height="259"></div>
+</div>
+<p>This chapter turns the word “sometimes” into data.</p>
+<section id="sec-mejabaikhati" class="level2" data-number="14.1">
+<h2 data-number="14.1" class="anchored" data-anchor-id="sec-mejabaikhati"><span class="header-section-number">14.1</span> The lab table is too kind</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Learning to swim in a calm pool is necessary, but it proves nothing about a river. The lab is the same. Its temperature is constant, its power is stable, its Wi-Fi is close, and the person who uses the system is you, who already know which button should not be touched.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A duckling swims in a basin, while a rough river flows next to it"><img src="assets/img/il14-kolam.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Testing in the real place is called a field test. To make its results trustworthy, every trial has to be done in the same way.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.1 (Trial and test protocol)</span></div><div class="kotak-isi">
+<p>A <strong>trial</strong> is one run of the system, from a fixed starting condition until its result has been recorded. A <strong>test protocol</strong> is a set of written steps that is followed in exactly the same way in every trial, and that is fixed before the first trial.</p>
+<p>Source: compiled for this course from <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., Chapter 5</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.1 (Two results that cannot be compared)</span></div><div class="kotak-isi">
+<p>Fajar and Dimas test the same box. Fajar opens the lid “for a moment”, and the temperature is back after 2&nbsp;minutes. Dimas opens it “for quite a while”, and the temperature is back after 4&nbsp;minutes. Has the box become worse?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Nobody knows. The time the lid was open, the temperature at the start, and the way of measuring the time were all different, so the gap of 2&nbsp;minutes may come from anywhere. If both follow the same protocol, namely 30&nbsp;seconds, a start at the moment the heater switches off, and a time recorded by the program, then any gap that remains really belongs to the box.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two people open the lid of the box for different lengths of time"><img src="assets/img/il14-duapenguji.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-bacaprotokol" class="level2" data-number="14.2">
+<h2 data-number="14.2" class="anchored" data-anchor-id="sec-bacaprotokol"><span class="header-section-number">14.2</span> Reading a standard test protocol</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A good recipe can be followed by someone who has never seen the dish. The same goes for a test protocol. Other people must be able to repeat your trials without asking you anything. All test protocols in this class have the same eight parts, as in <a href="#fig-protokol" class="quarto-xref">Figure&nbsp;<span>14.1</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A recipe card with clear spoon sizes, minutes, and temperatures"><img src="assets/img/il14-resep.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.2 (Three groups of variables)</span></div><div class="kotak-isi">
+<p>An <strong>independent variable</strong> is something that you change on purpose. A <strong>dependent variable</strong> is something that you measure as the effect. A <strong>controlled variable</strong> is something that you keep the same so that it does not influence the result.</p>
+<p>Source: compiled from <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., sec. 5.1.1</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Things that influence the result but cannot be controlled, such as wind and weather, are recorded every time. In this chapter they are called the surrounding conditions.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A cloud and wind drawn in a notebook"><img src="assets/img/il14-awancatat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-protokol" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A protocol sheet with eight numbered rows. One, purpose: does the temperature recover fast enough after the lid is opened. Two, variables: the place is changed, the recovery time and the error are measured, and the time the lid is open is kept at 30 seconds. Three, starting condition: the heater has just switched off at 37.5 degrees. Four, steps: open, wait 30 seconds, close, press the button, wait for recovery. Five, reference: a lab thermometer next to the sensor. Six, metrics and limits: a recovery time of at most 300 seconds, and an error of at most 0.5 degrees. Seven, number: 10 trials. Eight, records: all trials, the time, and the surrounding conditions.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-protokol-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-protokol.svg" class="img-fluid figure-img" alt="A protocol sheet with eight numbered rows. One, purpose: does the temperature recover fast enough after the lid is opened. Two, variables: the place is changed, the recovery time and the error are measured, and the time the lid is open is kept at 30 seconds. Three, starting condition: the heater has just switched off at 37.5 degrees. Four, steps: open, wait 30 seconds, close, press the button, wait for recovery. Five, reference: a lab thermometer next to the sensor. Six, metrics and limits: a recovery time of at most 300 seconds, and an error of at most 0.5 degrees. Seven, number: 10 trials. Eight, records: all trials, the time, and the surrounding conditions.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-protokol-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.1: The eight parts of a standard test protocol, filled in for the hatching box.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.2 (Variables in the uncle’s shed)</span></div><div class="kotak-isi">
+<p>Fajar runs the protocol in <a href="#fig-protokol" class="quarto-xref">Figure&nbsp;<span>14.1</span></a> twice, first on the table in his bedroom and then in the shed. Classify these four things: the place of the test, the time the lid is open, the recovery time, and the fan of the coop being on or off.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The place of the test is the independent variable, because Fajar moves the box on purpose. The recovery time is the dependent variable. The time the lid is open is a controlled variable, so it is always 30&nbsp;seconds in both places. The fan of the coop is switched on by the uncle, not by Fajar, so its state is recorded in every trial. That small note later becomes the key to the whole story.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four drawers: changed, measured, kept, recorded"><img src="assets/img/il14-empatlaci.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Which drawer does it go in?">
+<script type="application/json">
+{"opsi": {"a": "Changed (independent)", "b": "Measured (dependent)", "c": "Kept (controlled)", "d": "Recorded (surroundings)"},
+ "soal": [
+  {"q": "A plant waterer is tested in a park. The amount of water that comes out each time the soil is dry", "a": "b", "why": "That is the effect you want to know."},
+  {"q": "The soil in the pot is made dry or moist before each trial", "a": "a", "why": "You change the state of the soil on purpose."},
+  {"q": "All trials use the same pot and the same kind of soil", "a": "c", "why": "They are kept the same so that they do not influence the result."},
+  {"q": "A light rain starts during trial 6", "a": "d", "why": "You cannot control it, so record the time and the condition."},
+  {"q": "An automatic lamp is tested. The time from covering the sensor until the lamp turns on", "a": "b", "why": "The response time is the result of the measurement."},
+  {"q": "The distance from hand to sensor is set to 10, 20, and 30 cm", "a": "a", "why": "The distance is made different on purpose."},
+  {"q": "The number of people who pass by in the canteen during the test", "a": "d", "why": "It happens by itself, and it may explain a strange result."}
+ ]}
+</script>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.3 (A protocol that is still vague)</span></div><div class="kotak-isi">
+<p>Fajar’s first protocol reads: “Open the lid for a moment, wait until the temperature is normal again, repeat a few times.” Which parts can two people read differently?</p>
+<p><strong>Solution.</strong> All three parts, and all three can be replaced by a measurement.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 32%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Written</th>
+<th style="text-align: left;">What is unclear</th>
+<th style="text-align: left;">Replaced by</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">for a moment</td>
+<td style="text-align: left;">how long</td>
+<td style="text-align: left;">30&nbsp;seconds, counted by the program from the door switch</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">normal again</td>
+<td style="text-align: left;">how many degrees, and according to what</td>
+<td style="text-align: left;">the corrected sensor reading reaches 37.0&nbsp;°C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">a few times</td>
+<td style="text-align: left;">how many times, and when to start</td>
+<td style="text-align: left;">10&nbsp;times, each starting when the heater has just switched off</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>There is an easy way to check your own protocol: every adjective in it, such as brief, close, bright, or normal, has to be replaced by a number and the instrument that measures it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Vague words turn into sharp numbers"><img src="assets/img/il14-kabut.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.3 (Acceptance criterion)</span></div><div class="kotak-isi">
+<p>An <strong>acceptance criterion</strong> is the value of a metric that separates successful trials from failed ones. It comes from what the user needs, and it is written down before the first trial.</p>
+<p>Source: compiled for this course.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.4 (A finish line that moves)</span></div><div class="kotak-isi">
+<p>Fajar sets the longest allowed recovery time to 300&nbsp;seconds. After the test, two trials turn out to need 342 and 356&nbsp;seconds. “If the limit is 6&nbsp;minutes, everything passes,” he thinks. May he change the limit?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The report must keep the 300&nbsp;seconds, because that number was fixed before the results were seen. The result is 8 out of 10. If there is a new reason, for example the uncle says that even 6&nbsp;minutes is no problem, write both: 8 out of 10 against the original limit, and the reason why a different limit is proposed for the next version. A finish line that is moved after the race does not measure anyone.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The finish line is moved closer to a runner who is behind"><img src="assets/img/il14-finis.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-limametrik" class="level2" data-number="14.3">
+<h2 data-number="14.3" class="anchored" data-anchor-id="sec-limametrik"><span class="header-section-number">14.3</span> Five metrics for automation systems</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A doctor does not judge your health by a single number. An automation system also needs several measurements, because each one finds a different disease. Choose at least two that are closest to the problem in your proposal.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A doctor's chart with five different measurements"><img src="assets/img/il14-dasborcek.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-limametrik" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-limametrik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.1: Five metrics to choose from
+</figcaption>
+<div aria-describedby="tbl-limametrik-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 32%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">The question it answers</th>
+<th style="text-align: left;">How to obtain it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">decision accuracy</td>
+<td style="text-align: left;">does the actuator act when it should?</td>
+<td style="text-align: left;">compare each decision with the real situation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">response time</td>
+<td style="text-align: left;">how fast does it act?</td>
+<td style="text-align: left;">recorded by the program, or calculated from a video</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">sensor error</td>
+<td style="text-align: left;">how right are the readings on location?</td>
+<td style="text-align: left;">compare with a reference, as in Chapter 13</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">delivery ratio</td>
+<td style="text-align: left;">how many reports arrive?</td>
+<td style="text-align: left;">count the sequence numbers that were received</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">power consumption</td>
+<td style="text-align: left;">how long does the power supply last?</td>
+<td style="text-align: left;">average current, as in Chapter 12</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="decision-accuracy" class="level3" data-number="14.3.1">
+<h3 data-number="14.3.1" class="anchored" data-anchor-id="decision-accuracy"><span class="header-section-number">14.3.1</span> Decision accuracy</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A decision can be right in two ways, and wrong in two ways. A good guard opens the door for a guest, and does not open it for the wind. He is wrong if the guest is left outside, and he is also wrong if the door opens when nobody is there.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A guard opens the door for a guest, and closes it for the wind"><img src="assets/img/il14-satpampintu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.4 (Four outcomes of a decision)</span></div><div class="kotak-isi">
+<p>Every decision has one of four outcomes: a <strong>true positive</strong> (<span class="math inline">\(B\)</span>), a <strong>false negative</strong> or miss (<span class="math inline">\(L\)</span>), a <strong>false positive</strong> or false action (<span class="math inline">\(S\)</span>), or a <strong>true negative</strong> (<span class="math inline">\(D\)</span>). The <strong>accuracy</strong> is the fraction of decisions that are right:</p>
+<p><span class="math display">\[\text{accuracy} = \frac{B + D}{B + L + S + D}.\]</span></p>
+<p>Source: <span class="citation" data-cites="fawcett2006">Fawcett (<a href="bab01.html#ref-fawcett2006" role="doc-biblioref">2006</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.5 (Twenty decisions of a plant waterer)</span></div><div class="kotak-isi">
+<p>Dimas’s plant waterer is tested in the campus garden in 20 situations. The soil is really dry in 8 situations, and moist in 12. The pump turns on for 6 of the 8 dry soils, and also for 1 moist soil. Calculate its accuracy.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> <span class="math inline">\(B = 6\)</span>, <span class="math inline">\(L = 8 - 6 = 2\)</span>, <span class="math inline">\(S = 1\)</span>, and <span class="math inline">\(D = 12 - 1 = 11\)</span>. The accuracy is <span class="math inline">\((6 + 11) \div 20 = 85\%\)</span>. Report all four numbers, not just the percentage. Two plants that got no water and one that got too much are two different problems.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A pot with a soil sensor, a small pump, and a hose"><img src="assets/img/il14-penyiram.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-empathasil" class="quarto-xref">Figure&nbsp;<span>14.2</span></a> arranges those four numbers by the state of the soil and the action of the pump. The green boxes are right decisions. The two red boxes are two kinds of mistakes, and you should not simply add them up before you know the consequence of each.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two kinds of mistakes: a wilted plant, and a flooded pot"><img src="assets/img/il14-duasalah.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-empathasil" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A two-by-two table. Left column: dry soil. Right column: moist soil. Top row, pump on: 6 true positives and 1 false positive. Bottom row, pump off: 2 misses and 11 true negatives. The boxes with right decisions are green, and the boxes with wrong decisions are red.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-empathasil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-empathasil.svg" class="img-fluid figure-img" alt="A two-by-two table. Left column: dry soil. Right column: moist soil. Top row, pump on: 6 true positives and 1 false positive. Bottom row, pump off: 2 misses and 11 true negatives. The boxes with right decisions are green, and the boxes with wrong decisions are red.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-empathasil-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.2: The four outcomes for the plant waterer in Example 14.5.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.6 (The lazy plant waterer)</span></div><div class="kotak-isi">
+<p>The wire of the pump is disconnected, so the pump never turns on. What is its accuracy in the same 20 situations?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Now <span class="math inline">\(B = 0\)</span>, <span class="math inline">\(L = 8\)</span>, <span class="math inline">\(S = 0\)</span>, and <span class="math inline">\(D = 12\)</span>. The accuracy is <span class="math inline">\(12 \div 20 = 60\%\)</span>, although the device is dead and no dry plant gets any water. If one situation is much more common than the other, a high accuracy is easy to get without doing anything. So test both situations about equally often, and always write down how many were missed.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A pump sleeps next to a wilted plant"><img src="assets/img/il14-pemalas.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.7 (Both are 90%)</span></div><div class="kotak-isi">
+<p>Dimas tries two other thresholds on the same data. A threshold of 38% gives 1 miss and 1 false action. A threshold of 43% gives 0 misses and 2 false actions. Both have an accuracy of 18 out of 20. Which one should he choose?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The accuracy cannot choose, so ask about the consequences. A plant that is missed may die, while unnecessary watering only costs a little water. For that garden, the threshold of 43% is better. For an alarm that wakes a whole dormitory, the answer may be the opposite.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A balance: a wilted plant on one side, a puddle on the other"><img src="assets/img/il14-timbangdua.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Four Outcomes of a Decision (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Move the threshold to 35%, and compare the four numbers with Example 14.5.</li>
+<li>Find a threshold that does not miss a single dry soil. What is the price?</li>
+<li>Make the pump never turn on. What is its accuracy?</li>
+</ol>
+<div class="sim" data-sim="empathasil"></div>
+</div></div>
+</section>
+<section id="response-time-reports-and-power" class="level3" data-number="14.3.2">
+<h3 data-number="14.3.2" class="anchored" data-anchor-id="response-time-reports-and-power"><span class="header-section-number">14.3.2</span> Response time, reports, and power</h3>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.5 (Response time and recovery time)</span></div><div class="kotak-isi">
+<p>The <strong>response time</strong> is the time from a change in the situation until the actuator acts. The <strong>recovery time</strong> is the time from the end of a disturbance until the quantity you are guarding is back in its working range.</p>
+<p>Source: compiled for this course.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>For the hatching box, the recovery time matters more than the response time, because the eggs feel the temperature, not the heater. <a href="#fig-satupercobaan" class="quarto-xref">Figure&nbsp;<span>14.3</span></a> shows Fajar’s first trial in the shed. Its recovery time is counted from the moment the lid is closed, not from the moment it is opened.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The lid of the box is open, with a stopwatch next to it"><img src="assets/img/il14-bukatutup.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-satupercobaan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of temperature against time. The temperature starts at 37.5 degrees. The lid is opened at second 0 and closed at second 30, and the temperature falls to 35.5 degrees. After the lid is closed, it rises slowly and reaches the line of 37.0 degrees at second 201. The distance from second 30 to second 201 is marked as the recovery time, 171 seconds.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-satupercobaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-satupercobaan.svg" class="img-fluid figure-img" alt="Graph of temperature against time. The temperature starts at 37.5 degrees. The lid is opened at second 0 and closed at second 30, and the temperature falls to 35.5 degrees. After the lid is closed, it rises slowly and reaches the line of 37.0 degrees at second 201. The distance from second 30 to second 201 is marked as the recovery time, 171 seconds.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-satupercobaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.3: One trial of the hatching box, from opening the lid until the temperature has recovered.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.8 (Calculating time from a video)</span></div><div class="kotak-isi">
+<p>The coop door of Fajar’s grandmother is tested by covering its light sensor. The video on her phone records 30 frames per second. The cloth covers the sensor at frame 90, and the door starts to move at frame 303. What is the response time, and how precise is that number?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The response time is <span class="math inline">\((303 - 90) \div 30 = 7.1\)</span>&nbsp;seconds. One frame stands for <span class="math inline">\(1 \div 30 \approx 0.03\)</span>&nbsp;seconds, so the mistake is much smaller than with a stopwatch pressed by hand. A video also keeps the evidence, so other people can check the number.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A film strip with two marked frames"><img src="assets/img/il14-video.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.6 (Delivery ratio)</span></div><div class="kotak-isi">
+<p>The <strong>delivery ratio</strong> is the number of reports received divided by the number of reports sent. The number sent is known from the sequence number that is included in each report.</p>
+<p>Source: compiled for this course.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.9 (Twelve missing reports)</span></div><div class="kotak-isi">
+<p>For four hours in the shed, the hatching box sends one report every minute. The last number is 240, and the dashboard receives 228 reports. The missing numbers are 131 to 142. Calculate the delivery ratio, and explain what happened.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The delivery ratio is <span class="math inline">\(228 \div 240 = 95\%\)</span>. But the twelve numbers are consecutive. So the connection did not stutter now and then; it was lost once, for about 12&nbsp;minutes. The same 95% could also come from 12 reports that were lost one by one over the day. The pattern points to the cause, so write down which numbers are missing.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A row of numbered letters with an empty part"><img src="assets/img/il14-nomorhilang.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.10 (A battery that runs down faster)</span></div><div class="kotak-isi">
+<p>After the box was given styrofoam insulation, its average current in Fajar’s bedroom is 0.90&nbsp;A. In the shed, the heater is on 61% of the time. The heater needs 2.00&nbsp;A, and the board 0.05&nbsp;A. The 12&nbsp;V 7&nbsp;Ah battery is calculated with a factor of 0.7. How long does it last in both places?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> In the shed, the average current is <span class="math inline">\(0.61 \cdot 2.00 + 0.05 = 1.27\)</span>&nbsp;A. The battery lasts <span class="math inline">\(4.9 \div 1.27 \approx 3.9\)</span>&nbsp;hours there, against <span class="math inline">\(4.9 \div 0.90 \approx 5.4\)</span>&nbsp;hours in the bedroom. Not a single component has changed. Only the place has.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two batteries: the one in the bedroom is fuller than the one in the shed"><img src="assets/img/il14-akidua.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="sec-sepuluhkali" class="level2" data-number="14.4">
+<h2 data-number="14.4" class="anchored" data-anchor-id="sec-sepuluhkali"><span class="header-section-number">14.4</span> Why ten trials?</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A coin that comes up heads three times in a row does not prove that it only has heads. One successful trial does not prove that your system is reliable either. The more trials there are, the less room is left for luck.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A coin is flipped, and it comes up heads three times"><img src="assets/img/il14-koin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 14.1 (The rule of three)</span></div><div class="kotak-isi">
+<p>If <span class="math inline">\(n\)</span> independent trials all succeed, then with 95% confidence the real probability of failure is at most about</p>
+<p><span class="math display">\[p_{max} \approx \frac{3}{n}.\]</span></p>
+<p>Source: <span class="citation" data-cites="hanley1983">Hanley and Lippman-Hand (<a href="bab01.html#ref-hanley1983" role="doc-biblioref">1983</a>)</span>. It comes from <span class="math inline">\((1 - p)^n = 0.05\)</span>. The approximation is good for a large <span class="math inline">\(n\)</span>, and slightly too cautious for a small <span class="math inline">\(n\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.11 (Ten out of ten)</span></div><div class="kotak-isi">
+<p>Ten trials on Fajar’s table all succeed. May he write “this system is 100% reliable”?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> According to the rule of three, the probability of failure can be as high as <span class="math inline">\(3 \div 10 = 30\%\)</span>. The exact calculation gives <span class="math inline">\(1 - 0.05^{1/10} \approx 26\%\)</span>. Even a system that fails once in ten trials has a probability of <span class="math inline">\(0.9^{10} \approx 35\%\)</span> to pass ten times in a row. The honest sentence is “10 out of 10 trials succeeded on a table in a bedroom”. The data does not support the words “100% reliable”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ten check marks, with the shadow of a question mark behind them"><img src="assets/img/il14-sepuluh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.12 (How many trials are needed?)</span></div><div class="kotak-isi">
+<p>The uncle wants to be 95% sure that the probability of failure is below 5%. How many trials must all succeed?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> From <span class="math inline">\(3 \div n = 0.05\)</span> we get <span class="math inline">\(n = 60\)</span>. That takes too long for one meeting, so this class uses 10. Ten trials cannot prove that your system almost never fails. But ten trials are enough to find failures that happen often, and those are the ones to repair first.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sixty small boxes to be checked"><img src="assets/img/il14-enampuluh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Ten Successes (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Test the mystery system ten times. Guess its probability of failure, and then open the answer.</li>
+<li>Repeat with other systems until you get ten successes. How reliable is that system really?</li>
+<li>Add trials until you have 60. Does your guess get closer?</li>
+</ol>
+<div class="sim" data-sim="sepuluhkali"></div>
+</div></div>
+<section id="summarizing-ten-numbers" class="level3" data-number="14.4.1">
+<h3 data-number="14.4.1" class="anchored" data-anchor-id="summarizing-ten-numbers"><span class="header-section-number">14.4.1</span> Summarizing ten numbers</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ten numbers are too many to remember, but one number is too few to trust. A good enough summary contains the average, the standard deviation, the median, and the smallest and largest values. You already know the average and the standard deviation from Chapter 10, and the median as well.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A row of numbers is condensed into four summary numbers"><img src="assets/img/il14-deretangka.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The recovery times on the table in Fajar’s bedroom, in seconds, are 138, 145, 141, 150, 139, 144, 136, 148, 142, and 137.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.13 (The summary for the bedroom table)</span></div><div class="kotak-isi">
+<p>Calculate the average, the standard deviation, and the median of these ten recovery times.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{x} = 1420 \div 10 = 142\)</span></td>
+<td style="text-align: left;">The sum divided by 10.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(16 + 9 + 1 + \dots + 25 = 200\)</span></td>
+<td style="text-align: left;">The sum of the squared deviations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s = \sqrt{200 \div 9} \approx 4.7\)</span></td>
+<td style="text-align: left;">The definition of the standard deviation in Chapter 10.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((141 + 142) \div 2 = 141.5\)</span></td>
+<td style="text-align: left;">The median, which is the middle of the sorted data.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The average and the median are almost equal, and the standard deviation is small. Data like this can be represented by one sentence: a recovery time of <span class="math inline">\(142 \pm 5\)</span>&nbsp;seconds, 10 out of 10 below 300&nbsp;seconds.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ten points close together around one line"><img src="assets/img/il14-rapat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Fajar then repeats the same protocol in the shed. The results are in <a href="#tbl-datagudang" class="quarto-xref">Table&nbsp;<span>14.2</span></a>.</p>
+<div id="tbl-datagudang" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-datagudang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.2: Ten trials in the shed next to the coop
+</figcaption>
+<div aria-describedby="tbl-datagudang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Number</th>
+<th style="text-align: center;">Time</th>
+<th style="text-align: center;">Coop fan</th>
+<th style="text-align: center;">Recovery (seconds)</th>
+<th style="text-align: center;">Error at recovery (°C)</th>
+<th style="text-align: center;">Pass</th>
+<th style="text-align: left;">Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">08:10</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">171</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">08:20</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">164</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">08:30</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">180</td>
+<td style="text-align: center;">−0.1</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">08:41</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">176</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">the uncle comes in to get chicken feed</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">08:52</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: center;">342</td>
+<td style="text-align: center;">0.2</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">09:06</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">168</td>
+<td style="text-align: center;">0.0</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">09:17</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">185</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;">a chicken sits on top of the box</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">09:28</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">173</td>
+<td style="text-align: center;">−0.1</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">09:39</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: center;">356</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">no</td>
+<td style="text-align: left;">the Wi-Fi drops for a moment</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">09:53</td>
+<td style="text-align: center;">off</td>
+<td style="text-align: center;">175</td>
+<td style="text-align: center;">0.1</td>
+<td style="text-align: center;">yes</td>
+<td style="text-align: left;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.14 (An average that never happened)</span></div><div class="kotak-isi">
+<p>Calculate the average, the standard deviation, and the median of the recovery times in the shed. What is strange?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The average is <span class="math inline">\(2090 \div 10 = 209\)</span>&nbsp;seconds, the standard deviation is 74&nbsp;seconds, and the median is 175.5&nbsp;seconds. Not a single trial took about 209&nbsp;seconds. All of them are below 190 or above 340. The large standard deviation and the gap between the average and the median give the same sign: the data consists of two groups. Eight trials average 174&nbsp;seconds, and two trials average 349&nbsp;seconds.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Eight points gather at the bottom, two points lie far above, and the average line runs through the empty space between them"><img src="assets/img/il14-duakelompok.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>So draw the points first, as in <a href="#fig-kamargudang" class="quarto-xref">Figure&nbsp;<span>14.4</span></a>, and only then calculate the summary. A dot plot shows groups, distant values, and typing mistakes at a glance. An average hides all three.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An eye looks at the points in a graph before it looks at a calculator"><img src="assets/img/il14-gambardulu.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-kamargudang" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two rows of points above a time axis from 100 to 400 seconds. Top row, bedroom table: ten points close together between 136 and 150. Bottom row, shed: eight points between 164 and 185, and two red points at 342 and 356. A dashed vertical line at 300 seconds is the acceptance criterion. In the bottom row, the average is marked at 209, in the empty space between the two groups.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kamargudang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kamargudang.svg" class="img-fluid figure-img" alt="Two rows of points above a time axis from 100 to 400 seconds. Top row, bedroom table: ten points close together between 136 and 150. Bottom row, shed: eight points between 164 and 185, and two red points at 342 and 356. A dashed vertical line at 300 seconds is the acceptance criterion. In the bottom row, the average is marked at 209, in the empty space between the two groups.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kamargudang-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;14.4: Recovery times on the bedroom table and in the shed. Each point is one trial.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Data Summarizer (about 6 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Open the examples “bedroom” and “shed”, and compare the summaries with Example 14.13 and Example 14.14.</li>
+<li>Change one number of the shed into 1750, as if you had made a typing mistake. Which summary number is affected most?</li>
+<li>Paste ten numbers from your own test, and enter your acceptance criterion.</li>
+</ol>
+<div class="sim" data-sim="peringkas"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-datamentah" class="level2" data-number="14.5">
+<h2 data-number="14.5" class="anchored" data-anchor-id="sec-datamentah"><span class="header-section-number">14.5</span> Raw data you can trust</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A good witness writes while the event takes place, not the next day. Memory likes to tidy up a story. The same goes for data. Numbers that are written down in the evening tend to be tidier than what really happened.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A witness writes in a notebook while the event takes place"><img src="assets/img/il14-saksi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.7 (Raw data)</span></div><div class="kotak-isi">
+<p><strong>Raw data</strong> is the record of every trial that is written down on the spot and not changed afterwards. Corrections, summaries, and graphs are made in a copy.</p>
+<p>Source: compiled for this course.</p>
+</div></div>
+<p>A tidy data table follows three rules: every column holds one variable, every row holds one trial, and every table holds one kind of observation <span class="citation" data-cites="wickham2014">(<a href="bab01.html#ref-wickham2014" role="doc-biblioref">Wickham 2014</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.15 (Tidying up Dimas’s notes)</span></div><div class="kotak-isi">
+<p>Dimas’s notes read: “Morning: 3&nbsp;times OK, 1 failed (7&nbsp;seconds, 8&nbsp;seconds, forgot, 21&nbsp;seconds). Afternoon: all OK.” What is missing, and what does a proper table look like?</p>
+<p><strong>Solution.</strong> The notes do not contain the order, the time, the state of the soil, or what “failed” means. The afternoon trials do not even have numbers. For the morning, a proper table looks like this.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">number</th>
+<th style="text-align: center;">time</th>
+<th style="text-align: center;">soil_state</th>
+<th style="text-align: center;">response_s</th>
+<th style="text-align: center;">pump</th>
+<th style="text-align: left;">note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">08:05</td>
+<td style="text-align: center;">dry</td>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">08:11</td>
+<td style="text-align: center;">dry</td>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">08:17</td>
+<td style="text-align: center;">dry</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">on</td>
+<td style="text-align: left;">forgot to record the time</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">08:24</td>
+<td style="text-align: center;">dry</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">on</td>
+<td style="text-align: left;">the hose was bent</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The units are part of the column names, every row has a number, and a cell whose data is missing stays empty, with the reason. Do not fill in a guess. An empty cell is honest, while an invented number is worth zero points in Assignment 5.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Crumpled paper turns into a tidy table"><img src="assets/img/il14-rapikan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.16 (May trial 5 be thrown away?)</span></div><div class="kotak-isi">
+<p>Trials 5 and 9 ruin Fajar’s average. Without them, the average is 174&nbsp;seconds and everything passes. May he do that?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> No, because in that shed the fan really does run every day. Those two points are in fact the most valuable finding. A trial may only be left out of the calculation if the protocol was violated, for example if the lid was open for 90&nbsp;seconds. Its row stays in the raw data, the reason is written down, and the summary is reported twice, with and without that row.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two red points are about to be thrown into a trash can, but a hand holds them back"><img src="assets/img/il14-tempatsampah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-gladi" class="level2" data-number="14.6">
+<h2 data-number="14.6" class="anchored" data-anchor-id="sec-gladi"><span class="header-section-number">14.6</span> Practice 1: rehearsing the protocol in the lab</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Actors rehearse on an empty stage before the audience arrives. Your protocol needs a rehearsal too. Run two trials in the lab, repair the steps that cause confusion, and then lock the protocol. This takes about 30&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An actor rehearses on an empty stage"><img src="assets/img/il14-gladi.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li><strong>Fill in the protocol sheet.</strong> Your lecturer hands out a sheet with eight parts, as in <a href="#fig-protokol" class="quarto-xref">Figure&nbsp;<span>14.1</span></a>. Fill it in for your own system, with at least two metrics from <a href="#tbl-limametrik" class="quarto-xref">Table&nbsp;<span>14.1</span></a>.</li>
+<li><strong>Install the trial recorder</strong> below in your program. It stores every trial in flash, so the data is not lost in a power cut.</li>
+<li><strong>Run two rehearsal trials.</strong> Mark them as a rehearsal. They do not count toward the ten trials.</li>
+<li><strong>Repair, then lock.</strong> After your lecturer has signed the protocol, its steps and acceptance criterion do not change anymore.</li>
+</ol>
+<p>The program below is pasted into the program of your project. The example uses two names from the hatching box: <code>suhu</code> and <code>PINTU</code>. You only have to replace two functions, <code>terganggu()</code> and <code>sudahPulih()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Perekam percobaan: ditempelkan ke program proyekmu</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;LittleFS.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> BERKAS <span class="op">=</span> <span class="st">"/uji.csv"</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> BATAS_UJI <span class="op">=</span> <span class="dv">600000</span><span class="op">;</span>         <span class="co">// lewat 10 menit dicatat gagal</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Tahap <span class="op">{</span> SIAP<span class="op">,</span> GANGGUAN<span class="op">,</span> MEMULIHKAN <span class="op">};</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Tahap tahap <span class="op">=</span> SIAP<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> nomor <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> mulai <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> selesai <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>           <span class="co">// gangguan mulai dan selesai</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> terendah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> terganggu<span class="op">()</span>  <span class="op">{</span> <span class="cf">return</span> digitalRead<span class="op">(</span>PINTU<span class="op">)</span> <span class="op">==</span> HIGH<span class="op">;</span> <span class="op">}</span>   <span class="co">// ganti</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> sudahPulih<span class="op">()</span> <span class="op">{</span> <span class="cf">return</span> suhu <span class="op">&gt;=</span> <span class="fl">37.0</span><span class="op">;</span> <span class="op">}</span>                 <span class="co">// ganti</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> simpan<span class="op">(</span><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> baris<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  File f <span class="op">=</span> LittleFS<span class="op">.</span>open<span class="op">(</span>BERKAS<span class="op">,</span> FILE_APPEND<span class="op">);</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>f <span class="op">||</span> <span class="op">!</span>f<span class="op">.</span>println<span class="op">(</span>baris<span class="op">))</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"GAGAL MENYIMPAN, tulis di kertas"</span><span class="op">);</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>f<span class="op">)</span> f<span class="op">.</span>close<span class="op">();</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span>baris<span class="op">);</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> catat<span class="op">(</span><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> hasil<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">char</span> b<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  snprintf<span class="op">(</span>b<span class="op">,</span> <span class="kw">sizeof</span> b<span class="op">,</span> <span class="st">"</span><span class="sc">%d</span><span class="st">;</span><span class="sc">%lu</span><span class="st">;</span><span class="sc">%.1f</span><span class="st">;</span><span class="sc">%.1f</span><span class="st">;</span><span class="sc">%.1f</span><span class="st">;</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> <span class="op">++</span>nomor<span class="op">,</span> mulai <span class="op">/</span> <span class="dv">1000</span><span class="op">,</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>           <span class="op">(</span>selesai <span class="op">-</span> mulai<span class="op">)</span> <span class="op">/</span> <span class="fl">1000.0</span><span class="op">,</span> terendah<span class="op">,</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>           <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> selesai<span class="op">)</span> <span class="op">/</span> <span class="fl">1000.0</span><span class="op">,</span> hasil<span class="op">);</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  simpan<span class="op">(</span>b<span class="op">);</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> mulaiGangguan<span class="op">()</span> <span class="op">{</span> mulai <span class="op">=</span> millis<span class="op">();</span> terendah <span class="op">=</span> suhu<span class="op">;</span> tahap <span class="op">=</span> GANGGUAN<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> siapkanUji<span class="op">()</span> <span class="op">{</span>                             <span class="co">// panggil sekali di setup()</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>LittleFS<span class="op">.</span>begin<span class="op">(</span><span class="kw">true</span><span class="op">))</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"flash tidak bisa dipakai"</span><span class="op">);</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>LittleFS<span class="op">.</span>exists<span class="op">(</span>BERKAS<span class="op">))</span> <span class="op">{</span>                <span class="co">// lanjutkan nomor yang lama</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    File f <span class="op">=</span> LittleFS<span class="op">.</span>open<span class="op">(</span>BERKAS<span class="op">);</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>f<span class="op">.</span>available<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>      nomor <span class="op">=</span> max<span class="op">(</span>nomor<span class="op">,</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span>f<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">).</span>toInt<span class="op">());</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    f<span class="op">.</span>close<span class="op">();</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  simpan<span class="op">(</span><span class="st">"# menyala; nomor;detik;lama_ganggu_s;terendah;pulih_s;hasil"</span><span class="op">);</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> rekamUji<span class="op">()</span> <span class="op">{</span>                               <span class="co">// panggil di setiap loop()</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>tahap <span class="op">!=</span> SIAP <span class="op">&amp;&amp;</span> suhu <span class="op">&lt;</span> terendah<span class="op">)</span> terendah <span class="op">=</span> suhu<span class="op">;</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span> <span class="op">(</span>tahap<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> SIAP<span class="op">:</span> <span class="cf">if</span> <span class="op">(</span>terganggu<span class="op">())</span> mulaiGangguan<span class="op">();</span> <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> GANGGUAN<span class="op">:</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> <span class="op">(!</span>terganggu<span class="op">())</span> <span class="op">{</span> selesai <span class="op">=</span> millis<span class="op">();</span> tahap <span class="op">=</span> MEMULIHKAN<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> MEMULIHKAN<span class="op">:</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> selesai <span class="op">&lt;</span> <span class="dv">50</span><span class="op">)</span> <span class="op">{</span>            <span class="co">// pantulan sakelar, Bab 4</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>terganggu<span class="op">())</span> tahap <span class="op">=</span> GANGGUAN<span class="op">;</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>      <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>terganggu<span class="op">())</span> <span class="op">{</span> catat<span class="op">(</span><span class="st">"batal, terganggu lagi"</span><span class="op">);</span> mulaiGangguan<span class="op">();</span> <span class="op">}</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>      <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>sudahPulih<span class="op">())</span> <span class="op">{</span> catat<span class="op">(</span><span class="st">"pulih"</span><span class="op">);</span> tahap <span class="op">=</span> SIAP<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>      <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> selesai <span class="op">&gt;</span> BATAS_UJI<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>        catat<span class="op">(</span><span class="st">"lewat batas"</span><span class="op">);</span> tahap <span class="op">=</span> SIAP<span class="op">;</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>      <span class="op">}</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>      <span class="cf">break</span><span class="op">;</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>Serial<span class="op">.</span>available<span class="op">())</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  String p <span class="op">=</span> Serial<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">);</span> p<span class="op">.</span>trim<span class="op">();</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"cetak"</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    File f <span class="op">=</span> LittleFS<span class="op">.</span>open<span class="op">(</span>BERKAS<span class="op">);</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>f <span class="op">&amp;&amp;</span> f<span class="op">.</span>available<span class="op">())</span> Serial<span class="op">.</span>write<span class="op">(</span>f<span class="op">.</span>read<span class="op">());</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"hapus semua"</span><span class="op">)</span> <span class="op">{</span> LittleFS<span class="op">.</span>remove<span class="op">(</span>BERKAS<span class="op">);</span> nomor <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p<span class="op">.</span>length<span class="op">()</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> simpan<span class="op">((</span><span class="st">"# "</span> <span class="op">+</span> p<span class="op">).</span>c_str<span class="op">());</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Type any sentence in the Serial Monitor, and it is stored as a note, for example <code>mulai 08.10, kipas kandang mati</code>. Type <code>cetak</code> to see all lines. Lines that start with a hash sign are notes, and lines that start with a number are trials. If the board loses power and starts again on location, a new line with <code>menyala</code> appears, so even that event is recorded.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small board with a notebook that writes by itself"><img src="assets/img/il14-perekam.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the tester helps to choose the results</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>“Don’t count that one, my hand was slow.” If the tester may throw away trials with bad results, the final result is always good. Decide whether a trial is valid before you see its result. Let the program record the time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A hand holds a stopwatch and waits for a nice number"><img src="assets/img/il14-pilihhasil.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-sepuluhlokasi" class="level2" data-number="14.7">
+<h2 data-number="14.7" class="anchored" data-anchor-id="sec-sepuluhlokasi"><span class="header-section-number">14.7</span> Practice 2: ten trials on location</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now your system goes to the place where the problem happens: the campus garden, the canteen, the parking lot, the library, or the place you named in your proposal. This takes about 50&nbsp;minutes, including the walk.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An open bag with the project box, a thermometer, cables, a clipboard, and a plastic cover"><img src="assets/img/il14-taslapangan.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-taslapangan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-taslapangan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.3: The contents of your field bag
+</figcaption>
+<div aria-describedby="tbl-taslapangan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Before you leave</th>
+<th style="text-align: left;">The reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">permission from whoever manages the place</td>
+<td style="text-align: left;">you will be there for a while, with a device</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a power supply that needs no wall socket</td>
+<td style="text-align: left;">you may not be allowed to use a socket there</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">a reference thermometer or tape measure</td>
+<td style="text-align: left;">your sensor needs something to compare with on location</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a record sheet and a pen</td>
+<td style="text-align: left;">a laptop can run out of battery, paper cannot</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">plastic or a closed box, and a mat</td>
+<td style="text-align: left;">rain, dew, and wet ground</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a video of the system working in the lab</td>
+<td style="text-align: left;">something to compare with if it stays silent on location</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Safety on location</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Place your device at the side, not in a walking path, and do not run cables across a path. All loads stay at 12&nbsp;V DC or less. If it starts to rain or water comes close to the device, disconnect the power first, and only then rescue the device.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The device stands at the side, and the walking path stays free"><img src="assets/img/il14-jalur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<ol>
+<li><strong>Record the starting conditions</strong>: the place, the time, the weather, the air temperature according to the reference, the strength of the Wi-Fi signal, and the supply voltage.</li>
+<li><strong>Take a photo of your device on location</strong> without any faces.</li>
+<li><strong>Run ten trials</strong> according to the locked protocol. Fill in one row each time a trial ends, before you start the next one.</li>
+<li><strong>Record unexpected events</strong> in the trial during which they happen: people passing by, wind, the sun moving, or the Wi-Fi dropping.</li>
+<li><strong>Type <code>cetak</code></strong>, and copy the data before you switch the device off.</li>
+</ol>
+<p>If one trial of your system takes longer than five minutes, do as many as you can during class. Continue the rest in the same place outside class hours, with the same protocol. Write down the date and the time.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.17 (The system stays silent on location)</span></div><div class="kotak-isi">
+<p>In the lab, the motion sensor works. In the parking lot, nobody is detected during the first five trials. Wulan wants to change the program on the spot. What should she do?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Those five trials are still recorded as five misses. After that, Wulan checks the simplest things first: whether the power arrives, whether the raw reading changes, and whether that reading passes the threshold. If the program really has to change, the protocol starts again from trial 1 with the new version, and the version number is written down. Data from two versions must not be mixed into one.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A silent device in a parking lot, with a checklist next to it"><img src="assets/img/il14-diam.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-ringkas14" class="level2" data-number="14.8">
+<h2 data-number="14.8" class="anchored" data-anchor-id="sec-ringkas14"><span class="header-section-number">14.8</span> Practice 3: summarizing before you go home</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Summarize your data while you are still on location. If a number looks strange, the place where it happened is still in front of you, and the people who saw it can still be asked. This takes about 20&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A person sits on a park bench and reads the data before going home"><img src="assets/img/il14-sebelumpulang.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li>Draw the points of each metric, and mark the acceptance criterion.</li>
+<li>Calculate the average, the standard deviation, the median, and the smallest and largest values.</li>
+<li>Count how many trials passed, and write “8 out of 10”, not just “80%”.</li>
+<li>Compare the rows that failed with the rows that passed. Which column is different?</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.18 (One main failure)</span></div><div class="kotak-isi">
+<p>Use <a href="#tbl-datagudang" class="quarto-xref">Table&nbsp;<span>14.2</span></a> to write an early failure analysis: the symptom, the suspected cause, and a way to test that suspicion.</p>
+<p><strong>Solution.</strong> Five rows are enough.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 36%">
+<col style="width: 63%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Part</th>
+<th style="text-align: left;">Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">symptom</td>
+<td style="text-align: left;">In trials 5 and 9, the recovery times are 342 and 356&nbsp;seconds. The other eight trials take 164 to 185&nbsp;seconds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">what is different</td>
+<td style="text-align: left;">The coop fan is on in both of those trials, and off in the other eight.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">what does not explain it</td>
+<td style="text-align: left;">The uncle coming in, the chicken on the box, and the lost Wi-Fi each happened in only one trial, and two of those trials passed.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">suspicion</td>
+<td style="text-align: left;">Wind from the fan enters through the ventilation holes, so the box loses heat faster.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">how to test it</td>
+<td style="text-align: left;">Ask the uncle to switch the fan on and off in turn, five times each, without changing anything else.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Note the word “suspicion”. Two events that appear together do not have to be cause and effect. The fan and the failure appeared together twice, and that is a good reason to run a test, not a sufficient reason to draw a conclusion. The test and the repair continue in Chapter 15.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Wind from a large fan enters the ventilation holes of the hatching box"><img src="assets/img/il14-kipasangin.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Checkpoint in week 14: your protocol was locked before the first trial, its ten rows are filled in including the failed ones, and you have written down one main failure with a way to test your suspicion. If everything passed, choose the trial that was slowest or furthest off.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A checklist with three check marks"><img src="assets/img/il14-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-desaineksperimen" class="level2" data-number="14.9">
+<h2 data-number="14.9" class="anchored" data-anchor-id="sec-desaineksperimen"><span class="header-section-number">14.9</span> Simple experimental design (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading</span></div><div class="kotak-isi">
+<p>Read this section and the next two sections at home. All of them are part of this week’s outcome.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Two pots are treated differently. The first one gets fertilizer and stands at the window. The second one gets no fertilizer and stands in a dark corner. The first one grows taller. Is that because of the fertilizer, or because of the light?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two potted plants: one gets fertilizer and stands in the light, the other gets none and stands in the dark"><img src="assets/img/il14-duabibit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 14.8 (Confounder)</span></div><div class="kotak-isi">
+<p>A <strong>confounder</strong> is something else that changes together with the independent variable, so that the effects of the two cannot be told apart.</p>
+<p>Source: compiled from <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., sec. 5.3.3.2</a>)</span>.</p>
+</div></div>
+<p>Three habits protect your trials from confounders. First, change only one thing at a time. Second, include a comparison, that is, the old version tested on the same day and in the same place. Third, alternate or shuffle the order.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.19 (An order that deceives)</span></div><div class="kotak-isi">
+<p>Dimas compares two sensor covers, A and B, with five trials each. In reality they are equally good, but the day gets hotter, so every trial takes 3&nbsp;seconds longer than the one before it. Compare the order AAAAABBBBB with ABABABABAB.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> In the first order, every trial of B comes five turns after its partner, so B looks <span class="math inline">\(5 \cdot 3 = 15\)</span>&nbsp;seconds slower. In the second order, B comes only one turn after A, so the false difference is just <span class="math inline">\(1 \cdot 3 = 3\)</span>&nbsp;seconds. The data is equally bad, but a good order shrinks its trick to one fifth. Shuffling the order helps too, especially if you do not know what is drifting.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two rows of boxes: five A's followed by five B's, and A and B in turn"><img src="assets/img/il14-selangseling.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 14.2 (Drift and order)</span></div><div class="kotak-isi">
+<p>If the result drifts by <span class="math inline">\(d\)</span> in every trial, comparing <span class="math inline">\(n\)</span> trials of A followed by <span class="math inline">\(n\)</span> trials of B gives a false difference of <span class="math inline">\(n\,d\)</span>. Alternating them gives a false difference of <span class="math inline">\(d\)</span>.</p>
+<p>Source: calculated from the difference between the average turn numbers of the two groups, with a constant drift.</p>
+</div></div>
+</section>
+<section id="sec-lablapangan" class="level2" data-number="14.10">
+<h2 data-number="14.10" class="anchored" data-anchor-id="sec-lablapangan"><span class="header-section-number">14.10</span> Lab versus field (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>If the results on location are worse, that is not a sign that you have failed. It is a sign that your test works. What you need to find is what was different, and every difference has its own instrument.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The sun, a rain cloud, wind, and a distant Wi-Fi tower surround a small box"><img src="assets/img/il14-cuaca.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-bedalapangan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bedalapangan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.4: Things that change outside the lab
+</figcaption>
+<div aria-describedby="tbl-bedalapangan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What is different</th>
+<th style="text-align: left;">What it often causes</th>
+<th style="text-align: left;">How to record it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">wind and air temperature</td>
+<td style="text-align: left;">a heater or fan works longer</td>
+<td style="text-align: left;">reference thermometer, a note about the wind</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sunlight</td>
+<td style="text-align: left;">a light sensor saturates, a temperature sensor heats up</td>
+<td style="text-align: left;">the time, shaded or open</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">distance to the Wi-Fi</td>
+<td style="text-align: left;">reports are lost or late</td>
+<td style="text-align: left;"><code>WiFi.RSSI()</code> in every trial</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">power supply</td>
+<td style="text-align: left;">the voltage drops when the actuator is on</td>
+<td style="text-align: left;">multimeter, at rest and at work</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">people and animals</td>
+<td style="text-align: left;">bumped, covered, moved</td>
+<td style="text-align: left;">notes about events</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">water and dust</td>
+<td style="text-align: left;">the readings drift slowly</td>
+<td style="text-align: left;">photos before and after</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.20 (A signal that is eight hundred times weaker)</span></div><div class="kotak-isi">
+<p>The strength of the Wi-Fi signal that <code>WiFi.RSSI()</code> reads is −52 dBm in Fajar’s bedroom, and −81 dBm in the shed. Every difference of 10&nbsp;dB means that the power is ten times smaller. How weak is the signal in the shed compared with the bedroom?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The difference is <span class="math inline">\(-52 - (-81) = 29\)</span>&nbsp;dB, so the power is <span class="math inline">\(10^{29/10} \approx 800\)</span>&nbsp;times smaller. The missing reports in Example 14.9 are no longer a surprise. Because the box makes its decisions on its own board, the eggs stay warm while the connection is lost, as designed in Chapter 11.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A house with a router, and a distant shed that receives thinner and thinner waves"><img src="assets/img/il14-sinyaljauh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-etikadata" class="level2" data-number="14.11">
+<h2 data-number="14.11" class="anchored" data-anchor-id="sec-etikadata"><span class="header-section-number">14.11</span> Data ethics and privacy (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In the lab, you only measure objects. In a canteen or a park, there are people who never agreed to be part of your test. Treat data about them like something you have borrowed.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A walking person drawn as a silhouette without a face"><img src="assets/img/il14-siluet.svg" alt="" width="346" height="259"></div>
+</div>
+<p>In Indonesia, personal data is data about a person who can be identified, either from that data alone or after it is combined with other information. A picture of a face counts as biometric data, which belongs to the specific kind. The law also limits the installation of devices that process images in public places <span class="citation" data-cites="uu27-2022">(<a href="bab01.html#ref-uu27-2022" role="doc-biblioref">Republik Indonesia 2022</a>)</span>. This book is not legal advice, but the following four habits keep you on the safe side.</p>
+<ol>
+<li><strong>Take as little as possible.</strong> If the question is “how many people pass by?”, do not store who they are.</li>
+<li><strong>Ask for permission.</strong> Ask whoever manages the place, and the people who appear in your recording.</li>
+<li><strong>Leave out what identifies people.</strong> Do not write names or license plates in the notes column.</li>
+<li><strong>Delete it when you are done.</strong> Keep the data of your trials, and delete photos or videos that show people.</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 14.21 (Counting visitors in a canteen)</span></div><div class="kotak-isi">
+<p>Wulan wants to switch a canteen fan on according to the number of people. There are two ideas: a camera that counts faces, or two PIR motion sensors at the door. Which one should she choose?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The fan only needs a number, and a PIR sensor cannot tell who passes by. Its counting error is larger, so measure and report it. If your project really needs a camera in a public place, talk to your lecturer and to whoever manages the place before you install it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small PIR sensor at a door, and a camera that is crossed out"><img src="assets/img/il14-pirkamera.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Honest data is part of ethics too. Invented data, failed trials that are not reported, and an acceptance criterion that is moved all mislead the people who are going to use your device.</p>
+</section>
+<section id="sec-rangkuman14" class="level2" data-number="14.12">
+<h2 data-number="14.12" class="anchored" data-anchor-id="sec-rangkuman14"><span class="header-section-number">14.12</span> Summary</h2>
+<ul>
+<li>A field test can only be trusted if every trial follows the same protocol.</li>
+<li>A standard test protocol has eight parts. Its acceptance criterion is written down before the first trial.</li>
+<li>Tell apart what you change, what you measure, and what you keep the same. Surrounding conditions that you cannot control are recorded every time.</li>
+<li>Decision accuracy is reported together with its four outcomes, because a miss and a false action have different consequences.</li>
+<li>Ten successes in a row are still possible for a system whose probability of failure is 26%.</li>
+<li>Draw the points first, and only then calculate the average, the standard deviation, and the median.</li>
+<li>Raw data is written down on the spot, is never changed, and includes the trials that failed.</li>
+<li>An early failure analysis contains the symptom, what was different, the suspicion, and a way to test that suspicion.</li>
+<li>Take as little data about people as possible, with permission, and delete it when you are done.</li>
+</ul>
+<p>All new symbols in this chapter and how to read them are collected in <a href="#tbl-lambang14" class="quarto-xref">Table&nbsp;<span>14.5</span></a>.</p>
+<div id="tbl-lambang14" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;14.5: How to read the symbols in Chapter 14
+</figcaption>
+<div aria-describedby="tbl-lambang14-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 32%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">capital b</td>
+<td style="text-align: left;">number of true positives (from the Indonesian <em>bertindak</em>, to act)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">capital l</td>
+<td style="text-align: left;">number of misses</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(S\)</span></td>
+<td style="text-align: left;">capital s</td>
+<td style="text-align: left;">number of false actions (from <em>salah</em>, wrong)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(D\)</span></td>
+<td style="text-align: left;">capital d</td>
+<td style="text-align: left;">number of true negatives (from <em>diam</em>, silent)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">n</td>
+<td style="text-align: left;">number of trials</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(p\)</span>, <span class="math inline">\(p_{max}\)</span></td>
+<td style="text-align: left;">p, p max</td>
+<td style="text-align: left;">the probability of failure, and its upper limit with 95% confidence</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: left;">x bar</td>
+<td style="text-align: left;">average</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span></td>
+<td style="text-align: left;">small s</td>
+<td style="text-align: left;">standard deviation</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(d\)</span></td>
+<td style="text-align: left;">small d</td>
+<td style="text-align: left;">drift of the result in every trial</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Important terms: field test, trial, test protocol, independent variable, dependent variable, controlled variable, surrounding conditions, acceptance criterion, accuracy, miss, false action, response time, recovery time, delivery ratio, rule of three, raw data, confounder, comparison, personal data.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s mission</span></div><div class="kotak-isi">
+<p>This week you do Assignment 5, part 2. All parts of Assignment 5 are handed in together seven days after meeting 14. The full instructions are in RTM 05 on Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">2A The location, the permission, the surrounding conditions, the reference instrument, and at least two metrics.</label></li>
+<li><label><input type="checkbox">2A At least ten trials according to the locked protocol, and a photo of your device on location.</label></li>
+<li><label><input type="checkbox">2B All trials in a CSV file, including the failed ones, with their times and conditions.</label></li>
+<li><label><input type="checkbox">2B The average and the standard deviation of every metric, and any unexpected events.</label></li>
+<li><label><input type="checkbox">2C A list of failures, and one main failure: its symptom, the suspected cause, and a way to test that suspicion.</label></li>
+<li><label><input type="checkbox">L A draft of the Results section on the test.</label></li>
+<li><label><input type="checkbox">Read Sections <a href="#sec-desaineksperimen" class="quarto-xref"><span>14.9</span></a> to <a href="#sec-etikadata" class="quarto-xref"><span>14.11</span></a>, and do the Exercises of this chapter.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham14" class="level2" data-number="14.13">
+<h2 data-number="14.13" class="anchored" data-anchor-id="sec-cek-paham14"><span class="header-section-number">14.13</span> Check Your Understanding</h2>
+<p>Answer in your own words first, and only then look at the key.</p>
+<ol>
+<li>Why must the acceptance criterion be written down before the first trial?</li>
+<li>How can a dead device get an accuracy of 60%?</li>
+<li>What is the difference between response time and recovery time?</li>
+<li>Why does ten out of ten not mean 100% reliable?</li>
+<li>When does the median represent the data better than the average?</li>
+<li>Why may failed trials not be deleted from the data?</li>
+<li>Why do two things that appear together not have to be cause and effect?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>If it is written after the results are seen, it is easy to adjust it until everything passes. The criterion comes from what the user needs, not from the results.</li>
+<li>If the system is supposed to be silent in 60% of the tested situations, a dead device is right in all of those.</li>
+<li>The response time runs until the actuator acts. The recovery time runs until the quantity you are guarding is back in its working range.</li>
+<li>A system that fails now and then can also be lucky ten times. Ten successes only tell you that the probability of failure is below about 26%.</li>
+<li>When one or a few values are very far away. The average is pulled toward them, while the median hardly moves.</li>
+<li>The failures are part of the reality that the user will face, and they are exactly where the clues for improvement are.</li>
+<li>It may be a coincidence, or a third thing may cause both. Cause and effect only become visible if one thing is changed on purpose while everything else is kept the same.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan14" class="level2" data-number="14.14">
+<h2 data-number="14.14" class="anchored" data-anchor-id="sec-latihan14"><span class="header-section-number">14.14</span> Exercises</h2>
+<p>These exercises are not graded. Do them on your own, then compare with the key.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 14</span></div><div class="kotak-isi">
+<ol>
+<li>A garden lamp is tested with people passing at distances of 1, 2, and 3&nbsp;m. The time until the lamp turns on is measured. The lamp is always the same, and sometimes there is wind. Classify these four things.</li>
+<li>Improve this protocol: “Move your hand close to the sensor, and see whether the lamp turns on quickly.”</li>
+<li>A plant waterer is tested on 10 dry soils and 10 moist soils. The pump turns on for 9 dry soils and 3 moist soils. Write down <span class="math inline">\(B\)</span>, <span class="math inline">\(L\)</span>, <span class="math inline">\(S\)</span>, and <span class="math inline">\(D\)</span>, and calculate the accuracy.</li>
+<li>An alarm is tested in 50 situations, and only 2 of them are dangerous. The alarm never goes off. What is its accuracy, and why is that number useless?</li>
+<li>A video with 60 frames per second shows a change at frame 45 and a motor that moves at frame 273. What is the response time?</li>
+<li>A device sends a report every 30&nbsp;seconds for 2&nbsp;hours, and 216 reports are received. The missing ones are always multiples of 10. What is the delivery ratio, and what do you suspect?</li>
+<li>A 1.5&nbsp;A pump is on 20% of the time, and its board needs 0.06&nbsp;A. How long does a 12&nbsp;V 5&nbsp;Ah battery last with a factor of 0.7?</li>
+<li>Twenty trials all succeed. According to the rule of three, how high can the probability of failure still be?</li>
+<li>How many trials must all succeed to be confident that the probability of failure is below 10%?</li>
+<li>Five response times are 4.2, 4.0, 4.4, 4.1, and 9.8&nbsp;seconds. Calculate the average, the median, and the standard deviation. What is your next step?</li>
+<li>A table has one column called “result” that contains “7&nbsp;seconds, on, drizzle”. Repair the table.</li>
+<li>In trial 4, the lid was accidentally open for 90&nbsp;seconds, while the protocol says 30&nbsp;seconds. What do you do with that row?</li>
+<li>After six trials, your program is repaired, and then four more trials are run. May you write “10 trials”?</li>
+<li>The old filter is tested during the day, and the new filter at night. The readings of the new filter are calmer. What is the confounder, and what is a better design?</li>
+<li>The result drifts by 2&nbsp;seconds in every trial. What is the false difference between A and B in the order AAAABBBB, and in the order ABABABAB?</li>
+<li>The signal strength is −60 dBm in the lab and −75 dBm in the park. How many times smaller is the power?</li>
+<li>Also do the seven things of “Which drawer does it go in?” in Section <a href="#sec-bacaprotokol" class="quarto-xref"><span>14.2</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Exercises</span></summary><div class="kotak-isi">
+<ol>
+<li>The distance is changed. The time until the lamp turns on is measured. The lamp is kept the same. The wind is recorded.</li>
+<li>For example: “Hold your palm 10&nbsp;cm in front of the sensor, measured with a ruler. Record a video with 30 frames per second. A trial passes if the lamp turns on within 1 second. Repeat it 10&nbsp;times, and start again 10&nbsp;seconds after the lamp has turned off.”</li>
+<li><span class="math inline">\(B = 9\)</span>, <span class="math inline">\(L = 1\)</span>, <span class="math inline">\(S = 3\)</span>, <span class="math inline">\(D = 7\)</span>. The accuracy is <span class="math inline">\(16 \div 20 = 80\%\)</span>.</li>
+<li><span class="math inline">\(48 \div 50 = 96\%\)</span>. Both dangers that should have been found were missed, so the alarm failed at its only job.</li>
+<li><span class="math inline">\((273 - 45) \div 60 = 3.8\)</span>&nbsp;seconds.</li>
+<li>The number sent is <span class="math inline">\(2 \cdot 3600 \div 30 = 240\)</span> reports, so the delivery ratio is <span class="math inline">\(216 \div 240 = 90\%\)</span>. A regular pattern every 5&nbsp;minutes points to periodic work in the program or the network, not to a large distance.</li>
+<li>The average is <span class="math inline">\(0.2 \cdot 1.5 + 0.06 = 0.36\)</span>&nbsp;A. The battery lasts <span class="math inline">\(0.7 \cdot 5 \div 0.36 \approx 9.7\)</span>&nbsp;hours.</li>
+<li><span class="math inline">\(3 \div 20 = 15\%\)</span>.</li>
+<li><span class="math inline">\(3 \div 0.10 = 30\)</span> trials.</li>
+<li>The average is 5.3&nbsp;seconds, the median is 4.2&nbsp;seconds, and the standard deviation is <span class="math inline">\(\sqrt{25.4 \div 4} \approx 2.5\)</span>&nbsp;seconds. Check the notes of the trial that took 9.8&nbsp;seconds, and do not delete it.</li>
+<li>Make three columns: <code>response_s</code> with 7, <code>lamp</code> with on, and <code>weather</code> with drizzle.</li>
+<li>The row is kept with the note “lid open for 90&nbsp;seconds”, it is left out of the summary because the protocol was violated, and it is replaced by one extra trial. That decision is made because of the protocol, not because of the result.</li>
+<li>No.&nbsp;Those are six trials of the old version and four trials of the new one. The new version still needs six more trials.</li>
+<li>The confounder is the time of day, because the light, the temperature, and the number of people are different at night. Apply both filters to the same raw data, or test them in turn at the same hour.</li>
+<li><span class="math inline">\(4 \cdot 2 = 8\)</span>&nbsp;seconds, and 2&nbsp;seconds.</li>
+<li>The difference is 15&nbsp;dB, so <span class="math inline">\(10^{15/10} \approx 32\)</span>&nbsp;times.</li>
+<li>(1) Measured. (2) Changed. (3) Kept. (4) Recorded. (5) Measured. (6) Changed. (7) Recorded.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-15" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-15">Next in Chapter 15</h2>
+<p>You now have ten rows of data and one suspicion. So does Fajar: he suspects the coop fan. In Chapter 15 that suspicion is tested, its cause is traced to the root, and then everything is told honestly in an article, a poster, and a video.</p>
+<p>Further reading: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d.</a>)</span> on designing experiments, and <span class="citation" data-cites="wickham2014">Wickham (<a href="bab01.html#ref-wickham2014" role="doc-biblioref">2014</a>)</span> on tidy data tables.</p>
+</section>
+<section id="bibliography-of-chapter-14" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bibliography-of-chapter-14">Bibliography of Chapter 14</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-fawcett2006" class="csl-entry" role="listitem">
+Fawcett, Tom. 2006. <span>“<span class="nocase">An Introduction to ROC Analysis</span>.”</span> <em>Pattern Recognition Letters</em> 27 (8): 861–74. <a href="https://doi.org/10.1016/j.patrec.2005.10.010">https://doi.org/10.1016/j.patrec.2005.10.010</a>.
+</div>
+<div id="ref-hanley1983" class="csl-entry" role="listitem">
+Hanley, James A., and Abby Lippman-Hand. 1983. <span>“<span>If Nothing Goes Wrong, Is Everything All Right? Interpreting Zero Numerators</span>.”</span> <em>JAMA</em> 249 (13): 1743–45. <a href="https://doi.org/10.1001/jama.1983.03330370053031">https://doi.org/10.1001/jama.1983.03330370053031</a>.
+</div>
+<div id="ref-nist-handbook" class="csl-entry" role="listitem">
+NIST/SEMATECH. n.d. <span>“<span class="nocase">e-Handbook of Statistical Methods</span>.”</span> Accessed December 31, 2026. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a>.
+</div>
+<div id="ref-uu27-2022" class="csl-entry" role="listitem">
+Republik Indonesia. 2022. <span>“<span class="nocase">Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, Pasal 1, Pasal 4, dan Pasal 17</span>.”</span> <a href="https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undang-undang-nomor-27-tahun-2022">https://jdih.komdigi.go.id/produk_hukum/view/id/832/t/undang-undang-nomor-27-tahun-2022</a>.
+</div>
+<div id="ref-wickham2014" class="csl-entry" role="listitem">
+Wickham, Hadley. 2014. <span>“<span>Tidy Data</span>.”</span> <em>Journal of Statistical Software</em> 59 (10): 1–23. <a href="https://doi.org/10.18637/jss.v059.i10">https://doi.org/10.18637/jss.v059.i10</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab13.html" class="pagination-link" aria-label="Is Your Sensor Lying? Calibrate It!">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab15.html" class="pagination-link" aria-label="Why Did It Fail?">
+        <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

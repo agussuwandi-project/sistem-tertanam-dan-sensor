@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Lampiran A. Lembar Rumus – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./lampiran-b.html" rel="next">
+<link href="./bab15.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Lampiran</a></li><li class="breadcrumb-item"><a href="./lampiran-a.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-pakai-rumus" id="toc-sec-pakai-rumus" class="nav-link active" data-scroll-target="#sec-pakai-rumus"><span class="header-section-number">A.1</span> Cara memakai lembar ini</a></li>
+  <li><a href="#sec-awalan-a" id="toc-sec-awalan-a" class="nav-link" data-scroll-target="#sec-awalan-a"><span class="header-section-number">A.2</span> Awalan satuan</a></li>
+  <li><a href="#sec-a-bab2" id="toc-sec-a-bab2" class="nav-link" data-scroll-target="#sec-a-bab2"><span class="header-section-number">A.3</span> Listrik dasar</a></li>
+  <li><a href="#sec-a-bab3" id="toc-sec-a-bab3" class="nav-link" data-scroll-target="#sec-a-bab3"><span class="header-section-number">A.4</span> Komponen dan sakelar</a></li>
+  <li><a href="#sec-a-bab4" id="toc-sec-a-bab4" class="nav-link" data-scroll-target="#sec-a-bab4"><span class="header-section-number">A.5</span> Mikrokontroler</a></li>
+  <li><a href="#sec-a-bab5" id="toc-sec-a-bab5" class="nav-link" data-scroll-target="#sec-a-bab5"><span class="header-section-number">A.6</span> Komunikasi</a></li>
+  <li><a href="#sec-a-bab6" id="toc-sec-a-bab6" class="nav-link" data-scroll-target="#sec-a-bab6"><span class="header-section-number">A.7</span> Sensor dan ADC</a></li>
+  <li><a href="#sec-a-bab7" id="toc-sec-a-bab7" class="nav-link" data-scroll-target="#sec-a-bab7"><span class="header-section-number">A.8</span> Rancangan sistem</a></li>
+  <li><a href="#sec-a-tetapan" id="toc-sec-a-tetapan" class="nav-link" data-scroll-target="#sec-a-tetapan"><span class="header-section-number">A.9</span> Tetapan dan pegangan</a></li>
+  <li><a href="#sec-a-periksa" id="toc-sec-a-periksa" class="nav-link" data-scroll-target="#sec-a-periksa"><span class="header-section-number">A.10</span> Lima pemeriksaan skema</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Lampiran</a></li><li class="breadcrumb-item"><a href="./lampiran-a.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-lampiran-a" class="quarto-section-identifier">Lampiran A. Lembar Rumus</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Lampiran ini mengumpulkan Lembar Rumus 1 sampai 5 di satu tempat, ditambah beberapa rumus dari Bab 7. Inilah lembar rumus resmi yang boleh dibawa ke UTS, tercetak atau disalin dengan tulisan tanganmu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Selembar kertas rumus dengan tiga kolom di samping kalkulator"><img src="assets/img/lamp-lembar.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Menyalin sendiri lebih baik daripada mencetak, karena tangan yang menulis ikut mengingat.</p>
+<section id="sec-pakai-rumus" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-pakai-rumus"><span class="header-section-number">A.1</span> Cara memakai lembar ini</h2>
+<p>Rumus yang benar di tempat yang salah tetap menghasilkan jawaban yang salah. Karena itu, baca kolom ketiga di setiap tabel, yaitu kapan rumusnya boleh dipakai.</p>
+<ol>
+<li>Tulis yang diketahui dan yang dicari, lengkap dengan satuannya.</li>
+<li>Ubah semua awalan ke satuan dasar: ampere, volt, ohm, detik, farad.</li>
+<li>Cari barisnya dari kolom pertama, lalu periksa syaratnya di kolom ketiga.</li>
+<li>Hitung, lalu tanyakan apakah besarnya masuk akal. Arus LED 13&nbsp;A jelas tidak masuk akal.</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh A.1 (Memilih baris yang tepat)</span></div><div class="kotak-isi">
+<p>Sebuah LED bertegangan maju 2,0&nbsp;V dipasang pada 5&nbsp;V dengan resistor 220&nbsp;Ω. Seorang teman menghitung arusnya dengan <span class="math inline">\(I = V : R = 5 : 220 = 23\)</span>&nbsp;mA. Apa yang salah?</p>
+<p><strong>Penyelesaian.</strong> Hukum Ohm memang berlaku, tetapi hanya untuk resistornya. Kolom ketiga menulis “resistor, bukan LED”. Tegangan pada resistor bukan 5&nbsp;V, melainkan <span class="math inline">\(5 - 2{,}0 = 3{,}0\)</span>&nbsp;V. Jadi arusnya <span class="math inline">\(3{,}0 : 220 = 13{,}6\)</span>&nbsp;mA.</p>
+</div></div>
+</section>
+<section id="sec-awalan-a" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-awalan-a"><span class="header-section-number">A.2</span> Awalan satuan</h2>
+<div id="tbl-a-awalan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-awalan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.1: Awalan satuan
+</figcaption>
+<div aria-describedby="tbl-a-awalan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Awalan</th>
+<th style="text-align: center;">Lambang</th>
+<th style="text-align: center;">Arti</th>
+<th style="text-align: left;">Contoh</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mega</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;"><span class="math inline">\(10^6\)</span>, satu juta</td>
+<td style="text-align: left;">1&nbsp;MΩ = 1.000.000&nbsp;Ω</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kilo</td>
+<td style="text-align: center;">k</td>
+<td style="text-align: center;"><span class="math inline">\(10^3\)</span>, seribu</td>
+<td style="text-align: left;">4,7&nbsp;kΩ = 4.700&nbsp;Ω</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(tanpa awalan)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">5&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">mili</td>
+<td style="text-align: center;">m</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-3}\)</span>, seperseribu</td>
+<td style="text-align: left;">20&nbsp;mA = 0,020&nbsp;A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">mikro</td>
+<td style="text-align: center;">µ</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-6}\)</span>, sepersejuta</td>
+<td style="text-align: left;">10&nbsp;µA = 0,000010&nbsp;A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">nano</td>
+<td style="text-align: center;">n</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-9}\)</span>, sepermiliar</td>
+<td style="text-align: left;">100&nbsp;nF = 0,0000001&nbsp;F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">piko</td>
+<td style="text-align: center;">p</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-12}\)</span>, sepertriliun</td>
+<td style="text-align: left;">22&nbsp;pF</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab2" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="sec-a-bab2"><span class="header-section-number">A.3</span> Listrik dasar</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rumus dari Bab 2 dipakai di hampir semua hitungan sesudahnya. Pastikan kamu lancar dengan enam baris pertamanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lampu, baterai, dan resistor dalam satu lingkaran"><img src="assets/img/lamp-listrik.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.2: Lembar Rumus 1, dari Bab 2
+</figcaption>
+<div aria-describedby="tbl-a-bab2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">arus dari muatan</td>
+<td style="text-align: left;"><span class="math inline">\(I = Q : t\)</span></td>
+<td style="text-align: left;">arusnya tetap</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hukum Ohm</td>
+<td style="text-align: left;"><span class="math inline">\(V = I \cdot R\)</span></td>
+<td style="text-align: left;">resistor, bukan LED</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arus di titik cabang</td>
+<td style="text-align: left;">jumlah yang masuk = jumlah yang keluar</td>
+<td style="text-align: left;">selalu</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tegangan satu putaran</td>
+<td style="text-align: left;">jumlah yang naik = jumlah yang turun</td>
+<td style="text-align: left;">selalu</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hambatan seri</td>
+<td style="text-align: left;"><span class="math inline">\(R = R_1 + R_2\)</span></td>
+<td style="text-align: left;">arusnya sama</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hambatan paralel, dua resistor</td>
+<td style="text-align: left;"><span class="math inline">\(R = \dfrac{R_1 \cdot R_2}{R_1 + R_2}\)</span></td>
+<td style="text-align: left;">tegangannya sama</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resistor LED</td>
+<td style="text-align: left;"><span class="math inline">\(R = \dfrac{V_S - V_F}{I}\)</span></td>
+<td style="text-align: left;">satu resistor untuk setiap LED</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">daya</td>
+<td style="text-align: left;"><span class="math inline">\(P = V \cdot I\)</span></td>
+<td style="text-align: left;">selalu</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">daya pada resistor</td>
+<td style="text-align: left;"><span class="math inline">\(P = I^2 \cdot R = V^2 : R\)</span></td>
+<td style="text-align: left;">komponennya memenuhi Hukum Ohm</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">energi</td>
+<td style="text-align: left;"><span class="math inline">\(E = P \cdot t\)</span></td>
+<td style="text-align: left;">dayanya tetap</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pembagi tegangan</td>
+<td style="text-align: left;"><span class="math inline">\(V_{out} = V_{in} \cdot \dfrac{R_2}{R_1 + R_2}\)</span></td>
+<td style="text-align: left;">hampir tidak ada arus yang diambil</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">puncak arus bolak-balik</td>
+<td style="text-align: left;"><span class="math inline">\(V_{puncak} = \sqrt{2} \cdot V_{rms}\)</span></td>
+<td style="text-align: left;">gelombang sinus</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">umur baterai</td>
+<td style="text-align: left;"><span class="math inline">\(t = \text{kapasitas} : \text{arus}\)</span></td>
+<td style="text-align: left;">perkiraan kasar</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab3" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="sec-a-bab3"><span class="header-section-number">A.4</span> Komponen dan sakelar</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rumus dari Bab 3 menjawab dua pertanyaan: berapa besar komponennya, dan seberapa panas jadinya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Transistor, dioda, dan kapasitor berdampingan"><img src="assets/img/lamp-komponen.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.3: Lembar Rumus 2, dari Bab 3
+</figcaption>
+<div aria-describedby="tbl-a-bab3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">muatan kapasitor</td>
+<td style="text-align: left;"><span class="math inline">\(Q = C \cdot V\)</span></td>
+<td style="text-align: left;">selalu</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">konstanta waktu</td>
+<td style="text-align: left;"><span class="math inline">\(\tau = R \cdot C\)</span></td>
+<td style="text-align: left;">mengisi atau mengosongkan lewat resistor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tegangan setelah <span class="math inline">\(1\tau\)</span></td>
+<td style="text-align: left;">sekitar 63% dari sumber</td>
+<td style="text-align: left;">kapasitor mulai dari kosong</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kapasitor penstabil</td>
+<td style="text-align: left;"><span class="math inline">\(C = I \cdot \Delta t : \Delta V\)</span></td>
+<td style="text-align: left;">lonjakan arus yang singkat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arus kolektor terbesar</td>
+<td style="text-align: left;"><span class="math inline">\(I_C = h_{FE} \cdot I_B\)</span></td>
+<td style="text-align: left;">transistor belum jenuh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">resistor basis</td>
+<td style="text-align: left;"><span class="math inline">\(R_B = \dfrac{V_{pin} - V_{BE}}{I_B}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(I_B\)</span> sudah dikalikan faktor cadangan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">panas di BJT</td>
+<td style="text-align: left;"><span class="math inline">\(P = V_{CE(sat)} \cdot I\)</span></td>
+<td style="text-align: left;">transistor jenuh</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">panas di MOSFET</td>
+<td style="text-align: left;"><span class="math inline">\(P = I^2 \cdot R_{DS(on)}\)</span></td>
+<td style="text-align: left;">menyala penuh</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tegangan induktor</td>
+<td style="text-align: left;"><span class="math inline">\(V = L \cdot \Delta I : \Delta t\)</span></td>
+<td style="text-align: left;">arus kumparan berubah</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">panas regulator linear</td>
+<td style="text-align: left;"><span class="math inline">\(P = (V_{in} - V_{out}) \cdot I\)</span></td>
+<td style="text-align: left;">AMS1117 dan sejenisnya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arus masuk modul buck</td>
+<td style="text-align: left;"><span class="math inline">\(I_{in} = \dfrac{V_{out} \cdot I_{out}}{\eta \cdot V_{in}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\eta\)</span> adalah efisiensi, misalnya 0,9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab4" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="sec-a-bab4"><span class="header-section-number">A.5</span> Mikrokontroler</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rumus dari Bab 4 menghubungkan waktu, bilangan, dan tegangan di dalam mikrokontroler.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Chip dengan gelombang kotak dan jam"><img src="assets/img/lamp-mikro.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.4: Lembar Rumus 3, dari Bab 4
+</figcaption>
+<div aria-describedby="tbl-a-bab4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">banyaknya ketukan</td>
+<td style="text-align: left;"><span class="math inline">\(f \cdot t\)</span></td>
+<td style="text-align: left;">clock <span class="math inline">\(f\)</span> selama waktu <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">satu langkah timer</td>
+<td style="text-align: left;"><span class="math inline">\(t_1 = \dfrac{p}{f}\)</span></td>
+<td style="text-align: left;">timer dengan prescaler <span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">nilai terbesar <span class="math inline">\(n\)</span>&nbsp;bit</td>
+<td style="text-align: left;"><span class="math inline">\(2^n - 1\)</span></td>
+<td style="text-align: left;">bilangan tanpa tanda</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">nilai terbesar <code>int</code> 16&nbsp;bit</td>
+<td style="text-align: left;"><span class="math inline">\(2^{15} - 1 = 32\,767\)</span></td>
+<td style="text-align: left;">Arduino Uno</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">siklus kerja</td>
+<td style="text-align: left;"><span class="math inline">\(D = \text{nilai} : 255\)</span></td>
+<td style="text-align: left;"><code>analogWrite()</code> 8&nbsp;bit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tegangan rata-rata PWM</td>
+<td style="text-align: left;"><span class="math inline">\(V_{rata} = D \cdot V_{pin}\)</span></td>
+<td style="text-align: left;">sinyal nyala-mati yang cepat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">angka ADC</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{V}{V_{ref}} \cdot (2^n - 1)\)</span></td>
+<td style="text-align: left;"><code>analogRead()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">peluang kejadian terbaca</td>
+<td style="text-align: left;"><span class="math inline">\(P = d : T\)</span></td>
+<td style="text-align: left;">masukan dibaca sekali tiap putaran, <span class="math inline">\(d &lt; T\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">banyaknya pekerjaan</td>
+<td style="text-align: left;">lama waktu dibagi <code>SELANG</code></td>
+<td style="text-align: left;">pekerjaan berkala</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab5" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sec-a-bab5"><span class="header-section-number">A.6</span> Komunikasi</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rumus dari Bab 5 menghitung berapa lama sebuah pesan menempati kabelnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua chip bertukar bit lewat dua kabel"><img src="assets/img/lamp-bus.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.5: Lembar Rumus 4, dari Bab 5
+</figcaption>
+<div aria-describedby="tbl-a-bab5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lama satu bit</td>
+<td style="text-align: left;"><span class="math inline">\(1 : B\)</span></td>
+<td style="text-align: left;">UART dengan laju baud <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lama pesan UART</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{10\,n}{B}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bita, bingkai 10&nbsp;bit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lama percakapan I2C</td>
+<td style="text-align: left;"><span class="math inline">\(t \approx \dfrac{9\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bita, termasuk bita alamat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">lama pengiriman SPI</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{8\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bita, tanpa bit jawaban</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">banyaknya alamat I2C</td>
+<td style="text-align: left;"><span class="math inline">\(2^7 - 16 = 112\)</span></td>
+<td style="text-align: left;">alamat 7&nbsp;bit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kabel data untuk <span class="math inline">\(n\)</span> perangkat</td>
+<td style="text-align: left;"><span class="math inline">\(2n\)</span>; 2; <span class="math inline">\(3 + n\)</span></td>
+<td style="text-align: left;">UART; I2C; SPI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gabungan dua bita</td>
+<td style="text-align: left;"><span class="math inline">\(N = 256\,H + L\)</span></td>
+<td style="text-align: left;">bita tinggi <span class="math inline">\(H\)</span>, bita rendah <span class="math inline">\(L\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pemakaian bus</td>
+<td style="text-align: left;">ketukan yang dipakai dibagi <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;">dihitung untuk satu detik</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab6" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="sec-a-bab6"><span class="header-section-number">A.7</span> Sensor dan ADC</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rumus dari Bab 6 membawa angka ADC kembali menjadi satuan fisika. Suhu di dalam rumus termistor selalu memakai kelvin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 2230 berubah menjadi 29,1 derajat Celsius"><img src="assets/img/lamp-sensor.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.6: Lembar Rumus 5, dari Bab 6
+</figcaption>
+<div aria-describedby="tbl-a-bab6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 40%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">hambatan dari angka ADC</td>
+<td style="text-align: left;"><span class="math inline">\(R = R_t\left(\dfrac{4095}{A} - 1\right)\)</span></td>
+<td style="text-align: left;">sensor di atas, ADC 12&nbsp;bit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hambatan dari milivolt</td>
+<td style="text-align: left;"><span class="math inline">\(R = R_t\left(\dfrac{3300}{V} - 1\right)\)</span></td>
+<td style="text-align: left;"><code>analogReadMilliVolts()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">suhu termistor</td>
+<td style="text-align: left;"><span class="math inline">\(T = \dfrac{1}{\frac{1}{T_{25}} + \frac{1}{B}\ln\frac{R}{R_{25}}}\)</span></td>
+<td style="text-align: left;">hasilnya kelvin, kurangi 273,15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">iluminansi dari LDR</td>
+<td style="text-align: left;"><span class="math inline">\(E = 10\left(\dfrac{R_{10}}{R}\right)^{1/\gamma}\)</span></td>
+<td style="text-align: left;">hasilnya lux</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">jarak ultrasonik</td>
+<td style="text-align: left;"><span class="math inline">\(d = \dfrac{v\,t}{2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(v = 331{,}4 + 0{,}6\,T_C\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">resistor tetap terbaik</td>
+<td style="text-align: left;"><span class="math inline">\(R_t = \sqrt{R_{\min} \cdot R_{\text{maks}}}\)</span></td>
+<td style="text-align: left;">dua keadaan yang harus dibedakan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">syarat akurasi</td>
+<td style="text-align: left;"><span class="math inline">\(x_0 + a &lt; x_b\)</span></td>
+<td style="text-align: left;">ambang <span class="math inline">\(x_0\)</span>, batas <span class="math inline">\(x_b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor yang menyusul</td>
+<td style="text-align: left;"><span class="math inline">\(1 - e^{-t/\tau}\)</span></td>
+<td style="text-align: left;">bagian perubahan yang sudah terbaca</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab7" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="sec-a-bab7"><span class="header-section-number">A.8</span> Rancangan sistem</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rumus dari Bab 7 tidak punya lembar sendiri, jadi dikumpulkan di sini.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rantai sensor, chip, dan kipas dengan jam di atasnya"><img src="assets/img/lamp-rancang.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab7" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.7: Rumus dari Bab 7
+</figcaption>
+<div aria-describedby="tbl-a-bab7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang dicari</th>
+<th style="text-align: left;">Rumus</th>
+<th style="text-align: left;">Kapan dipakai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">waktu reaksi paling lama</td>
+<td style="text-align: left;"><span class="math inline">\(t_{reaksi} = T + t_s + t_p + t_a\)</span></td>
+<td style="text-align: left;">sensor dibaca setiap <span class="math inline">\(T\)</span>&nbsp;detik</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tegangan yang dirasakan penerima</td>
+<td style="text-align: left;"><span class="math inline">\(V_{terima} = V_{kirim} - V_g\)</span></td>
+<td style="text-align: left;">ground penerima lebih tinggi <span class="math inline">\(V_g\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">selisih ground</td>
+<td style="text-align: left;"><span class="math inline">\(V_g = I \cdot R_k\)</span></td>
+<td style="text-align: left;">arus beban lewat kabel ground yang sama</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">arus paling besar</td>
+<td style="text-align: left;"><span class="math inline">\(I_{maks} = I_1 + I_2 + \dots + I_n\)</span></td>
+<td style="text-align: left;">semua bagian pada tegangan yang sama</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arus rata-rata</td>
+<td style="text-align: left;"><span class="math inline">\(I_{rata} = D_1 I_1 + \dots + D_n I_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(D\)</span> adalah bagian waktu saat menyala</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pilihan catu daya</td>
+<td style="text-align: left;">sekurang-kurangnya <span class="math inline">\(1{,}5 \cdot I_{maks}\)</span></td>
+<td style="text-align: left;">aturan mata kuliah ini</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-tetapan" class="level2" data-number="A.9">
+<h2 data-number="A.9" class="anchored" data-anchor-id="sec-a-tetapan"><span class="header-section-number">A.9</span> Tetapan dan pegangan</h2>
+<p>Angka di <a href="#tbl-a-tetapan" class="quarto-xref">Tabel&nbsp;<span>A.8</span></a> sering diperlukan bersama rumus-rumus tadi. Tiga baris yang bertanda pegangan adalah aturan mata kuliah ini, bukan batas dari pabrik.</p>
+<div id="tbl-a-tetapan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-tetapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;A.8: Tetapan dan pegangan yang sering dipakai
+</figcaption>
+<div aria-describedby="tbl-a-tetapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hal</th>
+<th style="text-align: left;">Nilai</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">arus paling besar satu pin ESP32 (pegangan)</td>
+<td style="text-align: left;">10&nbsp;mA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">arus paling besar satu pin Arduino Uno (pegangan)</td>
+<td style="text-align: left;">20&nbsp;mA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cadangan catu daya dan sekring (pegangan)</td>
+<td style="text-align: left;">1,5&nbsp;kali</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tegangan logika ESP32 dan Arduino Uno</td>
+<td style="text-align: left;">3,3&nbsp;V dan 5&nbsp;V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tegangan maju dioda silikon dan <span class="math inline">\(V_{BE}\)</span></td>
+<td style="text-align: left;">sekitar 0,7&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tegangan maju LED merah</td>
+<td style="text-align: left;">sekitar 2,0&nbsp;V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">angka ADC terbesar</td>
+<td style="text-align: left;">4095 pada 12&nbsp;bit, 1023 pada 10&nbsp;bit</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">suhu dalam kelvin</td>
+<td style="text-align: left;">suhu Celsius ditambah 273,15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kecepatan bunyi pada suhu <span class="math inline">\(T_C\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(331{,}4 + 0{,}6\,T_C\)</span> meter tiap detik</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pin ESP32 yang hanya masukan</td>
+<td style="text-align: left;">D34, D35, VP, VN</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pin analog yang tetap bekerja saat Wi-Fi menyala</td>
+<td style="text-align: left;">D32, D33, D34, D35, VP, VN</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-periksa" class="level2" data-number="A.10">
+<h2 data-number="A.10" class="anchored" data-anchor-id="sec-a-periksa"><span class="header-section-number">A.10</span> Lima pemeriksaan skema</h2>
+<p>Bukan rumus, tetapi sama seringnya dipakai: tegangan, ground, arus pin, beban, lalu keadaan awal. Penjelasannya ada di <a href="bab07.html#tbl-limaperiksa" class="quarto-xref">Tabel&nbsp;<span>7.2</span></a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab15.html" class="pagination-link" aria-label="Kenapa Gagal?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./lampiran-b.html" class="pagination-link" aria-label="Kamus Sensor dan Aktuator">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

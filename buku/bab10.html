@@ -1,0 +1,2726 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>10&nbsp; Sinyal Berisik? Saring dan Validasi! – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab11.html" rel="next">
+<link href="./bab09.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab10.html"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-derau" id="toc-sec-derau" class="nav-link active" data-scroll-target="#sec-derau"><span class="header-section-number">10.1</span> Derau dan lonjakan</a>
+  <ul class="collapse">
+  <li><a href="#mengukur-derau-dengan-satu-angka" id="toc-mengukur-derau-dengan-satu-angka" class="nav-link" data-scroll-target="#mengukur-derau-dengan-satu-angka"><span class="header-section-number">10.1.1</span> Mengukur derau dengan satu angka</a></li>
+  </ul></li>
+  <li><a href="#sec-ratabergerak" id="toc-sec-ratabergerak" class="nav-link" data-scroll-target="#sec-ratabergerak"><span class="header-section-number">10.2</span> Rata-rata bergerak</a></li>
+  <li><a href="#sec-median" id="toc-sec-median" class="nav-link" data-scroll-target="#sec-median"><span class="header-section-number">10.3</span> Median</a></li>
+  <li><a href="#sec-ema" id="toc-sec-ema" class="nav-link" data-scroll-target="#sec-ema"><span class="header-section-number">10.4</span> Rata-rata bergerak eksponensial</a></li>
+  <li><a href="#sec-halusterlambat" id="toc-sec-halusterlambat" class="nav-link" data-scroll-target="#sec-halusterlambat"><span class="header-section-number">10.5</span> Halus berarti terlambat</a></li>
+  <li><a href="#sec-validasi" id="toc-sec-validasi" class="nav-link" data-scroll-target="#sec-validasi"><span class="header-section-number">10.6</span> Validasi: menolak yang tidak masuk akal</a>
+  <ul class="collapse">
+  <li><a href="#menentukan-batas-laju" id="toc-menentukan-batas-laju" class="nav-link" data-scroll-target="#menentukan-batas-laju"><span class="header-section-number">10.6.1</span> Menentukan batas laju</a></li>
+  </ul></li>
+  <li><a href="#sec-datasampaiaman" id="toc-sec-datasampaiaman" class="nav-link" data-scroll-target="#sec-datasampaiaman"><span class="header-section-number">10.7</span> Dari data sampai keadaan aman</a></li>
+  <li><a href="#sec-rekammentah" id="toc-sec-rekammentah" class="nav-link" data-scroll-target="#sec-rekammentah"><span class="header-section-number">10.8</span> Praktik 1: melihat derau dan tiga filter</a></li>
+  <li><a href="#sec-tigafilterangka" id="toc-sec-tigafilterangka" class="nav-link" data-scroll-target="#sec-tigafilterangka"><span class="header-section-number">10.9</span> Praktik 2: tiga filter dibandingkan dengan angka</a></li>
+  <li><a href="#sec-cabutkabel" id="toc-sec-cabutkabel" class="nav-link" data-scroll-target="#sec-cabutkabel"><span class="header-section-number">10.10</span> Praktik 3: mencabut kabel dengan sengaja</a></li>
+  <li><a href="#sec-tauema" id="toc-sec-tauema" class="nav-link" data-scroll-target="#sec-tauema"><span class="header-section-number">10.11</span> Matematika EMA dan konstanta waktu (baca mandiri)</a></li>
+  <li><a href="#sec-filterrc" id="toc-sec-filterrc" class="nav-link" data-scroll-target="#sec-filterrc"><span class="header-section-number">10.12</span> Filter RC: menyaring sebelum dibaca (baca mandiri)</a></li>
+  <li><a href="#sec-oversampling" id="toc-sec-oversampling" class="nav-link" data-scroll-target="#sec-oversampling"><span class="header-section-number">10.13</span> Oversampling: lebih halus daripada ADC-nya (baca mandiri)</a></li>
+  <li><a href="#sec-kalman" id="toc-sec-kalman" class="nav-link" data-scroll-target="#sec-kalman"><span class="header-section-number">10.14</span> Pengenalan filter Kalman (baca mandiri, pengayaan)</a></li>
+  <li><a href="#sec-rangkuman10" id="toc-sec-rangkuman10" class="nav-link" data-scroll-target="#sec-rangkuman10"><span class="header-section-number">10.15</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham10" id="toc-sec-cek-paham10" class="nav-link" data-scroll-target="#sec-cek-paham10"><span class="header-section-number">10.16</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan10" id="toc-sec-latihan10" class="nav-link" data-scroll-target="#sec-latihan10"><span class="header-section-number">10.17</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-11" id="toc-selanjutnya-di-bab-11" class="nav-link" data-scroll-target="#selanjutnya-di-bab-11">Selanjutnya di Bab 11</a></li>
+  <li><a href="#daftar-pustaka-bab-10" id="toc-daftar-pustaka-bab-10" class="nav-link" data-scroll-target="#daftar-pustaka-bab-10">Daftar Pustaka Bab 10</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab10" class="quarto-section-identifier"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab10-pembuka.png" class="img-fluid" alt="Ilustrasi: kandang ayam dengan pintu yang tertutup di siang hari. Seekor kucing duduk santai di depan sensor cahaya, sehingga bayangannya jatuh ke sensor. Dua ayam di luar kandang menatap pintu itu dengan heran. Seno membawa saringan besar."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 10</span></div><div class="kotak-isi">
+<p>Setelah membaca bab ini, kamu mampu merakit alur baca, validasi, saring, dan putuskan pada sistemmu sendiri, lalu membuktikan bahwa sistem masuk keadaan aman ketika datanya tidak sah <em>(Sub-CPMK 122, tingkat C3, menerapkan)</em>.</p>
+<ul>
+<li>Teori di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-derau" class="quarto-xref"><span>10.1</span></a> sampai <a href="#sec-datasampaiaman" class="quarto-xref"><span>10.7</span></a>.</li>
+<li>Praktik di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-rekammentah" class="quarto-xref"><span>10.8</span></a> sampai <a href="#sec-cabutkabel" class="quarto-xref"><span>10.10</span></a>, yaitu merekam data mentah, membandingkan tiga filter, lalu mencabut kabel sensor dengan sengaja.</li>
+<li>Baca mandiri (sekitar 120&nbsp;menit): Subbab <a href="#sec-tauema" class="quarto-xref"><span>10.11</span></a> sampai <a href="#sec-kalman" class="quarto-xref"><span>10.14</span></a>, serta Latihan.</li>
+<li>Hasil minggu ini: Tugas 3 bagian 2A dan 2B, lalu seluruh Tugas 3 diunggah.</li>
+</ul>
+</div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membedakan derau dan lonjakan, lalu mengukurnya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis yang bergetar dan satu lonjakan"><img src="assets/img/il10-derau-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memilih satu dari tiga filter dengan alasan berangka</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis kasar masuk ke corong dan keluar menjadi halus"><img src="assets/img/il10-filter-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menolak data yang tidak masuk akal</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penjaga menolak angka minus 127"><img src="assets/img/il10-validasi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membawa sistem ke keadaan aman saat datanya hilang</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel terputus dan perisai yang menyala"><img src="assets/img/il10-aman-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Nenek Fajar memakai pintu kandang otomatis dari Bab 9. Pintunya terbuka saat terang dan tertutup saat gelap. Suatu siang yang cerah, pintu itu turun, dan dua ekor ayam tertinggal di luar. Fajar memeriksa catatannya. Selama dua detik, sensor cahaya melaporkan gelap gulita.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kucing duduk di depan sensor cahaya, dan pintu kandang turun"><img src="assets/img/il10-kucing.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pelakunya seekor kucing yang duduk di depan sensor. Sensornya tidak rusak, dan programnya tidak salah. Bacaannya memang turun. Masalahnya, program percaya kepada satu bacaan, padahal satu bacaan belum tentu bercerita tentang cuaca.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jejak kaki kucing menuju sensor"><img src="assets/img/il10-pelaku.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Bab ini memasang dua penjaga di antara sensor dan keputusan. Penjaga pertama menolak data yang tidak masuk akal. Penjaga kedua menghaluskan data yang tersisa. Setelah itu, kita tentukan kapan sistem harus menyerah dan masuk keadaan aman.</p>
+<section id="sec-derau" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="sec-derau"><span class="header-section-number">10.1</span> Derau dan lonjakan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Letakkan sensormu di tempat yang tenang, lalu baca sepuluh kali. Angkanya tidak pernah benar-benar sama. Di Bab 6, perubahan acak itu bernama derau. Sekarang kita pisahkan dari gangguan jenis lain yang sering disamakan dengannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Benda diam, tetapi angkanya berubah 60, 62, 61"><img src="assets/img/il10-diamgetar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.1 (Derau dan lonjakan)</span></div><div class="kotak-isi">
+<p><strong>Derau</strong> (<em>noise</em>) adalah perubahan bacaan yang acak dan kecil di sekitar nilai yang sebenarnya, dan muncul terus-menerus. <strong>Lonjakan</strong> (<em>spike</em>) adalah satu atau beberapa bacaan yang melompat jauh dari tetangganya, lalu kembali.</p>
+<p>Sumber: disusun dari Definisi 6.5 dan uji lonjakan pada manual <span class="citation" data-cites="qartod-ts">U.S. Integrated Ocean Observing System (<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">2020</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-duagangguan" class="quarto-xref">Gambar&nbsp;<span>10.1</span></a> memperlihatkan keduanya. Derau tidak pernah berhenti, tetapi tidak pernah jauh. Lonjakan jarang datang, tetapi sekali datang langsung melewati ambang. Obatnya berbeda, jadi kenali dahulu jenis gangguannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis bergetar di kiri, satu lonjakan tajam di kanan"><img src="assets/img/il10-duajenis.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-duagangguan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Grafik terang dalam persen terhadap waktu selama 60 detik. Garis bergetar kecil di sekitar 60 persen. Pada detik ke-20 garisnya jatuh ke 12 persen lalu kembali, dan pada detik ke-42 jatuh lagi selama dua detik.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-duagangguan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-duagangguan.svg" class="img-fluid figure-img" alt="Grafik terang dalam persen terhadap waktu selama 60 detik. Garis bergetar kecil di sekitar 60 persen. Pada detik ke-20 garisnya jatuh ke 12 persen lalu kembali, dan pada detik ke-42 jatuh lagi selama dua detik.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-duagangguan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.1: Data terang di kandang selama satu menit. Derau membuat garisnya bergetar, sedangkan bayangan kucing membuat dua lonjakan ke bawah.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setelah tahu jenisnya, cari asalnya. Perhatikan kapan gangguan itu muncul. Apakah saat motor menyala, saat meja tersenggol, atau tanpa pola sama sekali? <a href="#tbl-asalderau" class="quarto-xref">Tabel&nbsp;<span>10.1</span></a> menghubungkan tanda dengan asalnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaca pembesar di atas lima tersangka: chip, motor, ground, soket, dan bayangan"><img src="assets/img/il10-detektif.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-asalderau" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-asalderau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.1: Dari mana gangguan berasal
+</figcaption>
+<div aria-describedby="tbl-asalderau-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 34%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Asalnya</th>
+<th style="text-align: left;">Tandanya</th>
+<th style="text-align: left;">Yang dicoba pertama kali</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sensor dan ADC sendiri</td>
+<td style="text-align: left;">bergetar kecil terus-menerus</td>
+<td style="text-align: left;">rata-rata beberapa bacaan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kabel panjang di dekat motor atau relay</td>
+<td style="text-align: left;">bertambah saat beban menyala</td>
+<td style="text-align: left;">jauhkan kabel, pasang kapasitor penstabil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ground yang dipakai bersama beban</td>
+<td style="text-align: left;">bergeser mengikuti beban</td>
+<td style="text-align: left;">pisahkan jalan pulangnya, seperti di Bab 8</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">soket atau breadboard yang longgar</td>
+<td style="text-align: left;">melonjak saat meja tersenggol</td>
+<td style="text-align: left;">betulkan sambungannya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">lingkungan, misalnya bayangan atau gema</td>
+<td style="text-align: left;">melonjak sesekali</td>
+<td style="text-align: left;">median, atau pindahkan sensor</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: menyaring kabel yang longgar</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Filter menyembunyikan gejala, bukan penyebabnya. Soket yang longgar hari ini melonjak satu kali setiap menit, dan minggu depan putus sama sekali. Kerjakan tiga baris tengah di <a href="#tbl-asalderau" class="quarto-xref">Tabel&nbsp;<span>10.1</span></a> dengan tangan dan obeng. Filter hanya untuk gangguan yang tersisa sesudahnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel longgar ditutup plester bertuliskan filter"><img src="assets/img/il10-longgar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="mengukur-derau-dengan-satu-angka" class="level3" data-number="10.1.1">
+<h3 data-number="10.1.1" class="anchored" data-anchor-id="mengukur-derau-dengan-satu-angka"><span class="header-section-number">10.1.1</span> Mengukur derau dengan satu angka</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kalimat “sensorku berisik” tidak bisa dibandingkan. Supaya bisa, derau diberi angka. Angka yang paling umum adalah simpangan baku.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik-titik bacaan di sekitar garis rata-rata"><img src="assets/img/il10-sebaran.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.2 (Simpangan baku)</span></div><div class="kotak-isi">
+<p>Untuk <span class="math inline">\(n\)</span> bacaan <span class="math inline">\(x_1, x_2, \dots, x_n\)</span> dengan rata-rata <span class="math inline">\(\bar{x}\)</span>, <strong>simpangan baku</strong> (<em>standard deviation</em>) adalah</p>
+<p><span class="math display">\[s = \sqrt{\frac{(x_1 - \bar{x})^2 + (x_2 - \bar{x})^2 + \dots + (x_n - \bar{x})^2}{n - 1}}.\]</span></p>
+<p>Satuannya sama dengan satuan bacaannya. Makin besar <span class="math inline">\(s\)</span>, makin berisik datanya.</p>
+<p>Sumber: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">t.t.</a>, Subbab 1.3.5.6)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.1 (Seberapa berisik sensor di kandang?)</span></div><div class="kotak-isi">
+<p>Saat cuacanya tidak berubah, lima bacaan terang adalah 60, 62, 61, 59, dan 63 persen. Berapa simpangan bakunya?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\bar{x} = (60 + 62 + 61 + 59 + 63) : 5 = 61\)</span></td>
+<td style="text-align: left;">Rata-ratanya dihitung dahulu.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((-1)^2 + 1^2 + 0^2 + (-2)^2 + 2^2 = 10\)</span></td>
+<td style="text-align: left;">Jumlah kuadrat selisih terhadap rata-rata.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(s = \sqrt{10 : 4} \approx 1{,}6\)</span></td>
+<td style="text-align: left;">Dibagi <span class="math inline">\(5 - 1\)</span>, lalu diakarkan.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Derau sensor ini sekitar 1,6 persen. Angka itu kecil dibandingkan dengan jarak kedua ambang pintu, yaitu 30 dan 50 persen. Jadi yang menutup pintu bukan derau, melainkan lonjakan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bacaan berkumpul di sekitar 61 dengan lebar 1,6"><img src="assets/img/il10-satukomaenam.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="sec-ratabergerak" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="sec-ratabergerak"><span class="header-section-number">10.2</span> Rata-rata bergerak</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Obat derau yang paling tua adalah rata-rata. Karena data datang terus, rata-ratanya dihitung dari beberapa bacaan terakhir saja. Setiap kali bacaan baru masuk, bacaan yang paling tua dibuang. Bayangkan sebuah jendela yang bergeser di atas deretan angka.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bingkai jendela bergeser di atas deretan angka"><img src="assets/img/il10-jendela.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.3 (Rata-rata bergerak)</span></div><div class="kotak-isi">
+<p><strong>Rata-rata bergerak</strong> (<em>moving average</em>) dengan lebar jendela <span class="math inline">\(n\)</span> menghasilkan rata-rata dari <span class="math inline">\(n\)</span> bacaan terakhir:</p>
+<p><span class="math display">\[y_k = \frac{x_k + x_{k-1} + \dots + x_{k-n+1}}{n}.\]</span></p>
+<p><span class="math inline">\(x_k\)</span> adalah bacaan ke-<span class="math inline">\(k\)</span>, dan <span class="math inline">\(y_k\)</span> adalah hasil saringannya.</p>
+<p>Sumber: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Bab 15</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.1 (Rata-rata mengecilkan derau)</span></div><div class="kotak-isi">
+<p>Kalau derau setiap bacaan acak dan tidak saling bergantung, simpangan baku rata-rata <span class="math inline">\(n\)</span> bacaan adalah</p>
+<p><span class="math display">\[s_n = \frac{s}{\sqrt{n}}.\]</span></p>
+<p>Untuk mengecilkan derau menjadi separuhnya, jendelanya harus empat kali lebih lebar.</p>
+<p>Sumber: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Bab 15</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.2 (Berapa lebar jendelanya?)</span></div><div class="kotak-isi">
+<p>Derau sensor di kandang 1,6 persen. Fajar ingin deraunya paling banyak 0,5 persen. Berapa lebar jendela yang diperlukan?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Dari Sifat 10.1, <span class="math inline">\(\sqrt{n} = 1{,}6 : 0{,}5 = 3{,}2\)</span>, jadi <span class="math inline">\(n = 3{,}2^2 \approx 10{,}2\)</span>. Lebar jendelanya dibulatkan ke atas menjadi 11 bacaan. Dengan satu bacaan setiap detik, setiap hasil bercerita tentang sebelas detik terakhir.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jendela sempit dan jendela lebar di atas data yang sama"><img src="assets/img/il10-lebarjendela.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.3 (Rata-rata dan bayangan kucing)</span></div><div class="kotak-isi">
+<p>Data di kandang adalah 62, 60, 63, 61, 12, 62, 59, 61, 60, dan 62 persen, satu bacaan setiap detik. Pintu tertutup kalau terang di bawah 30 persen. Hitung rata-rata bergerak dengan <span class="math inline">\(n = 5\)</span> mulai dari bacaan kelima. Apakah pintunya masih tertutup?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bacaan ke</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;">6</th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+<th style="text-align: center;">9</th>
+<th style="text-align: center;">10</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">data mentah</td>
+<td style="text-align: center;">12</td>
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">59</td>
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">62</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rata-rata 5 bacaan</td>
+<td style="text-align: center;">51,6</td>
+<td style="text-align: center;">51,6</td>
+<td style="text-align: center;">51,4</td>
+<td style="text-align: center;">51,0</td>
+<td style="text-align: center;">50,8</td>
+<td style="text-align: center;">60,8</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pintunya tidak tertutup lagi, karena hasil terendahnya 50,8 persen. Perhatikan satu hal. Lonjakan sedetik sekarang menjadi cekungan selama lima detik. Rata-rata tidak membuang lonjakan. Rata-rata hanya mengencerkannya dan menyebarkannya ke tetangganya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu lonjakan menyebar menjadi cekungan selebar lima bacaan"><img src="assets/img/il10-noda.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-median" class="level2" data-number="10.3">
+<h2 data-number="10.3" class="anchored" data-anchor-id="sec-median"><span class="header-section-number">10.3</span> Median</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Minta lima temanmu berbaris menurut tinggi badan, lalu tunjuk yang di tengah. Tingginya hampir tidak berubah, walaupun yang paling tinggi diganti seorang pemain basket. Bilangan di tengah tidak peduli seberapa jauh ujungnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima anak berbaris menurut tinggi, anak di tengah ditunjuk"><img src="assets/img/il10-antre.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.4 (Filter median)</span></div><div class="kotak-isi">
+<p><strong>Filter median</strong> (<em>median filter</em>) dengan lebar jendela ganjil <span class="math inline">\(n\)</span> mengurutkan <span class="math inline">\(n\)</span> bacaan terakhir, lalu menghasilkan bacaan yang berada tepat di tengah.</p>
+<p>Sumber: <span class="citation" data-cites="gsl-filter">GNU Project (<a href="bab01.html#ref-gsl-filter" role="doc-biblioref">t.t.</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.2 (Median tahan lonjakan)</span></div><div class="kotak-isi">
+<p>Selama banyaknya lonjakan di dalam jendela paling banyak <span class="math inline">\(\dfrac{n - 1}{2}\)</span>, hasil median tetap berada di antara bacaan yang sehat, berapa pun besar lonjakannya.</p>
+<p>Sumber: penerapan Definisi 10.4; sifat tahan lonjakan disebut di <span class="citation" data-cites="gsl-filter">GNU Project (<a href="bab01.html#ref-gsl-filter" role="doc-biblioref">t.t.</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.4 (Median dan bayangan kucing)</span></div><div class="kotak-isi">
+<p>Hitung median dengan <span class="math inline">\(n = 5\)</span> untuk data pada Contoh 10.3, pada bacaan ke-5 dan ke-9.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Bacaan ke</th>
+<th style="text-align: left;">Lima bacaan terakhir</th>
+<th style="text-align: left;">Setelah diurutkan</th>
+<th style="text-align: center;">Median</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">62, 60, 63, 61, 12</td>
+<td style="text-align: left;">12, 60, <strong>61</strong>, 62, 63</td>
+<td style="text-align: center;">61</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">9</td>
+<td style="text-align: left;">12, 62, 59, 61, 60</td>
+<td style="text-align: left;">12, 59, <strong>60</strong>, 61, 62</td>
+<td style="text-align: center;">60</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Lonjakannya hilang tanpa bekas. Angka 12 selalu tersingkir ke ujung barisan dan tidak pernah terpilih.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lonjakan lenyap dan garisnya tetap rata"><img src="assets/img/il10-hilang.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.5 (Kucing yang lebih betah)</span></div><div class="kotak-isi">
+<p>Kucing itu sekarang duduk selama 3&nbsp;detik, sehingga ada tiga bacaan 12 persen berturut-turut. Apakah median dengan <span class="math inline">\(n = 5\)</span> masih menolong? Berapa lebar jendela yang diperlukan supaya tahan 3 lonjakan? Bagaimana kalau kucingnya duduk 10&nbsp;menit?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Untuk <span class="math inline">\(n = 5\)</span>, median tahan paling banyak <span class="math inline">\((5 - 1) : 2 = 2\)</span> lonjakan. Tiga lonjakan mengisi lebih dari separuh jendela, jadi mediannya ikut menjadi 12. Supaya tahan 3 lonjakan, <span class="math inline">\(n \ge 7\)</span>. Untuk kucing 10&nbsp;menit, tidak ada jendela yang masuk akal. Pindahkan sensornya ke tempat yang tidak bisa diduduki kucing.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kucing tidur di depan sensor dengan bantal"><img src="assets/img/il10-betah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-ema" class="level2" data-number="10.4">
+<h2 data-number="10.4" class="anchored" data-anchor-id="sec-ema"><span class="header-section-number">10.4</span> Rata-rata bergerak eksponensial</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rata-rata bergerak dan median harus mengingat seluruh isi jendelanya. Ada cara yang hanya mengingat satu angka, yaitu hasil sebelumnya. Setiap bacaan baru menarik hasil itu sedikit ke arahnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak kecil berisi satu angka, di sebelah rak panjang berisi banyak angka"><img src="assets/img/il10-satuingatan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.5 (EMA)</span></div><div class="kotak-isi">
+<p><strong>Rata-rata bergerak eksponensial</strong> (<em>exponential moving average</em>, disingkat EMA) menghitung hasil baru dari hasil lama dan bacaan baru:</p>
+<p><span class="math display">\[y_k = y_{k-1} + \alpha\,(x_k - y_{k-1}), \qquad 0 &lt; \alpha \le 1.\]</span></p>
+<p><span class="math inline">\(\alpha\)</span> adalah bobot bacaan baru. Makin kecil <span class="math inline">\(\alpha\)</span>, makin halus dan makin lambat hasilnya.</p>
+<p>Sumber: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">t.t.</a>, Subbab 6.3.2.4)</span>, dengan lambang <span class="math inline">\(\alpha\)</span> sebagai ganti <span class="math inline">\(\lambda\)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.6 (EMA dan bayangan kucing)</span></div><div class="kotak-isi">
+<p>Pakai <span class="math inline">\(\alpha = 0{,}25\)</span> dan mulai dari <span class="math inline">\(y_1 = 62\)</span>. Hitung EMA untuk bacaan 60, 63, 61, 12, dan 62.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Bacaan</th>
+<th style="text-align: left;">Hitungan</th>
+<th style="text-align: center;">Hasil</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">60</td>
+<td style="text-align: left;"><span class="math inline">\(62 + 0{,}25 \cdot (60 - 62)\)</span></td>
+<td style="text-align: center;">61,5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">63</td>
+<td style="text-align: left;"><span class="math inline">\(61{,}5 + 0{,}25 \cdot (63 - 61{,}5)\)</span></td>
+<td style="text-align: center;">61,9</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">61</td>
+<td style="text-align: left;"><span class="math inline">\(61{,}9 + 0{,}25 \cdot (61 - 61{,}9)\)</span></td>
+<td style="text-align: center;">61,7</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">12</td>
+<td style="text-align: left;"><span class="math inline">\(61{,}7 + 0{,}25 \cdot (12 - 61{,}7)\)</span></td>
+<td style="text-align: center;">49,2</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">62</td>
+<td style="text-align: left;"><span class="math inline">\(49{,}2 + 0{,}25 \cdot (62 - 49{,}2)\)</span></td>
+<td style="text-align: center;">52,4</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Seperempat dari lonjakan masuk ke hasilnya, lalu pulih perlahan. Bacaan lama tidak pernah hilang sama sekali. Pengaruhnya hanya mengecil dari waktu ke waktu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis EMA turun mendadak lalu pulih perlahan"><img src="assets/img/il10-pulihpelan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Di dalam program, EMA hanya memerlukan satu variabel dan satu baris.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>ema <span class="op">=</span> ema <span class="op">+</span> <span class="fl">0.25</span> <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> ema<span class="op">);</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: satu NAN meracuni EMA selamanya</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bilangan apa pun yang dihitung dengan <code>NAN</code> hasilnya <code>NAN</code>. Kalau satu bacaan gagal masuk ke baris di atas, <code>ema</code> menjadi <code>NAN</code>, dan semua hasil berikutnya juga <code>NAN</code>, walaupun sensornya sudah pulih. Karena itu, data diperiksa dahulu sebelum disaring. Urutannya dibahas di Subbab <a href="#sec-datasampaiaman" class="quarto-xref"><span>10.7</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Setetes tinta hitam membuat seluruh gelas menjadi hitam"><img src="assets/img/il10-racun.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-halusterlambat" class="level2" data-number="10.5">
+<h2 data-number="10.5" class="anchored" data-anchor-id="sec-halusterlambat"><span class="header-section-number">10.5</span> Halus berarti terlambat</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Semua filter mengambil keputusan dari bacaan lama. Makin banyak bacaan lama yang dipakai, makin halus hasilnya, dan makin terlambat ceritanya. Tidak ada filter yang halus sekaligus seketika. Yang bisa kamu lakukan adalah menghitung berapa terlambatnya, lalu menanyakan apakah masalahmu sanggup menunggu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaca buram yang menghaluskan pemandangan dan jam yang terlambat"><img src="assets/img/il10-kacamata.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.3 (Keterlambatan rata-rata bergerak)</span></div><div class="kotak-isi">
+<p>Kalau bacaan diambil setiap <span class="math inline">\(T\)</span>&nbsp;detik dan nilainya berubah dengan laju tetap, hasil rata-rata bergerak dengan jendela <span class="math inline">\(n\)</span> terlambat</p>
+<p><span class="math display">\[t_{lambat} = \frac{n - 1}{2}\,T.\]</span></p>
+<p>Sumber: penerapan Definisi 10.3; bandingkan dengan pergeseran pada <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Bab 15</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.7 (Senja dan sepeda motor)</span></div><div class="kotak-isi">
+<p>Dua sistem memakai rata-rata bergerak. Pintu kandang membaca setiap 1&nbsp;detik dengan <span class="math inline">\(n = 60\)</span>, dan saat senja terangnya turun 3 persen setiap menit. Palang garasi membaca jarak setiap 0,1&nbsp;detik dengan <span class="math inline">\(n = 10\)</span>, dan motornya mendekat 0,5 meter setiap detik. Berapa kesalahan karena keterlambatan pada masing-masing sistem?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Pintu kandang</th>
+<th style="text-align: left;">Palang garasi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">keterlambatan</td>
+<td style="text-align: left;"><span class="math inline">\(59 : 2 \cdot 1 = 29{,}5\)</span>&nbsp;s</td>
+<td style="text-align: left;"><span class="math inline">\(9 : 2 \cdot 0{,}1 = 0{,}45\)</span>&nbsp;s</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">laju perubahan</td>
+<td style="text-align: left;">0,05 persen tiap detik</td>
+<td style="text-align: left;">0,5&nbsp;m tiap detik</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kesalahan</td>
+<td style="text-align: left;">sekitar 1,5 persen</td>
+<td style="text-align: left;">sekitar 0,23&nbsp;m</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Keterlambatan 29,5&nbsp;detik tidak terasa di kandang, tetapi 0,45&nbsp;detik di garasi berarti motor sudah maju 23 sentimeter lagi. Yang menentukan bukan lamanya keterlambatan, melainkan seberapa cepat dunianya berubah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Senja yang santai di kiri, sepeda motor yang mendekati dinding di kanan"><img src="assets/img/il10-senjamotor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p><a href="#fig-tigafilter" class="quarto-xref">Gambar&nbsp;<span>10.2</span></a> membandingkan ketiga filter pada tiga keadaan yang sama, dan <a href="#tbl-pilihfilter" class="quarto-xref">Tabel&nbsp;<span>10.2</span></a> merangkum cara memilihnya.</p>
+<div id="fig-tigafilter" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga grafik kecil. Pada derau, ketiga filter sama-sama lebih halus daripada data mentah. Pada lonjakan, median tetap rata, rata-rata membentuk cekungan persegi, dan EMA jatuh lalu pulih perlahan. Pada perubahan dari 60 ke 20, median melompat setelah beberapa bacaan, rata-rata turun lurus, dan EMA mendekat makin lambat.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tigafilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tigafilter.svg" class="img-fluid figure-img" alt="Tiga grafik kecil. Pada derau, ketiga filter sama-sama lebih halus daripada data mentah. Pada lonjakan, median tetap rata, rata-rata membentuk cekungan persegi, dan EMA jatuh lalu pulih perlahan. Pada perubahan dari 60 ke 20, median melompat setelah beberapa bacaan, rata-rata turun lurus, dan EMA mendekat makin lambat.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tigafilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.2: Tiga filter pada tiga keadaan: derau, lonjakan, dan perubahan yang sebenarnya. Titik abu-abu adalah data mentah.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tidak ada filter yang paling baik untuk semua masalah. Median menang melawan lonjakan. Untuk derau biasa pada keterlambatan yang sama, rata-rata bergerak memberi hasil yang paling halus <span class="citation" data-cites="smith1999">(<a href="bab01.html#ref-smith1999" role="doc-biblioref">Smith 1999, Bab 15</a>)</span>. EMA paling hemat, karena hanya mengingat satu angka. Median juga boleh dipasang di depan EMA kalau datamu punya kedua gangguan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga alat berderet: penggaris, saringan, dan pegas"><img src="assets/img/il10-tigaalat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-pilihfilter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-pilihfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.2: Memilih filter
+</figcaption>
+<div aria-describedby="tbl-pilihfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hal</th>
+<th style="text-align: left;">Rata-rata bergerak</th>
+<th style="text-align: left;">Median</th>
+<th style="text-align: left;">EMA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">melawan derau</td>
+<td style="text-align: left;">paling baik</td>
+<td style="text-align: left;">baik</td>
+<td style="text-align: left;">baik</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">melawan lonjakan</td>
+<td style="text-align: left;">menyebarkannya</td>
+<td style="text-align: left;">membuangnya</td>
+<td style="text-align: left;">meninggalkan ekor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">yang diingat</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> angka</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> angka, dan harus diurutkan</td>
+<td style="text-align: left;">satu angka</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">yang disetel</td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> ganjil</td>
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cocok untuk</td>
+<td style="text-align: left;">suhu, arus, dan berat</td>
+<td style="text-align: left;">jarak ultrasonik, cahaya</td>
+<td style="text-align: left;">hampir semua yang berubah pelan</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Laboratorium Filter (sekitar 12 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Pilih keadaan derau dan rata-rata bergerak. Lebarkan jendelanya dari 1 sampai 15. Apakah deraunya mengecil seperti Sifat 10.1?</li>
+<li>Pilih keadaan kucing lewat. Bandingkan rata-rata bergerak dan median pada lebar jendela 5.</li>
+<li>Buat kucingnya lebih lama dengan memilih kucing betah. Berapa lebar jendela median yang diperlukan?</li>
+<li>Pilih keadaan lampu padam. Filter mana yang paling cepat mengetahuinya, dan berapa detik terlambatnya?</li>
+</ol>
+<div class="sim" data-sim="labfilter"></div>
+</div></div>
+</section>
+<section id="sec-validasi" class="level2" data-number="10.6">
+<h2 data-number="10.6" class="anchored" data-anchor-id="sec-validasi"><span class="header-section-number">10.6</span> Validasi: menolak yang tidak masuk akal</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Filter mengolah semua angka yang datang, termasuk angka yang mustahil. Sebelum itu, perlu ada penjaga yang bertanya, apakah angka ini boleh masuk?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penjaga pintu memeriksa angka yang mengantre"><img src="assets/img/il10-penjaga.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.6 (Validasi masukan)</span></div><div class="kotak-isi">
+<p><strong>Validasi masukan</strong> (<em>input validation</em>) adalah pemeriksaan setiap bacaan terhadap aturan yang ditulis sebelumnya, dengan hasil sah atau tidak sah. Bacaan yang tidak sah tidak boleh dipakai untuk mengambil keputusan.</p>
+<p>Sumber: disusun dari rangkaian uji mutu waktu nyata pada manual <span class="citation" data-cites="qartod-ts">U.S. Integrated Ocean Observing System (<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">2020</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Aturan seperti ini bukan hanya untuk proyek kuliah. Pelampung pengukur di laut mengirim data terus-menerus, jauh dari orang yang bisa memeriksanya. Program pengamatan laut Amerika Serikat menyusun daftar uji otomatis untuk data seperti itu, antara lain waktu datangnya data, rentang, lonjakan, laju perubahan, dan data yang datar <span class="citation" data-cites="qartod-ts">(<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">U.S. Integrated Ocean Observing System 2020</a>)</span>. Lima pemeriksaan di <a href="#tbl-limauji" class="quarto-xref">Tabel&nbsp;<span>10.3</span></a> adalah versi kecilnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pelampung pengukur di laut mengirim data ke darat"><img src="assets/img/il10-pelampunglaut.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-limauji" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-limauji-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.3: Lima pemeriksaan data
+</figcaption>
+<div aria-describedby="tbl-limauji-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 34%">
+<col style="width: 39%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pemeriksaan</th>
+<th style="text-align: left;">Pertanyaannya</th>
+<th style="text-align: left;">Contoh aturan untuk kotak penetas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">terputus</td>
+<td style="text-align: left;">Apakah ada angkanya?</td>
+<td style="text-align: left;"><code>NAN</code>, atau −127&nbsp;°C dari DS18B20, ditolak</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rentang</td>
+<td style="text-align: left;">Mungkinkah angka ini terjadi?</td>
+<td style="text-align: left;">di luar 5 sampai 45&nbsp;°C ditolak</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">laju</td>
+<td style="text-align: left;">Mungkinkah berubah secepat ini?</td>
+<td style="text-align: left;">berubah lebih dari 2&nbsp;°C dalam 1&nbsp;detik ditolak</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">beku</td>
+<td style="text-align: left;">Mengapa angkanya terlalu tenang?</td>
+<td style="text-align: left;">sama persis 60&nbsp;kali berturut-turut dicurigai</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">batas waktu</td>
+<td style="text-align: left;">Kapan data sah yang terakhir?</td>
+<td style="text-align: left;">lebih dari 5&nbsp;detik berarti keadaan aman</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.8 (Satu angka mustahil di dalam rata-rata)</span></div><div class="kotak-isi">
+<p>Kotak penetas memakai DS18B20 dan rata-rata bergerak <span class="math inline">\(n = 10\)</span>. Suhunya 37&nbsp;°C. Kabelnya tersenggol, dan satu bacaan menjadi −127&nbsp;°C, yaitu tanda sensor tidak menjawab. Berapa rata-ratanya, dan apa yang dilakukan pemanas?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Rata-ratanya <span class="math inline">\((9 \cdot 37 - 127) : 10 = 20{,}6\)</span>&nbsp;°C. Program menyangka kotaknya dingin, lalu menyalakan pemanas selama sepuluh bacaan berikutnya, padahal telurnya sudah hangat. Pemeriksaan terputus menolak angka itu sebelum sempat masuk ke rata-rata.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rata-rata jatuh dari 37 ke 20,6 karena satu angka minus 127"><img src="assets/img/il10-minus127.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="menentukan-batas-laju" class="level3" data-number="10.6.1">
+<h3 data-number="10.6.1" class="anchored" data-anchor-id="menentukan-batas-laju"><span class="header-section-number">10.6.1</span> Menentukan batas laju</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Batas rentang mudah ditulis. Batas laju memerlukan pengetahuan tentang bendanya. Tanyakan berapa cepat besaran itu bisa berubah di dunia nyata, lalu beri kelonggaran beberapa kali lipat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis landai diterima, garis tegak ditolak"><img src="assets/img/il10-lajubatas.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.9 (Batas laju untuk kotak penetas)</span></div><div class="kotak-isi">
+<p>Dengan pemanas pengganti 60&nbsp;W dari Bab 9, suhu kotak yang masih dingin naik paling cepat sekitar 1,4&nbsp;°C tiap menit. Suhu dibaca setiap detik, dan deraunya sekitar 0,1&nbsp;°C. Bacaan melompat dari 37,2 ke 41,0&nbsp;°C dalam satu detik. Sahkah? Batas laju berapa yang masuk akal?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Dalam satu detik, suhu yang sebenarnya paling banyak berubah <span class="math inline">\(1{,}4 : 60 \approx 0{,}02\)</span>&nbsp;°C, sedangkan derau menambah sekitar 0,1&nbsp;°C. Lompatan 3,8&nbsp;°C mustahil berasal dari udara kotak, jadi bacaannya tidak sah. Batas 2&nbsp;°C tiap bacaan sudah sangat longgar, dan masih menangkap lompatan itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lompatan 3,8 derajat dalam satu detik, padahal paling cepat 0,02 derajat"><img src="assets/img/il10-lompat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ada satu jebakan. Bagaimana kalau lompatannya benar? Seseorang memindahkan sensor ke gelas lain, atau lampu kandang dinyalakan. Kalau setiap lompatan ditolak, program akan menolak keadaan baru itu selamanya. Aturannya begini: lompatan yang segera kembali adalah gangguan, sedangkan lompatan yang bertahan beberapa bacaan adalah keadaan baru.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lompatan yang kembali dicoret, lompatan yang bertahan diterima"><img src="assets/img/il10-bertahan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.10 (Basah, atau kabelnya lepas?)</span></div><div class="kotak-isi">
+<p>Sensor kelembapan tanah memberi angka ADC 2600 saat tanah kering dan 1100 saat basah. Kabel datanya lepas, dan pinnya ditarik ke ground oleh resistor, sehingga terbaca 0. Apa yang disimpulkan program tanpa validasi? Batas rentang berapa yang bisa menangkapnya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Angka yang kecil berarti basah, jadi 0 disangka sangat basah. Pompa tidak pernah menyala, dan tanamannya mati pelan-pelan tanpa peringatan. Angka yang mungkin hanya 1100 sampai 2600. Dengan kelonggaran, angka di bawah 900 atau di atas 2900 ditolak. Selalu tanyakan, kalau kabelnya lepas, angka apa yang muncul, dan apakah angka itu terlihat wajar?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pot kering dengan kabel sensor yang lepas, dan angka 0"><img src="assets/img/il10-tanah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.11 (Angka yang terlalu tenang)</span></div><div class="kotak-isi">
+<p>Sensor I2C melaporkan 28,4&nbsp;°C sebanyak 60&nbsp;kali tanpa berubah sedikit pun. Kemarin, angkanya selalu bergetar antara 28,3 dan 28,5&nbsp;°C. Apakah sensornya menjadi lebih baik?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kemungkinan besar tidak. Dunia nyata selalu berderau, jadi angka yang sama persis berulang kali biasanya berarti program menampilkan bacaan lama, misalnya karena bus I2C macet. Periksa apakah bacaan barunya benar-benar berhasil. Pemeriksaan beku tidak cocok untuk sensor dengan resolusi kasar, karena angkanya memang jarang berubah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis datar sempurna yang tertutup es"><img src="assets/img/il10-beku.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Pemeriksaan mana yang menangkapnya?">
+<script type="application/json">
+{"opsi": {"a": "Terputus", "b": "Rentang", "c": "Laju", "d": "Beku", "e": "Sah"},
+ "soal": [
+  {"q": "Suhu kotak penetas −127 °C dari DS18B20", "a": "a", "why": "Angka −127 adalah tanda dari pustakanya bahwa sensor tidak menjawab. Pemeriksaan rentang juga menangkapnya, tetapi artinya sudah jelas: terputus."},
+  {"q": "Jarak dari HC-SR04 sebesar 1.250 cm", "a": "b", "why": "Sensor itu hanya mengukur sampai 400 cm, jadi angkanya mustahil."},
+  {"q": "Suhu ruangan 27,9 °C, dan satu detik kemudian 35,2 °C", "a": "c", "why": "Kedua angkanya mungkin terjadi, tetapi suhu ruangan tidak bisa berubah 7 °C dalam satu detik."},
+  {"q": "Kelembapan 61,3% sama persis selama 200 bacaan", "a": "d", "why": "Bacaan yang tidak bergetar sama sekali biasanya bacaan lama yang ditampilkan terus."},
+  {"q": "Terang di kandang 58%, lalu 60%, lalu 57%", "a": "e", "why": "Itu derau biasa. Tugas filter, bukan tugas validasi."},
+  {"q": "Fungsi pembaca mengembalikan NAN", "a": "a", "why": "NAN berarti tidak ada angka yang bisa dipakai."},
+  {"q": "Kelembapan udara 134%", "a": "b", "why": "Kelembapan relatif yang dilaporkan sensor paling tinggi 100%."}
+ ]}
+</script>
+</div>
+</section>
+</section>
+<section id="sec-datasampaiaman" class="level2" data-number="10.7">
+<h2 data-number="10.7" class="anchored" data-anchor-id="sec-datasampaiaman"><span class="header-section-number">10.7</span> Dari data sampai keadaan aman</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sekarang semuanya disusun menjadi satu alur. Data dibaca, diperiksa, disaring, lalu dipakai untuk memutuskan. Urutannya tampak pada <a href="#fig-alurdata" class="quarto-xref">Gambar&nbsp;<span>10.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat stasiun berurutan: baca, periksa, saring, putuskan"><img src="assets/img/il10-urutan.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-alurdata" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Empat kotak berurutan: baca, periksa, saring, dan putuskan. Dari kotak periksa ada panah merah ke bawah menuju kotak umur data sah terakhir. Dari kotak itu ada panah menuju AMAN kalau umurnya lebih dari 5 detik.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alurdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-alurdata.svg" class="img-fluid figure-img" alt="Empat kotak berurutan: baca, periksa, saring, dan putuskan. Dari kotak periksa ada panah merah ke bawah menuju kotak umur data sah terakhir. Dari kotak itu ada panah menuju AMAN kalau umurnya lebih dari 5 detik.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alurdata-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.3: Alur data dari sensor sampai keputusan. Bacaan yang ditolak tidak sampai ke filter. Kalau data sah yang terakhir sudah terlalu tua, sistem masuk keadaan aman.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Telusuri dua bacaan pada gambar itu. Bacaan 37,1&nbsp;°C lolos dari pemeriksaan, masuk ke filter, lalu dipakai untuk memutuskan. Bacaan −127&nbsp;°C berhenti di kotak kedua. Filter tidak pernah melihatnya, dan hasil sebelumnya tetap dipakai.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka 37,1 berjalan lurus ke saringan, angka minus 127 berbelok ke bawah"><img src="assets/img/il10-duajalan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.4 (Periksa dahulu, saring kemudian)</span></div><div class="kotak-isi">
+<p>Validasi harus dijalankan sebelum filter. Bacaan yang tidak sah dibuang, dan filter mempertahankan hasil terakhirnya. Kalau urutannya dibalik, satu bacaan mustahil mencemari beberapa hasil berikutnya, dan pemeriksaan rentang tidak lagi mengenalinya.</p>
+<p>Sumber: penerapan Contoh 10.8 dan Definisi 10.6.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Satu bacaan yang ditolak belum berarti bencana. Kucing lewat, kabel tersenggol, lalu semuanya normal lagi. Program boleh memakai data sah yang terakhir untuk sementara waktu. Namun, sementara itu harus ada batasnya, karena data yang terlalu tua sama bahayanya dengan data yang salah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima lampu kecil menyala satu per satu sebelum tanda bahaya"><img src="assets/img/il10-kesempatan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.12 (Berapa lama boleh menunggu?)</span></div><div class="kotak-isi">
+<p>Kotak penetas menyerah kalau data sah yang terakhir sudah lebih tua dari 5&nbsp;detik. Pemanasnya menaikkan suhu 0,158&nbsp;°C tiap menit. Berapa derajat paling banyak suhunya naik sebelum sistem masuk <code>AMAN</code>? Bagaimana dengan motor pintu yang bergerak 5&nbsp;cm tiap detik?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Dalam 5&nbsp;detik, suhu naik <span class="math inline">\(0{,}158 : 60 \cdot 5 \approx 0{,}01\)</span>&nbsp;°C, jadi tidak berbahaya. Dalam waktu yang sama, pintu bergerak <span class="math inline">\(5 \cdot 5 = 25\)</span>&nbsp;cm, cukup untuk menjepit seekor ayam. Untuk motor, batasnya harus jauh lebih pendek, misalnya 0,2&nbsp;detik, dan sensornya harus dibaca lebih sering.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Suhu naik 0,01 derajat, pintu bergerak 25 sentimeter"><img src="assets/img/il10-limadetik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Masih ada satu pertanyaan yang menentukan. Kalau kabel sensornya putus, angka apa yang dibaca program? Jawabannya bergantung pada tempat putusnya. Lihat pembagi tegangan dari Bab 6 pada <a href="#fig-kabelputusanalog" class="quarto-xref">Gambar&nbsp;<span>10.4</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga tempat kabel bisa putus: sisi 3V3, sisi ground, dan sisi pin"><img src="assets/img/il10-tigacabut.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-kabelputusanalog" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga skema pembagi tegangan dengan termistor di atas dan resistor 10 kiloohm di bawah. Putus di sisi 3V3 membuat pin terbaca 0. Putus di sisi ground membuat pin terbaca 4095. Putus di kabel menuju pin membuat pin mengambang dan angkanya tidak menentu.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kabelputusanalog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kabelputusanalog.svg" class="img-fluid figure-img" alt="Tiga skema pembagi tegangan dengan termistor di atas dan resistor 10 kiloohm di bawah. Putus di sisi 3V3 membuat pin terbaca 0. Putus di sisi ground membuat pin terbaca 4095. Putus di kabel menuju pin membuat pin mengambang dan angkanya tidak menentu.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kabelputusanalog-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.4: Tiga tempat putus pada pembagi tegangan, dan angka yang dibaca program. Hanya tempat ketiga yang tidak bisa ditebak.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pada putus yang ketiga, pinnya mengambang. Angkanya bisa berapa saja, termasuk angka yang terlihat wajar. Tidak ada program yang bisa diandalkan untuk menemukannya. Yang memperbaikinya adalah letak resistornya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pin yang tidak tersambung melayang bersama balon berisi angka acak"><img src="assets/img/il10-mengambang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.5 (Kabel putus harus menghasilkan angka yang mustahil)</span></div><div class="kotak-isi">
+<p>Pasang resistor tetap pembagi tegangan di dekat pin ESP32, dan biarkan hanya sensornya yang berada di ujung kabel. Dengan begitu, kabel sensor mana pun yang putus membuat pin tertarik ke ground, dan angka 0 selalu ditolak.</p>
+<p>Sumber: penerapan Sifat 6.4 pada <a href="#fig-kabelputusanalog" class="quarto-xref">Gambar&nbsp;<span>10.4</span></a>; bandingkan dengan Sifat 9.3.</p>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Penjaga Data (sekitar 8 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Tekan tombol senggol kabel, yaitu satu bacaan −127. Perhatikan hasil filternya saat urutannya periksa dahulu, lalu saat saring dahulu.</li>
+<li>Tekan tombol cabut kabel dan biarkan. Berapa detik sampai keadaannya menjadi <code>AMAN</code>?</li>
+<li>Sambungkan lagi. Apakah sistem langsung bekerja sendiri? Mengapa sebaiknya tidak?</li>
+<li>Tekan tombol pindah ke gelas sejuk. Berapa bacaan yang ditolak sebelum suhu baru itu diterima?</li>
+</ol>
+<div class="sim" data-sim="penjagadata"></div>
+</div></div>
+</section>
+<section id="sec-rekammentah" class="level2" data-number="10.8">
+<h2 data-number="10.8" class="anchored" data-anchor-id="sec-rekammentah"><span class="header-section-number">10.8</span> Praktik 1: melihat derau dan tiga filter</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sekarang kita lihat semuanya dengan data sungguhan. LDR di D35 dari Bab 6 paling enak dipakai, karena kamu bisa membuat lonjakan hanya dengan melambaikan tangan. Rangkaiannya sama, yaitu LDR di atas dan resistor 10&nbsp;kΩ di bawah. Waktunya sekitar 35&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Laptop menampilkan empat garis berwarna dari satu sensor"><img src="assets/img/il10-plotter.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Program menyimpan lima bacaan terakhir di dalam larik. Bacaan baru ditulis di atas bacaan yang paling tua, lalu tempat menulisnya maju satu langkah. Setelah laci terakhir, jarumnya kembali ke laci pertama. Susunan ini bernama <strong>penyangga melingkar</strong> (<em>circular buffer</em>). Tidak ada data yang perlu digeser.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima laci melingkar dengan jarum penunjuk tempat menulis"><img src="assets/img/il10-melingkar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Laboratorium filter: satu sensor, tiga saringan</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> SENSOR <span class="op">=</span> <span class="dv">35</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> N <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>                      <span class="co">// lebar jendela, pakai bilangan ganjil</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">float</span> ALFA <span class="op">=</span> <span class="fl">0.25</span><span class="op">;</span>              <span class="co">// bobot bacaan baru untuk EMA</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> SELANG <span class="op">=</span> <span class="dv">100</span><span class="op">;</span>     <span class="co">// milidetik antara dua bacaan</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> jendela<span class="op">[</span>N<span class="op">];</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> isi <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> tulis <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>               <span class="co">// banyaknya data, dan tempat menulis</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> ema <span class="op">=</span> NAN<span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> terakhir <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> masukkan<span class="op">(</span><span class="dt">float</span> x<span class="op">)</span> <span class="op">{</span>              <span class="co">// penyangga melingkar</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  jendela<span class="op">[</span>tulis<span class="op">]</span> <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  tulis <span class="op">=</span> <span class="op">(</span>tulis <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> N<span class="op">;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isi <span class="op">&lt;</span> N<span class="op">)</span> isi<span class="op">++;</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> rataRata<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> isi<span class="op">;</span> i<span class="op">++)</span> jumlah <span class="op">+=</span> jendela<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> jumlah <span class="op">/</span> isi<span class="op">;</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> median<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> urut<span class="op">[</span>N<span class="op">];</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> isi<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span>     <span class="co">// sisipkan satu per satu ke tempatnya</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> j <span class="op">=</span> i<span class="op">;</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>j <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> urut<span class="op">[</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">]</span> <span class="op">&gt;</span> jendela<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span> urut<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> urut<span class="op">[</span>j <span class="op">-</span> <span class="dv">1</span><span class="op">];</span> j<span class="op">--;</span> <span class="op">}</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>    urut<span class="op">[</span>j<span class="op">]</span> <span class="op">=</span> jendela<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> urut<span class="op">[</span>isi <span class="op">/</span> <span class="dv">2</span><span class="op">];</span>               <span class="co">// yang di tengah</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span> Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> terakhir <span class="op">&lt;</span> SELANG<span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>  terakhir <span class="op">+=</span> SELANG<span class="op">;</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> x <span class="op">=</span> <span class="fl">100.0</span> <span class="op">*</span> analogRead<span class="op">(</span>SENSOR<span class="op">)</span> <span class="op">/</span> <span class="dv">4095</span><span class="op">;</span>   <span class="co">// persen dari angka penuh</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>  masukkan<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isnan<span class="op">(</span>ema<span class="op">))</span> ema <span class="op">=</span> x<span class="op">;</span>            <span class="co">// bacaan pertama menjadi awal</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> ema <span class="op">+=</span> ALFA <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> ema<span class="op">);</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"mentah:</span><span class="sc">%.1f</span><span class="st">,rata:</span><span class="sc">%.1f</span><span class="st">,median:</span><span class="sc">%.1f</span><span class="st">,ema:</span><span class="sc">%.1f\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>                x<span class="op">,</span> rataRata<span class="op">(),</span> median<span class="op">(),</span> ema<span class="op">);</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setiap baris berisi empat pasang nama dan nilai yang dipisahkan koma. Serial Plotter mengenali bentuk itu, lalu menggambar satu garis untuk setiap nama <span class="citation" data-cites="arduino-plotter">(<a href="bab01.html#ref-arduino-plotter" role="doc-biblioref">Arduino, t.t.</a>)</span>. Namanya tidak boleh memakai spasi. Grafik di Arduino IDE 2 hanya menampilkan beberapa puluh titik terakhir, jadi lakukan gerakanmu dengan cepat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu baris teks berubah menjadi empat garis berwarna"><img src="assets/img/il10-label.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: empat garis dari satu sensor (sekitar 15 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Unggah programnya, lalu buka Serial Plotter pada 115200 baud.</li>
+<li>Diamkan sensornya. Garis mana yang paling bergetar, dan mana yang paling tenang?</li>
+<li>Lambaikan satu jari dengan cepat di atas LDR. Garis mana yang tidak ikut jatuh?</li>
+<li>Tutup LDR dengan tangan dan tahan. Garis mana yang paling cepat sampai di bawah?</li>
+<li>Ulangi langkah 3 dengan lambaian yang lebih lambat. Kapan median mulai tertipu?</li>
+</ol>
+</div></div>
+</section>
+<section id="sec-tigafilterangka" class="level2" data-number="10.9">
+<h2 data-number="10.9" class="anchored" data-anchor-id="sec-tigafilterangka"><span class="header-section-number">10.9</span> Praktik 2: tiga filter dibandingkan dengan angka</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tugas 3 meminta alasan yang berangka, bukan kesan mata. Tiga ukuran sudah cukup: sisa derau saat sensor diam, sisa lonjakan setelah satu lambaian, dan banyaknya bacaan sampai hasilnya mengikuti perubahan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga filter di atas timbangan bersama tiga ukuran"><img src="assets/img/il10-timbang.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-bandingfilter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bandingfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.4: Hasil hitungan sebagai pembanding, untuk derau yang acak
+</figcaption>
+<div aria-describedby="tbl-bandingfilter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Yang diukur</th>
+<th style="text-align: center;">Data mentah</th>
+<th style="text-align: center;">Rata-rata 5</th>
+<th style="text-align: center;">Median 5</th>
+<th style="text-align: center;">EMA 0,25</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sisa derau</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">45%</td>
+<td style="text-align: center;">54%</td>
+<td style="text-align: center;">38%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sisa satu lonjakan</td>
+<td style="text-align: center;">100%</td>
+<td style="text-align: center;">20% selama 5 bacaan</td>
+<td style="text-align: center;">0%</td>
+<td style="text-align: center;">25%, lalu mengecil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">bacaan sampai 90% perubahan</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Angkamu tidak akan persis sama dengan <a href="#tbl-bandingfilter" class="quarto-xref">Tabel&nbsp;<span>10.4</span></a>. Derau di papanmu belum tentu acak sempurna. Lampu ruangan, misalnya, berkedip teratur, dan kedipan yang teratur tidak mengecil seperti pada Sifat 10.1. Kalau bedanya besar, catat, lalu cari sebabnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angka hitungan dan angka hasil ukur yang tidak persis sama"><img src="assets/img/il10-hasilbeda.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: data untuk Tugas 3 bagian 2B (sekitar 15 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Ganti baris <code>float x</code> dengan bacaan sensor proyekmu sendiri, dalam satuan fisikanya.</li>
+<li>Tutup Serial Plotter, lalu buka Serial Monitor. Rekam 30 bacaan saat sensornya diam.</li>
+<li>Salin barisnya ke lembar kerja (<em>spreadsheet</em>), lalu hitung simpangan baku keempat kolom dengan <code>STDEV</code>.</li>
+<li>Rekam lagi dengan satu gangguan singkat dan satu perubahan yang bertahan.</li>
+<li>Buat grafik garis dari keempat kolom. Sumbunya harus bersatuan, misalnya waktu dalam detik dan jarak dalam sentimeter.</li>
+</ol>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.13 (Memilih filter untuk tandon Wulan)</span></div><div class="kotak-isi">
+<p>Wulan mengukur jarak ke permukaan air di tandon rumahnya setiap 0,1&nbsp;detik. Jaraknya 20&nbsp;cm, deraunya 0,8&nbsp;cm, dan kira-kira satu dari 50 bacaan melonjak menjadi 400&nbsp;cm karena gemanya hilang. Air naik 1&nbsp;cm tiap menit, dan pompa mati ketika jaraknya 15&nbsp;cm. Filter mana yang dipilih?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Satu lonjakan menggeser rata-rata 5 bacaan sebesar <span class="math inline">\((400 - 20) : 5 = 76\)</span>&nbsp;cm, dan menggeser EMA sebesar <span class="math inline">\(0{,}25 \cdot 380 = 95\)</span>&nbsp;cm. Keduanya merusak keputusan. Median tidak bergeser. Sisa deraunya <span class="math inline">\(0{,}54 \cdot 0{,}8 \approx 0{,}43\)</span>&nbsp;cm. Terlambatnya sekitar 2 bacaan atau 0,2&nbsp;detik, dan selama itu air hampir tidak naik. Pilihannya median 5, dengan pemeriksaan rentang di depannya, misalnya 2 sampai 100&nbsp;cm, supaya angka 400&nbsp;cm ditolak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tandon air dengan sensor ultrasonik dan satu gema yang hilang"><img src="assets/img/il10-tandon.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-cabutkabel" class="level2" data-number="10.10">
+<h2 data-number="10.10" class="anchored" data-anchor-id="sec-cabutkabel"><span class="header-section-number">10.10</span> Praktik 3: mencabut kabel dengan sengaja</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sekarang kedua penjaga dipasang di program kotak penetas dari Bab 9. Rangkaiannya tidak berubah. Yang berubah hanya cara suhu masuk ke diagram keadaan. Waktunya sekitar 40&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua penjaga berdiri di antara sensor dan pemanas"><img src="assets/img/il10-duapenjaga.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Tambahkan bagian berikut di atas fungsi <code>bahaya()</code>. Variabel <code>N</code>, <code>jendela</code>, <code>isi</code>, dan <code>tulis</code>, serta fungsi <code>masukkan()</code> dan <code>median()</code>, disalin dari Praktik 1.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Penjaga data: periksa dahulu, saring kemudian</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">float</span> TERENDAH <span class="op">=</span> <span class="fl">5.0</span><span class="op">,</span> TERTINGGI <span class="op">=</span> <span class="fl">45.0</span><span class="op">;</span>   <span class="co">// rentang yang mungkin</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">float</span> LOMPAT <span class="op">=</span> <span class="fl">2.0</span><span class="op">;</span>                       <span class="co">// paling jauh tiap bacaan</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> BERTAHAN <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>                         <span class="co">// lompatan yang dipercaya</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> UMUR_DATA <span class="op">=</span> <span class="dv">5000</span><span class="op">;</span>           <span class="co">// batas umur data sah</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> sah <span class="op">=</span> NAN<span class="op">,</span> calon <span class="op">=</span> NAN<span class="op">;</span>                   <span class="co">// data sah terakhir, calon baru</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> ulang <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                  <span class="co">// berapa kali calon bertahan</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> kapanSah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> periksa<span class="op">(</span><span class="dt">float</span> x<span class="op">)</span> <span class="op">{</span>                  <span class="co">// "" berarti sah</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isnan<span class="op">(</span>x<span class="op">))</span> <span class="cf">return</span> <span class="st">"terputus"</span><span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>x <span class="op">&lt;</span> TERENDAH <span class="op">||</span> x <span class="op">&gt;</span> TERTINGGI<span class="op">)</span> <span class="cf">return</span> <span class="st">"di luar rentang"</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>isnan<span class="op">(</span>sah<span class="op">)</span> <span class="op">||</span> fabs<span class="op">(</span>x <span class="op">-</span> sah<span class="op">)</span> <span class="op">&lt;=</span> LOMPAT<span class="op">)</span> <span class="op">{</span> ulang <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="cf">return</span> <span class="st">""</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ulang <span class="op">&gt;</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> fabs<span class="op">(</span>x <span class="op">-</span> calon<span class="op">)</span> <span class="op">&lt;=</span> LOMPAT<span class="op">)</span> ulang<span class="op">++;</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> ulang <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  calon <span class="op">=</span> x<span class="op">;</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>ulang <span class="op">&lt;</span> BERTAHAN<span class="op">)</span> <span class="cf">return</span> <span class="st">"melompat"</span><span class="op">;</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>  ulang <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> isi <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> tulis <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                <span class="co">// keadaan baru, jendela baru</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="st">""</span><span class="op">;</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> ambilSuhu<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> x <span class="op">=</span> bacaSuhu<span class="op">();</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">const</span> <span class="dt">char</span><span class="op">*</span> alasan <span class="op">=</span> periksa<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>alasan<span class="op">[</span><span class="dv">0</span><span class="op">]</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"ditolak, </span><span class="sc">%s</span><span class="st">: </span><span class="sc">%.1f\n</span><span class="st">"</span><span class="op">,</span> alasan<span class="op">,</span> x<span class="op">);</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span>                                     <span class="co">// suhu yang lama tetap dipakai</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  sah <span class="op">=</span> x<span class="op">;</span> kapanSah <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  masukkan<span class="op">(</span>x<span class="op">);</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>  suhu <span class="op">=</span> median<span class="op">();</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Setelah itu, ubah dua tempat di program lamanya.</p>
+<div id="tbl-ubahbab9" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-ubahbab9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.5: Perubahan pada program Bab 9
+</figcaption>
+<div aria-describedby="tbl-ubahbab9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tempat</th>
+<th style="text-align: left;">Sebelumnya</th>
+<th style="text-align: left;">Menjadi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">di <code>setup()</code> dan di <code>loop()</code></td>
+<td style="text-align: left;"><code>suhu = bacaSuhu();</code></td>
+<td style="text-align: left;"><code>ambilSuhu();</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">di <code>bahaya()</code>, sesudah baris pertama</td>
+<td style="text-align: left;">belum ada</td>
+<td style="text-align: left;"><code>if (millis() - kapanSah &gt; UMUR_DATA) return true;</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Perhatikan dua keputusan di dalamnya. Bacaan yang ditolak tidak mengubah <code>suhu</code>, jadi pemanas tetap bekerja dengan data sah yang terakhir. Namun, data itu punya batas umur, seperti susu di kulkas. Lewat dari 5&nbsp;detik, isinya tidak lagi dipercaya, dan mesin keadaan masuk <code>AMAN</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kartu data dengan tanggal kedaluwarsa 5 detik"><img src="assets/img/il10-umurdata.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-limacabut" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-limacabut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.6: Lima uji untuk penjaga data
+</figcaption>
+<div aria-describedby="tbl-limacabut-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 40%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Uji</th>
+<th style="text-align: left;">Yang kamu lakukan</th>
+<th style="text-align: left;">Yang harus terjadi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">senggol kabel termistor sebentar, kurang dari 2&nbsp;detik</td>
+<td style="text-align: left;">muncul “ditolak”, beban tidak berubah</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">cabut kabel termistor dari 3V3 saat beban menyala, lalu biarkan</td>
+<td style="text-align: left;"><code>AMAN</code> paling lambat 5&nbsp;detik kemudian</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">sambungkan lagi tanpa menekan tombol</td>
+<td style="text-align: left;">tetap <code>AMAN</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">tekan tombol setelah tersambung</td>
+<td style="text-align: left;"><code>SIAGA</code>, lalu bekerja seperti biasa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">ganti sensornya dengan termistor lain yang lebih hangat</td>
+<td style="text-align: left;">dua kali “melompat”, lalu diterima</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.14 (Lima detik dihitung dari mana?)</span></div><div class="kotak-isi">
+<p>Suhu dibaca setiap detik. Kabel dicabut 0,4&nbsp;detik sesudah bacaan sah yang terakhir. Berapa lama sejak kabel dicabut sampai beban mati? Kapan jarak itu paling lama, dan berapa?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Umur data dihitung dari bacaan sah yang terakhir, bukan dari saat kabel dicabut. Jadi bebannya mati <span class="math inline">\(5 - 0{,}4 = 4{,}6\)</span>&nbsp;detik sesudah kabel dicabut. Paling lama 5&nbsp;detik, yaitu kalau kabel dicabut tepat sesudah bacaan sah. Paling cepat 4&nbsp;detik, yaitu kalau dicabut tepat sebelum bacaan berikutnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis waktu dari bacaan sah terakhir, kabel dicabut, sampai AMAN"><img src="assets/img/il10-garisumur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rekam uji 2 dengan ponsel dalam satu pengambilan gambar, tanpa dipotong. Tangan, kabel, dan aktuatornya harus terlihat bersama. Video itu bukti Tugas 3 bagian 2B. Kalau aktuator proyekmu berupa motor, pakai batas umur yang lebih pendek, seperti pada Contoh 10.12.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ponsel merekam tangan yang mencabut kabel dan lampu yang mati"><img src="assets/img/il10-rekam.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Titik periksa pada minggu ke-10: grafik empat garis dari sensor proyekmu sudah ada, satu filter sudah dipilih dengan alasan berangka, dan uji cabut kabel sudah berhasil. Tunjukkan ketiganya kepada dosen di lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Daftar periksa dengan tiga tanda centang"><img src="assets/img/il10-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-tauema" class="level2" data-number="10.11">
+<h2 data-number="10.11" class="anchored" data-anchor-id="sec-tauema"><span class="header-section-number">10.11</span> Matematika EMA dan konstanta waktu (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Bacaan mandiri</span></div><div class="kotak-isi">
+<p>Subbab ini dan tiga subbab berikutnya dibaca di rumah. Semuanya tetap bagian dari capaian minggu ini.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Lihat kembali garis EMA di <a href="#fig-tigafilter" class="quarto-xref">Gambar&nbsp;<span>10.2</span></a>. Bentuknya sama dengan kapasitor yang sedang diisi di Bab 3: cepat di awal, lalu makin lambat. Itu bukan kebetulan. Keduanya bergerak sebanding dengan sisa jaraknya, jadi EMA juga punya konstanta waktu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Isi kapasitor dan garis EMA yang melengkung dengan bentuk yang sama"><img src="assets/img/il10-emberbocor.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.6 (Konstanta waktu EMA)</span></div><div class="kotak-isi">
+<p>Kalau masukannya berubah mendadak lalu bertahan, setelah <span class="math inline">\(k\)</span> bacaan EMA sudah menempuh bagian sebesar</p>
+<p><span class="math display">\[1 - (1 - \alpha)^k\]</span></p>
+<p>dari perubahan itu. Dengan jarak antarbacaan <span class="math inline">\(T\)</span>, konstanta waktunya <span class="math inline">\(\tau = \dfrac{-T}{\ln(1 - \alpha)}\)</span>. Untuk <span class="math inline">\(\tau\)</span> yang jauh lebih besar daripada <span class="math inline">\(T\)</span>, cukup dipakai <span class="math inline">\(\alpha \approx \dfrac{T}{\tau}\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Bab 19</a>)</span>; bandingkan dengan Sifat 3.1.</p>
+</div></div>
+<p><a href="#fig-langkahema" class="quarto-xref">Gambar&nbsp;<span>10.5</span></a> memperlihatkan perubahan mendadak itu untuk tiga nilai <span class="math inline">\(\alpha\)</span>.</p>
+<div id="fig-langkahema" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Grafik persentase perubahan terhadap banyaknya bacaan, dari 0 sampai 30. Alfa 0,5 mencapai 63 persen setelah sekitar 1,4 bacaan, alfa 0,25 setelah sekitar 3,5 bacaan, dan alfa 0,1 setelah sekitar 9,5 bacaan.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-langkahema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-langkahema.svg" class="img-fluid figure-img" alt="Grafik persentase perubahan terhadap banyaknya bacaan, dari 0 sampai 30. Alfa 0,5 mencapai 63 persen setelah sekitar 1,4 bacaan, alfa 0,25 setelah sekitar 3,5 bacaan, dan alfa 0,1 setelah sekitar 9,5 bacaan.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-langkahema-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;10.5: Tanggapan EMA terhadap perubahan mendadak untuk tiga nilai α. Garis putus-putus menandai 63%, yaitu satu konstanta waktu.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.15 (Alfa untuk pintu kandang)</span></div><div class="kotak-isi">
+<p>Terang di kandang dibaca setiap 1&nbsp;detik. Fajar memilih EMA dengan konstanta waktu 20&nbsp;detik. Berapa <span class="math inline">\(\alpha\)</span>-nya? Terangnya 60 persen. Berapa detik kucing harus duduk, dengan bacaan 12 persen, sampai pintunya tertutup pada 30 persen?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\alpha \approx 1 : 20 = 0{,}05\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span> jauh lebih besar daripada <span class="math inline">\(T\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(60 - 48\,(1 - 0{,}95^3) \approx 53{,}2\)</span></td>
+<td style="text-align: left;">Setelah 3&nbsp;detik, pintu masih aman.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(60 - 48\,(1 - 0{,}95^k) &lt; 30\)</span></td>
+<td style="text-align: left;">Syarat pintu tertutup setelah <span class="math inline">\(k\)</span> bacaan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0{,}95^k &lt; 0{,}375\)</span>, jadi <span class="math inline">\(k = 20\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(0{,}95^{19} \approx 0{,}377\)</span> dan <span class="math inline">\(0{,}95^{20} \approx 0{,}358\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kucing harus duduk 20&nbsp;detik. Senja tidak terganggu, karena terangnya berubah selama puluhan menit. Untuk kucing yang tidur siang di depan sensor, tetap berlaku jawaban Contoh 10.5: pindahkan sensornya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jam pasir 20 detik di sebelah kucing"><img src="assets/img/il10-duapuluhdetik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.7 (Sisa derau pada EMA)</span></div><div class="kotak-isi">
+<p>Kalau derau setiap bacaan acak dan simpangan bakunya <span class="math inline">\(s\)</span>, simpangan baku hasil EMA adalah</p>
+<p><span class="math display">\[s_{EMA} = s\,\sqrt{\frac{\alpha}{2 - \alpha}}.\]</span></p>
+<p>Hasil itu sama dengan rata-rata bergerak <span class="math inline">\(n\)</span> bacaan kalau <span class="math inline">\(\alpha = \dfrac{2}{n + 1}\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">t.t.</a>, Subbab 6.3.2.4)</span> dan Sifat 10.1.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.16 (Mengganti rata-rata 9 bacaan dengan EMA)</span></div><div class="kotak-isi">
+<p>Program Fajar memakai rata-rata bergerak 9 bacaan dengan derau mentah 1,6 persen. Ia ingin mengganti larik itu dengan EMA yang sama halusnya. Berapa <span class="math inline">\(\alpha\)</span> dan sisa deraunya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> <span class="math inline">\(\alpha = 2 : (9 + 1) = 0{,}2\)</span>. Sisa deraunya <span class="math inline">\(1{,}6 \cdot \sqrt{0{,}2 : 1{,}8} \approx 0{,}53\)</span> persen, sama dengan <span class="math inline">\(1{,}6 : \sqrt{9}\)</span>. Sembilan variabel berubah menjadi satu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sembilan laci diganti satu laci dengan bobot 0,2"><img src="assets/img/il10-gantilarik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-filterrc" class="level2" data-number="10.12">
+<h2 data-number="10.12" class="anchored" data-anchor-id="sec-filterrc"><span class="header-section-number">10.12</span> Filter RC: menyaring sebelum dibaca (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Semua filter di atas bekerja sesudah bacaan menjadi angka. Ada juga filter yang bekerja lebih awal, langsung pada tegangannya. Bahannya hanya resistor dan kapasitor dari Bab 3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Resistor dan kapasitor sebelum pin ADC"><img src="assets/img/il10-rcpin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.7 (Filter RC)</span></div><div class="kotak-isi">
+<p><strong>Filter RC</strong> (<em>RC low-pass filter</em>) adalah resistor <span class="math inline">\(R\)</span> yang dipasang seri dengan sinyal, diikuti kapasitor <span class="math inline">\(C\)</span> ke ground. Perubahan yang lambat diteruskan, sedangkan perubahan yang cepat diperkecil. Konstanta waktunya <span class="math inline">\(\tau = RC\)</span>.</p>
+<p>Sumber: <span class="citation" data-cites="scherz2016">Scherz dan Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016, Bab 9</a>)</span> dan Sifat 3.1.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.8 (Yang diteruskan filter RC)</span></div><div class="kotak-isi">
+<p>Gelombang sinus dengan frekuensi <span class="math inline">\(f\)</span> keluar dari filter RC dengan tinggi</p>
+<p><span class="math display">\[\frac{1}{\sqrt{1 + \left(\dfrac{f}{f_c}\right)^2}}\]</span></p>
+<p>kali tinggi semula, dengan <span class="math inline">\(f_c = \dfrac{1}{2\pi R C}\)</span>. Pada <span class="math inline">\(f = f_c\)</span>, yang tersisa sekitar 71%.</p>
+<p>Sumber: <span class="citation" data-cites="scherz2016">Scherz dan Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016, Bab 9</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.17 (Dengung 50 Hz di kabel sensor)</span></div><div class="kotak-isi">
+<p>Kabel sensor suhu berjalan sejajar dengan kabel listrik, sehingga tertular dengung 50&nbsp;Hz. Sensor itu diberi filter RC dengan <span class="math inline">\(R = 10\)</span>&nbsp;kΩ dan <span class="math inline">\(C = 1\)</span>&nbsp;µF. Berapa konstanta waktu dan <span class="math inline">\(f_c\)</span>-nya? Berapa bagian dengung yang tersisa? Apakah bacaan suhunya terganggu?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\tau = 10\,000 \cdot 0{,}000001 = 0{,}01\)</span>&nbsp;s</td>
+<td style="text-align: left;">Definisi 10.7.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(f_c = 1 : (2\pi \cdot 0{,}01) \approx 15{,}9\)</span>&nbsp;Hz</td>
+<td style="text-align: left;">Sifat 10.8.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1 : \sqrt{1 + (50 : 15{,}9)^2} \approx 0{,}30\)</span></td>
+<td style="text-align: left;">Dengungnya tinggal 30%.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Suhu berubah dalam hitungan menit, jadi keterlambatan 0,01&nbsp;detik tidak berarti apa-apa baginya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gelombang tinggi masuk ke filter RC dan keluar menjadi rendah"><img src="assets/img/il10-dengung.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengapa tidak cukup dengan filter di program? Dengung 50&nbsp;Hz berulang tepat lima kali dalam 0,1&nbsp;detik. Kalau sensor dibaca setiap 0,1&nbsp;detik, setiap bacaan jatuh di bagian gelombang yang sama. Dengungnya menyamar menjadi angka tetap yang salah, dan rata-rata sebanyak apa pun tidak menghilangkannya. Penyamaran seperti ini bernama <strong>aliasing</strong>. Obatnya menyaring sebelum dibaca, atau membaca jauh lebih sering.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gelombang cepat difoto setiap 0,1 detik sehingga tampak datar"><img src="assets/img/il10-menyamar.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Kapasitor lepasan tidak ada di kit, jadi subbab ini hanya dihitung. Banyak modul sensor sudah memasang filter seperti ini di papannya.</p>
+</section>
+<section id="sec-oversampling" class="level2" data-number="10.13">
+<h2 data-number="10.13" class="anchored" data-anchor-id="sec-oversampling"><span class="header-section-number">10.13</span> Oversampling: lebih halus daripada ADC-nya (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Fungsi <code>bacaRata()</code> di Bab 6 membaca ADC 16&nbsp;kali. Selain mengecilkan derau, cara itu bisa menghasilkan angka di antara dua tingkat ADC, asalkan hasil baginya tidak dibulatkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mistar kasar dipakai berkali-kali sehingga hasilnya lebih halus"><img src="assets/img/il10-mistar.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.8 (Oversampling)</span></div><div class="kotak-isi">
+<p><strong>Oversampling</strong> adalah membaca jauh lebih sering daripada yang diperlukan, lalu menggabungkan bacaan-bacaan itu menjadi satu angka dengan resolusi yang lebih halus.</p>
+<p>Sumber: <span class="citation" data-cites="atmel-avr121">Atmel Corporation (<a href="bab01.html#ref-atmel-avr121" role="doc-biblioref">2005</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 10.9 (Harga satu bit tambahan)</span></div><div class="kotak-isi">
+<p>Untuk menambah <span class="math inline">\(w\)</span>&nbsp;bit resolusi diperlukan <span class="math inline">\(4^w\)</span> bacaan untuk setiap hasil. Syaratnya, bacaannya bergoyang sedikitnya sekitar satu tingkat ADC. Tanpa goyangan, semua bacaan sama, dan tidak ada yang bisa diperhalus.</p>
+<p>Sumber: <span class="citation" data-cites="atmel-avr121">Atmel Corporation (<a href="bab01.html#ref-atmel-avr121" role="doc-biblioref">2005</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.18 (Dari 12 bit menjadi 14 bit)</span></div><div class="kotak-isi">
+<p>ADC ESP32 punya 12&nbsp;bit untuk 3,3&nbsp;V. Berapa bacaan yang diperlukan untuk 14&nbsp;bit? Berapa milivolt satu tingkatnya sebelum dan sesudah? Tulis kodenya.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Bit tambahannya 2, jadi diperlukan <span class="math inline">\(4^2 = 16\)</span> bacaan. Satu tingkatnya <span class="math inline">\(3300 : 4096 \approx 0{,}81\)</span>&nbsp;mV, dan menjadi <span class="math inline">\(3300 : 16384 \approx 0{,}20\)</span>&nbsp;mV.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu tingkat 0,81 milivolt dibagi empat menjadi 0,20 milivolt"><img src="assets/img/il10-duabit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">16</span><span class="op">;</span> i<span class="op">++)</span> jumlah <span class="op">+=</span> analogRead<span class="op">(</span><span class="dv">34</span><span class="op">);</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> hasil <span class="op">=</span> jumlah <span class="op">/</span> <span class="dv">4</span><span class="op">;</span>               <span class="co">// 0 sampai 16380, yaitu 14 bit</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: lebih halus dikira lebih benar</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Oversampling memperbaiki resolusi, bukan akurasi. Offset, dan lengkungan ADC di dekat ujungnya, tetap ada di setiap bacaan, jadi tetap ada juga di rata-ratanya. Kesalahan seperti itu baru hilang dengan kalibrasi di Bab 13.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Anak panah rapat, tetapi jauh dari pusat sasaran"><img src="assets/img/il10-halussalah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-kalman" class="level2" data-number="10.14">
+<h2 data-number="10.14" class="anchored" data-anchor-id="sec-kalman"><span class="header-section-number">10.14</span> Pengenalan filter Kalman (baca mandiri, pengayaan)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pada EMA, bobot bacaan baru selalu <span class="math inline">\(\alpha\)</span>. Padahal, seharusnya bobot itu bergantung pada siapa yang lebih bisa dipercaya. Kalau kita belum tahu apa-apa, percayalah pada sensor. Kalau taksiran kita sudah mantap, jangan mudah tergoyahkan satu bacaan. Filter Kalman menghitung bobot itu sendiri di setiap langkah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua saksi ditimbang: taksiran lama dan bacaan baru"><img src="assets/img/il10-duasaksi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 10.9 (Filter Kalman untuk satu besaran)</span></div><div class="kotak-isi">
+<p><strong>Filter Kalman</strong> (<em>Kalman filter</em>) menyimpan dua angka, yaitu taksiran <span class="math inline">\(\hat{x}\)</span> dan ketidakpastiannya <span class="math inline">\(P\)</span>. Setiap bacaan <span class="math inline">\(z\)</span> yang ragam deraunya <span class="math inline">\(R = s^2\)</span> diolah dengan</p>
+<p><span class="math display">\[K = \frac{P}{P + R}, \qquad \hat{x} \leftarrow \hat{x} + K\,(z - \hat{x}), \qquad P \leftarrow (1 - K)\,P.\]</span></p>
+<p>Sebelum setiap bacaan, <span class="math inline">\(P\)</span> ditambah <span class="math inline">\(Q\)</span>, yaitu besarnya perubahan yang mungkin terjadi sejak bacaan sebelumnya.</p>
+<p>Sumber: <span class="citation" data-cites="welch-kalman">Welch dan Bishop (<a href="bab01.html#ref-welch-kalman" role="doc-biblioref">2006</a>)</span>, untuk satu besaran.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.19 (Lima bacaan pertama)</span></div><div class="kotak-isi">
+<p>Suhu cairan dianggap tetap, jadi <span class="math inline">\(Q = 0\)</span>. Derau sensornya <span class="math inline">\(s = 2\)</span>&nbsp;°C, jadi <span class="math inline">\(R = 4\)</span>. Taksiran awal hanya tebakan, yaitu 50&nbsp;°C dengan <span class="math inline">\(P = 100\)</span>. Bacaannya 61, 59, 62, 60, dan 61&nbsp;°C.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Bacaan <span class="math inline">\(z\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(K\)</span></th>
+<th style="text-align: center;">Taksiran <span class="math inline">\(\hat{x}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(P\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">0,96</td>
+<td style="text-align: center;">60,6</td>
+<td style="text-align: center;">3,8</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">59</td>
+<td style="text-align: center;">0,49</td>
+<td style="text-align: center;">59,8</td>
+<td style="text-align: center;">2,0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">62</td>
+<td style="text-align: center;">0,33</td>
+<td style="text-align: center;">60,5</td>
+<td style="text-align: center;">1,3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">0,25</td>
+<td style="text-align: center;">60,4</td>
+<td style="text-align: center;">1,0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">61</td>
+<td style="text-align: center;">0,20</td>
+<td style="text-align: center;">60,5</td>
+<td style="text-align: center;">0,8</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tebakan awal 50 langsung ditinggalkan, karena <span class="math inline">\(P\)</span>-nya besar. Sesudah itu, setiap bacaan berpengaruh makin kecil. Hasil akhirnya hampir sama dengan rata-rata kelima bacaan, yaitu 60,6&nbsp;°C. Untuk besaran yang tetap, filter Kalman memang bekerja seperti rata-rata.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bobot K mengecil dari 0,96 menjadi 0,20"><img src="assets/img/il10-kmengecil.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 10.20 (Kalau besarannya berubah)</span></div><div class="kotak-isi">
+<p>Sekarang besarannya boleh berubah sedikit setiap langkah, yaitu <span class="math inline">\(Q = 0{,}04\)</span> dengan <span class="math inline">\(R = 4\)</span>. Setelah banyak bacaan, <span class="math inline">\(K\)</span> berhenti mengecil pada 0,095. Filter apa yang sebenarnya sedang bekerja?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kalau <span class="math inline">\(K\)</span> tetap, rumus taksirannya sama persis dengan EMA, dengan <span class="math inline">\(\alpha \approx 0{,}1\)</span>. Jadi untuk satu sensor dengan derau yang tidak berubah, EMA sudah cukup. Filter Kalman baru terasa gunanya kalau ada pengetahuan tambahan, misalnya kecepatan roda atau sensor kedua.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="EMA dan Kalman bercermin dan terlihat sama"><img src="assets/img/il10-kembaran.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Rudolf Kalman menerbitkan caranya pada tahun 1960 <span class="citation" data-cites="kalman1960">(<a href="bab01.html#ref-kalman1960" role="doc-biblioref">Kalman 1960</a>)</span>. Penerapan pertama yang diketahui umum dikerjakan di NASA pada awal 1960-an, saat orang mempelajari cara menavigasi kapsul Apollo menuju bulan <span class="citation" data-cites="mcgee-kalman">(<a href="bab01.html#ref-mcgee-kalman" role="doc-biblioref">McGee dan Schmidt 1985</a>)</span>. Sekarang, cara yang sama dipakai untuk menaksir letak robot dan pesawat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Roket melayang ke bulan dengan garis lintasan yang ditaksir"><img src="assets/img/il10-apollo.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rangkuman10" class="level2" data-number="10.15">
+<h2 data-number="10.15" class="anchored" data-anchor-id="sec-rangkuman10"><span class="header-section-number">10.15</span> Rangkuman</h2>
+<ul>
+<li>Derau bergetar kecil terus-menerus, sedangkan lonjakan melompat lalu kembali. Obatnya berbeda.</li>
+<li>Simpangan baku mengubah kesan “berisik” menjadi satu angka yang bisa dibandingkan.</li>
+<li>Rata-rata bergerak mengecilkan derau menjadi <span class="math inline">\(1/\sqrt{n}\)</span>, tetapi menyebarkan lonjakan.</li>
+<li>Median membuang lonjakan selama banyaknya kurang dari separuh jendela.</li>
+<li>EMA hanya mengingat satu angka. Bobotnya <span class="math inline">\(\alpha\)</span> menentukan kehalusan dan kelambatannya.</li>
+<li>Makin halus berarti makin terlambat. Hitung dahulu akibat keterlambatannya.</li>
+<li>Data diperiksa dahulu, baru disaring. Lima pemeriksaannya adalah terputus, rentang, laju, beku, dan batas waktu.</li>
+<li>Data sah yang terakhir punya batas umur. Lewat dari batas itu, sistem masuk keadaan aman.</li>
+<li>Kabel yang putus harus menghasilkan angka yang mustahil. Letakkan resistor tetapnya di dekat pin.</li>
+</ul>
+<p>Semua lambang baru di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang10" class="quarto-xref">Tabel&nbsp;<span>10.7</span></a>.</p>
+<div id="tbl-lambang10" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;10.7: Cara membaca lambang di Bab 10
+</figcaption>
+<div aria-describedby="tbl-lambang10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x_k\)</span></td>
+<td style="text-align: left;">iks ka</td>
+<td style="text-align: left;">bacaan ke-<span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span></td>
+<td style="text-align: left;">iks bar</td>
+<td style="text-align: left;">rata-rata dari semua bacaan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(y_k\)</span></td>
+<td style="text-align: left;">ye ka</td>
+<td style="text-align: left;">hasil saringan ke-<span class="math inline">\(k\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(s\)</span>, <span class="math inline">\(s_n\)</span></td>
+<td style="text-align: left;">es, es en</td>
+<td style="text-align: left;">simpangan baku bacaan, dan simpangan baku rata-rata <span class="math inline">\(n\)</span> bacaan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">en</td>
+<td style="text-align: left;">lebar jendela</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\alpha\)</span></td>
+<td style="text-align: left;">alfa</td>
+<td style="text-align: left;">bobot bacaan baru pada EMA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">te</td>
+<td style="text-align: left;">jarak waktu antara dua bacaan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\tau\)</span></td>
+<td style="text-align: left;">tau</td>
+<td style="text-align: left;">konstanta waktu</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(f_c\)</span></td>
+<td style="text-align: left;">ef se</td>
+<td style="text-align: left;">frekuensi batas filter RC, satuannya hertz</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(w\)</span></td>
+<td style="text-align: left;">we</td>
+<td style="text-align: left;">banyaknya bit tambahan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\hat{x}\)</span></td>
+<td style="text-align: left;">iks topi</td>
+<td style="text-align: left;">taksiran nilai yang sebenarnya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(K\)</span></td>
+<td style="text-align: left;">ka</td>
+<td style="text-align: left;">bobot bacaan baru pada filter Kalman</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(P\)</span>, <span class="math inline">\(Q\)</span>, <span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">pe, kyu, er</td>
+<td style="text-align: left;">ketidakpastian taksiran, perubahan tiap langkah, dan ragam derau</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: derau, lonjakan, simpangan baku, rata-rata bergerak, jendela, filter median, EMA, keterlambatan, validasi masukan, rentang wajar, laju perubahan, bacaan beku, umur data, penyangga melingkar, filter RC, aliasing, oversampling, filter Kalman.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
+<p>Minggu ini kamu menyelesaikan Tugas 3, yaitu bagian 2A dan 2B. Seluruh Tugas 3 dikumpulkan dalam satu PDF, tujuh hari setelah pertemuan ke-10. Petunjuk lengkapnya ada di RTM 03 di Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">2A Tiga filter dicoba pada data sensor proyekmu, lalu satu dipilih.</label></li>
+<li><label><input type="checkbox">2A Validasi di kode: rentang wajar, laju perubahan, sensor terputus, dan batas waktu.</label></li>
+<li><label><input type="checkbox">2B Grafik data mentah dan tiga filter, dengan sumbu bersatuan.</label></li>
+<li><label><input type="checkbox">2B Video uji keadaan aman: kabel sensor dicabut saat sistem berjalan, lalu aktuator masuk keadaan aman.</label></li>
+<li><label><input type="checkbox">2B Alasan memilih filter, dengan angka sisa derau dan keterlambatannya.</label></li>
+<li><label><input type="checkbox">L Draf bagian Metode untuk logika otomasi, rangkaian penggerak, dan pengolahan sinyal, lalu deklarasi AI di halaman terakhir.</label></li>
+<li><label><input type="checkbox">Baca Subbab <a href="#sec-tauema" class="quarto-xref"><span>10.11</span></a> sampai <a href="#sec-kalman" class="quarto-xref"><span>10.14</span></a>, lalu kerjakan Latihan bab ini.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham10" class="level2" data-number="10.16">
+<h2 data-number="10.16" class="anchored" data-anchor-id="sec-cek-paham10"><span class="header-section-number">10.16</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa rata-rata bergerak kurang cocok untuk data yang sesekali melonjak?</li>
+<li>Mengapa lebar jendela median sebaiknya ganjil?</li>
+<li>Kamu melebarkan jendela rata-rata dari 5 menjadi 20 bacaan. Apa yang membaik, apa yang memburuk, dan masing-masing berapa kali?</li>
+<li>Mengapa bacaan diperiksa sebelum disaring, bukan sesudahnya?</li>
+<li>Mengapa lompatan yang bertahan beberapa bacaan akhirnya diterima?</li>
+<li>Mengapa resistor tetap sebaiknya berada di dekat pin ESP32, bukan di ujung kabel sensor?</li>
+<li>Mengapa data sah yang terakhir tidak boleh dipakai selamanya?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
+<ol>
+<li>Rata-rata ikut menghitung lonjakannya, lalu menyebarkannya ke semua hasil selama lonjakan itu masih berada di dalam jendela.</li>
+<li>Supaya ada tepat satu bacaan yang berada di tengah setelah diurutkan.</li>
+<li>Sisa deraunya mengecil 2&nbsp;kali, karena <span class="math inline">\(\sqrt{20 : 5} = 2\)</span>. Keterlambatannya membesar dari 2 menjadi 9,5&nbsp;kali jarak bacaan, yaitu hampir 5&nbsp;kali.</li>
+<li>Satu bacaan mustahil yang sudah masuk ke filter mencemari beberapa hasil berikutnya. Hasil campurannya sering terlihat wajar, sehingga lolos dari pemeriksaan rentang.</li>
+<li>Karena itu bukan gangguan, melainkan keadaan yang benar-benar berubah, misalnya sensor dipindahkan. Kalau selalu ditolak, program tidak pernah tahu keadaan barunya.</li>
+<li>Supaya kabel sensor yang putus membuat pin tertarik ke ground dan terbaca 0. Kalau resistornya ikut berada di ujung kabel, pin mengambang dan angkanya tidak menentu.</li>
+<li>Keadaannya bisa sudah berubah tanpa diketahui program. Makin tua datanya, makin besar peluang keputusannya salah.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan10" class="level2" data-number="10.17">
+<h2 data-number="10.17" class="anchored" data-anchor-id="sec-latihan10"><span class="header-section-number">10.17</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan sendiri, lalu cocokkan dengan kunci.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 10</span></div><div class="kotak-isi">
+<ol>
+<li>Lima bacaan jarak adalah 14,2; 13,8; 14,0; 14,4; dan 13,6&nbsp;cm. Hitung rata-rata dan simpangan bakunya.</li>
+<li>Derau sensor arus 12&nbsp;mA. Berapa lebar jendela rata-rata supaya tinggal 3&nbsp;mA? Berapa keterlambatannya kalau dibaca setiap 0,05&nbsp;detik?</li>
+<li>Hitung rata-rata bergerak dan median dengan <span class="math inline">\(n = 3\)</span> untuk data 20, 21, 20, 95, 21, 22, dan 20, mulai dari bacaan ketiga.</li>
+<li>Sebuah EMA dengan <span class="math inline">\(\alpha = 0{,}2\)</span> sedang bernilai 30. Tiga bacaan berikutnya 35, 35, dan 35. Hitung hasilnya.</li>
+<li>Sensor ultrasonik kadang memberi empat bacaan salah berturut-turut. Berapa lebar jendela median yang diperlukan? Berapa lama kira-kira terlambatnya kalau dibaca setiap 0,5&nbsp;detik?</li>
+<li>Sensor gas dibaca setiap 2&nbsp;detik dan disaring dengan rata-rata 10 bacaan. Saat bocor, angkanya naik 20 setiap detik. Alarm berbunyi ketika hasil saringannya 600. Berapa angka yang sebenarnya pada saat itu? Apa saranmu?</li>
+<li>Tentukan penyebab dan tindakan pertama untuk: (i) bacaan melonjak setiap kali relay berbunyi klik, (ii) angka LDR bergetar 1% terus-menerus, (iii) suhu bergeser 0,5&nbsp;°C selama kipas menyala, dan (iv) bacaan menjadi 0 saat meja tersenggol.</li>
+<li>Permukaan air tandon naik 1&nbsp;cm tiap menit, dibaca setiap 0,5&nbsp;detik, dan deraunya 0,8&nbsp;cm. Manakah batas laju yang masuk akal untuk setiap bacaan: 0,1&nbsp;cm, 4&nbsp;cm, atau 100&nbsp;cm? Jelaskan ketiganya.</li>
+<li>Telusuri fungsi <code>periksa()</code> untuk data 37,0; 37,1; 41,5; 41,6; 41,4; dan 41,5&nbsp;°C. Tulis hasil setiap bacaan.</li>
+<li>Sebuah EMA dengan <span class="math inline">\(\alpha = 0{,}25\)</span> bernilai 37&nbsp;°C. Satu bacaan −127 lolos ke dalamnya. Berapa hasilnya sekarang? Berapa bacaan 37&nbsp;°C yang diperlukan supaya hasilnya di atas 36&nbsp;°C lagi?</li>
+<li>Pada sebuah sensor kelembapan tanah, kabel yang putus terbaca 4095, dan tanah kering terbaca 2600. Apa yang dilakukan program tanpa validasi? Sebutkan dua pengaman yang menghentikannya.</li>
+<li>Pintu kandang bergerak 5&nbsp;cm tiap detik, dan paling banyak boleh meleset 1&nbsp;cm tanpa data. Berapa batas umur datanya? Seberapa sering sensornya harus dibaca supaya tiga bacaan yang gagal masih bisa dimaafkan?</li>
+<li>Sensor dibaca setiap 0,25&nbsp;detik, dan konstanta waktu EMA yang diinginkan 5&nbsp;detik. Berapa <span class="math inline">\(\alpha\)</span>-nya? Berapa persen perubahan mendadak sudah diikuti setelah 15&nbsp;detik?</li>
+<li>Berapa <span class="math inline">\(\alpha\)</span> yang sama halusnya dengan rata-rata bergerak 19 bacaan? Berapa persen deraunya yang tersisa?</li>
+<li>Filter RC memakai 10&nbsp;kΩ dan 0,1&nbsp;µF. Hitung <span class="math inline">\(\tau\)</span> dan <span class="math inline">\(f_c\)</span>-nya. Berapa persen gangguan 1.000&nbsp;Hz yang tersisa?</li>
+<li>ADC Arduino Uno punya 10&nbsp;bit untuk 5&nbsp;V. Berapa bacaan yang diperlukan supaya setara 12&nbsp;bit? Berapa milivolt satu tingkatnya sebelum dan sesudah?</li>
+<li>Kerjakan juga tujuh data “Pemeriksaan mana yang menangkapnya?” pada Subbab <a href="#sec-validasi" class="quarto-xref"><span>10.6</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan</span></summary><div class="kotak-isi">
+<ol>
+<li>Rata-ratanya 14,0&nbsp;cm. Jumlah kuadrat selisihnya <span class="math inline">\(0{,}04 + 0{,}04 + 0 + 0{,}16 + 0{,}16 = 0{,}40\)</span>, jadi <span class="math inline">\(s = \sqrt{0{,}40 : 4} \approx 0{,}32\)</span>&nbsp;cm.</li>
+<li><span class="math inline">\(\sqrt{n} = 12 : 3 = 4\)</span>, jadi <span class="math inline">\(n = 16\)</span>. Keterlambatannya <span class="math inline">\(15 : 2 \cdot 0{,}05 \approx 0{,}38\)</span>&nbsp;detik.</li>
+<li>Rata-ratanya 20,3; 45,3; 45,3; 46,0; dan 21,0. Mediannya 20, 21, 21, 22, dan 21.</li>
+<li>Hasilnya berturut-turut 31; 31,8; dan 32,44.</li>
+<li><span class="math inline">\((n - 1) : 2 \ge 4\)</span>, jadi <span class="math inline">\(n = 9\)</span>. Terlambatnya sekitar <span class="math inline">\(4 \cdot 0{,}5 = 2\)</span>&nbsp;detik.</li>
+<li>Keterlambatannya <span class="math inline">\(9 : 2 \cdot 2 = 9\)</span>&nbsp;detik, jadi angka yang sebenarnya sudah <span class="math inline">\(600 + 9 \cdot 20 = 780\)</span>. Baca lebih sering, persempit jendelanya, atau turunkan ambang alarmnya.</li>
+<li>(i) Gangguan dari beban: jauhkan kabel sensor, periksa dioda flyback, dan pasang kapasitor penstabil. (ii) Derau sensor dan ADC: rata-rata atau EMA. (iii) Ground yang dipakai bersama: pisahkan jalan pulang arus kipas. (iv) Sambungan longgar: betulkan soketnya, bukan filternya.</li>
+<li>Batas 4&nbsp;cm, yaitu lima kali deraunya. Batas 0,1&nbsp;cm menolak hampir semua bacaan yang sehat, karena lebih kecil daripada derau. Batas 100&nbsp;cm meloloskan hampir semua lonjakan.</li>
+<li>Sah, sah, melompat, melompat, sah karena sudah bertahan 3&nbsp;kali, lalu sah.</li>
+<li><span class="math inline">\(37 + 0{,}25 \cdot (-127 - 37) = -4\)</span>&nbsp;°C. Selisihnya <span class="math inline">\(41 \cdot 0{,}75^k\)</span> harus kurang dari 1, jadi diperlukan 13 bacaan.</li>
+<li>Angka 4095 ditafsirkan sangat kering, jadi pompa menyala terus dan airnya meluap. Pengamannya pemeriksaan rentang yang menolak angka di atas 2900, dan batas waktu pompa dari Bab 9.</li>
+<li><span class="math inline">\(1 : 5 = 0{,}2\)</span>&nbsp;detik. Supaya tiga kegagalan masih muat, sensor dibaca sedikitnya setiap <span class="math inline">\(0{,}2 : 4 = 0{,}05\)</span>&nbsp;detik.</li>
+<li><span class="math inline">\(\alpha \approx 0{,}25 : 5 = 0{,}05\)</span>. Setelah 15&nbsp;detik, yaitu tiga konstanta waktu, sekitar 95%.</li>
+<li><span class="math inline">\(\alpha = 2 : 20 = 0{,}1\)</span>. Yang tersisa <span class="math inline">\(\sqrt{0{,}1 : 1{,}9} \approx 23\%\)</span>.</li>
+<li><span class="math inline">\(\tau = 0{,}001\)</span>&nbsp;detik dan <span class="math inline">\(f_c \approx 159\)</span>&nbsp;Hz. Yang tersisa sekitar 16%.</li>
+<li>Bit tambahannya 2, jadi 16 bacaan. Satu tingkatnya <span class="math inline">\(5000 : 1024 \approx 4{,}9\)</span>&nbsp;mV, dan menjadi sekitar 1,2&nbsp;mV.</li>
+<li>(1) Terputus. (2) Rentang. (3) Laju. (4) Beku. (5) Sah. (6) Terputus. (7) Rentang.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-11" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-11">Selanjutnya di Bab 11</h2>
+<p>Sistemmu sekarang bekerja sendiri dan tidak mudah tertipu. Namun, kamu harus berdiri di sampingnya untuk mengetahui kabarnya. Di Bab 11 datanya dikirim lewat Wi-Fi ke sebuah dasbor, dan otomasinya harus tetap berjalan walaupun internetnya putus.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="smith1999">Smith (<a href="bab01.html#ref-smith1999" role="doc-biblioref">1999, Bab 15</a> dan Bab 19)</span> tentang rata-rata bergerak dan filter rekursif, manual <span class="citation" data-cites="qartod-ts">U.S. Integrated Ocean Observing System (<a href="bab01.html#ref-qartod-ts" role="doc-biblioref">2020</a>)</span> tentang pemeriksaan data laut, serta <span class="citation" data-cites="welch-kalman">Welch dan Bishop (<a href="bab01.html#ref-welch-kalman" role="doc-biblioref">2006</a>)</span> untuk yang ingin mendalami filter Kalman.</p>
+</section>
+<section id="daftar-pustaka-bab-10" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-10">Daftar Pustaka Bab 10</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-arduino-plotter" class="csl-entry" role="listitem">
+Arduino. t.t. <span>“<span>Using the Serial Plotter Tool</span>.”</span> Diakses 31 Desember 2026. <a href="https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter">https://docs.arduino.cc/software/ide-v2/tutorials/ide-v2-serial-plotter</a>.
+</div>
+<div id="ref-atmel-avr121" class="csl-entry" role="listitem">
+Atmel Corporation. 2005. <em><span>AVR121: Enhancing ADC Resolution by Oversampling</span></em>. <a href="https://ww1.microchip.com/downloads/en/appnotes/doc8003.pdf">https://ww1.microchip.com/downloads/en/appnotes/doc8003.pdf</a>.
+</div>
+<div id="ref-gsl-filter" class="csl-entry" role="listitem">
+GNU Project. t.t. <span>“<span>Digital Filtering</span>.”</span> Diakses 31 Desember 2026. <a href="https://www.gnu.org/software/gsl/doc/html/filter.html">https://www.gnu.org/software/gsl/doc/html/filter.html</a>.
+</div>
+<div id="ref-kalman1960" class="csl-entry" role="listitem">
+Kalman, Rudolf E. 1960. <span>“<span>A New Approach to Linear Filtering and Prediction Problems</span>.”</span> <em>Journal of Basic Engineering</em> 82 (1): 35–45.
+</div>
+<div id="ref-mcgee-kalman" class="csl-entry" role="listitem">
+McGee, Leonard A., dan Stanley F. Schmidt. 1985. <em><span>Discovery of the Kalman Filter as a Practical Tool for Aerospace and Industry</span></em>. NASA TM-86847. National Aeronautics; Space Administration.
+</div>
+<div id="ref-nist-handbook" class="csl-entry" role="listitem">
+NIST/SEMATECH. t.t. <span>“<span>e-Handbook of Statistical Methods</span>.”</span> Diakses 31 Desember 2026. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a>.
+</div>
+<div id="ref-scherz2016" class="csl-entry" role="listitem">
+Scherz, Paul, dan Simon Monk. 2016. <em>Practical Electronics for Inventors</em>. 4 ed. McGraw-Hill.
+</div>
+<div id="ref-smith1999" class="csl-entry" role="listitem">
+Smith, Steven W. 1999. <em><span>The Scientist and Engineer’s Guide to Digital Signal Processing</span></em>. 2 ed. California Technical Publishing. <a href="https://www.dspguide.com">https://www.dspguide.com</a>.
+</div>
+<div id="ref-qartod-ts" class="csl-entry" role="listitem">
+U.S. Integrated Ocean Observing System. 2020. <em><span>Manual for Real-Time Quality Control of In-situ Temperature and Salinity Data</span></em>. Versi 2.1. <a href="https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf">https://cdn.ioos.noaa.gov/media/2020/03/QARTOD_TS_Manual_Update2_200324_final.pdf</a>.
+</div>
+<div id="ref-welch-kalman" class="csl-entry" role="listitem">
+Welch, Greg, dan Gary Bishop. 2006. <em><span>An Introduction to the Kalman Filter</span></em>. TR 95-041. University of North Carolina at Chapel Hill. <a href="https://techreports.cs.unc.edu/papers/95-041.pdf">https://techreports.cs.unc.edu/papers/95-041.pdf</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab09.html" class="pagination-link" aria-label="Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab11.html" class="pagination-link" aria-label="Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor">
+        <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

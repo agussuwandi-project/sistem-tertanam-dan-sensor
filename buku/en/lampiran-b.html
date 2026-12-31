@@ -1,0 +1,1795 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix B. Dictionary of Sensors and Actuators – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./lampiran-a.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./lampiran-b.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-b-mulai" id="toc-sec-b-mulai" class="nav-link active" data-scroll-target="#sec-b-mulai"><span class="header-section-number">B.1</span> Start from what you want to know</a></li>
+  <li><a href="#sec-b-suhu" id="toc-sec-b-suhu" class="nav-link" data-scroll-target="#sec-b-suhu"><span class="header-section-number">B.2</span> Temperature, humidity, and light</a></li>
+  <li><a href="#sec-b-gerak" id="toc-sec-b-gerak" class="nav-link" data-scroll-target="#sec-b-gerak"><span class="header-section-number">B.3</span> Motion and distance</a></li>
+  <li><a href="#sec-b-posisi" id="toc-sec-b-posisi" class="nav-link" data-scroll-target="#sec-b-posisi"><span class="header-section-number">B.4</span> Doors, positions, and safety</a></li>
+  <li><a href="#sec-b-air" id="toc-sec-b-air" class="nav-link" data-scroll-target="#sec-b-air"><span class="header-section-number">B.5</span> Water, soil, and gas</a></li>
+  <li><a href="#sec-b-lain" id="toc-sec-b-lain" class="nav-link" data-scroll-target="#sec-b-lain"><span class="header-section-number">B.6</span> Weight, electricity, identity, and human input</a></li>
+  <li><a href="#sec-b-aktuator" id="toc-sec-b-aktuator" class="nav-link" data-scroll-target="#sec-b-aktuator"><span class="header-section-number">B.7</span> Actuators and outputs</a></li>
+  <li><a href="#sec-b-penggerak" id="toc-sec-b-penggerak" class="nav-link" data-scroll-target="#sec-b-penggerak"><span class="header-section-number">B.8</span> Drivers and interfaces</a></li>
+  <li><a href="#sec-b-daya" id="toc-sec-b-daya" class="nav-link" data-scroll-target="#sec-b-daya"><span class="header-section-number">B.9</span> Power supply and protection</a></li>
+  <li><a href="#sec-b-aturan" id="toc-sec-b-aturan" class="nav-link" data-scroll-target="#sec-b-aturan"><span class="header-section-number">B.10</span> Four rules for every module</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./lampiran-b.html"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-lampiran-b" class="quarto-section-identifier">Appendix B. Dictionary of Sensors and Actuators</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Open this appendix when you choose components for your final project. Every row answers three questions: what it is for, where it connects, and which trap is waiting.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An open dictionary with drawings of a sensor and a fan"><img src="assets/img/lamp-kamus.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The last column holds the important numbers and the most common traps. The numbers apply to the types that are commonly sold. Modules with the same name can differ slightly, so always compare them with the datasheet of your own module. If no pin is mentioned, use a pin that is safe according to Chapter 4.</p>
+<section id="sec-b-mulai" class="level2" data-number="B.1">
+<h2 data-number="B.1" class="anchored" data-anchor-id="sec-b-mulai"><span class="header-section-number">B.1</span> Start from what you want to know</h2>
+<p>Do not start from the name of a sensor. Start from a question about your problem, then find its row in <a href="#tbl-b-mulai" class="quarto-xref">Table&nbsp;<span>B.1</span></a>.</p>
+<div id="tbl-b-mulai" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-mulai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.1: From a question to candidate sensors
+</figcaption>
+<div aria-describedby="tbl-b-mulai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 54%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you want to know</th>
+<th style="text-align: left;">Candidate sensors</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">How hot or humid is the air?</td>
+<td style="text-align: left;">AHT20, BME280, DHT22</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How hot is this water or object?</td>
+<td style="text-align: left;">waterproof DS18B20, thermistor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Is it bright or dark?</td>
+<td style="text-align: left;">LDR for bright and dark, BH1750 for lux</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Is someone passing by?</td>
+<td style="text-align: left;">PIR</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How far away, or how high is the water?</td>
+<td style="text-align: left;">HC-SR04, JSN-SR04T, VL53L0X</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Is the door open?</td>
+<td style="text-align: left;">magnetic switch, limit switch</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Is the tank full?</td>
+<td style="text-align: left;">float switch, ultrasonic sensor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Is the soil dry, or is it raining?</td>
+<td style="text-align: left;">capacitive soil moisture sensor, rain sensor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Is there smoke or gas?</td>
+<td style="text-align: left;">MQ-2, MQ-135</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">How heavy is the object?</td>
+<td style="text-align: left;">load cell with HX711</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How much water flows by?</td>
+<td style="text-align: left;">water flow sensor</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tilted or shaking?</td>
+<td style="text-align: left;">MPU6050</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">How much current does this system use?</td>
+<td style="text-align: left;">INA219</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Who is coming?</td>
+<td style="text-align: left;">MFRC522 RFID</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example B.1 (Choosing for a water tank)</span></div><div class="kotak-isi">
+<p>A student wants to keep an 80&nbsp;cm tall tank from overflowing. The sensor sits in the lid, and the highest water level is 10&nbsp;cm below the lid. HC-SR04, JSN-SR04T, or a float switch?</p>
+<p><strong>Solution.</strong> The JSN-SR04T is waterproof, but it cannot measure anything closer than about 25&nbsp;cm, while the water can come as close as 10&nbsp;cm. That sensor would have to be mounted higher, for example on a short pipe. The HC-SR04 can measure 10&nbsp;cm, but its board does not survive water vapor. The safe choice is a protected HC-SR04 to monitor the water level, plus a float switch that stops the pump even when the program is wrong.</p>
+</div></div>
+</section>
+<section id="sec-b-suhu" class="level2" data-number="B.2">
+<h2 data-number="B.2" class="anchored" data-anchor-id="sec-b-suhu"><span class="header-section-number">B.2</span> Temperature, humidity, and light</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>This group is covered in Chapter 6. Digital sensors send values that already have units, while analog sensors need a formula.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thermometer and the sun next to an LDR"><img src="assets/img/lamp-suhu.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-suhu" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-suhu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.2: Temperature, humidity, and light sensors
+</figcaption>
+<div aria-describedby="tbl-b-suhu-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">Connection to the ESP32</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">NTC thermistor 10&nbsp;kΩ, temperature</td>
+<td style="text-align: left;">voltage divider to D34</td>
+<td style="text-align: left;">Its resistance falls when it is hot. Its formula is the beta equation. A large current heats the sensor itself.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DS18B20, temperature</td>
+<td style="text-align: left;">1-Wire to D32, 4.7&nbsp;kΩ pull-up resistor</td>
+<td style="text-align: left;">Accuracy 0.5&nbsp;°C from −10 to 85&nbsp;°C, and 0.75&nbsp;seconds for a 12-bit reading <span class="citation" data-cites="maxim-ds18b20">(<a href="bab01.html#ref-maxim-ds18b20" role="doc-biblioref">Maxim Integrated 2019</a>)</span>. When it is disconnected, its library sends −127&nbsp;°C.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">AHT20, temperature and humidity</td>
+<td style="text-align: left;">I2C, <code>0x38</code></td>
+<td style="text-align: left;">Accuracy 0.3&nbsp;°C and 2% <span class="citation" data-cites="aosong-aht20">(<a href="bab01.html#ref-aosong-aht20" role="doc-biblioref">Aosong Electronics 2020</a>)</span>. Its address cannot be changed.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">BME280, temperature, humidity, and air pressure</td>
+<td style="text-align: left;">I2C, <code>0x76</code> or <code>0x77</code></td>
+<td style="text-align: left;">Accuracy about 1&nbsp;°C and 3%, pressure 300 to 1100&nbsp;hPa <span class="citation" data-cites="bosch-bme280">(<a href="bab01.html#ref-bosch-bme280" role="doc-biblioref">Bosch Sensortec, n.d.</a>)</span>. Often confused with the BMP280, which does not measure humidity.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DHT11 and DHT22, temperature and humidity</td>
+<td style="text-align: left;">one data wire, pull-up resistor</td>
+<td style="text-align: left;">The DHT11 is only good to about 2&nbsp;°C <span class="citation" data-cites="aosong-dht11">(<a href="bab01.html#ref-aosong-dht11" role="doc-biblioref">Aosong Electronics, n.d.</a>)</span>. Leave about 2&nbsp;seconds between two readings. Its protocol is not 1-Wire.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">LDR, bright or dark</td>
+<td style="text-align: left;">voltage divider to D35</td>
+<td style="text-align: left;">Its resistance falls when it is bright. Good for comparing, not for reporting lux.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">BH1750, brightness in lux</td>
+<td style="text-align: left;">I2C, <code>0x23</code> or <code>0x5C</code></td>
+<td style="text-align: left;">Gives lux directly <span class="citation" data-cites="rohm-bh1750">(<a href="bab01.html#ref-rohm-bh1750" role="doc-biblioref">ROHM Semiconductor 2011</a>)</span>. Do not cover it with a dark box.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-gerak" class="level2" data-number="B.3">
+<h2 data-number="B.3" class="anchored" data-anchor-id="sec-b-gerak"><span class="header-section-number">B.3</span> Motion and distance</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Keep two questions apart. A PIR answers whether something moves, while a distance sensor answers how far away it is.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ultrasonic sensor sends sound toward a walking person"><img src="assets/img/lamp-gerak.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-gerak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-gerak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.3: Motion and distance sensors
+</figcaption>
+<div aria-describedby="tbl-b-gerak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">Connection to the ESP32</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">PIR HC-SR501, human motion</td>
+<td style="text-align: left;">3.3&nbsp;V digital output, 5&nbsp;V supply</td>
+<td style="text-align: left;">Its range is 3 to 7 meters <span class="citation" data-cites="hcsr501">(<a href="bab01.html#ref-hcsr501" role="doc-biblioref">Handson Technology, n.d.</a>)</span>. Wait about one minute after power-up. A person who stays still is not seen.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MPU6050, tilt and vibration</td>
+<td style="text-align: left;">I2C, <code>0x68</code> or <code>0x69</code></td>
+<td style="text-align: left;">Attach it to the object. The offset of each axis must be removed first, and Chapter 13 shows how.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">HC-SR04, distance from an echo</td>
+<td style="text-align: left;">Trig to D26, Echo to D27 through a voltage divider</td>
+<td style="text-align: left;">Works at 5&nbsp;V and measures 2 to 400&nbsp;cm <span class="citation" data-cites="hcsr04">(<a href="bab01.html#ref-hcsr04" role="doc-biblioref">ElecFreaks, n.d.</a>)</span>. Cloth and slanted objects make the echo disappear.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">JSN-SR04T, distance, waterproof</td>
+<td style="text-align: left;">like the HC-SR04</td>
+<td style="text-align: left;">Measures about 25 to 450&nbsp;cm <span class="citation" data-cites="jsn-sr04t">(<a href="bab01.html#ref-jsn-sr04t" role="doc-biblioref">ArduPilot, n.d.</a>)</span>. Anything closer than 25&nbsp;cm is not measured.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">VL53L0X, distance from light</td>
+<td style="text-align: left;">I2C, <code>0x29</code></td>
+<td style="text-align: left;">Measures up to about 2 meters <span class="citation" data-cites="st-vl53l0x">(<a href="bab01.html#ref-st-vl53l0x" role="doc-biblioref">STMicroelectronics 2024</a>)</span>. All modules have the same address, so two modules need the XSHUT pin. Water and glass can fool it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Infrared proximity, whether something is near</td>
+<td style="text-align: left;">digital output</td>
+<td style="text-align: left;">The distance depends on the color of the object, and sunlight disturbs it.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-posisi" class="level2" data-number="B.4">
+<h2 data-number="B.4" class="anchored" data-anchor-id="sec-b-posisi"><span class="header-section-number">B.4</span> Doors, positions, and safety</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>All sensors in this group have only two states. That simplicity makes them good safety devices, because there is no unit to miscalculate.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A door with a magnet, and a float switch inside a tank"><img src="assets/img/lamp-posisi.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-posisi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-posisi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.4: Position and safety sensors
+</figcaption>
+<div aria-describedby="tbl-b-posisi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">Connection to the ESP32</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Magnetic switch, door open or closed</td>
+<td style="text-align: left;">input pin with <code>INPUT_PULLUP</code></td>
+<td style="text-align: left;">The magnet must be aligned and close enough. The glass breaks easily when its legs are bent.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Hall sensor, whether a magnet is present</td>
+<td style="text-align: left;">digital output, some need a pull-up resistor</td>
+<td style="text-align: left;">Check its working voltage, because many types need 5&nbsp;V. Some types recognize only one pole of a magnet.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Limit switch, end of a movement</td>
+<td style="text-align: left;">input pin with <code>INPUT_PULLUP</code></td>
+<td style="text-align: left;">Its contact bounces, so it needs debouncing as in Chapter 4.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Float switch, water level limit</td>
+<td style="text-align: left;">input pin with <code>INPUT_PULLUP</code></td>
+<td style="text-align: left;">It can cut off a pump without going through the program. Check the mounting direction, because turning the float over reverses its state.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-air" class="level2" data-number="B.5">
+<h2 data-number="B.5" class="anchored" data-anchor-id="sec-b-air"><span class="header-section-number">B.5</span> Water, soil, and gas</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The sensors in this group measure something uneven. Soil near the edge of a pot differs from soil in the middle, and air near a window differs from air near a stove. The position of the sensor matters as much as its type.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A potted plant with a sensor in its soil, and raindrops"><img src="assets/img/lamp-tanah.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-air" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-air-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.5: Water, soil, and gas sensors
+</figcaption>
+<div aria-describedby="tbl-b-air-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">Connection to the ESP32</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Capacitive soil moisture</td>
+<td style="text-align: left;">analog to D34</td>
+<td style="text-align: left;">Must be calibrated in dry soil and in wet soil. The electronics at its top end must not get wet. The resistive type is cheaper, but its electrodes corrode quickly.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Rain sensor</td>
+<td style="text-align: left;">digital and analog outputs</td>
+<td style="text-align: left;">Its electrodes corrode if current flows all the time. Power it only for a moment while reading.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Water flow sensor, flow rate</td>
+<td style="text-align: left;">pulses, counted with an interrupt</td>
+<td style="text-align: left;">The YF-S201 gives about 450 pulses per liter, for 1 to 30 liters per minute <span class="citation" data-cites="yfs201">(<a href="bab01.html#ref-yfs201" role="doc-biblioref">Roboter-Bausatz.de, n.d.</a>)</span>. Its output is 5&nbsp;V, so it needs a voltage divider.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MQ-2 and MQ-135 gas</td>
+<td style="text-align: left;">analog to D32 through a voltage divider</td>
+<td style="text-align: left;">Contains a heater that uses up to 190&nbsp;mA at 5&nbsp;V <span class="citation" data-cites="winsen-mq2">(<a href="bab01.html#ref-winsen-mq2" role="doc-biblioref">Winsen Electronics 2021</a>)</span>. It needs a long warm-up before it can be trusted. Its result is a hint, not an official safety device.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Water quality: pH, dissolved solids, turbidity</td>
+<td style="text-align: left;">analog through its amplifier board</td>
+<td style="text-align: left;">Needs calibration solutions. A pH electrode must be stored wet.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-lain" class="level2" data-number="B.6">
+<h2 data-number="B.6" class="anchored" data-anchor-id="sec-b-lain"><span class="header-section-number">B.6</span> Weight, electricity, identity, and human input</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sensors that do not fit the earlier groups are gathered here. Some of them use special libraries, so look for an example program before you decide.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small scale next to an identity card"><img src="assets/img/lamp-berat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-lain" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-lain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.6: Other sensors and human input
+</figcaption>
+<div aria-describedby="tbl-b-lain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">Connection to the ESP32</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Load cell with HX711, weight</td>
+<td style="text-align: left;">two special wires, data and clock</td>
+<td style="text-align: left;">24-bit resolution with 10 or 80 readings per second <span class="citation" data-cites="avia-hx711">(<a href="bab01.html#ref-avia-hx711" role="doc-biblioref">Avia Semiconductor, n.d.</a>)</span>. Not I2C. Needs taring and calibration with a known load.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">INA219, DC current and voltage</td>
+<td style="text-align: left;">I2C, <code>0x40</code></td>
+<td style="text-align: left;">Placed in the positive line of the load, up to 26&nbsp;V. The common module measures up to 3.2&nbsp;A <span class="citation" data-cites="ti-ina219">(<a href="bab01.html#ref-ti-ina219" role="doc-biblioref">Texas Instruments 2015</a>)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MFRC522 RFID, cards</td>
+<td style="text-align: left;">SPI</td>
+<td style="text-align: left;">For 3.3&nbsp;V only. The card must be very close.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Microphone, sound level</td>
+<td style="text-align: left;">analog or I2S</td>
+<td style="text-align: left;">Measure loudness only. Do not record people’s conversations.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Potentiometer, rotary input</td>
+<td style="text-align: left;">analog to D34</td>
+<td style="text-align: left;">Use 10&nbsp;kΩ. The middle leg goes to the pin.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Button</td>
+<td style="text-align: left;"><code>INPUT_PULLUP</code></td>
+<td style="text-align: left;">Reads <code>LOW</code> when pressed, and needs debouncing.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-aktuator" class="level2" data-number="B.7">
+<h2 data-number="B.7" class="anchored" data-anchor-id="sec-b-aktuator"><span class="header-section-number">B.7</span> Actuators and outputs</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Remember the limit of this course, which is at most 12&nbsp;V DC. Small LEDs and buzzers may be used as extras, but they do not yet meet the actuator requirement of the final project.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A fan, a lamp, and a pump in a row"><img src="assets/img/lamp-aktuator.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-aktuator" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-aktuator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.7: Actuators and outputs
+</figcaption>
+<div aria-describedby="tbl-b-aktuator-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">How to drive it</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Small LED, signal</td>
+<td style="text-align: left;">directly from a pin through a 220&nbsp;Ω resistor</td>
+<td style="text-align: left;">One resistor for each LED.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12&nbsp;V LED strip, lighting</td>
+<td style="text-align: left;">MOSFET module, brightness with PWM</td>
+<td style="text-align: left;">Its current grows with its length. Calculate first, then choose the adapter.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Active and passive buzzer, sound</td>
+<td style="text-align: left;">driver module if the current is above 10&nbsp;mA</td>
+<td style="text-align: left;">An active buzzer only needs a voltage. A passive buzzer needs a tone signal.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SSD1306 OLED, display</td>
+<td style="text-align: left;">I2C, usually <code>0x3C</code></td>
+<td style="text-align: left;">Efficient and clear in the dark, but small.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">16 by 2 LCD with an I2C module, display</td>
+<td style="text-align: left;">I2C, often <code>0x27</code> or <code>0x3F</code></td>
+<td style="text-align: left;">Usually needs 5&nbsp;V. If no text appears, turn the contrast screw first.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">DC fan, air flow</td>
+<td style="text-align: left;">MOSFET module or relay module</td>
+<td style="text-align: left;">Its starting current is larger than its working current. Add a flyback diode.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">DC pump, water flow</td>
+<td style="text-align: left;">MOSFET module or relay module</td>
+<td style="text-align: left;">Do not run it without water. Add a flyback diode, and keep its connections away from water.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Servo, angle</td>
+<td style="text-align: left;">50&nbsp;Hz PWM signal to D13, its own 5&nbsp;V supply</td>
+<td style="text-align: left;">SG90 type: 60 degrees in 0.1&nbsp;seconds <span class="citation" data-cites="towerpro-sg90">(<a href="bab01.html#ref-towerpro-sg90" role="doc-biblioref">Tower Pro, n.d.</a>)</span>. Its power does not come from the 3V3 pin.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Solenoid, lock or valve</td>
+<td style="text-align: left;">MOSFET module or relay module</td>
+<td style="text-align: left;">Gets hot when it stays on for long. Add a flyback diode.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12&nbsp;V resistive heater</td>
+<td style="text-align: left;">MOSFET module</td>
+<td style="text-align: left;">Its power is <span class="math inline">\(V^2 \div R\)</span>. A thermal cutoff is required, and it must never be left alone.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-penggerak" class="level2" data-number="B.8">
+<h2 data-number="B.8" class="anchored" data-anchor-id="sec-b-penggerak"><span class="header-section-number">B.8</span> Drivers and interfaces</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The components in this group stand between the microcontroller and the other parts, and make the two understand each other.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A relay module between a chip and a motor"><img src="assets/img/lamp-penggerak.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-penggerak" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-penggerak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.8: Drivers and interfaces
+</figcaption>
+<div aria-describedby="tbl-b-penggerak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">When to choose it</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Relay module</td>
+<td style="text-align: left;">on-off loads that rarely switch</td>
+<td style="text-align: left;">Its contacts wear out over time. Some modules turn on when the pin is <code>LOW</code>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MOSFET module</td>
+<td style="text-align: left;">DC loads controlled with PWM</td>
+<td style="text-align: left;">Choose one that turns fully on at 3.3&nbsp;V. Check whether it has a flyback diode.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Two-way motor driver (<em>H-bridge</em>)</td>
+<td style="text-align: left;">motors that must turn both ways</td>
+<td style="text-align: left;">Needs two direction pins and one PWM. Check how much voltage is lost inside it.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Voltage divider</td>
+<td style="text-align: left;">slow 5&nbsp;V signals going to the ESP32</td>
+<td style="text-align: left;">Use 1&nbsp;kΩ on top and 2&nbsp;kΩ at the bottom. It works in one direction only.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Level shifter</td>
+<td style="text-align: left;">I2C or two-way signals between 5&nbsp;V and 3.3&nbsp;V</td>
+<td style="text-align: left;">Its low side connects to 3.3&nbsp;V, and the two grounds are joined.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TCA9548A I2C bus selector</td>
+<td style="text-align: left;">two or more sensors with the same address</td>
+<td style="text-align: left;">Select the channel first, then read the sensor <span class="citation" data-cites="ti-tca9548a">(<a href="bab01.html#ref-ti-tca9548a" role="doc-biblioref">Texas Instruments 2024</a>)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">microSD card</td>
+<td style="text-align: left;">data logging without the internet</td>
+<td style="text-align: left;">SPI, 3.3&nbsp;V. Close the file before the power is unplugged.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-daya" class="level2" data-number="B.9">
+<h2 data-number="B.9" class="anchored" data-anchor-id="sec-b-daya"><span class="header-section-number">B.9</span> Power supply and protection</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>This part is used when you make the power budget in Chapter 7 and when you build in Chapter 12.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A battery, a fuse, and an adapter"><img src="assets/img/lamp-daya.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-b-daya" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-b-daya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;B.9: Power supply and protection
+</figcaption>
+<div aria-describedby="tbl-b-daya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 27%">
+<col style="width: 44%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Name and use</th>
+<th style="text-align: left;">When to choose it</th>
+<th style="text-align: left;">Important numbers and traps</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">12&nbsp;V adapter</td>
+<td style="text-align: left;">systems that are always near a wall socket</td>
+<td style="text-align: left;">Choose at least 1.5&nbsp;times the largest current. Never open the adapter.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Power bank</td>
+<td style="text-align: left;">short demonstrations from 5&nbsp;V</td>
+<td style="text-align: left;">Some types turn themselves off when the load is small.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Lithium battery</td>
+<td style="text-align: left;">systems that are carried around</td>
+<td style="text-align: left;">A charging and protection module is required. Do not use a battery that is swollen or dented.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Small solar panel</td>
+<td style="text-align: left;">low-power outdoor systems</td>
+<td style="text-align: left;">Its power follows the light, so it still needs a battery.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Buck module</td>
+<td style="text-align: left;">lowering 12&nbsp;V to 5&nbsp;V</td>
+<td style="text-align: left;">Set its output with a multimeter before you connect the ESP32.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Linear regulator</td>
+<td style="text-align: left;">small voltage differences</td>
+<td style="text-align: left;">The difference turns into heat.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Fuse</td>
+<td style="text-align: left;">the positive line from the supply</td>
+<td style="text-align: left;">Choose about 1.5&nbsp;times the working current, slow-blow for motors.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1N4007 diode</td>
+<td style="text-align: left;">the way back for coil current</td>
+<td style="text-align: left;">Its band faces the positive side.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-b-aturan" class="level2" data-number="B.10">
+<h2 data-number="B.10" class="anchored" data-anchor-id="sec-b-aturan"><span class="header-section-number">B.10</span> Four rules for every module</h2>
+<ol>
+<li>Find its working voltage and its output voltage first. A 5&nbsp;V output must not go straight into the ESP32.</li>
+<li>Join all the grounds before you connect any signal.</li>
+<li>Test one module by itself with the shortest example program, then combine it with other modules.</li>
+<li>Write its character card as in Chapter 6. A sensor you cannot explain will give you a hard time on Demo Day.</li>
+</ol>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-aosong-aht20" class="csl-entry" role="listitem">
+Aosong Electronics. 2020. <em><span class="nocase">AHT20 Temperature and Humidity Sensor</span></em>.
+</div>
+<div id="ref-aosong-dht11" class="csl-entry" role="listitem">
+Aosong Electronics. n.d. <em><span class="nocase">DHT11 Humidity and Temperature Sensor</span></em>.
+</div>
+<div id="ref-jsn-sr04t" class="csl-entry" role="listitem">
+ArduPilot. n.d. <span>“<span>Waterproof JSN-SR04T Ultrasonic Distance Sensor</span>.”</span> Accessed December 30, 2026. <a href="https://ardupilot.org/sub/docs/common-jsn-sr04t.html">https://ardupilot.org/sub/docs/common-jsn-sr04t.html</a>.
+</div>
+<div id="ref-avia-hx711" class="csl-entry" role="listitem">
+Avia Semiconductor. n.d. <em><span class="nocase">HX711: 24-Bit Analog-to-Digital Converter for Weigh Scales</span></em>. Accessed December 30, 2026. <a href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf">https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf</a>.
+</div>
+<div id="ref-bosch-bme280" class="csl-entry" role="listitem">
+Bosch Sensortec. n.d. <em><span class="nocase">BME280: Combined Humidity and Pressure Sensor, Final Data Sheet</span></em>. Accessed December 30, 2026. <a href="https://cdn.sparkfun.com/assets/5/3/0/f/7/BME280_Datasheet.pdf">https://cdn.sparkfun.com/assets/5/3/0/f/7/BME280_Datasheet.pdf</a>.
+</div>
+<div id="ref-hcsr04" class="csl-entry" role="listitem">
+ElecFreaks. n.d. <em><span>Ultrasonic Ranging Module HC-SR04</span></em>.
+</div>
+<div id="ref-hcsr501" class="csl-entry" role="listitem">
+Handson Technology. n.d. <em><span>HC-SR501 PIR Motion Detector</span></em>. <a href="https://handsontec.com/dataspecs/sensor/PIR%20SR501%20Motion%20Sensor.pdf">https://handsontec.com/dataspecs/sensor/PIR%20SR501%20Motion%20Sensor.pdf</a>.
+</div>
+<div id="ref-maxim-ds18b20" class="csl-entry" role="listitem">
+Maxim Integrated. 2019. <em><span>DS18B20 Programmable Resolution 1-Wire Digital Thermometer</span></em>. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf</a>.
+</div>
+<div id="ref-yfs201" class="csl-entry" role="listitem">
+Roboter-Bausatz.de. n.d. <em><span>YF-S201 Hall Effect Water Flow Sensor</span></em>. Accessed December 30, 2026. <a href="https://roboter-bausatz.de/datasheet/RBS11099.pdf">https://roboter-bausatz.de/datasheet/RBS11099.pdf</a>.
+</div>
+<div id="ref-rohm-bh1750" class="csl-entry" role="listitem">
+ROHM Semiconductor. 2011. <em><span>BH1750FVI: Digital 16bit Serial Output Type Ambient Light Sensor IC</span></em>.
+</div>
+<div id="ref-st-vl53l0x" class="csl-entry" role="listitem">
+STMicroelectronics. 2024. <em><span class="nocase">VL53L0X Time-of-Flight Ranging Sensor</span></em>. <a href="https://www.st.com/en/imaging-and-photonics-solutions/vl53l0x.html">https://www.st.com/en/imaging-and-photonics-solutions/vl53l0x.html</a>.
+</div>
+<div id="ref-ti-ina219" class="csl-entry" role="listitem">
+Texas Instruments. 2015. <em><span class="nocase">INA219 Zero-Drift, Bidirectional Current/Power Monitor with I2C Interface</span></em>. <a href="https://www.ti.com/product/INA219">https://www.ti.com/product/INA219</a>.
+</div>
+<div id="ref-ti-tca9548a" class="csl-entry" role="listitem">
+Texas Instruments. 2024. <em><span class="nocase">TCA9548A Low-Voltage 8-Channel I2C Switch with Reset</span></em>. <a href="https://www.ti.com/product/TCA9548A">https://www.ti.com/product/TCA9548A</a>.
+</div>
+<div id="ref-towerpro-sg90" class="csl-entry" role="listitem">
+Tower Pro. n.d. <em><span class="nocase">SG90 9 g Micro Servo</span></em>. Accessed December 30, 2026. <a href="https://bit.nkust.edu.tw/~csshieh/teach/111A/mc/datasheet/SG90.pdf">https://bit.nkust.edu.tw/~csshieh/teach/111A/mc/datasheet/SG90.pdf</a>.
+</div>
+<div id="ref-winsen-mq2" class="csl-entry" role="listitem">
+Winsen Electronics. 2021. <em><span>MQ-2 Flammable Gas Sensor Manual</span></em>. <a href="https://www.winsen-sensor.com/d/files/manual/mq-2.pdf">https://www.winsen-sensor.com/d/files/manual/mq-2.pdf</a>.
+</div>
+</div>
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./lampiran-a.html" class="pagination-link" aria-label="Formula Sheets">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

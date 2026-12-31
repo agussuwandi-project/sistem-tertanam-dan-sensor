@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="302.4pt" height="194.4pt" viewBox="0 0 302.4 194.4" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 194.4 
+L 302.4 194.4 
+L 302.4 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 21.6 56.698095 
+L 30.537931 62.808152 
+L 39.475862 67.538471 
+L 48.413793 63.348719 
+L 57.351724 55.766442 
+L 66.289655 46.193763 
+L 75.227586 71.234303 
+L 84.165517 66.431018 
+L 93.103448 67.810085 
+L 102.041379 80.370791 
+L 110.97931 68.743407 
+L 119.917241 69.521658 
+L 128.855172 52.819947 
+L 137.793103 62.585765 
+L 146.731034 74.182668 
+L 155.668966 56.531452 
+L 164.606897 64.330361 
+L 173.544828 75.114665 
+L 182.482759 66.199548 
+L 191.42069 152.928 
+L 200.358621 68.355309 
+L 209.296552 61.328945 
+L 218.234483 79.042452 
+L 227.172414 63.642116 
+L 236.110345 53.681486 
+L 245.048276 54.928644 
+L 253.986207 52.942734 
+L 262.924138 52.855618 
+L 271.862069 49.992865 
+L 280.8 70.255906 
+" clip-path="url(#p4f073955d3)" style="fill: none; stroke: #21346b; stroke-width: 5; stroke-linecap: round"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p4f073955d3">
+   <rect x="0" y="0" width="302.4" height="194.4"/>
+  </clipPath>
+ </defs>
+</svg>

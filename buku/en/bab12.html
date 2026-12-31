@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Building It Neatly and Joining the System – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab13.html" rel="next">
+<link href="./bab11.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab12.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-satuujung" id="toc-sec-satuujung" class="nav-link active" data-scroll-target="#sec-satuujung"><span class="header-section-number">12.1</span> One loose end is enough</a></li>
+  <li><a href="#sec-tataletak" id="toc-sec-tataletak" class="nav-link" data-scroll-target="#sec-tataletak"><span class="header-section-number">12.2</span> Layout: draw first, build later</a></li>
+  <li><a href="#sec-jalurdaya" id="toc-sec-jalurdaya" class="nav-link" data-scroll-target="#sec-jalurdaya"><span class="header-section-number">12.3</span> Power paths, ground, and wire size</a></li>
+  <li><a href="#sec-konektorkotak" id="toc-sec-konektorkotak" class="nav-link" data-scroll-target="#sec-konektorkotak"><span class="header-section-number">12.4</span> Connectors, fuses, and the box</a></li>
+  <li><a href="#sec-anggaranfinal" id="toc-sec-anggaranfinal" class="nav-link" data-scroll-target="#sec-anggaranfinal"><span class="header-section-number">12.5</span> The final power budget</a></li>
+  <li><a href="#sec-tidurdalam" id="toc-sec-tidurdalam" class="nav-link" data-scroll-target="#sec-tidurdalam"><span class="header-section-number">12.6</span> Sleeping between two jobs</a></li>
+  <li><a href="#sec-rakitblok" id="toc-sec-rakitblok" class="nav-link" data-scroll-target="#sec-rakitblok"><span class="header-section-number">12.7</span> Practice 1: assembling by block, then checking the paths</a></li>
+  <li><a href="#sec-empatarus" id="toc-sec-empatarus" class="nav-link" data-scroll-target="#sec-empatarus"><span class="header-section-number">12.8</span> Practice 2: measuring the current in four states</a></li>
+  <li><a href="#sec-ujigoyang" id="toc-sec-ujigoyang" class="nav-link" data-scroll-target="#sec-ujigoyang"><span class="header-section-number">12.9</span> Practice 3: shaking the running system</a></li>
+  <li><a href="#sec-sumberdaya" id="toc-sec-sumberdaya" class="nav-link" data-scroll-target="#sec-sumberdaya"><span class="header-section-number">12.10</span> Choosing a power source (independent reading)</a></li>
+  <li><a href="#sec-ina219" id="toc-sec-ina219" class="nav-link" data-scroll-target="#sec-ina219"><span class="header-section-number">12.11</span> Measuring current with the INA219 (independent reading)</a></li>
+  <li><a href="#sec-papanpcb" id="toc-sec-papanpcb" class="nav-link" data-scroll-target="#sec-papanpcb"><span class="header-section-number">12.12</span> Permanent boards and PCBs (independent reading, enrichment)</a></li>
+  <li><a href="#sec-perbaikisolder" id="toc-sec-perbaikisolder" class="nav-link" data-scroll-target="#sec-perbaikisolder"><span class="header-section-number">12.13</span> Checking and repairing solder (independent reading)</a></li>
+  <li><a href="#sec-rangkuman12" id="toc-sec-rangkuman12" class="nav-link" data-scroll-target="#sec-rangkuman12"><span class="header-section-number">12.14</span> Summary</a></li>
+  <li><a href="#sec-cek-paham12" id="toc-sec-cek-paham12" class="nav-link" data-scroll-target="#sec-cek-paham12"><span class="header-section-number">12.15</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan12" id="toc-sec-latihan12" class="nav-link" data-scroll-target="#sec-latihan12"><span class="header-section-number">12.16</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-13" id="toc-next-in-chapter-13" class="nav-link" data-scroll-target="#next-in-chapter-13">Next in Chapter 13</a></li>
+  <li><a href="#bibliography-of-chapter-12" id="toc-bibliography-of-chapter-12" class="nav-link" data-scroll-target="#bibliography-of-chapter-12">Bibliography of Chapter 12</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab12" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab12-pembuka.png" class="img-fluid" alt="Illustration: on the left, Fajar ties the hatching box to the seat of a motorbike. In the middle, the inside of the box is shown twice: before tidying the wires are tangled, after tidying everything runs parallel and has labels. On the right, Seno holds a multimeter."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Map of Chapter 12</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can assemble all parts of your project into one neat system that passes a continuity test, keeps running when it is shaken, and has a power budget based on measured currents <em>(Sub-CPMK 122, level C3, applying)</em>.</p>
+<ul>
+<li>Theory in class (about 100&nbsp;minutes): Sections <a href="#sec-satuujung" class="quarto-xref"><span>12.1</span></a> to <a href="#sec-tidurdalam" class="quarto-xref"><span>12.6</span></a>.</li>
+<li>Practice in class (about 100&nbsp;minutes): Sections <a href="#sec-rakitblok" class="quarto-xref"><span>12.7</span></a> to <a href="#sec-ujigoyang" class="quarto-xref"><span>12.9</span></a>, in which you assemble block by block, measure the current, and then shake the running system.</li>
+<li>Independent reading (about 120&nbsp;minutes): Sections <a href="#sec-sumberdaya" class="quarto-xref"><span>12.10</span></a> to <a href="#sec-perbaikisolder" class="quarto-xref"><span>12.13</span></a>, and the Exercises.</li>
+<li>Result of this week: Assignment 4, parts 2A and 2B.</li>
+</ul>
+</div></div>
+<p>In simpler words, after this chapter you can do these four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Build a circuit that is neat and easy to check</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A circuit with parallel, labelled wires"><img src="assets/img/il12-rapi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Check every path before the power is switched on</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A multimeter that beeps when it touches both ends of a wire"><img src="assets/img/il12-bunyi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Set up a power budget from measured currents</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four current bars of different heights"><img src="assets/img/il12-arus-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Make a battery last longer by sleeping</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 board asleep under the moon"><img src="assets/img/il12-tidur-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The hatching box is finally ready to be handed over. Fajar ties it to the seat of his motorbike and takes it 12&nbsp;km to the house of Wulan’s uncle. Last night the box still worked perfectly on his desk. When it is switched on over there, not a single light comes on.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The hatching box tied to the seat of a motorbike that rides over a bumpy road"><img src="assets/img/il12-motor.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>They open the lid. Inside are 22 jumper wires wound around each other, and half of them have the same color. Fajar needs one hour to find the cause: one end of a ground wire has slipped out by two millimeters. Nothing is wrong with his program, his sensor, or his heater.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A tangle of jumper wires on a breadboard"><img src="assets/img/il12-kusut.svg" alt="" width="346" height="259"></div>
+</div>
+<p>For eleven weeks you have been making parts that are correct. This week you join them in a way that keeps them correct after they have been moved, bumped, and left on for days.</p>
+<section id="sec-satuujung" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-satuujung"><span class="header-section-number">12.1</span> One loose end is enough</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Fajar’s hatching box only works if all of its connections are good. Connections arranged like this are similar to a chain: what counts is not the strongest link, but whether any link is open. The longer the chain, the smaller the chance that all links survive.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A chain with many links, one of them open"><img src="assets/img/il12-rantai.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.1 (The probability that all connections survive)</span></div><div class="kotak-isi">
+<p>If each connection survives with probability <span class="math inline">\(p\)</span> and the connections do not affect each other, the probability that all <span class="math inline">\(n\)</span> connections survive is</p>
+<p><span class="math display">\[P = p^n.\]</span></p>
+<p>Source: the multiplication rule for independent events, applied to a system that dies if one of its connections comes loose.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.1 (Twenty-two jumper wires)</span></div><div class="kotak-isi">
+<p>Each end of a jumper wire has a 99% chance of staying in place during the trip. Fajar’s box has 22 jumper wires. What is the chance that his box arrives alive? What if almost all of them are replaced by soldered wires, so that only 8 ends can still come loose?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n = 22 \cdot 2 = 44\)</span> ends</td>
+<td style="text-align: left;">Each wire has two ends.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0.99^{44} \approx 0.64\)</span></td>
+<td style="text-align: left;">One out of three trips fails.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0.99^{8} \approx 0.92\)</span></td>
+<td style="text-align: left;">There are fewer connections, not better ones.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The number 99% sounds safe, but “almost certain” 44&nbsp;times in a row is no longer certain. There are two ways to improve it: make each connection stronger, and reduce the number of connections. Building neatly does both at once.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three motorbikes, one of them carrying a dead box"><img src="assets/img/il12-tigajalan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-tataletak" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-tataletak"><span class="header-section-number">12.2</span> Layout: draw first, build later</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A pleasant kitchen has a sink, a cutting table, and a stove that are separate but close together in the order of the work. A circuit is the same. Parts that work together are placed near each other, and noisy parts are kept away from sensitive ones.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A kitchen with a separate sink, cutting table, and stove"><img src="assets/img/il12-dapur.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-tataletak" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Plan of the box from above. On the left, the sensor area with the thermistor and its resistor. In the middle, the brain area with the ESP32 and the OLED. At the top right, the power area with the jack, the fuse, and the buck module. At the bottom right, the actuator area with the MOSFET module and its terminal. The thick power wires stay on the right side and do not cross the signal wires.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tataletak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tataletak.svg" class="img-fluid figure-img" alt="Plan of the box from above. On the left, the sensor area with the thermistor and its resistor. In the middle, the brain area with the ESP32 and the OLED. At the top right, the power area with the jack, the fuse, and the buck module. At the bottom right, the actuator area with the MOSFET module and its terminal. The thick power wires stay on the right side and do not cross the signal wires.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tataletak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.1: Four areas inside the box. Large currents stay on the right side, and the sensor stays on the left side.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Draw a plan like <a href="#fig-tataletak" class="quarto-xref">Figure&nbsp;<span>12.1</span></a> on paper before you cut the first wire. Paper can be erased in ten seconds, but a solder joint cannot.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sheet with a plan of four colored areas and a pencil"><img src="assets/img/il12-empataturan.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The five habits below apply to a neat breadboard as well as to a permanent board.</p>
+<ol>
+<li><strong>Separate the areas.</strong> Keep the wires of motors, relays, and buck modules away from analog sensor wires.</li>
+<li><strong>Use different colors.</strong> Red for plus, black for ground, and other colors for signals. Do not use red or black for a signal, even if you have run out of other wires.</li>
+<li><strong>Label both ends.</strong> Write the name of the net, for example “D34”, not “wire 7”.</li>
+<li><strong>Cut to length.</strong> A wire of the right length does not tangle, and nothing pulls at its ends.</li>
+<li><strong>Leave test points.</strong> You will need them when something does not work.</li>
+</ol>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.1 (Test point)</span></div><div class="kotak-isi">
+<p>A <strong>test point</strong> is a place that is left open on purpose so that the tip of a multimeter lead can touch it without anything being unplugged. A test point has a name and the value it should show.</p>
+<p>Source: compiled from <span class="citation" data-cites="scherz2016">Scherz and Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.2 (Which test points do you need?)</span></div><div class="kotak-isi">
+<p>The hatching box uses a 12&nbsp;V adapter, a fuse, a 5&nbsp;V buck module, an ESP32, a thermistor on D34, and a MOSFET module on D25. Choose six test points, and write down the value each should show.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (1) 12&nbsp;V after the fuse: 12&nbsp;V. (2) Output of the buck module: 5&nbsp;V. (3) The 3V3 pin of the ESP32: 3.3&nbsp;V. (4) Ground: 0&nbsp;V, the place for the black lead. (5) D34: between 1 and 2.5&nbsp;V at room temperature. (6) D25: 0 or 3.3&nbsp;V. With these six numbers, you can find the dead part within a minute.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A board with six small named circles"><img src="assets/img/il12-titikuji.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>A neat breadboard and a permanent board are worth the same in Assignment 4. <a href="#tbl-breadboardpermanen" class="quarto-xref">Table&nbsp;<span>12.1</span></a> helps you choose.</p>
+<div id="tbl-breadboardpermanen" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-breadboardpermanen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.1: Neat breadboard or permanent board?
+</figcaption>
+<div aria-describedby="tbl-breadboardpermanen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Aspect</th>
+<th style="text-align: left;">Neat breadboard</th>
+<th style="text-align: left;">Permanent board</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">changing the circuit</td>
+<td style="text-align: left;">easy</td>
+<td style="text-align: left;">solder has to be removed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">resistance to shaking</td>
+<td style="text-align: left;">sufficient, if the wires are short and held down</td>
+<td style="text-align: left;">good</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">load current</td>
+<td style="text-align: left;">1&nbsp;A at most, as in Chapter 3</td>
+<td style="text-align: left;">depends on the wires and solder tracks</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">building time</td>
+<td style="text-align: left;">about 1 hour</td>
+<td style="text-align: left;">about 3&nbsp;hours</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">suitable if</td>
+<td style="text-align: left;">the circuit may still change</td>
+<td style="text-align: left;">the circuit has been fully tested</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-jalurdaya" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-jalurdaya"><span class="header-section-number">12.3</span> Power paths, ground, and wire size</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A thin, long hose holds back water. A thin, long wire holds back current. So far your wires were short and the currents small, so we ignored their resistance. With a 2&nbsp;A heater, that resistance can no longer be ignored.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thin hose and a thick hose filling two buckets of the same size"><img src="assets/img/il12-selang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.2 (AWG wire size)</span></div><div class="kotak-isi">
+<p><strong>AWG</strong> (<em>American wire gauge</em>) is a number for the size of a wire. The larger the number, the thinner the wire. Each size has a fixed cross-section and a fixed resistance per meter.</p>
+<p>Source: <span class="citation" data-cites="nbs-kabel">National Bureau of Standards (<a href="bab01.html#ref-nbs-kabel" role="doc-biblioref">1966</a>)</span>.</p>
+</div></div>
+<div id="tbl-awg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-awg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.2: Copper wire at 20&nbsp;°C. The resistances follow <span class="citation" data-cites="nbs-kabel">National Bureau of Standards (<a href="bab01.html#ref-nbs-kabel" role="doc-biblioref">1966</a>)</span>, and the current limits are half the figures for wires inside a box in <span class="citation" data-cites="hyperphysics-awg">Nave (<a href="bab01.html#ref-hyperphysics-awg" role="doc-biblioref">n.d.</a>)</span>.
+</figcaption>
+<div aria-describedby="tbl-awg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">AWG</th>
+<th style="text-align: center;">Area (mm<sup>2</sup>)</th>
+<th style="text-align: center;">Resistance per meter</th>
+<th style="text-align: center;">Largest current in this course</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">0.08</td>
+<td style="text-align: center;">213&nbsp;mΩ</td>
+<td style="text-align: center;">0.7&nbsp;A</td>
+<td style="text-align: left;">signals, ribbon jumper wires</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">0.13</td>
+<td style="text-align: center;">134&nbsp;mΩ</td>
+<td style="text-align: center;">1.1&nbsp;A</td>
+<td style="text-align: left;">signals and sensors</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">0.20</td>
+<td style="text-align: center;">84&nbsp;mΩ</td>
+<td style="text-align: center;">1.7&nbsp;A</td>
+<td style="text-align: left;">sensors far away</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">0.33</td>
+<td style="text-align: center;">53&nbsp;mΩ</td>
+<td style="text-align: center;">3.5&nbsp;A</td>
+<td style="text-align: left;">the 5&nbsp;V path, fans, small pumps</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0.52</td>
+<td style="text-align: center;">33&nbsp;mΩ</td>
+<td style="text-align: center;">5.5&nbsp;A</td>
+<td style="text-align: left;">the 12&nbsp;V path, heaters</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">0.82</td>
+<td style="text-align: center;">21&nbsp;mΩ</td>
+<td style="text-align: center;">8&nbsp;A</td>
+<td style="text-align: left;">long 12&nbsp;V paths</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.2 (Voltage lost in a wire)</span></div><div class="kotak-isi">
+<p>A wire that is <span class="math inline">\(\ell\)</span> meters long with a resistance of <span class="math inline">\(r\)</span> ohms per meter carries the current twice, on the way out and on the way back. If its connections have a resistance of <span class="math inline">\(R_s\)</span>, the lost voltage is</p>
+<p><span class="math display">\[V_h = I\,(2\,\ell\,r + R_s).\]</span></p>
+<p>In this course, the lost voltage is at most 3% of the supply voltage.</p>
+<p>Source: Ohm’s law (Property 2.1) for wires in series. The 3% limit is a rule of this course.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.3 (The warm heater wire)</span></div><div class="kotak-isi">
+<p>Fajar connects a 12&nbsp;V, 2&nbsp;A heater with AWG 28 jumper wire over a distance of 0.5&nbsp;m. There are four connections in the path, 20&nbsp;mΩ each. How much voltage is lost? Compare it with AWG 20 wire.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: center;">AWG 28</th>
+<th style="text-align: center;">AWG 20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">wire out and back, <span class="math inline">\(2 \cdot 0.5 \cdot r\)</span></td>
+<td style="text-align: center;">0.213&nbsp;Ω</td>
+<td style="text-align: center;">0.033&nbsp;Ω</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">four connections</td>
+<td style="text-align: center;">0.080&nbsp;Ω</td>
+<td style="text-align: center;">0.080&nbsp;Ω</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">voltage lost at 2&nbsp;A</td>
+<td style="text-align: center;">0.59&nbsp;V</td>
+<td style="text-align: center;">0.23&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">compared with 12&nbsp;V</td>
+<td style="text-align: center;">4.9%</td>
+<td style="text-align: center;">1.9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">heat in the wire and connections</td>
+<td style="text-align: center;">1.17&nbsp;W</td>
+<td style="text-align: center;">0.45&nbsp;W</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The jumper wire fails twice. The lost voltage exceeds 3%, and the current is almost three times the 0.7&nbsp;A limit in <a href="#tbl-awg" class="quarto-xref">Table&nbsp;<span>12.2</span></a>. The heater still gets warm, but so does the wire. With AWG 20, most of the remaining loss is in the connections, not in the wire.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thin wire turns red, a thick wire stays normal"><img src="assets/img/il12-kabelhangat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.4 (The pump far away)</span></div><div class="kotak-isi">
+<p>A 12&nbsp;V, 1&nbsp;A pump is 8&nbsp;m away from its adapter. Which wire do you choose if the resistance of the connections is ignored? Is there another way?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The limit is <span class="math inline">\(3\% \cdot 12 = 0.36\)</span>&nbsp;V. The wire out and back is 16&nbsp;m long, so its resistance per meter may be at most <span class="math inline">\(0.36 \div (1 \cdot 16) = 22.5\)</span>&nbsp;mΩ. AWG 18 meets this. Another way is often cheaper: place the adapter and the board near the pump, and send the data over Wi-Fi. Data does not lose voltage on the way.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The adapter, board, and pump together in the garden, with the data reaching the house over Wi-Fi"><img src="assets/img/il12-pompajauh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div id="fig-jalurdaya" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A 12 volt adapter goes to a 4 ampere fuse and then splits into two branches. The first branch, a thick wire, goes to the heater through the MOSFET module. The second branch goes through a 0.5 ampere fuse to the 5 volt buck module, then to the ESP32 and the sensor. The ground wires of the MOSFET module, the buck module, the ESP32, and the sensor each return to one point near the adapter.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-jalurdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-jalurdaya.svg" class="img-fluid figure-img" alt="A 12 volt adapter goes to a 4 ampere fuse and then splits into two branches. The first branch, a thick wire, goes to the heater through the MOSFET module. The second branch goes through a 0.5 ampere fuse to the 5 volt buck module, then to the ESP32 and the sensor. The ground wires of the MOSFET module, the buck module, the ESP32, and the sensor each return to one point near the adapter.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jalurdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.2: The power paths of the hatching box. Each load gets its own branch, and all grounds meet at one point.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-jalurdaya" class="quarto-xref">Figure&nbsp;<span>12.2</span></a> uses two things you already know, namely the star ground from Chapter 7 and the fuse from Chapter 3. What is new is the order. The fuse comes first, the paths split after the fuse, and the heater current never passes through the wires of the ESP32. The purpose of the small fuse in the second branch is explained in Example 12.6.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four black wires that meet at one point like a star"><img src="assets/img/il12-bintang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Choose a Wire (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Enter the numbers of Example 12.3, and compare the results.</li>
+<li>Raise the current until AWG 22 wire fails. Which limit is passed first, voltage or current?</li>
+<li>Enter the distance and load current of your own project. Write the wire size on your plan.</li>
+</ol>
+<div class="sim" data-sim="pilihkabel"></div>
+</div></div>
+</section>
+<section id="sec-konektorkotak" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-konektorkotak"><span class="header-section-number">12.4</span> Connectors, fuses, and the box</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A wire that is soldered in place cannot be unplugged when the heater has to be replaced. A connector gives you a place that is designed to be opened and closed. Every connector has a current limit, just like a wire.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five kinds of connectors in a row"><img src="assets/img/il12-colokan.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-konektor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-konektor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.3: Connectors that are used often
+</figcaption>
+<div aria-describedby="tbl-konektor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 25%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Connector</th>
+<th style="text-align: left;">Current</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">breadboard hole</td>
+<td style="text-align: left;">1&nbsp;A at most (Chapter 3)</td>
+<td style="text-align: left;">experiments</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pin headers and jumper wires</td>
+<td style="text-align: left;">signals only</td>
+<td style="text-align: left;">the ESP32 and sensor modules</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">JST-XH, 2.5&nbsp;mm pitch</td>
+<td style="text-align: left;">3&nbsp;A with AWG 22 wire <span class="citation" data-cites="jst-xh">(<a href="bab01.html#ref-jst-xh" role="doc-biblioref">J.S.T. Mfg. Co., Ltd., n.d.</a>)</span></td>
+<td style="text-align: left;">sensors, fans, small pumps</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">5.5&nbsp;mm DC jack</td>
+<td style="text-align: left;">2.5&nbsp;A for the PJ-102A type <span class="citation" data-cites="samesky-pj102a">(<a href="bab01.html#ref-samesky-pj102a" role="doc-biblioref">Same Sky 2025</a>)</span></td>
+<td style="text-align: left;">adapters for small systems</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">5.08&nbsp;mm screw terminal</td>
+<td style="text-align: left;">10 to 15&nbsp;A depending on the type <span class="citation" data-cites="ost-terminal">(<a href="bab01.html#ref-ost-terminal" role="doc-biblioref">On-Shore Technology, n.d.</a>)</span></td>
+<td style="text-align: left;">adapters, heaters, large pumps</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.5 (Connectors for the hatching box)</span></div><div class="kotak-isi">
+<p>Choose a connector for: (i) an adapter that carries 2.1&nbsp;A, (ii) a thermistor that must be unplugged when the box is washed, and (iii) a 2&nbsp;A heater.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) A DC jack can carry 2.5&nbsp;A, but the margin is thin. A screw terminal is the calmer choice. (ii) A two-pin JST-XH. This connector fits in only one direction and sits tightly, so it rarely comes loose from vibration. (iii) A screw terminal. JST-XH can carry 3&nbsp;A, but only if the wire is AWG 22.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An adapter, a thermistor, and a heater, each with its connector"><img src="assets/img/il12-pilihkonektor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.3 (A fuse protects the wire)</span></div><div class="kotak-isi">
+<p>The rating of a fuse must be larger than the largest working current, and it must not exceed the current limit of the thinnest wire behind it.</p>
+<p>Source: the rule for choosing a fuse in Chapter 3, combined with <a href="#tbl-awg" class="quarto-xref">Table&nbsp;<span>12.2</span></a>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.6 (A fuse that protects nobody)</span></div><div class="kotak-isi">
+<p>The largest current of the hatching box is 2.12&nbsp;A. Fajar chooses a 4&nbsp;A fuse, in line with the factor of 1.5. Behind the fuse, an AWG 20 wire goes to the heater and an AWG 26 wire goes to the buck module. What happens if the wire to the buck module is pinched and touches ground?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> AWG 26 wire is limited to 1.1&nbsp;A, while the fuse only blows above 4&nbsp;A. If the short circuit is imperfect and the current is 3&nbsp;A, the fuse stays intact and the wire gets hot. There are two cures: use AWG 20 for that wire as well, or give the branch of the buck module its own small fuse, for example 0.5&nbsp;A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thin wire smokes behind a fuse that is still intact"><img src="assets/img/il12-sekringkabel.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A project box is not decoration. It takes the pull on the cables, keeps fingers away from the terminals, and stops splashes of water. Make air holes near the modules that get warm, tie the cables down inside so that a pull does not reach the solder, and place the temperature sensor outside the warm area.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A plastic box with air holes, cable ties, and the sensor outside"><img src="assets/img/il12-kotak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: opening the adapter so that it fits in the box</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The inside of an adapter carries 220&nbsp;V, and some of its capacitors still hold charge after it has been unplugged. The adapter always stays whole and outside the box. Only 12&nbsp;V or 5&nbsp;V enters your box.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An adapter that was forced open, with an electric hazard sign"><img src="assets/img/il12-adaptor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-anggaranfinal" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-anggaranfinal"><span class="header-section-number">12.5</span> The final power budget</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In the proposal, your power budget came from datasheets. That was a good estimate for choosing an adapter. Now the device is in front of you, so there is no need to guess the numbers any more. Measure in four states.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A proposal sheet with estimated numbers next to a multimeter"><img src="assets/img/il12-tebakukur.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.3 (The four measuring states)</span></div><div class="kotak-isi">
+<p>The current of the system is measured in four states: <strong>idle</strong>, when the program runs without doing any work; <strong>sensor reading</strong>; <strong>actuator on</strong>; and <strong>Wi-Fi sending</strong>. All four are measured at the same place, right after the fuse.</p>
+<p>Source: a rule of this course, in line with RTM 04.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.7 (How long does the battery save the eggs?)</span></div><div class="kotak-isi">
+<p>The measurements of the hatching box on the 12&nbsp;V side are: idle 42&nbsp;mA, sensor reading 42&nbsp;mA, heater on 2.04&nbsp;A, and Wi-Fi sending 68&nbsp;mA. The heater is on for 73% of the time. The backup is a 12&nbsp;V, 7&nbsp;Ah lead-acid battery. What is the average current, and how long does the battery last?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">heater alone: <span class="math inline">\(2.04 - 0.04 = 2.00\)</span>&nbsp;A</td>
+<td style="text-align: left;">Besides the heater, the board is also measured.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">average of the heater: <span class="math inline">\(0.73 \cdot 2.00 = 1.46\)</span>&nbsp;A</td>
+<td style="text-align: left;">Property 7.3.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">board: about 0.05&nbsp;A</td>
+<td style="text-align: left;">Between 42 and 68&nbsp;mA.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">total: <span class="math inline">\(1.46 + 0.05 = 1.51\)</span>&nbsp;A</td>
+<td style="text-align: left;">Both are on the 12&nbsp;V side, so they may be added.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0.7 \cdot 7 \div 1.51 \approx 3.2\)</span>&nbsp;hours</td>
+<td style="text-align: left;">The factor 0.7 from Chapter 2.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The first two numbers are the same, because reading a thermistor needs almost no current. A result like that is not a measuring error, so write it down as it is.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A battery and a hatching box with a clock that shows three hours"><img src="assets/img/il12-akitelur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.8 (Saving where it is wasted)</span></div><div class="kotak-isi">
+<p>Fajar wants his battery to last longer. The first idea: switch off the Wi-Fi and the OLED. The second idea: add styrofoam, so that the heat loss drops from 1.7 to 1.0&nbsp;W per degree of difference. The box is on average 10.25&nbsp;°C above the room. Which one helps more?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The board uses only <span class="math inline">\(0.05 \div 1.51 \approx 3\%\)</span> of the total. Even if it were switched off completely, the battery would last only about 7&nbsp;minutes longer. With the styrofoam, the heater needs <span class="math inline">\(1.0 \cdot 10.25 = 10.25\)</span>&nbsp;W on average, which is 0.85&nbsp;A. The total is 0.90&nbsp;A, and the battery lasts <span class="math inline">\(4.9 \div 0.90 \approx 5.4\)</span>&nbsp;hours. A power budget shows where saving is worth the effort.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two bars: the heater very high, the board very low"><img src="assets/img/il12-boros.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-tidurdalam" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-tidurdalam"><span class="header-section-number">12.6</span> Sleeping between two jobs</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Wulan has a different problem. Her water level sensor is on the roof, far from a wall socket, and runs on a battery. The water in the tank changes slowly, so one measurement every 10&nbsp;minutes is enough. Between two measurements her board does nothing, but it still uses about 100&nbsp;mA.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A water tank on a roof with a sensor and a small battery, without a power cable"><img src="assets/img/il12-tandon.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.4 (Deep sleep)</span></div><div class="kotak-isi">
+<p><strong>Deep sleep</strong> is a state in which the processor, most of the memory, and the Wi-Fi are switched off. What stays alive is mainly the timer and a small memory called <strong>RTC memory</strong>. When the time has come, the chip wakes up and the program starts again from <code>setup()</code>.</p>
+<p>Source: <span class="citation" data-cites="espressif-tidur">Espressif Systems (<a href="bab01.html#ref-espressif-tidur" role="doc-biblioref">n.d.-b</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Because everything starts again from <code>setup()</code>, all the work is written there, and <code>loop()</code> stays empty. Ordinary variables are lost at every sleep. Whatever must be remembered is marked with <code>RTC_DATA_ATTR</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 wakes up, works in setup, and goes back to sleep"><img src="assets/img/il12-setuplagi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 12.4 (Average current of a system that sleeps)</span></div><div class="kotak-isi">
+<p>If in every <span class="math inline">\(T\)</span>&nbsp;seconds the board is awake for <span class="math inline">\(t_b\)</span>&nbsp;seconds with a current of <span class="math inline">\(I_b\)</span>, and then sleeps with a current of <span class="math inline">\(I_t\)</span>, the average current is</p>
+<p><span class="math display">\[I_{rata} = \frac{t_b\, I_b + (T - t_b)\, I_t}{T}.\]</span></p>
+<p>Source: Property 7.3 with two states.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A scoop of water goes into a bucket in an instant. A dripping tap seems like nothing, but after a whole night its bucket can hold more. Working is like the scoop, and sleeping is like the dripping tap. The two are compared in <a href="#fig-siklustidur" class="quarto-xref">Figure&nbsp;<span>12.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One bucket gets a scoop of water, and another bucket stands under a tap that drips all night"><img src="assets/img/il12-menetes.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-siklustidur" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of current against time over 10 minutes. At the start there is a very narrow bar, 130 milliamperes high, for 6 seconds. The rest is a low line of 4.7 milliamperes for 594 seconds. The labels say that the area of the work is 780 and the area of the sleep is 2,792 milliampere-seconds.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-siklustidur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-siklustidur.svg" class="img-fluid figure-img" alt="Graph of current against time over 10 minutes. At the start there is a very narrow bar, 130 milliamperes high, for 6 seconds. The rest is a low line of 4.7 milliamperes for 594 seconds. The labels say that the area of the work is 780 and the area of the sleep is 2,792 milliampere-seconds.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-siklustidur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.3: The current in one cycle. The colored area decides the battery life, and the area of the sleep can be larger than the area of the work.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.9 (Wulan’s tank monitor)</span></div><div class="kotak-isi">
+<p>The board is awake for 6&nbsp;seconds with an average current of 130&nbsp;mA, then sleeps until 10&nbsp;minutes have passed. Its battery holds 2,600&nbsp;mAh. Calculate its life for (i) a board that never sleeps, 100&nbsp;mA, (ii) a development board that uses 4.7&nbsp;mA while asleep, and (iii) a low-power board that uses 0.13&nbsp;mA while asleep.</p>
+<p><strong>Solution.</strong> With the factor 0.7, the usable capacity is <span class="math inline">\(0.7 \cdot 2600 = 1820\)</span>&nbsp;mAh.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 52%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Board</th>
+<th style="text-align: left;">Average current</th>
+<th style="text-align: center;">Life</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(i) never sleeps</td>
+<td style="text-align: left;">100&nbsp;mA</td>
+<td style="text-align: center;">18&nbsp;hours</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(ii) development</td>
+<td style="text-align: left;"><span class="math inline">\((6 \cdot 130 + 594 \cdot 4.7) \div 600 = 5.95\)</span>&nbsp;mA</td>
+<td style="text-align: center;">306&nbsp;hours, about 13 days</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(iii) low-power</td>
+<td style="text-align: left;"><span class="math inline">\((6 \cdot 130 + 594 \cdot 0.13) \div 600 = 1.43\)</span>&nbsp;mA</td>
+<td style="text-align: center;">1,273&nbsp;hours, about 53 days</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The ESP32 chip itself uses only about 0.01&nbsp;mA while asleep <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>. The rest is used by the regulator, the USB chip, and the power LED on the board. The figures 4.7&nbsp;mA and 0.13&nbsp;mA were measured on two different boards <span class="citation" data-cites="baer-esp32">(<a href="bab01.html#ref-baer-esp32" role="doc-biblioref"><span class="nocase">grillbaer</span>, n.d.</a>)</span>. Measure your own board, because the number is not printed anywhere.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three calendars: less than a day, thirteen days, and fifty-three days"><img src="assets/img/il12-tigabaterai.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.10 (Does sleeping longer always help?)</span></div><div class="kotak-isi">
+<p>Wulan extends her interval from 10&nbsp;minutes to 60&nbsp;minutes. What is the battery life now for both boards?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Development board: <span class="math inline">\((780 + 3594 \cdot 4.7) \div 3600 = 4.91\)</span>&nbsp;mA, and its life rises from 12.7 to 15.4 days. Low-power board: <span class="math inline">\((780 + 3594 \cdot 0.13) \div 3600 = 0.35\)</span>&nbsp;mA, and its life is about 219 days. On the first board, 96% of the current is used for sleeping. As long as that is not fixed, a longer interval is almost useless.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The first board gains a little, the second board gains a lot"><img src="assets/img/il12-tidurlama.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.11 (Who may sleep?)</span></div><div class="kotak-isi">
+<p>Decide which of these may use deep sleep: (i) the tank monitor, (ii) the hatching box, (iii) a gas leak alarm, and (iv) a logger that records the temperature of a vaccine fridge every 5&nbsp;minutes.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) Yes, because the water changes slowly. (ii) No, because its heater must be watched all the time. An actuator that is on must never be left while the board sleeps. (iii) No, because danger does not wait for a schedule. (iv) Yes, provided that the fridge has its own controller and your board only records. The question is always the same: what can happen while the board is not looking?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four devices: two asleep, two awake"><img src="assets/img/il12-bolehtidur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Sleeping Board (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Enter the numbers of Example 12.9, and compare the three battery lives.</li>
+<li>Choose the development board, and move the interval from 1 to 60&nbsp;minutes. From which minute on does the life hardly increase?</li>
+<li>Shorten the awake time from 6 to 3&nbsp;seconds. On which board does this help more?</li>
+</ol>
+<div class="sim" data-sim="tidurpapan"></div>
+</div></div>
+<p>The program below is the complete tank monitor. Notice that waiting for Wi-Fi is allowed here, but only for 8&nbsp;seconds at most.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pemantau tandon: bangun, ukur, kirim, lalu tidur</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFi.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;MQTT.h&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"rahasia.h"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> TRIG <span class="op">=</span> <span class="dv">26</span><span class="op">,</span> ECHO <span class="op">=</span> <span class="dv">27</span><span class="op">;</span>               <span class="co">// Echo lewat pembagi tegangan</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">uint64_t</span> JARAK_TIDUR <span class="op">=</span> <span class="dv">600</span><span class="bu">ULL</span> <span class="op">*</span> <span class="dv">1000000</span><span class="bu">ULL</span><span class="op">;</span>   <span class="co">// 10 menit, mikrodetik</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> TOPIK <span class="op">=</span> <span class="st">"uvers-sts/a07/tandon"</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>RTC_DATA_ATTR <span class="dt">int</span> bangunKe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>               <span class="co">// tetap diingat selama tidur</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaJarak<span class="op">(</span><span class="dt">float</span> suhuUdara<span class="op">)</span> <span class="op">{</span>            <span class="co">// sama dengan Bab 6</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>TRIG<span class="op">,</span> LOW<span class="op">);</span>  delayMicroseconds<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>TRIG<span class="op">,</span> HIGH<span class="op">);</span> delayMicroseconds<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>TRIG<span class="op">,</span> LOW<span class="op">);</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> t <span class="op">=</span> pulseIn<span class="op">(</span>ECHO<span class="op">,</span> HIGH<span class="op">,</span> <span class="dv">25000</span><span class="op">);</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>t <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> NAN<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="fl">331.4</span> <span class="op">+</span> <span class="fl">0.6</span> <span class="op">*</span> suhuUdara<span class="op">)</span> <span class="op">*</span> t <span class="op">/</span> <span class="fl">20000.0</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>TRIG<span class="op">,</span> OUTPUT<span class="op">);</span> pinMode<span class="op">(</span>ECHO<span class="op">,</span> INPUT<span class="op">);</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  bangunKe<span class="op">++;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> cm <span class="op">=</span> bacaJarak<span class="op">(</span><span class="fl">30.0</span><span class="op">);</span>                 <span class="co">// ukur dahulu, Wi-Fi belum menyala</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span>begin<span class="op">(</span>WIFI_NAMA<span class="op">,</span> WIFI_SANDI<span class="op">);</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">!=</span> WL_CONNECTED <span class="op">&amp;&amp;</span> millis<span class="op">()</span> <span class="op">&lt;</span> <span class="dv">8000</span><span class="op">)</span> delay<span class="op">(</span><span class="dv">50</span><span class="op">);</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">==</span> WL_CONNECTED<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    WiFiClient jaringan<span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    MQTTClient mqtt<span class="op">(</span><span class="dv">256</span><span class="op">);</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    mqtt<span class="op">.</span>begin<span class="op">(</span><span class="st">"broker.hivemq.com"</span><span class="op">,</span> jaringan<span class="op">);</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>mqtt<span class="op">.</span><span class="fu">connect</span><span class="op">(</span><span class="st">"uvers-sts/a07/tandon-esp"</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      String s <span class="op">=</span> isnan<span class="op">(</span>cm<span class="op">)</span> <span class="op">?</span> String<span class="op">(</span><span class="st">"null"</span><span class="op">)</span> <span class="op">:</span> String<span class="op">(</span>cm<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      mqtt<span class="op">.</span>publish<span class="op">(</span>TOPIK<span class="op">,</span> <span class="st">"{</span><span class="sc">\"</span><span class="st">jarak</span><span class="sc">\"</span><span class="st">:"</span> <span class="op">+</span> s <span class="op">+</span> <span class="st">",</span><span class="sc">\"</span><span class="st">ke</span><span class="sc">\"</span><span class="st">:"</span> <span class="op">+</span> bangunKe <span class="op">+</span> <span class="st">"}"</span><span class="op">,</span> <span class="kw">true</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>      mqtt<span class="op">.</span><span class="fu">disconnect</span><span class="op">();</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span><span class="fu">disconnect</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  esp_sleep_enable_timer_wakeup<span class="op">(</span>JARAK_TIDUR<span class="op">);</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  esp_deep_sleep_start<span class="op">();</span>                     <span class="co">// program berhenti di sini</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{}</span>                                <span class="co">// tidak pernah dijalankan</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Only the ESP32 is asleep. The HC-SR04 still gets 5&nbsp;V and still uses current all night long. If the current you measure during sleep is larger than you expect, power the sensor through a MOSFET module, so that the sensor is switched off as well.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The board is asleep, but its ultrasonic sensor still makes sound"><img src="assets/img/il12-sensorterjaga.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Without the 8-second limit, one day without internet would keep the board awake, and the charge that is enough for 13 days would be gone within that one day. Property 11.1 still holds here in another form: a dead internet connection must not drain your battery.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A Wi-Fi door with an 8-second clock above it"><img src="assets/img/il12-batasdelapan.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rakitblok" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-rakitblok"><span class="header-section-number">12.7</span> Practice 1: assembling by block, then checking the paths</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Assembling everything and switching it on once is the fastest way of not knowing what is wrong. Assemble one block, check it, and only then connect the next block. If something dies, the cause is almost certainly in the last block. This takes about 45&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four blocks assembled one by one, each with a check mark"><img src="assets/img/il12-perblok.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-urutanrakit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-urutanrakit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.4: Order of assembly
+</figcaption>
+<div aria-describedby="tbl-urutanrakit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 36%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Step</th>
+<th style="text-align: left;">What you assemble</th>
+<th style="text-align: left;">What you check before you go on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">power path: jack, fuse, buck module</td>
+<td style="text-align: left;">buck output 5.0&nbsp;V, without any load</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">ESP32</td>
+<td style="text-align: left;">3V3 reads 3.3&nbsp;V, and the program uploads</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">one sensor</td>
+<td style="text-align: left;">its numbers make sense in the Serial Monitor</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">the driver without its load</td>
+<td style="text-align: left;">the LED of the module changes when the pin changes</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">the load</td>
+<td style="text-align: left;">it works, and its wires are not warm after one minute</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">button, safety switch, and OLED</td>
+<td style="text-align: left;">the state <code>AMAN</code> can be reached</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Before each block gets power, its paths are checked with a multimeter. The power must be off, and the USB cable must be unplugged.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.5 (Continuity test)</span></div><div class="kotak-isi">
+<p>A <strong>continuity test</strong> checks whether two points are connected, by sending a small current from the multimeter into a circuit without power. The multimeter beeps if the resistance is below the threshold of that meter, which is usually not more than 50&nbsp;Ω.</p>
+<p>Source: <span class="citation" data-cites="fluke-kontinuitas">Fluke Corporation (<a href="bab01.html#ref-fluke-kontinuitas" role="doc-biblioref">n.d.</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A complete test has two lists. The first list contains the pairs that must beep, and the second list contains the pairs that must stay silent. Most people only work through the first list, although the things that destroy a board are in the second one. <a href="#fig-titikperiksa" class="quarto-xref">Figure&nbsp;<span>12.4</span></a> shows both lists for the hatching box.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two lists: must beep and must stay silent"><img src="assets/img/il12-duadaftar.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-titikperiksa" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Plan of the box with ten points. Green lines connect 12 volts before and after the fuse, the adapter ground and the ESP32 ground, D34 and the thermistor, and D25 and the input of the MOSFET module. Red lines connect 12 volts to ground, 5 volts to ground, 3V3 to ground, and D34 to D25.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-titikperiksa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-titikperiksa.svg" class="img-fluid figure-img" alt="Plan of the box with ten points. Green lines connect 12 volts before and after the fuse, the adapter ground and the ESP32 ground, D34 and the thermistor, and D25 and the input of the MOSFET module. Red lines connect 12 volts to ground, 5 volts to ground, 3V3 to ground, and D34 to D25.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-titikperiksa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;12.4: The points to check on the hatching box. Green lines must beep, red lines must stay silent.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.12 (Reading the test results)</span></div><div class="kotak-isi">
+<p>Fajar tests his dead box. The results: (i) 12&nbsp;V before and after the fuse beeps, (ii) 12&nbsp;V to ground is silent, (iii) 5&nbsp;V to ground beeps for a moment and then goes silent, and (iv) the adapter ground to the ESP32 ground is silent. Which one is a problem?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> (i) Healthy, the fuse is intact. (ii) Healthy, there is no short circuit. (iii) Healthy. The short beep comes from a capacitor that is being charged by the current of the multimeter. (iv) A problem, because this pair must beep. That is the wire end that slipped out by two millimeters.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four test results, one of them marked with a cross"><img src="assets/img/il12-hasiluji.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.13 (It beeps, but it is weak)</span></div><div class="kotak-isi">
+<p>A connection to a pump has a resistance of 3&nbsp;Ω because its solder is cracked. The multimeter still beeps. What happens when the 5&nbsp;V pump is switched on? Assume that its current stays at 0.4&nbsp;A.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The voltage lost in that connection is <span class="math inline">\(0.4 \cdot 3 = 1.2\)</span>&nbsp;V, so the pump gets only 3.8&nbsp;V. A beep only means that the resistance is below the threshold, not that the connection is good. That is why load paths get a second check: switch the load on, and measure the voltage between both ends of the connection. A healthy one shows only a few tens of millivolts.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A multimeter beeps at a cracked joint, and the pump is weak"><img src="assets/img/il12-rapuh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Path Detective (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Touch two points with the leads of the multimeter, and listen to the result.</li>
+<li>Find the fault with at most eight measurements, and choose your conclusion.</li>
+<li>Solve five boards. How many measurements do you need on average?</li>
+</ol>
+<div class="sim" data-sim="detektifjalur"></div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="May it be switched on?">
+<script type="application/json">
+{"opsi": {"a": "Yes", "b": "Short circuit", "c": "Open path", "d": "Swapped"},
+ "soal": [
+  {"q": "12 V to ground beeps continuously", "a": "b", "why": "The fuse will blow, or the wire gets hot. Find the contact first."},
+  {"q": "5 V to ground beeps for a moment, then goes silent", "a": "a", "why": "That is a capacitor being charged, not a short circuit."},
+  {"q": "GND of the ESP32 to GND of the MOSFET module is silent", "a": "c", "why": "Without a common ground, the module does not understand the commands of the ESP32."},
+  {"q": "D25 beeps to the thermistor, and D34 beeps to the MOSFET module", "a": "d", "why": "The two signal wires have changed places."},
+  {"q": "Both sides of the fuse are silent", "a": "c", "why": "The fuse has blown, or it does not sit in its holder."},
+  {"q": "3V3 to ground beeps continuously", "a": "b", "why": "The regulator of the ESP32 board is forced to its limit and heats up quickly."},
+  {"q": "Everything that must beep beeps, and everything that must be silent is silent", "a": "a", "why": "Switch on the first block, and measure its voltage."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-empatarus" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="sec-empatarus"><span class="header-section-number">12.8</span> Practice 2: measuring the current in four states</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The multimeter is inserted in series right after the fuse, as in Chapter 2. Move the red lead to the 10&nbsp;A jack, because the current can exceed the limit of the mA jack. This takes about 25&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A multimeter inserted between the fuse and the circuit"><img src="assets/img/il12-disisipkan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the USB cable is still plugged in</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>If the USB cable is still connected to a laptop, part of the board’s current comes from there and does not pass through the multimeter. The number is too small, or even zero. Unplug the USB cable before you measure, and use the LED on the board to show the state.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Current comes from the adapter and from the USB cable at the same time"><img src="assets/img/il12-duasumber.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>This program holds each state for 15&nbsp;seconds so that you have time to read the number. The LED on the board blinks once for the first state, twice for the second state, and so on. Replace <code>analogRead()</code> with the way your own sensor is read.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Empat keadaan ukur, masing-masing 15 detik</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFi.h&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFiUdp.h&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"rahasia.h"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LAMPU <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> SENSOR <span class="op">=</span> <span class="dv">34</span><span class="op">,</span> BEBAN <span class="op">=</span> <span class="dv">25</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>WiFiUDP udp<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> isi<span class="op">[</span><span class="dv">500</span><span class="op">];</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                    <span class="co">// 0 diam, 1 baca, 2 beban, 3 Wi-Fi</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>BEBAN<span class="op">,</span> LOW<span class="op">);</span> pinMode<span class="op">(</span>BEBAN<span class="op">,</span> OUTPUT<span class="op">);</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>LAMPU<span class="op">,</span> OUTPUT<span class="op">);</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;=</span> k<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span>              <span class="co">// penanda keadaan</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    digitalWrite<span class="op">(</span>LAMPU<span class="op">,</span> HIGH<span class="op">);</span> delay<span class="op">(</span><span class="dv">200</span><span class="op">);</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    digitalWrite<span class="op">(</span>LAMPU<span class="op">,</span> LOW<span class="op">);</span>  delay<span class="op">(</span><span class="dv">200</span><span class="op">);</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>BEBAN<span class="op">,</span> k <span class="op">==</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>k <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> WiFi<span class="op">.</span>begin<span class="op">(</span>WIFI_NAMA<span class="op">,</span> WIFI_SANDI<span class="op">);</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> mulai <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> mulai <span class="op">&lt;</span> <span class="dv">15000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>k <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> analogRead<span class="op">(</span>SENSOR<span class="op">);</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>k <span class="op">==</span> <span class="dv">3</span> <span class="op">&amp;&amp;</span> WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">==</span> WL_CONNECTED<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      udp<span class="op">.</span>beginPacket<span class="op">(</span>WiFi<span class="op">.</span>broadcastIP<span class="op">(),</span> <span class="dv">9</span><span class="op">);</span> <span class="co">// port 9: diterima lalu dibuang</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      udp<span class="op">.</span>write<span class="op">(</span>isi<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>isi<span class="op">));</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      udp<span class="op">.</span>endPacket<span class="op">();</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span>k <span class="op">==</span> <span class="dv">3</span> <span class="op">?</span> <span class="dv">20</span> <span class="op">:</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>BEBAN<span class="op">,</span> LOW<span class="op">);</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span><span class="fu">disconnect</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>                      <span class="co">// Wi-Fi dimatikan lagi</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  k <span class="op">=</span> <span class="op">(</span>k <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> <span class="dv">4</span><span class="op">;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.14 (The spikes you cannot see)</span></div><div class="kotak-isi">
+<p>In the fourth state, the multimeter shows 120&nbsp;mA on the 5&nbsp;V side. The datasheet says that an ESP32 can use 240&nbsp;mA while it transmits. Which one is right, and which one do you use to choose the power supply?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Both are right. A multimeter shows an average, while the Wi-Fi transmitter is only on for a few milliseconds at a time. For battery life, use 120&nbsp;mA. To choose a power supply, use 240&nbsp;mA <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>, because the supply must cope with the hardest moment.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A current line with narrow spikes, and a multimeter that shows their average"><img src="assets/img/il12-lonjakan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Record your results in a table like <a href="#tbl-empatkeadaan" class="quarto-xref">Table&nbsp;<span>12.5</span></a>, and set up your final power budget as in Example 12.7. Also write down the difference from the numbers in your proposal.</p>
+<div id="tbl-empatkeadaan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-empatkeadaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.5: Measuring sheet for the four states
+</figcaption>
+<div aria-describedby="tbl-empatkeadaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 22%">
+<col style="width: 22%">
+<col style="width: 22%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">State</th>
+<th style="text-align: center;">Measured current</th>
+<th style="text-align: center;">Share of the time</th>
+<th style="text-align: center;">Contribution to the average</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">idle</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor reading</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">actuator on</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wi-Fi sending</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-ujigoyang" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="sec-ujigoyang"><span class="header-section-number">12.9</span> Practice 3: shaking the running system</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A system that only runs when nobody touches it is not finished. Hold the board, shake it gently for 10&nbsp;seconds, knock on the table, and pull lightly at each wire. The actuator must not flicker. This takes about 30&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two hands shake a box, and its light stays on"><img src="assets/img/il12-goyang.svg" alt="" width="346" height="259"></div>
+</div>
+<p>A fault that lasts a few milliseconds cannot be seen with the eye. The program below records it. The program also prints why the board last restarted <span class="citation" data-cites="espressif-reset">(<a href="bab01.html#ref-espressif-reset" role="doc-biblioref">Espressif Systems, n.d.-a</a>)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pencatat goyang: menghitung bacaan yang terputus selama 10 detik</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;esp_system.h&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> SENSOR <span class="op">=</span> <span class="dv">34</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> sebabMulai<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span> <span class="op">(</span>esp_reset_reason<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_POWERON<span class="op">:</span>   <span class="cf">return</span> <span class="st">"daya baru menyala atau tombol EN"</span><span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_BROWNOUT<span class="op">:</span>  <span class="cf">return</span> <span class="st">"tegangan sempat turun"</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_PANIC<span class="op">:</span>     <span class="cf">return</span> <span class="st">"program rusak"</span><span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_TASK_WDT<span class="op">:</span>  <span class="cf">return</span> <span class="st">"loop() terlalu lama"</span><span class="op">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_DEEPSLEEP<span class="op">:</span> <span class="cf">return</span> <span class="st">"bangun dari tidur dalam"</span><span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">default</span><span class="op">:</span>                <span class="cf">return</span> <span class="st">"sebab lain"</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"mulai karena: </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> sebabMulai<span class="op">());</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> putus <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> rendah <span class="op">=</span> <span class="dv">4095</span><span class="op">,</span> tinggi <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> mulai <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> mulai <span class="op">&lt;</span> <span class="dv">10000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> a <span class="op">=</span> analogRead<span class="op">(</span>SENSOR<span class="op">);</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>a <span class="op">&lt;</span> <span class="dv">100</span> <span class="op">||</span> a <span class="op">&gt;</span> <span class="dv">4000</span><span class="op">)</span> putus<span class="op">++;</span>         <span class="co">// batas yang sama dengan Bab 9</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="op">{</span> rendah <span class="op">=</span> min<span class="op">(</span>rendah<span class="op">,</span> a<span class="op">);</span> tinggi <span class="op">=</span> max<span class="op">(</span>tinggi<span class="op">,</span> a<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    n<span class="op">++;</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> bacaan, </span><span class="sc">%d</span><span class="st"> terputus, rentang </span><span class="sc">%d</span><span class="st"> sampai </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>                n<span class="op">,</span> putus<span class="op">,</span> rendah<span class="op">,</span> tinggi<span class="op">);</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.15 (Thirty-seven out of five thousand)</span></div><div class="kotak-isi">
+<p>Before shaking, the recorder prints <code>5000 bacaan, 0 terputus, rentang 1718 sampai 1745</code>, which gives the readings, the interruptions, and the range. While shaking, it prints <code>5000 bacaan, 37 terputus, rentang 1402 sampai 1990</code>. Does the connection pass? After all, the median filter from Chapter 10 will remove the wrong readings.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> It does not pass. Before shaking there were no interruptions, so those 37 readings, about 74&nbsp;milliseconds, come from a loose connection. The range also widens from 27 to 588 counts. The filter hides the symptom today, while the connection will be even looser next week. Repair the wire, and shake again until the number is back to 0.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A row of dots with some red dots while the box is shaken"><img src="assets/img/il12-pencatat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>If the recorder prints <code>tegangan sempat turun</code>, which means that the voltage dropped, the problem is not the shaking. The power supply is too weak, or the load current shares the wires of the ESP32. Go back to <a href="#fig-jalurdaya" class="quarto-xref">Figure&nbsp;<span>12.2</span></a> and Property 12.2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The 5 V supply sags when a pump starts to turn, and the board restarts"><img src="assets/img/il12-turun.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Checkpoint in week 12: your continuity table contains two lists, your current table contains four states, and your system keeps running during 10&nbsp;seconds of shaking. Show all three to your lecturer in the lab, and record the video.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A checklist with three check marks"><img src="assets/img/il12-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-sumberdaya" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="sec-sumberdaya"><span class="header-section-number">12.10</span> Choosing a power source (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading</span></div><div class="kotak-isi">
+<p>Read this section and the next three sections at home. All of them are part of this week’s outcome, except the part about PCBs, which is enrichment.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The first question is always the same: is there a wall socket nearby? If so, use an adapter and stop thinking about it. Choose a battery only if there really is no socket, or if the system must stay alive during a blackout.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An adapter, a power bank, a battery, a lead-acid battery, and a solar panel in a row"><img src="assets/img/il12-limasumber.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-sumberdaya" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sumberdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.6: Five power sources
+</figcaption>
+<div aria-describedby="tbl-sumberdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Source</th>
+<th style="text-align: left;">Strengths</th>
+<th style="text-align: left;">Keep in mind</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">5&nbsp;V or 12&nbsp;V adapter</td>
+<td style="text-align: left;">cheap, never runs out</td>
+<td style="text-align: left;">choose 1.5&nbsp;times the largest current</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">power bank</td>
+<td style="text-align: left;">ready to use, protection built in</td>
+<td style="text-align: left;">some switch themselves off at a small current, so they do not suit a sleeping board</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">single lithium-ion cell</td>
+<td style="text-align: left;">light, 3.0 to 4.2&nbsp;V</td>
+<td style="text-align: left;">needs a charging and protection module</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">12&nbsp;V lead-acid battery</td>
+<td style="text-align: left;">can deliver large currents</td>
+<td style="text-align: left;">heavy, and has to be recharged regularly</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">small solar panel</td>
+<td style="text-align: left;">charges a battery outdoors</td>
+<td style="text-align: left;">works only for a few hours a day</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: treating a lithium battery like a clock battery</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A lithium-ion battery can catch fire if it is pierced, crushed, or overcharged. Do not leave it unattended while it charges, do not use it if it is swollen or dented, and do not solder to it directly <span class="citation" data-cites="cmu-litium">(<a href="bab01.html#ref-cmu-litium" role="doc-biblioref">Carnegie Mellon University 2025</a>)</span>. Use a module with protection, and tell your lecturer before you install one in your project.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A swollen battery with a cross, and a battery in a fireproof container"><img src="assets/img/il12-litium.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.16 (A charging module that is too strong)</span></div><div class="kotak-isi">
+<p>A TP4056 charging module is usually set to 1&nbsp;A with a 1.2&nbsp;kΩ resistor. Dimas uses it for a small 500&nbsp;mAh battery. Why is that dangerous, and which resistor suits better?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> A current of 1&nbsp;A into a 500&nbsp;mAh battery is twice its capacity, while most small cells may only be charged with a current equal to their capacity or less. Read that limit in the datasheet of your cell. According to the TP4056 datasheet <span class="citation" data-cites="tp4056">(<a href="bab01.html#ref-tp4056" role="doc-biblioref">NanJing Top Power ASIC Corp., n.d.</a>)</span>, a 4&nbsp;kΩ resistor gives 300&nbsp;mA, which is 0.6&nbsp;times the capacity.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small charging module with a replaced resistor"><img src="assets/img/il12-tp4056.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.17 (A solar panel for Wulan’s tank)</span></div><div class="kotak-isi">
+<p>The tank monitor with the development board uses 5.95&nbsp;mA on average at 5&nbsp;V. How many watts of solar panel does it need? Assume that the sun is worth 3 full hours a day in the cloudy season, and that half of the energy is lost on the way.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(5 \cdot 0.00595 \cdot 24 \approx 0.71\)</span>&nbsp;Wh per day</td>
+<td style="text-align: left;">The energy that is used.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0.71 \div 0.5 \approx 1.43\)</span>&nbsp;Wh per day</td>
+<td style="text-align: left;">What the panel has to produce.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1.43 \div 3 \approx 0.48\)</span>&nbsp;W</td>
+<td style="text-align: left;">The power of the panel.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A 1&nbsp;W panel already gives a margin of two, and the 2,600&nbsp;mAh battery stores a supply for about 13 days. The number of full sun hours at your location can be looked up in the Global Solar Atlas <span class="citation" data-cites="gsa">(<a href="bab01.html#ref-gsa" role="doc-biblioref">World Bank Group and Solargis, n.d.</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small panel on the roof next to the tank, with a partly cloudy sky"><img src="assets/img/il12-panel.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-ina219" class="level2" data-number="12.11">
+<h2 data-number="12.11" class="anchored" data-anchor-id="sec-ina219"><span class="header-section-number">12.11</span> Measuring current with the INA219 (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A multimeter can only stay in place during the practice. The <strong>INA219</strong> is a module that measures current and voltage all the time and sends them over I2C. With this module, your system can report its own power use.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small module inserted in the plus path, with the number on a display"><img src="assets/img/il12-ina219.svg" alt="" width="346" height="259"></div>
+</div>
+<p>It works with Ohm’s law. The current passes through a very small and very precise resistor, called a <strong>shunt resistor</strong>. The voltage between its two ends is measured and divided by its resistance.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.18 (The measuring range of the INA219)</span></div><div class="kotak-isi">
+<p>A common INA219 module uses a shunt resistor of 0.1&nbsp;Ω. The chip measures the shunt voltage up to 320&nbsp;mV in steps of 10&nbsp;µV <span class="citation" data-cites="ti-ina219">(<a href="bab01.html#ref-ti-ina219" role="doc-biblioref">Texas Instruments 2015</a>)</span>. What are its largest current and its smallest step? Does it suit the tank monitor?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The largest current is <span class="math inline">\(0.32 \div 0.1 = 3.2\)</span>&nbsp;A, and the step is <span class="math inline">\(0.00001 \div 0.1 = 0.1\)</span>&nbsp;mA. For a sleep current of 4.7&nbsp;mA, that step is fine. For a low-power board that sleeps with 0.13&nbsp;mA, the reading is only one or two steps, so it cannot be trusted.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A small resistor with a small voltage between its ends"><img src="assets/img/il12-shunt.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>The program below adds up the current bit by bit, so what you get is the charge that was really used.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Penghitung muatan: arus dijumlahkan menjadi mAh</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Adafruit_INA219.h&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>Adafruit_INA219 ina<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> mAh <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> lama <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> tampil <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>ina<span class="op">.</span>begin<span class="op">())</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"INA219 tidak ditemukan"</span><span class="op">);</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  lama <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> kini <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> mA <span class="op">=</span> ina<span class="op">.</span>getCurrent_mA<span class="op">();</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  mAh <span class="op">+=</span> mA <span class="op">*</span> <span class="op">(</span>kini <span class="op">-</span> lama<span class="op">)</span> <span class="op">/</span> <span class="fl">3600000.0</span><span class="op">;</span>      <span class="co">// milidetik menjadi jam</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  lama <span class="op">=</span> kini<span class="op">;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>kini <span class="op">-</span> tampil <span class="op">&gt;=</span> <span class="dv">1000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    tampil <span class="op">=</span> kini<span class="op">;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> mA, </span><span class="sc">%.2f</span><span class="st"> V, </span><span class="sc">%.3f</span><span class="st"> mAh</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> mA<span class="op">,</span> ina<span class="op">.</span>getBusVoltage_V<span class="op">(),</span> mAh<span class="op">);</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.19 (From mAh to an average)</span></div><div class="kotak-isi">
+<p>A charge counter is installed in the cabinet monitor for 6&nbsp;hours 30&nbsp;minutes. At the end it shows 552.5&nbsp;mAh. What is the average current? Why is this better than reading a multimeter ten times?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The average is <span class="math inline">\(552.5 \div 6.5 = 85\)</span>&nbsp;mA. Ten readings may happen to fall at moments when all the fans are off. This sum includes every fan that runs, every message that is sent, and everything you forgot to put in the budget.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A clock and an mAh number that keeps growing"><img src="assets/img/il12-hitungmuatan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-papanpcb" class="level2" data-number="12.12">
+<h2 data-number="12.12" class="anchored" data-anchor-id="sec-papanpcb"><span class="header-section-number">12.12</span> Permanent boards and PCBs (independent reading, enrichment)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>After the breadboard there are two more steps on the ladder. A permanent board with holes (<em>perfboard</em>) is connected with solder and small wires. A PCB is made by a factory from your drawing, so its wires have become copper tracks on the board.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A breadboard, a board with holes, and a green PCB in a row"><img src="assets/img/il12-tigapapan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 12.6 (Printed circuit board)</span></div><div class="kotak-isi">
+<p>A <strong>printed circuit board</strong> (PCB) is an insulating board with copper tracks that connect the components according to the schematic.</p>
+<p>Source: <span class="citation" data-cites="scherz2016">Scherz and Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<p>How to build on a permanent board, if you choose one:</p>
+<ol>
+<li>First test the whole circuit on a breadboard until it is correct.</li>
+<li>Place the components without solder, starting with the pin headers for the ESP32. The ESP32 is not soldered directly, so that it can be replaced.</li>
+<li>Make two power rails along the edges of the board with thick wire, one for plus and one for ground.</li>
+<li>Solder from the lowest component to the highest.</li>
+<li>Test the continuity each time you finish one net, not after everything is finished.</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 12.20 (How wide is a track for the heater?)</span></div><div class="kotak-isi">
+<p>For a track on the surface of a board with 35 µm thick copper, the IPC-2221 standard can be written as a formula <span class="citation" data-cites="digikey-jalur">(<a href="bab01.html#ref-digikey-jalur" role="doc-biblioref">DigiKey, n.d.</a>)</span>. If the temperature may rise by 10&nbsp;°C, a 1&nbsp;A track must be 0.30&nbsp;mm wide, and a 2&nbsp;A track must be 0.78&nbsp;mm wide. Why does twice the current need more than twice the width?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Heat is proportional to the square of the current, so twice the current makes four times the heat in the same track. The track has to be wider so that its resistance drops, and also so that its surface is large enough to give off the heat. For a 2&nbsp;A heater, draw a 1.5&nbsp;mm track to have some margin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two copper tracks: one narrow, one more than twice as wide"><img src="assets/img/il12-jalurlebar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Making your own PCB takes four steps: draw the schematic, arrange the layout, run the design rule check, and send the files to a factory. The board still has to be made and shipped, and a first drawing almost always contains a mistake. There is too little time for this in a one-semester project, so save it for your thesis.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four steps: schematic, layout, rule check, and order"><img src="assets/img/il12-langkahpcb.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-perbaikisolder" class="level2" data-number="12.13">
+<h2 data-number="12.13" class="anchored" data-anchor-id="sec-perbaikisolder"><span class="header-section-number">12.13</span> Checking and repairing solder (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Six solder defects and their cures are already in <a href="bab03.html#tbl-cacat" class="quarto-xref">Table&nbsp;<span>3.7</span></a> in Chapter 3. Here you learn to find them. Every joint is checked three times: look, wiggle, and measure.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A magnifying glass, a finger that wiggles, and a multimeter"><img src="assets/img/il12-tigauji.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li><strong>Look</strong> at it with a magnifying glass or a phone camera. A good joint is shiny and curves like the foot of a mountain.</li>
+<li><strong>Wiggle</strong> it with tweezers while you look. A pin that moves inside the solder means that the joint is cracked.</li>
+<li><strong>Measure</strong> it while the load is on. The voltage between the pin and its wire is at most a few tens of millivolts.</li>
+</ol>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>To repair a joint, disconnect the power first. Heat the joint, suck away the old solder, add a little flux, and solder it again with new solder. The safety rules of the Solder License still apply: glasses, fresh air, and washing your hands afterwards.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Old solder is sucked away, then the joint is heated again with new solder"><img src="assets/img/il12-ganti.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rangkuman12" class="level2" data-number="12.14">
+<h2 data-number="12.14" class="anchored" data-anchor-id="sec-rangkuman12"><span class="header-section-number">12.14</span> Summary</h2>
+<ul>
+<li>A system dies if one connection comes loose. Strengthen the connections, and reduce their number.</li>
+<li>Draw the plan first. Separate the areas of power, brain, sensors, and actuators.</li>
+<li>A thin, long wire loses a voltage of <span class="math inline">\(I\,(2\,\ell\,r + R_s)\)</span>. The limit is 3%.</li>
+<li>A fuse protects the wire. Its rating is above the working current and below the limit of the thinnest wire behind it.</li>
+<li>The final power budget is based on currents measured in four states.</li>
+<li>Save where the most is wasted. The power budget shows where that is.</li>
+<li>A sleeping board still uses current. On a development board, the sleep current often matters more than the working current.</li>
+<li>A continuity test has two lists: what must beep, and what must stay silent.</li>
+<li>A finished system is a system that keeps running when it is shaken.</li>
+</ul>
+<p>All new symbols in this chapter and how to read them are collected in <a href="#tbl-lambang12" class="quarto-xref">Table&nbsp;<span>12.7</span></a>.</p>
+<div id="tbl-lambang12" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;12.7: How to read the symbols in Chapter 12
+</figcaption>
+<div aria-describedby="tbl-lambang12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">small p</td>
+<td style="text-align: left;">probability that one connection survives</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">capital P</td>
+<td style="text-align: left;">probability that all connections survive</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">n</td>
+<td style="text-align: left;">number of connections</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\ell\)</span></td>
+<td style="text-align: left;">l</td>
+<td style="text-align: left;">length of the wire in one direction, in meters</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r\)</span></td>
+<td style="text-align: left;">small r</td>
+<td style="text-align: left;">resistance of the wire per meter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_s\)</span></td>
+<td style="text-align: left;">R s</td>
+<td style="text-align: left;">resistance of all connections</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(V_h\)</span></td>
+<td style="text-align: left;">V h</td>
+<td style="text-align: left;">lost voltage</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">T</td>
+<td style="text-align: left;">time from one wake-up to the next</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t_b\)</span></td>
+<td style="text-align: left;">t b</td>
+<td style="text-align: left;">time awake</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(I_b\)</span>, <span class="math inline">\(I_t\)</span></td>
+<td style="text-align: left;">I b, I t</td>
+<td style="text-align: left;">current while awake, and current while asleep</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Important terms: layout, test point, AWG, lost voltage, connector, screw terminal, four measuring states, final power budget, deep sleep, RTC memory, continuity test, shake test, charging module, shunt resistor, permanent board, printed circuit board.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s mission</span></div><div class="kotak-isi">
+<p>This week you finish Assignment 4, parts 2A and 2B. The whole of Assignment 4 is handed in as one PDF, seven days after meeting 12. The full instructions are in RTM 04 on Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">2A The layout plan on paper, and then the complete circuit on a neat breadboard or a permanent board.</label></li>
+<li><label><input type="checkbox">2A Labels on the wires, and different colors for power, ground, and signals.</label></li>
+<li><label><input type="checkbox">2A Clear photos, and a 10-second video in which the circuit is shaken gently and the system keeps running.</label></li>
+<li><label><input type="checkbox">2B A continuity table for the power, ground, and main signal paths.</label></li>
+<li><label><input type="checkbox">2B The current in the four states, and the final power budget. If you use a battery, estimate its life.</label></li>
+<li><label><input type="checkbox">L A draft of the Methods section on data communication, dashboard, assembly, and power supply.</label></li>
+<li><label><input type="checkbox">Read Sections <a href="#sec-sumberdaya" class="quarto-xref"><span>12.10</span></a> to <a href="#sec-perbaikisolder" class="quarto-xref"><span>12.13</span></a>, and do the Exercises of this chapter.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham12" class="level2" data-number="12.15">
+<h2 data-number="12.15" class="anchored" data-anchor-id="sec-cek-paham12"><span class="header-section-number">12.15</span> Check Your Understanding</h2>
+<p>Answer in your own words first, and only then look at the key.</p>
+<ol>
+<li>Why is reducing the number of connections as important as strengthening each connection?</li>
+<li>Why is the length of the wire multiplied by two in Property 12.2?</li>
+<li>A fuse is said to protect the wire, not the load. What does that mean?</li>
+<li>Why does a longer interval hardly help the development board?</li>
+<li>Why can an ordinary variable not be used to count how often the board has woken up?</li>
+<li>Why does a continuity test need a list of pairs that must stay silent?</li>
+<li>A connection beeps in the test, but its pump is weak. What do you check next?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>The probability of surviving is raised to the power of the number of connections. A connection that does not exist cannot come loose.</li>
+<li>The current has to go out through the plus wire and return through the ground wire, so both wires lose voltage.</li>
+<li>A broken load is already broken before the fuse blows. What the fuse saves is the wire, so that it does not overheat and burn when the current is too large.</li>
+<li>Almost all of its current is used for sleeping, and that sleep current is there whatever the interval is.</li>
+<li>Deep sleep switches off the ordinary memory, and the program starts again from <code>setup()</code>. The count goes back to zero, unless it is kept in RTC memory.</li>
+<li>A short circuit is a connection that should not exist. It is only found if the pairs that must stay silent are tested too.</li>
+<li>Switch the load on, and measure the voltage between both ends of the connection. A healthy connection loses only a few tens of millivolts.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan12" class="level2" data-number="12.16">
+<h2 data-number="12.16" class="anchored" data-anchor-id="sec-latihan12"><span class="header-section-number">12.16</span> Exercises</h2>
+<p>These exercises are not graded. Do them on your own, then compare with the key.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 12</span></div><div class="kotak-isi">
+<ol>
+<li>A build has 15 jumper wires, and each end survives with a probability of 99.5%. What is the probability that all of them survive?</li>
+<li>Each wire end survives with a probability of 99%. At most how many ends may there be so that the probability that all survive is not below 90%?</li>
+<li>A 12&nbsp;V, 0.5&nbsp;A fan is 3&nbsp;m away. The resistance of its connections is ignored. Does AWG 26 wire meet both limits of this course? If not, which one does?</li>
+<li>A 5&nbsp;V path carries 0.8&nbsp;A over 1&nbsp;m. Which resistance per meter is still allowed, and which AWG do you choose?</li>
+<li>Choose a connector for (i) a 12&nbsp;V, 3&nbsp;A pump with AWG 20 wire, (ii) a three-wire sensor that is often unplugged, and (iii) a 5&nbsp;V, 1&nbsp;A adapter.</li>
+<li>The largest current of a system is 1.4&nbsp;A. Fuses of 1&nbsp;A, 2&nbsp;A, 3&nbsp;A, and 5&nbsp;A are available. Which one do you choose, and what is the thinnest AWG for the wire behind it?</li>
+<li>Interpret these test point results: (i) there is 12&nbsp;V before the fuse, but 0&nbsp;V after it, (ii) the buck gives 5.0&nbsp;V, but the 3V3 pin is only at 1.2&nbsp;V and the board is hot, and (iii) D34 is always at 3.3&nbsp;V, with the thermistor on the 3V3 side.</li>
+<li>A system uses 60&nbsp;mA while idle. While the sensor is reading it uses 75&nbsp;mA, 10% of the time. Its pump adds 300&nbsp;mA, 4% of the time. While Wi-Fi is sending it uses 130&nbsp;mA, 5% of the time. What is the average, and how long does a 5,000&nbsp;mAh battery last with the factor 0.7?</li>
+<li>In exercise 8, which part should be reduced first? Explain with numbers.</li>
+<li>A board is awake for 4&nbsp;seconds at 150&nbsp;mA every 5&nbsp;minutes, and sleeps at 0.13&nbsp;mA. Its battery holds 3,000&nbsp;mAh. How many days does it last?</li>
+<li>Repeat exercise 10 for a board that sleeps at 8&nbsp;mA. What percentage of its charge is used for sleeping?</li>
+<li>May these use deep sleep: (i) a daily rainfall logger, (ii) a henhouse door that is closing, and (iii) a sprinkler that waters for 20&nbsp;seconds every morning? Write down the conditions.</li>
+<li>Interpret these continuity results: (i) 5&nbsp;V to ground beeps continuously, (ii) D34 to D25 beeps, (iii) both sides of the fuse are silent, and (iv) 12&nbsp;V to ground beeps for a moment.</li>
+<li>A connection has a resistance of 2&nbsp;Ω in the path of a 12&nbsp;V, 0.25&nbsp;A fan. Does the multimeter beep? How much voltage is lost, and how much heat is produced?</li>
+<li>The multimeter shows 0.00&nbsp;A, although the system is clearly on. Name two possible causes.</li>
+<li>An INA219 with a 0.1&nbsp;Ω shunt reads 45&nbsp;mV. What is the current? On another device, a charge counter shows 1,150&nbsp;mAh after 12&nbsp;hours 30&nbsp;minutes. What is the average current?</li>
+<li>Also do the seven test results of “May it be switched on?” in Section <a href="#sec-rakitblok" class="quarto-xref"><span>12.7</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Exercises</span></summary><div class="kotak-isi">
+<ol>
+<li>There are 30 ends, so <span class="math inline">\(0.995^{30} \approx 0.86\)</span>.</li>
+<li><span class="math inline">\(0.99^{10} \approx 0.904\)</span> and <span class="math inline">\(0.99^{11} \approx 0.895\)</span>, so at most 10 ends, which is five wires.</li>
+<li>The current is fine, because 0.5&nbsp;A is below 1.1&nbsp;A. The lost voltage is <span class="math inline">\(0.5 \cdot 2 \cdot 3 \cdot 0.134 \approx 0.40\)</span>&nbsp;V, which is 3.4%, so it does not pass. AWG 24 loses 0.25&nbsp;V, which is 2.1%, so it passes.</li>
+<li>The limit is <span class="math inline">\(3\% \cdot 5 = 0.15\)</span>&nbsp;V, so <span class="math inline">\(r \le 0.15 \div (0.8 \cdot 2) \approx 94\)</span>&nbsp;mΩ per meter. AWG 24, which can also carry 1.7&nbsp;A.</li>
+<li>(i) A screw terminal, because 3&nbsp;A is exactly the limit of JST-XH, and that connector is not made for AWG 20. (ii) A three-pin JST-XH. (iii) A DC jack, because 1&nbsp;A is far below 2.5&nbsp;A.</li>
+<li><span class="math inline">\(1.5 \cdot 1.4 = 2.1\)</span>&nbsp;A, so a 3&nbsp;A fuse. The wire must carry more than 3&nbsp;A, so AWG 22 is the thinnest one.</li>
+<li>(i) The fuse has blown or does not sit properly. Find out first why it blew. (ii) The 3.3&nbsp;V path is overloaded or shorted. Disconnect the power at once. (iii) The fixed resistor or its ground connection is broken.</li>
+<li><span class="math inline">\(60 + 0.10 \cdot 15 + 0.04 \cdot 300 + 0.05 \cdot 70 = 77\)</span>&nbsp;mA. The battery lasts <span class="math inline">\(0.7 \cdot 5000 \div 77 \approx 45\)</span>&nbsp;hours.</li>
+<li>The idle state, because 60 of the 77&nbsp;mA, or 78%, is used while the system does no work. The pump takes only 12&nbsp;mA.</li>
+<li><span class="math inline">\((4 \cdot 150 + 296 \cdot 0.13) \div 300 \approx 2.13\)</span>&nbsp;mA. It lasts <span class="math inline">\(2100 \div 2.13 \approx 987\)</span>&nbsp;hours, about 41 days.</li>
+<li><span class="math inline">\((600 + 296 \cdot 8) \div 300 \approx 9.9\)</span>&nbsp;mA, so it lasts about 212&nbsp;hours or 9 days. The share used for sleeping is <span class="math inline">\(2368 \div 2968 \approx 80\%\)</span>.</li>
+<li>(i) Yes, provided that the rain gauge collects water without the board. (ii) No, because its limit switch must be watched until the door has stopped. (iii) Yes, provided that the board stays awake while the pump is on, and the pump is certainly off before the board sleeps.</li>
+<li>(i) A short circuit, do not switch it on. (ii) A solder bridge or wires that touch. (iii) The fuse has blown. (iv) Healthy, that is a capacitor being charged.</li>
+<li>It beeps, because 2&nbsp;Ω is far below the threshold. The loss is <span class="math inline">\(0.25 \cdot 2 = 0.5\)</span>&nbsp;V, and the heat is <span class="math inline">\(0.25^2 \cdot 2 \approx 0.13\)</span>&nbsp;W in one small spot.</li>
+<li>The USB cable still supplies the power, or the multimeter is not in the path of the current, for example because it sits in another branch.</li>
+<li><span class="math inline">\(0.045 \div 0.1 = 0.45\)</span>&nbsp;A. The average of the other device is <span class="math inline">\(1150 \div 12.5 = 92\)</span>&nbsp;mA.</li>
+<li>(1) Short circuit. (2) Yes. (3) Open path. (4) Swapped. (5) Open path. (6) Short circuit. (7) Yes.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-13" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-13">Next in Chapter 13</h2>
+<p>Your system is now complete, neat, and able to survive a shake. But are the numbers it reads correct? Two thermistors from the same bag can differ by one degree, and both look sure of themselves. In Chapter 13 you compare your sensor with a reference, and teach it to tell the truth.</p>
+<p>Further reading: <span class="citation" data-cites="scherz2016">Scherz and Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016</a>)</span> on building circuits and choosing wires, and the document <span class="citation" data-cites="espressif-tidur">Espressif Systems (<a href="bab01.html#ref-espressif-tidur" role="doc-biblioref">n.d.-b</a>)</span> on other ways to wake up than by timer.</p>
+</section>
+<section id="bibliography-of-chapter-12" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bibliography-of-chapter-12">Bibliography of Chapter 12</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-cmu-litium" class="csl-entry" role="listitem">
+Carnegie Mellon University. 2025. <span>“<span>Lithium Ion Battery Safety Guideline</span>.”</span> <a href="https://www.cmu.edu/ehs/Laboratory-Safety/chemical-safety/documents/ehs-guideline---lithium-ion-battery-safety.pdf">https://www.cmu.edu/ehs/Laboratory-Safety/chemical-safety/documents/ehs-guideline---lithium-ion-battery-safety.pdf</a>.
+</div>
+<div id="ref-digikey-jalur" class="csl-entry" role="listitem">
+DigiKey. n.d. <span>“<span>PCB Trace Width Calculator</span>.”</span> Accessed December 31, 2026. <a href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-pcb-trace-width">https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-pcb-trace-width</a>.
+</div>
+<div id="ref-espressif-esp32" class="csl-entry" role="listitem">
+Espressif Systems. 2026. <em>ESP32 Series Datasheet</em>. Espressif Systems. <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf</a>.
+</div>
+<div id="ref-espressif-reset" class="csl-entry" role="listitem">
+Espressif Systems. n.d.-a. <span>“<span>Miscellaneous System APIs</span>.”</span> Accessed December 31, 2026. <a href="https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/system/system.html">https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/system/system.html</a>.
+</div>
+<div id="ref-espressif-tidur" class="csl-entry" role="listitem">
+Espressif Systems. n.d.-b. <span>“<span>Sleep Modes</span>.”</span> Accessed December 31, 2026. <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html</a>.
+</div>
+<div id="ref-fluke-kontinuitas" class="csl-entry" role="listitem">
+Fluke Corporation. n.d. <span>“<span>What Is Continuity?</span>”</span> Accessed December 31, 2026. <a href="https://www.fluke.com/en-us/learn/blog/electrical/what-is-continuity">https://www.fluke.com/en-us/learn/blog/electrical/what-is-continuity</a>.
+</div>
+<div id="ref-baer-esp32" class="csl-entry" role="listitem">
+<span class="nocase">grillbaer</span>. n.d. <span>“<span class="nocase">esp32-power-consumption-test</span>.”</span> Accessed December 31, 2026. <a href="https://github.com/grillbaer/esp32-power-consumption-test">https://github.com/grillbaer/esp32-power-consumption-test</a>.
+</div>
+<div id="ref-jst-xh" class="csl-entry" role="listitem">
+J.S.T. Mfg. Co., Ltd. n.d. <em><span>XH Connector</span></em>. <a href="https://pcb.mit.edu/labs/lab_01_KiCAD/eXH.pdf">https://pcb.mit.edu/labs/lab_01_KiCAD/eXH.pdf</a>.
+</div>
+<div id="ref-tp4056" class="csl-entry" role="listitem">
+NanJing Top Power ASIC Corp. n.d. <em><span>TP4056 1A Standalone Linear Li-Ion Battery Charger</span></em>. <a href="https://www.mikrocontroller.net/attachment/480347/TP4056_Current.pdf">https://www.mikrocontroller.net/attachment/480347/TP4056_Current.pdf</a>.
+</div>
+<div id="ref-nbs-kabel" class="csl-entry" role="listitem">
+National Bureau of Standards. 1966. <em><span>Copper Wire Tables</span></em>. NBS Handbook 100. U.S. Department of Commerce. <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf</a>.
+</div>
+<div id="ref-hyperphysics-awg" class="csl-entry" role="listitem">
+Nave, Carl R. n.d. <span>“<span class="nocase">American Wire Gauge (AWG) Sizes and Resistances</span>.”</span> Accessed December 31, 2026. <a href="https://hyperphysics.gsu.edu/hbase/Tables/wirega.html">https://hyperphysics.gsu.edu/hbase/Tables/wirega.html</a>.
+</div>
+<div id="ref-ost-terminal" class="csl-entry" role="listitem">
+On-Shore Technology. n.d. <em><span>Terminal Blocks</span></em>. <a href="https://media.digikey.com/PDF/New%20Cat%20Page/US2012/On-Shore%20Technology/Terminal%20Blocks.pdf">https://media.digikey.com/PDF/New%20Cat%20Page/US2012/On-Shore%20Technology/Terminal%20Blocks.pdf</a>.
+</div>
+<div id="ref-samesky-pj102a" class="csl-entry" role="listitem">
+Same Sky. 2025. <em><span>PJ-102A DC Power Jack</span></em>. <a href="https://www.sameskydevices.com/product/resource/pj-102a.pdf">https://www.sameskydevices.com/product/resource/pj-102a.pdf</a>.
+</div>
+<div id="ref-scherz2016" class="csl-entry" role="listitem">
+Scherz, Paul, and Simon Monk. 2016. <em>Practical Electronics for Inventors</em>. 4th ed. McGraw-Hill.
+</div>
+<div id="ref-ti-ina219" class="csl-entry" role="listitem">
+Texas Instruments. 2015. <em><span class="nocase">INA219 Zero-Drift, Bidirectional Current/Power Monitor with I2C Interface</span></em>. <a href="https://www.ti.com/product/INA219">https://www.ti.com/product/INA219</a>.
+</div>
+<div id="ref-gsa" class="csl-entry" role="listitem">
+World Bank Group and Solargis. n.d. <span>“<span>Global Solar Atlas</span>.”</span> Accessed December 31, 2026. <a href="https://globalsolaratlas.info">https://globalsolaratlas.info</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab11.html" class="pagination-link" aria-label="Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab13.html" class="pagination-link" aria-label="Is Your Sensor Lying? Calibrate It!">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

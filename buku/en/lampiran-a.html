@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Appendix A. Formula Sheets – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./lampiran-b.html" rel="next">
+<link href="./bab15.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./lampiran-a.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-pakai-rumus" id="toc-sec-pakai-rumus" class="nav-link active" data-scroll-target="#sec-pakai-rumus"><span class="header-section-number">A.1</span> How to use this sheet</a></li>
+  <li><a href="#sec-awalan-a" id="toc-sec-awalan-a" class="nav-link" data-scroll-target="#sec-awalan-a"><span class="header-section-number">A.2</span> Unit prefixes</a></li>
+  <li><a href="#sec-a-bab2" id="toc-sec-a-bab2" class="nav-link" data-scroll-target="#sec-a-bab2"><span class="header-section-number">A.3</span> Basic electricity</a></li>
+  <li><a href="#sec-a-bab3" id="toc-sec-a-bab3" class="nav-link" data-scroll-target="#sec-a-bab3"><span class="header-section-number">A.4</span> Components and switches</a></li>
+  <li><a href="#sec-a-bab4" id="toc-sec-a-bab4" class="nav-link" data-scroll-target="#sec-a-bab4"><span class="header-section-number">A.5</span> Microcontroller</a></li>
+  <li><a href="#sec-a-bab5" id="toc-sec-a-bab5" class="nav-link" data-scroll-target="#sec-a-bab5"><span class="header-section-number">A.6</span> Communication</a></li>
+  <li><a href="#sec-a-bab6" id="toc-sec-a-bab6" class="nav-link" data-scroll-target="#sec-a-bab6"><span class="header-section-number">A.7</span> Sensors and the ADC</a></li>
+  <li><a href="#sec-a-bab7" id="toc-sec-a-bab7" class="nav-link" data-scroll-target="#sec-a-bab7"><span class="header-section-number">A.8</span> System design</a></li>
+  <li><a href="#sec-a-tetapan" id="toc-sec-a-tetapan" class="nav-link" data-scroll-target="#sec-a-tetapan"><span class="header-section-number">A.9</span> Constants and working rules</a></li>
+  <li><a href="#sec-a-periksa" id="toc-sec-a-periksa" class="nav-link" data-scroll-target="#sec-a-periksa"><span class="header-section-number">A.10</span> Five checks for a schematic</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./lampiran-a.html">Appendices</a></li><li class="breadcrumb-item"><a href="./lampiran-a.html"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-lampiran-a" class="quarto-section-identifier">Appendix A. Formula Sheets</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>This appendix collects Formula Sheets 1 to 5 in one place, together with a few formulas from Chapter 7. This is the official formula sheet that you may bring to the Midterm Exam, printed or copied in your own handwriting.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sheet of formulas with three columns next to a calculator"><img src="assets/img/lamp-lembar.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Copying by hand is better than printing, because the hand that writes also remembers.</p>
+<section id="sec-pakai-rumus" class="level2" data-number="A.1">
+<h2 data-number="A.1" class="anchored" data-anchor-id="sec-pakai-rumus"><span class="header-section-number">A.1</span> How to use this sheet</h2>
+<p>The right formula in the wrong place still gives the wrong answer. So read the third column of every table, which says when the formula may be used.</p>
+<ol>
+<li>Write what is known and what is asked, with units.</li>
+<li>Convert all prefixes to base units: ampere, volt, ohm, second, farad.</li>
+<li>Find the row from the first column, then check its condition in the third column.</li>
+<li>Calculate, then ask whether the size makes sense. An LED current of 13&nbsp;A clearly does not.</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example A.1 (Choosing the right row)</span></div><div class="kotak-isi">
+<p>An LED with a forward voltage of 2.0&nbsp;V is connected to 5&nbsp;V with a 220&nbsp;Ω resistor. A friend calculates its current with <span class="math inline">\(I = V \div R = 5 \div 220 = 23\)</span>&nbsp;mA. What is wrong?</p>
+<p><strong>Solution.</strong> Ohm’s law does apply, but only to the resistor. The third column says “resistors, not LEDs”. The voltage across the resistor is not 5&nbsp;V but <span class="math inline">\(5 - 2.0 = 3.0\)</span>&nbsp;V. So the current is <span class="math inline">\(3.0 \div 220 = 13.6\)</span>&nbsp;mA.</p>
+</div></div>
+</section>
+<section id="sec-awalan-a" class="level2" data-number="A.2">
+<h2 data-number="A.2" class="anchored" data-anchor-id="sec-awalan-a"><span class="header-section-number">A.2</span> Unit prefixes</h2>
+<div id="tbl-a-awalan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-awalan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.1: Unit prefixes
+</figcaption>
+<div aria-describedby="tbl-a-awalan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Prefix</th>
+<th style="text-align: center;">Symbol</th>
+<th style="text-align: center;">Meaning</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mega</td>
+<td style="text-align: center;">M</td>
+<td style="text-align: center;"><span class="math inline">\(10^6\)</span>, one million</td>
+<td style="text-align: left;">1&nbsp;MΩ = 1,000,000&nbsp;Ω</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kilo</td>
+<td style="text-align: center;">k</td>
+<td style="text-align: center;"><span class="math inline">\(10^3\)</span>, one thousand</td>
+<td style="text-align: left;">4.7&nbsp;kΩ = 4,700&nbsp;Ω</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(no prefix)</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"><span class="math inline">\(1\)</span></td>
+<td style="text-align: left;">5&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">milli</td>
+<td style="text-align: center;">m</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-3}\)</span>, one thousandth</td>
+<td style="text-align: left;">20&nbsp;mA = 0.020&nbsp;A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">micro</td>
+<td style="text-align: center;">µ</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-6}\)</span>, one millionth</td>
+<td style="text-align: left;">10&nbsp;µA = 0.000010&nbsp;A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">nano</td>
+<td style="text-align: center;">n</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-9}\)</span>, one billionth</td>
+<td style="text-align: left;">100&nbsp;nF = 0.0000001&nbsp;F</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pico</td>
+<td style="text-align: center;">p</td>
+<td style="text-align: center;"><span class="math inline">\(10^{-12}\)</span>, one trillionth</td>
+<td style="text-align: left;">22&nbsp;pF</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab2" class="level2" data-number="A.3">
+<h2 data-number="A.3" class="anchored" data-anchor-id="sec-a-bab2"><span class="header-section-number">A.3</span> Basic electricity</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formulas from Chapter 2 are used in almost every calculation after it. Make sure you are fluent with the first six rows.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A lamp, a battery, and a resistor in one loop"><img src="assets/img/lamp-listrik.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab2" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.2: Formula Sheet 1, from Chapter 2
+</figcaption>
+<div aria-describedby="tbl-a-bab2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you are looking for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">current from charge</td>
+<td style="text-align: left;"><span class="math inline">\(I = Q \div t\)</span></td>
+<td style="text-align: left;">the current is steady</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Ohm’s law</td>
+<td style="text-align: left;"><span class="math inline">\(V = I \cdot R\)</span></td>
+<td style="text-align: left;">resistors, not LEDs</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">currents at a junction</td>
+<td style="text-align: left;">sum entering = sum leaving</td>
+<td style="text-align: left;">always</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">voltages around a loop</td>
+<td style="text-align: left;">sum of rises = sum of drops</td>
+<td style="text-align: left;">always</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resistance in series</td>
+<td style="text-align: left;"><span class="math inline">\(R = R_1 + R_2\)</span></td>
+<td style="text-align: left;">the current is the same</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">resistance in parallel, two resistors</td>
+<td style="text-align: left;"><span class="math inline">\(R = \dfrac{R_1 \cdot R_2}{R_1 + R_2}\)</span></td>
+<td style="text-align: left;">the voltage is the same</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resistor for an LED</td>
+<td style="text-align: left;"><span class="math inline">\(R = \dfrac{V_S - V_F}{I}\)</span></td>
+<td style="text-align: left;">one resistor for each LED</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">power</td>
+<td style="text-align: left;"><span class="math inline">\(P = V \cdot I\)</span></td>
+<td style="text-align: left;">always</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">power in a resistor</td>
+<td style="text-align: left;"><span class="math inline">\(P = I^2 \cdot R = V^2 \div R\)</span></td>
+<td style="text-align: left;">the component obeys Ohm’s law</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">energy</td>
+<td style="text-align: left;"><span class="math inline">\(E = P \cdot t\)</span></td>
+<td style="text-align: left;">the power is constant</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">voltage divider</td>
+<td style="text-align: left;"><span class="math inline">\(V_{out} = V_{in} \cdot \dfrac{R_2}{R_1 + R_2}\)</span></td>
+<td style="text-align: left;">almost no current is taken</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">peak of an AC voltage</td>
+<td style="text-align: left;"><span class="math inline">\(V_{peak} = \sqrt{2} \cdot V_{rms}\)</span></td>
+<td style="text-align: left;">sine waves</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">battery running time</td>
+<td style="text-align: left;"><span class="math inline">\(t = \text{capacity} \div \text{current}\)</span></td>
+<td style="text-align: left;">a rough estimate</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab3" class="level2" data-number="A.4">
+<h2 data-number="A.4" class="anchored" data-anchor-id="sec-a-bab3"><span class="header-section-number">A.4</span> Components and switches</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formulas from Chapter 3 answer two questions: how big the component must be, and how hot it gets.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A transistor, a diode, and a capacitor side by side"><img src="assets/img/lamp-komponen.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab3" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.3: Formula Sheet 2, from Chapter 3
+</figcaption>
+<div aria-describedby="tbl-a-bab3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you are looking for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">charge of a capacitor</td>
+<td style="text-align: left;"><span class="math inline">\(Q = C \cdot V\)</span></td>
+<td style="text-align: left;">always</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">time constant</td>
+<td style="text-align: left;"><span class="math inline">\(\tau = R \cdot C\)</span></td>
+<td style="text-align: left;">charging or discharging through a resistor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">voltage after <span class="math inline">\(1\tau\)</span></td>
+<td style="text-align: left;">about 63% of the source</td>
+<td style="text-align: left;">the capacitor starts empty</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">decoupling capacitor</td>
+<td style="text-align: left;"><span class="math inline">\(C = I \cdot \Delta t \div \Delta V\)</span></td>
+<td style="text-align: left;">a short jump in current</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">largest collector current</td>
+<td style="text-align: left;"><span class="math inline">\(I_C = h_{FE} \cdot I_B\)</span></td>
+<td style="text-align: left;">the transistor is not saturated</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">base resistor</td>
+<td style="text-align: left;"><span class="math inline">\(R_B = \dfrac{V_{pin} - V_{BE}}{I_B}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(I_B\)</span> already includes the margin</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">heat in a BJT</td>
+<td style="text-align: left;"><span class="math inline">\(P = V_{CE(sat)} \cdot I\)</span></td>
+<td style="text-align: left;">the transistor is saturated</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">heat in a MOSFET</td>
+<td style="text-align: left;"><span class="math inline">\(P = I^2 \cdot R_{DS(on)}\)</span></td>
+<td style="text-align: left;">fully on</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">voltage of an inductor</td>
+<td style="text-align: left;"><span class="math inline">\(V = L \cdot \Delta I \div \Delta t\)</span></td>
+<td style="text-align: left;">the coil current changes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">heat of a linear regulator</td>
+<td style="text-align: left;"><span class="math inline">\(P = (V_{in} - V_{out}) \cdot I\)</span></td>
+<td style="text-align: left;">the AMS1117 and similar parts</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">input current of a buck module</td>
+<td style="text-align: left;"><span class="math inline">\(I_{in} = \dfrac{V_{out} \cdot I_{out}}{\eta \cdot V_{in}}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\eta\)</span> is the efficiency, for example 0.9</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab4" class="level2" data-number="A.5">
+<h2 data-number="A.5" class="anchored" data-anchor-id="sec-a-bab4"><span class="header-section-number">A.5</span> Microcontroller</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formulas from Chapter 4 connect time, numbers, and voltage inside the microcontroller.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A chip with a square wave and a clock"><img src="assets/img/lamp-mikro.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.4: Formula Sheet 3, from Chapter 4
+</figcaption>
+<div aria-describedby="tbl-a-bab4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you are looking for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">number of ticks</td>
+<td style="text-align: left;"><span class="math inline">\(f \cdot t\)</span></td>
+<td style="text-align: left;">a clock of <span class="math inline">\(f\)</span> during a time <span class="math inline">\(t\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">one timer step</td>
+<td style="text-align: left;"><span class="math inline">\(t_1 = \dfrac{p}{f}\)</span></td>
+<td style="text-align: left;">a timer with prescaler <span class="math inline">\(p\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">largest <span class="math inline">\(n\)</span>-bit value</td>
+<td style="text-align: left;"><span class="math inline">\(2^n - 1\)</span></td>
+<td style="text-align: left;">numbers without a sign</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">largest 16-bit <code>int</code></td>
+<td style="text-align: left;"><span class="math inline">\(2^{15} - 1 = 32{,}767\)</span></td>
+<td style="text-align: left;">Arduino Uno</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">duty cycle</td>
+<td style="text-align: left;"><span class="math inline">\(D = \text{value} \div 255\)</span></td>
+<td style="text-align: left;">8-bit <code>analogWrite()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">average PWM voltage</td>
+<td style="text-align: left;"><span class="math inline">\(V_{avg} = D \cdot V_{pin}\)</span></td>
+<td style="text-align: left;">a fast on-off signal</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ADC number</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{V}{V_{ref}} \cdot (2^n - 1)\)</span></td>
+<td style="text-align: left;"><code>analogRead()</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">probability that an event is caught</td>
+<td style="text-align: left;"><span class="math inline">\(P = d \div T\)</span></td>
+<td style="text-align: left;">an input read once per loop, <span class="math inline">\(d &lt; T\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">number of runs</td>
+<td style="text-align: left;">the total time divided by <code>SELANG</code></td>
+<td style="text-align: left;">repeating jobs</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab5" class="level2" data-number="A.6">
+<h2 data-number="A.6" class="anchored" data-anchor-id="sec-a-bab5"><span class="header-section-number">A.6</span> Communication</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formulas from Chapter 5 calculate how long a message occupies its wire.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two chips exchange bits over two wires"><img src="assets/img/lamp-bus.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.5: Formula Sheet 4, from Chapter 5
+</figcaption>
+<div aria-describedby="tbl-a-bab5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you are looking for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">duration of one bit</td>
+<td style="text-align: left;"><span class="math inline">\(1 \div B\)</span></td>
+<td style="text-align: left;">UART with a baud rate <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">duration of a UART message</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{10\,n}{B}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bytes, 10-bit frames</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">duration of an I2C conversation</td>
+<td style="text-align: left;"><span class="math inline">\(t \approx \dfrac{9\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bytes, including the address byte</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">duration of an SPI transfer</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{8\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bytes, no answer bits</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">number of I2C addresses</td>
+<td style="text-align: left;"><span class="math inline">\(2^7 - 16 = 112\)</span></td>
+<td style="text-align: left;">7-bit addresses</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">data wires for <span class="math inline">\(n\)</span> devices</td>
+<td style="text-align: left;"><span class="math inline">\(2n\)</span>; 2; <span class="math inline">\(3 + n\)</span></td>
+<td style="text-align: left;">UART; I2C; SPI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">joining two bytes</td>
+<td style="text-align: left;"><span class="math inline">\(N = 256\,H + L\)</span></td>
+<td style="text-align: left;">high byte <span class="math inline">\(H\)</span>, low byte <span class="math inline">\(L\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bus usage</td>
+<td style="text-align: left;">clock ticks used divided by <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;">calculated for one second</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab6" class="level2" data-number="A.7">
+<h2 data-number="A.7" class="anchored" data-anchor-id="sec-a-bab6"><span class="header-section-number">A.7</span> Sensors and the ADC</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formulas from Chapter 6 bring an ADC number back to a physical unit. The temperature in the thermistor formula is always in kelvin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The number 2230 becomes 29.1 degrees Celsius"><img src="assets/img/lamp-sensor.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab6" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.6: Formula Sheet 5, from Chapter 6
+</figcaption>
+<div aria-describedby="tbl-a-bab6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 40%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you are looking for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">resistance from an ADC number</td>
+<td style="text-align: left;"><span class="math inline">\(R = R_t\left(\dfrac{4095}{A} - 1\right)\)</span></td>
+<td style="text-align: left;">sensor on top, 12-bit ADC</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">resistance from millivolts</td>
+<td style="text-align: left;"><span class="math inline">\(R = R_t\left(\dfrac{3300}{V} - 1\right)\)</span></td>
+<td style="text-align: left;"><code>analogReadMilliVolts()</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">thermistor temperature</td>
+<td style="text-align: left;"><span class="math inline">\(T = \dfrac{1}{\frac{1}{T_{25}} + \frac{1}{B}\ln\frac{R}{R_{25}}}\)</span></td>
+<td style="text-align: left;">the result is in kelvins, subtract 273.15</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">illuminance from an LDR</td>
+<td style="text-align: left;"><span class="math inline">\(E = 10\left(\dfrac{R_{10}}{R}\right)^{1/\gamma}\)</span></td>
+<td style="text-align: left;">the result is in lux</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ultrasonic distance</td>
+<td style="text-align: left;"><span class="math inline">\(d = \dfrac{v\,t}{2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(v = 331.4 + 0.6\,T_C\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">best fixed resistor</td>
+<td style="text-align: left;"><span class="math inline">\(R_t = \sqrt{R_{\min} \cdot R_{\text{max}}}\)</span></td>
+<td style="text-align: left;">two states that must be told apart</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">accuracy condition</td>
+<td style="text-align: left;"><span class="math inline">\(x_0 + a &lt; x_b\)</span></td>
+<td style="text-align: left;">threshold <span class="math inline">\(x_0\)</span>, limit <span class="math inline">\(x_b\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a sensor that catches up</td>
+<td style="text-align: left;"><span class="math inline">\(1 - e^{-t/\tau}\)</span></td>
+<td style="text-align: left;">the share of the change already visible</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-bab7" class="level2" data-number="A.8">
+<h2 data-number="A.8" class="anchored" data-anchor-id="sec-a-bab7"><span class="header-section-number">A.8</span> System design</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The formulas from Chapter 7 have no sheet of their own, so they are collected here.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A chain of sensor, chip, and fan with a clock above it"><img src="assets/img/lamp-rancang.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-a-bab7" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-bab7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.7: Formulas from Chapter 7
+</figcaption>
+<div aria-describedby="tbl-a-bab7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you are looking for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">longest reaction time</td>
+<td style="text-align: left;"><span class="math inline">\(t_{reaksi} = T + t_s + t_p + t_a\)</span></td>
+<td style="text-align: left;">the sensor is read every <span class="math inline">\(T\)</span>&nbsp;seconds</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">voltage sensed by the receiver</td>
+<td style="text-align: left;"><span class="math inline">\(V_{terima} = V_{kirim} - V_g\)</span></td>
+<td style="text-align: left;">the ground of the receiver is <span class="math inline">\(V_g\)</span> higher</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ground difference</td>
+<td style="text-align: left;"><span class="math inline">\(V_g = I \cdot R_k\)</span></td>
+<td style="text-align: left;">load current through the same ground wire</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">largest current</td>
+<td style="text-align: left;"><span class="math inline">\(I_{max} = I_1 + I_2 + \dots + I_n\)</span></td>
+<td style="text-align: left;">all parts at the same voltage</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">average current</td>
+<td style="text-align: left;"><span class="math inline">\(I_{rata} = D_1 I_1 + \dots + D_n I_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(D\)</span> is the fraction of time a part is on</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">choice of power supply</td>
+<td style="text-align: left;">at least <span class="math inline">\(1.5 \cdot I_{max}\)</span></td>
+<td style="text-align: left;">rule of this course</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-tetapan" class="level2" data-number="A.9">
+<h2 data-number="A.9" class="anchored" data-anchor-id="sec-a-tetapan"><span class="header-section-number">A.9</span> Constants and working rules</h2>
+<p>The numbers in <a href="#tbl-a-tetapan" class="quarto-xref">Table&nbsp;<span>A.8</span></a> are often needed together with the formulas above. The three rows marked as rules are the rules of this course, not limits from the manufacturer.</p>
+<div id="tbl-a-tetapan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-a-tetapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;A.8: Constants and working rules that are used often
+</figcaption>
+<div aria-describedby="tbl-a-tetapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th style="text-align: left;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">largest current of one ESP32 pin (rule)</td>
+<td style="text-align: left;">10&nbsp;mA</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">largest current of one Arduino Uno pin (rule)</td>
+<td style="text-align: left;">20&nbsp;mA</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">margin for power supplies and fuses (rule)</td>
+<td style="text-align: left;">1.5&nbsp;times</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">logic voltage of the ESP32 and the Arduino Uno</td>
+<td style="text-align: left;">3.3&nbsp;V and 5&nbsp;V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">forward voltage of a silicon diode and <span class="math inline">\(V_{BE}\)</span></td>
+<td style="text-align: left;">about 0.7&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">forward voltage of a red LED</td>
+<td style="text-align: left;">about 2.0&nbsp;V</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">largest ADC number</td>
+<td style="text-align: left;">4095 at 12 bits, 1023 at 10 bits</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">temperature in kelvin</td>
+<td style="text-align: left;">the Celsius temperature plus 273.15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">speed of sound at temperature <span class="math inline">\(T_C\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(331.4 + 0.6\,T_C\)</span> meters per second</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ESP32 pins that are input only</td>
+<td style="text-align: left;">D34, D35, VP, VN</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">analog pins that still work while Wi-Fi is on</td>
+<td style="text-align: left;">D32, D33, D34, D35, VP, VN</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-a-periksa" class="level2" data-number="A.10">
+<h2 data-number="A.10" class="anchored" data-anchor-id="sec-a-periksa"><span class="header-section-number">A.10</span> Five checks for a schematic</h2>
+<p>These are not formulas, but they are used just as often: voltage, ground, pin current, load, then starting state. The explanation is in <a href="bab07.html#tbl-limaperiksa" class="quarto-xref">Table&nbsp;<span>7.2</span></a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab15.html" class="pagination-link" aria-label="Why Did It Fail?">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./lampiran-b.html" class="pagination-link" aria-label="Dictionary of Sensors and Actuators">
+        <span class="nav-page-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

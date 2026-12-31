@@ -1,0 +1,2599 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>5&nbsp; Chips Talking to Each Other: UART, I2C, and SPI – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab06.html" rel="next">
+<link href="./bab04.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab05.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-pameran" id="toc-sec-pameran" class="nav-link active" data-scroll-target="#sec-pameran"><span class="header-section-number">5.1</span> Toy Exhibition</a></li>
+  <li><a href="#sec-serial" id="toc-sec-serial" class="nav-link" data-scroll-target="#sec-serial"><span class="header-section-number">5.2</span> Sending data one by one</a></li>
+  <li><a href="#sec-uart" id="toc-sec-uart" class="nav-link" data-scroll-target="#sec-uart"><span class="header-section-number">5.3</span> UART: two sides with their own clocks</a>
+  <ul class="collapse">
+  <li><a href="#one-letter-inside-its-frame" id="toc-one-letter-inside-its-frame" class="nav-link" data-scroll-target="#one-letter-inside-its-frame"><span class="header-section-number">5.3.1</span> One letter inside its frame</a></li>
+  </ul></li>
+  <li><a href="#sec-i2c" id="toc-sec-i2c" class="nav-link" data-scroll-target="#sec-i2c"><span class="header-section-number">5.4</span> I2C: two wires for many devices</a>
+  <ul class="collapse">
+  <li><a href="#lines-that-are-pulled-up" id="toc-lines-that-are-pulled-up" class="nav-link" data-scroll-target="#lines-that-are-pulled-up"><span class="header-section-number">5.4.1</span> Lines that are pulled up</a></li>
+  <li><a href="#addresses-and-hexadecimal-numbers" id="toc-addresses-and-hexadecimal-numbers" class="nav-link" data-scroll-target="#addresses-and-hexadecimal-numbers"><span class="header-section-number">5.4.2</span> Addresses and hexadecimal numbers</a></li>
+  <li><a href="#one-complete-conversation" id="toc-one-complete-conversation" class="nav-link" data-scroll-target="#one-complete-conversation"><span class="header-section-number">5.4.3</span> One complete conversation</a></li>
+  </ul></li>
+  <li><a href="#sec-spi" id="toc-sec-spi" class="nav-link" data-scroll-target="#sec-spi"><span class="header-section-number">5.5</span> SPI: fast, with more wires</a></li>
+  <li><a href="#sec-pilihbus" id="toc-sec-pilihbus" class="nav-link" data-scroll-target="#sec-pilihbus"><span class="header-section-number">5.6</span> Choosing a bus for your sensor</a></li>
+  <li><a href="#sec-perankan" id="toc-sec-perankan" class="nav-link" data-scroll-target="#sec-perankan"><span class="header-section-number">5.7</span> Practice 1: the class becomes an I2C bus</a></li>
+  <li><a href="#sec-pindai" id="toc-sec-pindai" class="nav-link" data-scroll-target="#sec-pindai"><span class="header-section-number">5.8</span> Practice 2: scanning addresses</a></li>
+  <li><a href="#sec-oled" id="toc-sec-oled" class="nav-link" data-scroll-target="#sec-oled"><span class="header-section-number">5.9</span> Practice 3: light on a small display</a></li>
+  <li><a href="#sec-perintah" id="toc-sec-perintah" class="nav-link" data-scroll-target="#sec-perintah"><span class="header-section-number">5.10</span> Practice 4: giving commands over UART</a></li>
+  <li><a href="#sec-rekaman" id="toc-sec-rekaman" class="nav-link" data-scroll-target="#sec-rekaman"><span class="header-section-number">5.11</span> Seeing a bus with a logic analyzer (independent reading)</a></li>
+  <li><a href="#sec-bentrok" id="toc-sec-bentrok" class="nav-link" data-scroll-target="#sec-bentrok"><span class="header-section-number">5.12</span> When two addresses conflict (independent reading)</a></li>
+  <li><a href="#sec-level" id="toc-sec-level" class="nav-link" data-scroll-target="#sec-level"><span class="header-section-number">5.13</span> Connecting 5&nbsp;V and 3.3&nbsp;V devices (independent reading)</a>
+  <ul class="collapse">
+  <li><a href="#how-large-should-the-bus-pull-up-resistor-be" id="toc-how-large-should-the-bus-pull-up-resistor-be" class="nav-link" data-scroll-target="#how-large-should-the-bus-pull-up-resistor-be"><span class="header-section-number">5.13.1</span> How large should the bus pull-up resistor be?</a></li>
+  </ul></li>
+  <li><a href="#sec-1wire" id="toc-sec-1wire" class="nav-link" data-scroll-target="#sec-1wire"><span class="header-section-number">5.14</span> 1-Wire: just one wire (independent reading)</a></li>
+  <li><a href="#sec-rumus4" id="toc-sec-rumus4" class="nav-link" data-scroll-target="#sec-rumus4"><span class="header-section-number">5.15</span> Formula Sheet 4 (independent reading)</a></li>
+  <li><a href="#sec-rangkuman5" id="toc-sec-rangkuman5" class="nav-link" data-scroll-target="#sec-rangkuman5"><span class="header-section-number">5.16</span> Summary</a></li>
+  <li><a href="#sec-cek-paham5" id="toc-sec-cek-paham5" class="nav-link" data-scroll-target="#sec-cek-paham5"><span class="header-section-number">5.17</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan5" id="toc-sec-latihan5" class="nav-link" data-scroll-target="#sec-latihan5"><span class="header-section-number">5.18</span> Exercises</a></li>
+  <li><a href="#coming-up-in-chapter-6" id="toc-coming-up-in-chapter-6" class="nav-link" data-scroll-target="#coming-up-in-chapter-6">Coming up in Chapter 6</a></li>
+  <li><a href="#bibliography-of-chapter-5" id="toc-bibliography-of-chapter-5" class="nav-link" data-scroll-target="#bibliography-of-chapter-5">Bibliography of Chapter 5</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab5" class="quarto-section-identifier"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab05-pembuka.png" class="img-fluid" alt="Illustration: four chips with faces share two wires at one long table. The ESP32 calls the address 0x3C, and the chip with the name plate 0x3C raises its hand. Seno listens along."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 5 map</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can explain how UART, I2C, and SPI work, and explain the reasons for choosing a bus for the sensors used in the lab <em>(Sub-CPMK 120, level C2, understanding)</em>.</p>
+<ul>
+<li>Theory in class (about 100&nbsp;minutes): Section <a href="#sec-pameran" class="quarto-xref"><span>5.1</span></a> to Section <a href="#sec-pilihbus" class="quarto-xref"><span>5.6</span></a>. The meeting opens with the Toy Exhibition for 15&nbsp;minutes.</li>
+<li>Practice in class (about 100&nbsp;minutes): Section <a href="#sec-perankan" class="quarto-xref"><span>5.7</span></a> to Section <a href="#sec-perintah" class="quarto-xref"><span>5.10</span></a>, which are acting out an I2C bus, scanning addresses, showing a sensor on an OLED, and sending commands over UART.</li>
+<li>Independent reading (about 120&nbsp;minutes): Section <a href="#sec-rekaman" class="quarto-xref"><span>5.11</span></a> to Section <a href="#sec-rumus4" class="quarto-xref"><span>5.15</span></a>, and the Exercises.</li>
+<li>Results of this week: Assignment 2, parts 1A and 1B.</li>
+</ul>
+</div></div>
+<p>In plainer words, after this chapter you can do the following four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain how UART sends data without a clock wire</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 and a laptop joined by two wires"><img src="assets/img/il05-uart-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Explain how I2C calls one device among many</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three sensors sharing two wires"><img src="assets/img/il05-i2c-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose a suitable bus for a sensor and give reasons</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three choices: UART, I2C, and SPI"><img src="assets/img/il05-pilih-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Show I2C sensor data on an OLED display</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An OLED display showing 417"><img src="assets/img/il05-oled-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Until week 4, your toy worked alone. The button gave one answer, yes or no, and the LED took one command, on or off. For that, one wire was enough.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A button and an LED that know only yes or no"><img src="assets/img/il05-yatidak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now imagine a light sensor that wants to say, “It is 417&nbsp;lux in here.” That sentence does not fit on a single wire that knows only on and off. A small display is even more trouble, because one image holds 8,192 dots. If every dot needed its own wire, your board would drown in wires.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A light sensor says 417 lux, and an OLED has 8,192 dots"><img src="assets/img/il05-lux.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>People have used the way out since the days of the telegraph. A long message is sent bit by bit over the same wire, as long as both sides agree on how to read it. This chapter covers the three agreements that chips use most often: UART, I2C, and SPI.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Telegraph poles with a code of dots and dashes"><img src="assets/img/il05-telegraf.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="sec-pameran" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="sec-pameran"><span class="header-section-number">5.1</span> Toy Exhibition</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The meeting opens with the Toy Exhibition. Toy version 1, which you finished in Assignment 1, is placed on the table and tried out by your classmates. This exhibition is not graded.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three tables with toys and two visitors"><img src="assets/img/il05-pameran.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: Toy Exhibition (about 15 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Put your toy on the table together with its Toy Card. Switch it on and test it once.</li>
+<li>In the first seven minutes, students with odd attendance numbers stay with their toys, while those with even numbers walk around. After that, the roles are swapped.</li>
+<li>Try at least three toys. For each toy, write down its input, process, and output without looking at the card.</li>
+<li>Choose one toy and write one question for its maker. A good question starts with “what if”.</li>
+</ol>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>After the exhibition, the toy project is finished. From today, all your work heads toward the final project. The first thing you need is a way to connect sensors that can talk.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The toy is finished, on to the final project"><img src="assets/img/il05-berpindah.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-serial" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="sec-serial"><span class="header-section-number">5.2</span> Sending data one by one</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Inside a microcontroller, all data take the form of bits, which are the numbers 0 or 1. Eight bits make one byte. Even letters are stored as numbers. The letter A, for example, has the value 65, and in binary it is written 0100 0001.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The letter A has the value 65, written in eight bits"><img src="assets/img/il05-hurufa.svg" alt="" width="346" height="259"></div>
+</div>
+<p>There are two ways to send one byte. The first uses eight wires at once, one wire for each bit. This is called parallel communication. The second uses only one wire, and the bits take turns. The two are compared in <a href="#fig-paralel" class="quarto-xref">Figure&nbsp;<span>5.1</span></a>.</p>
+<div id="fig-paralel" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two parts. Left: eight parallel wires from sender to receiver, each carrying one bit of the letter A. Right: one wire from sender to receiver with eight bits lined up one after another.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-paralel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-paralel.svg" class="img-fluid figure-img" alt="Two parts. Left: eight parallel wires from sender to receiver, each carrying one bit of the letter A. Right: one wire from sender to receiver with eight bits lined up one after another.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-paralel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.1: Sending the letter A in two ways. Parallel uses eight wires in one clock tick. Serial uses one wire in eight ticks.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.1 (Serial communication)</span></div><div class="kotak-isi">
+<p><strong>Serial communication</strong> is a way of sending data one bit after another over the same line. Serial communication is called <strong>synchronous</strong> if a special wire carries a shared clock, and <strong>asynchronous</strong> if each side uses its own clock.</p>
+<p>Source: <span class="citation" data-cites="leeseshia2017">Lee and Seshia (<a href="bab01.html#ref-leeseshia2017" role="doc-biblioref">2017, sec. 10.1</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The rules that both sides agree on are called a protocol. A protocol answers three questions: when does a message start, how long does one bit last, and who is the message for? UART, I2C, and SPI answer these questions in different ways.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three questions: when, how long, and who"><img src="assets/img/il05-protokol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.1 (Saving the pins of a chip)</span></div><div class="kotak-isi">
+<p>A display receives 8-bit data. An ESP32 DevKit V1 has about 25 usable pins. What share of the pins is used up if the display is connected in parallel, and what share if it is serial?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The parallel way needs 8 data wires and at least 1 clock wire, so 9 pins, or <span class="math inline">\(9 \div 25 = 36\%\)</span>. The serial way with I2C needs 2 pins, or <span class="math inline">\(2 \div 25 = 8\%\)</span>. The rest is still enough for buttons, a relay, and other sensors. The price is time, because the eight bits must pass one by one.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Parallel uses 9 pins, I2C uses 2 pins"><img src="assets/img/il05-kakichip.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-uart" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="sec-uart"><span class="header-section-number">5.3</span> UART: two sides with their own clocks</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Every time you call <code>Serial.println()</code>, you are already using our first protocol. Its name is UART.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An ESP32 talking to a laptop and a GPS module"><img src="assets/img/il05-tigauart.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.2 (UART)</span></div><div class="kotak-isi">
+<p><strong>UART</strong> (<em>universal asynchronous receiver-transmitter</em>) is a peripheral that sends and receives serial data without a clock wire. Both sides agree on the number of bits per second, which is called the <strong>baud rate</strong>.</p>
+<p>Source: <span class="citation" data-cites="leeseshia2017">Lee and Seshia (<a href="bab01.html#ref-leeseshia2017" role="doc-biblioref">2017, sec. 10.1</a>)</span>; <span class="citation" data-cites="espressif-esp32">Espressif Systems (<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">2026, sec. 4.8.3</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>UART uses two data wires. The TX pin (<em>transmit</em>) sends, and the RX pin (<em>receive</em>) receives. The mouth of one side must face the ear of the other side, so TX is connected to RX in a crossed way. The grounds of both sides must also be joined so that their voltages share the same reference.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="TX and RX connected in a crossed way"><img src="assets/img/il05-silang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: TX connected to TX</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The labels TX and RX on a board show the role of the pin on that board. If TX is connected to TX, both sides talk and nobody listens. Connect TX to RX, then RX to TX. If your UART stays silent, check this first.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="TX connected to TX, marked with a cross"><img src="assets/img/il05-txtx.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="one-letter-inside-its-frame" class="level3" data-number="5.3.1">
+<h3 data-number="5.3.1" class="anchored" data-anchor-id="one-letter-inside-its-frame"><span class="header-section-number">5.3.1</span> One letter inside its frame</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Without a clock wire, the receiver must know when a letter starts. That is why every byte is wrapped in a frame. When idle, the line is <code>HIGH</code>. The sender pulls it <code>LOW</code> for one bit as a start mark, sends eight data bits beginning with the least significant one, and then returns the line to <code>HIGH</code> as a stop mark. <a href="#fig-bingkai" class="quarto-xref">Figure&nbsp;<span>5.2</span></a> shows the frame of the letter A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The receiver reads the signal in the middle of every bit"><img src="assets/img/il05-tengahbit.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-bingkai" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A square signal. It starts HIGH, drops for the start bit, continues with the data bits 1, 0, 0, 0, 0, 0, 1, 0, and returns to HIGH for the stop bit. A red dot sits in the middle of every bit.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bingkai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-bingkai.svg" class="img-fluid figure-img" alt="A square signal. It starts HIGH, drops for the start bit, continues with the data bits 1, 0, 0, 0, 0, 0, 1, 0, and returns to HIGH for the stop bit. A red dot sits in the middle of every bit.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bingkai-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.2: The UART frame of the letter A. One start bit, eight data bits from the least significant one, and one stop bit. The red dots show when the receiver reads.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>As soon as the receiver sees the line drop, it starts its own clock and reads the line exactly in the middle of every bit. This works as long as the two clocks run at almost the same speed. If the baud rates of the two sides differ, the reading points shift and the letters become garbled. That is why the Serial Monitor shows strange letters when the baud rate in its corner is not the same as the one written in <code>Serial.begin()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop showing strange letters"><img src="assets/img/il05-aneh.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.1 (Sending time of UART)</span></div><div class="kotak-isi">
+<p>At a baud rate <span class="math inline">\(B\)</span>, a message of <span class="math inline">\(n\)</span> bytes with 10-bit frames takes a time of</p>
+<p><span class="math display">\[t = \frac{10\,n}{B}.\]</span></p>
+<p>Source: application of Definition 5.2. The standard frame holds 1 start bit, 8 data bits, and 1 stop bit.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.2 (A report that slows the program down)</span></div><div class="kotak-isi">
+<p>A program prints a report of 48 letters in every round of <code>loop()</code>. How long does the sending take at 9,600 baud and at 115,200 baud?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(10 \cdot 48 = 480\)</span> bits</td>
+<td style="text-align: left;">Every letter needs 10 bits.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(t = 480 \div 9600 = 0.05\)</span>&nbsp;s</td>
+<td style="text-align: left;">At 9,600 baud, it takes 50&nbsp;milliseconds.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t = 480 \div 115{,}200 \approx 0.0042\)</span>&nbsp;s</td>
+<td style="text-align: left;">At 115,200 baud, it takes about 4.2&nbsp;milliseconds.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>At 9,600 baud, one round of <code>loop()</code> cannot be shorter than 50&nbsp;milliseconds once the sending buffer is full. According to Chapter 4, a button press shorter than that can be missed. That is why we use 115,200 baud and print only now and then with the help of <code>millis()</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sending takes 50 milliseconds at 9,600 baud and 4.2 milliseconds at 115,200 baud"><img src="assets/img/il05-lamauart.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.3 (How long is one bit?)</span></div><div class="kotak-isi">
+<p>At 9,600 baud, how long does one bit last? How long at 115,200 baud?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> One bit lasts <span class="math inline">\(1 \div 9600 \approx 0.000104\)</span>&nbsp;s, which is 104&nbsp;µs. At 115,200 baud it lasts <span class="math inline">\(1 \div 115{,}200 \approx 0.0000087\)</span>&nbsp;s, which is 8.7&nbsp;µs. If the sender uses 9,600 baud and the receiver uses 115,200 baud, the receiver has finished reading a whole frame before the first bit of the sender is over.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One bit at 9,600 baud lasts longer than one frame at 115,200 baud"><img src="assets/img/il05-satubit.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>UART connects only two sides. The ESP32 has three UARTs <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>. The first one is used to talk to the laptop through the USB cable. The second one, labeled RX2 and TX2 on the board, is free for modules such as a GPS or a dust sensor.</p>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: UART Frame (about 7 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Choose the letter A with the same rate on both sides. Compare its bits with the frame figure.</li>
+<li>Make the receiver slightly faster, then faster still. When does the received letter start to go wrong?</li>
+<li>Choose a rate of 9,600 for the sender and 19,200 for the receiver. Why is the result not the same letter?</li>
+</ol>
+<div class="sim" data-sim="uart"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-i2c" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="sec-i2c"><span class="header-section-number">5.4</span> I2C: two wires for many devices</h2>
+<p>UART suits only two sides. If you have a temperature sensor, a light sensor, and a display, do you need six wires? No.&nbsp;I2C carries all of them on the same two wires.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Imagine a classroom. The lecturer calls one name, and only that student answers. The other students hear it but stay silent. I2C works the same way. The microcontroller is the lecturer, every sensor has an address as its name, and only the device whose address is called may answer.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A lecturer calls Rani, and only Rani raises a hand"><img src="assets/img/il05-absen.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.3 (I2C)</span></div><div class="kotak-isi">
+<p><strong>I2C</strong> (<em>inter-integrated circuit</em>) is a synchronous serial bus with two wires. The <strong>SDA</strong> wire (<em>serial data</em>) carries the data, and the <strong>SCL</strong> wire (<em>serial clock</em>) carries the clock. The <strong>controller</strong> generates the clock and starts every conversation. A <strong>target</strong> answers only when its address is called.</p>
+<p>Source: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021, sec. 3.1</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Older documents and many software libraries still use the terms <em>master</em> and <em>slave</em> for controller and target. They mean the same thing.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The old terms master and slave, the new terms controller and target"><img src="assets/img/il05-istilah.svg" alt="" width="346" height="259"></div>
+</div>
+<section id="lines-that-are-pulled-up" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="lines-that-are-pulled-up"><span class="header-section-number">5.4.1</span> Lines that are pulled up</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Both I2C wires are pulled <code>HIGH</code> by a pull-up resistor, like the button in Chapter 4. Every device may do only two things: pull the line <code>LOW</code> or let it go. No device may push the line <code>HIGH</code>. With this rule, two devices that talk at the same time do not cause a short circuit. The circuit is shown in <a href="#fig-busi2c" class="quarto-xref">Figure&nbsp;<span>5.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A line pulled up by a resistor, and two devices that can pull it to ground"><img src="assets/img/il05-tarik.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-busi2c" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two horizontal lines named SDA and SCL. An ESP32 on the left, a light sensor with address 0x23, an OLED display with address 0x3C, and a motion sensor with address 0x68 are connected to both lines. Two pull-up resistors connect the lines to 3.3 V.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-busi2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-busi2c.svg" class="img-fluid figure-img" alt="Two horizontal lines named SDA and SCL. An ESP32 on the left, a light sensor with address 0x23, an OLED display with address 0x3C, and a motion sensor with address 0x68 are connected to both lines. Two pull-up resistors connect the lines to 3.3 V.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-busi2c-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.3: An I2C bus. All devices share the SDA and SCL wires. Two pull-up resistors return both lines to HIGH.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Most sensor modules already carry their own pull-up resistors on their small boards. That is why you do not need to add any in this lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A module board with two 10 kiloohm resistors on it"><img src="assets/img/il05-modulpenarik.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: the module ground is not connected</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Three wires are often connected correctly, namely power, SDA, and SCL, but the ground wire is left out. Without a shared ground, <code>LOW</code> on one board is not <code>LOW</code> on the other, and the device never answers. Connect the ground first, then the power, and only then the two data wires.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The ground wire is missing between the ESP32 and the module"><img src="assets/img/il05-gndlupa.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="addresses-and-hexadecimal-numbers" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="addresses-and-hexadecimal-numbers"><span class="header-section-number">5.4.2</span> Addresses and hexadecimal numbers</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>An I2C address is 7 bits long and is usually written as a hexadecimal number, which is a number with base 16. Its digits are 0 to 9, followed by A to F for the values 10 to 15. In a program, such a number starts with <code>0x</code>. The number <code>0x23</code> means <span class="math inline">\(2 \cdot 16 + 3 = 35\)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The digit 2 times 16 plus 3 makes 35"><img src="assets/img/il05-heks.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.4 (Reading the address of the display)</span></div><div class="kotak-isi">
+<p>The OLED display in the kit has the address <code>0x3C</code>. What is its value as an ordinary number, and what is its binary form?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">C has the value 12</td>
+<td style="text-align: left;">The order is A = 10, B = 11, C = 12.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(3 \cdot 16 + 12 = 60\)</span></td>
+<td style="text-align: left;">The left digit counts multiples of 16.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">3 becomes 011, and C becomes 1100</td>
+<td style="text-align: left;">Every hexadecimal digit stands for 4 bits, and an address uses only 7 bits.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>So the address of the display is 60, and its binary form is 011 1100. You do not have to convert it every time. What matters is that you know <code>0x3C</code> and 60 are the same address.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An OLED with the address 011 1100, which is 0x3C or 60"><img src="assets/img/il05-enampuluh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.2 (Number of I2C addresses)</span></div><div class="kotak-isi">
+<p>A 7-bit address gives <span class="math inline">\(2^7 = 128\)</span> possibilities. A total of 16 addresses are reserved, namely the 8 lowest and the 8 highest, which leaves</p>
+<p><span class="math display">\[128 - 16 = 112 \text{ alamat.}\]</span></p>
+<p>Source: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021, sec. 3.1.12</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The usable addresses are <code>0x08</code> to <code>0x77</code>. This is the range that the I2C scanner in Section <a href="#sec-pindai" class="quarto-xref"><span>5.8</span></a> checks.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Of 128 dots, 112 are green and 16 are gray"><img src="assets/img/il05-seratusduabelas.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="one-complete-conversation" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="one-complete-conversation"><span class="header-section-number">5.4.3</span> One complete conversation</h3>
+<p>Every I2C conversation follows the same order, as in <a href="#fig-percakapan" class="quarto-xref">Figure&nbsp;<span>5.4</span></a>.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="Five steps: start, address, ACK, data, stop"><img src="assets/img/il05-urutan.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
+<ol>
+<li><strong>Start.</strong> The controller pulls SDA down while SCL is still <code>HIGH</code>. All devices get ready to listen.</li>
+<li><strong>Address.</strong> The controller sends 7 address bits and then 1 direction bit. A value of 0 means that the controller will write, and a value of 1 means that the controller will read.</li>
+<li><strong>Answer.</strong> The device that was called pulls SDA down for one clock tick. This mark is called ACK (<em>acknowledge</em>). If nobody pulls it down, there is no device at that address.</li>
+<li><strong>Data.</strong> The data are sent byte by byte, and every byte is followed by one answer bit.</li>
+<li><strong>Stop.</strong> The controller lets SDA rise while SCL is <code>HIGH</code>. The bus is free again.</li>
+</ol>
+</div>
+</div>
+<div id="fig-percakapan" class="quarto-float quarto-figure quarto-figure-center anchored" alt="A row of boxes: start, the seven-bit address 0x23, the read bit, ACK from the sensor, the first byte from the sensor, ACK from the ESP32, the second byte from the sensor, the done mark from the ESP32, and stop.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-percakapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-percakapan.svg" class="img-fluid figure-img" alt="A row of boxes: start, the seven-bit address 0x23, the read bit, ACK from the sensor, the first byte from the sensor, ACK from the ESP32, the second byte from the sensor, the done mark from the ESP32, and stop.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-percakapan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.4: An I2C conversation in which an ESP32 reads two bytes from the light sensor. The colors show who is driving SDA.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.3 (Duration of an I2C conversation)</span></div><div class="kotak-isi">
+<p>Every byte on an I2C bus needs 9 clock ticks: 8 data bits and 1 answer bit. A conversation of <span class="math inline">\(n\)</span> bytes, including the address byte, takes about</p>
+<p><span class="math display">\[t \approx \frac{9\,n}{f}\]</span></p>
+<p>where <span class="math inline">\(f\)</span> is the frequency of SCL. The start and stop marks are ignored because they are very short.</p>
+<p>Source: application of the byte format in <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021, sec. 3.1.5</a> and 3.1.6)</span>.</p>
+</div></div>
+<p>The two most common frequencies are 100&nbsp;kHz, called standard mode, and 400&nbsp;kHz, called fast mode <span class="citation" data-cites="nxp-um10204">(<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">NXP Semiconductors 2021</a>)</span>.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.5 (Reading the light sensor)</span></div><div class="kotak-isi">
+<p>An ESP32 reads two bytes from the light sensor at 100&nbsp;kHz. How long does the conversation take?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The conversation has 3 bytes: 1 address byte and 2 data bytes. It takes <span class="math inline">\(9 \cdot 3 \div 100{,}000 = 0.00027\)</span>&nbsp;s, or 0.27&nbsp;milliseconds. <code>loop()</code> hardly notices a sensor reading like this.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A clock with the text 0.27 milliseconds"><img src="assets/img/il05-bacacepat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.6 (Drawing one full screen)</span></div><div class="kotak-isi">
+<p>The OLED display in the kit has 128 by 64 dots, and every dot is stored in 1&nbsp;bit. How long does it take to send one full image at 100&nbsp;kHz and at 400&nbsp;kHz?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(128 \cdot 64 = 8192\)</span> bits</td>
+<td style="text-align: left;">One bit for every dot.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(8192 \div 8 = 1024\)</span> bytes</td>
+<td style="text-align: left;">Eight bits make one byte.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(9 \cdot 1024 \div 100{,}000 \approx 0.092\)</span>&nbsp;s</td>
+<td style="text-align: left;">At 100&nbsp;kHz, it takes about 92&nbsp;milliseconds.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(9 \cdot 1024 \div 400{,}000 \approx 0.023\)</span>&nbsp;s</td>
+<td style="text-align: left;">At 400&nbsp;kHz, it takes about 23&nbsp;milliseconds.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>In reality it takes slightly longer, because the library splits the image into several conversations. During that time <code>loop()</code> stands still. At 100&nbsp;kHz, a button press shorter than 92&nbsp;milliseconds can be missed. That is why it is enough to refresh the display a few times per second, not in every round.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One full screen takes 92 milliseconds at 100 kilohertz and 23 milliseconds at 400 kilohertz"><img src="assets/img/il05-layarpenuh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-tahukah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Did You Know?</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The name I2C is read “I-squared-C” or “I-two-C”, because it is short for IIC. Philips published this bus in 1982 so that the chips inside one device could talk with as few wires as possible <span class="citation" data-cites="nxp-um10204">(<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">NXP Semiconductors 2021</a>)</span>. More than forty years later, the sensor and the display in your kit still follow the same rules.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two ICs joined by two wires, since 1982"><img src="assets/img/il05-iic.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Calling an Address (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Put the light sensor and the display on the bus, then call <code>0x23</code>. Who answers? Also call an address that does not exist.</li>
+<li>Run the scanner. Match the addresses it finds with the devices on the bus.</li>
+<li>Put two light sensors on the bus without changing their addresses. What happens, and how do you solve it?</li>
+</ol>
+<div class="sim" data-sim="i2c"></div>
+</div></div>
+</section>
+</section>
+<section id="sec-spi" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="sec-spi"><span class="header-section-number">5.5</span> SPI: fast, with more wires</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>I2C saves wires, but it is not fast. Memory cards, color displays, and RFID readers need a much wider road. That is what SPI is for.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An RFID reader and a memory card with three data lines"><img src="assets/img/il05-spicepat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 5.4 (SPI)</span></div><div class="kotak-isi">
+<p><strong>SPI</strong> (<em>serial peripheral interface</em>) is a synchronous serial bus that can send and receive at the same time. It uses three shared lines: <strong>SCK</strong> for the clock, <strong>MOSI</strong> for data from the controller, and <strong>MISO</strong> for data to the controller. Every device needs one extra line named <strong>CS</strong> (<em>chip select</em>) that points out who is being spoken to.</p>
+<p>Source: <span class="citation" data-cites="dhaker2018">Dhaker (<a href="bab01.html#ref-dhaker2018" role="doc-biblioref">2018</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>SPI does not use addresses. The controller points at a device by pulling its CS line <code>LOW</code>, like a lecturer who points directly with a finger. Other devices, whose CS is <code>HIGH</code>, ignore the conversation. <a href="#fig-spi" class="quarto-xref">Figure&nbsp;<span>5.5</span></a> shows two devices on one bus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A person pointing at one box labeled CS LOW"><img src="assets/img/il05-tunjuk.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-spi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An ESP32 on the left. Three shared lines SCK, MOSI, and MISO go to an RFID reader and a memory card. Two separate CS lines leave the ESP32, one for each device.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-spi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-spi.svg" class="img-fluid figure-img" alt="An ESP32 on the left. Three shared lines SCK, MOSI, and MISO go to an RFID reader and a memory card. Two separate CS lines leave the ESP32, one for each device.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-spi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.5: An SPI bus with two devices. SCK, MOSI, and MISO are shared, while every device has its own CS line.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>On the ESP32, the default SPI pins are D18 for SCK, D19 for MISO, D23 for MOSI, and D5 for CS. According to the pin map in Chapter 4, D5 is also read when the board starts up. Using it as CS is still safe, because a CS line is indeed <code>HIGH</code> when idle.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pin D5 is HIGH when idle"><img src="assets/img/il05-d5.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.4 (Number of data wires)</span></div><div class="kotak-isi">
+<p>For <span class="math inline">\(n\)</span> devices connected to one microcontroller, the number of data wires is</p>
+<ul>
+<li><span class="math inline">\(2n\)</span> for UART, because every device needs its own UART;</li>
+<li>2 for I2C, no matter how many devices there are;</li>
+<li><span class="math inline">\(3 + n\)</span> for SPI.</li>
+</ul>
+<p>Power and ground wires are not counted.</p>
+<p>Source: Definitions 5.2, 5.3, and 5.4.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.7 (Counting wires)</span></div><div class="kotak-isi">
+<p>A system uses three sensors. How many data wires are needed if all of them use UART, all use I2C, or all use SPI?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> UART needs <span class="math inline">\(2 \cdot 3 = 6\)</span> wires, and that already uses up all three UARTs of the ESP32, including the one that goes to the laptop. I2C needs 2 wires. SPI needs <span class="math inline">\(3 + 3 = 6\)</span> wires. For sensors with little data, I2C clearly saves the most.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="UART six wires, I2C two wires, SPI six wires"><img src="assets/img/il05-hitungkabel.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.8 (A color display on two buses)</span></div><div class="kotak-isi">
+<p>A color display has 320 by 240 dots, and every dot needs 16 bits. How long does it take to send one image over I2C at 400&nbsp;kHz, and how long over SPI at 40&nbsp;MHz?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(320 \cdot 240 \cdot 16 = 1{,}228{,}800\)</span> bits</td>
+<td style="text-align: left;">The number of dots times 16 bits.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1{,}228{,}800 \div 8 = 153{,}600\)</span> bytes</td>
+<td style="text-align: left;">Eight bits make one byte.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">I2C: <span class="math inline">\(9 \cdot 153{,}600 \div 400{,}000 \approx 3.5\)</span>&nbsp;s</td>
+<td style="text-align: left;">Every byte needs 9 clock ticks.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPI: <span class="math inline">\(1{,}228{,}800 \div 40{,}000{,}000 \approx 0.031\)</span>&nbsp;s</td>
+<td style="text-align: left;">SPI does not need an answer bit.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Over I2C, one image takes three and a half seconds. Over SPI it takes only about 31&nbsp;milliseconds, enough for about 32 images per second. This is why color displays almost always use SPI.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A color display: I2C 3.5 seconds, SPI 31 milliseconds"><img src="assets/img/il05-warnawarni.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Race of Three Buses (about 5 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Choose “temperature, 2 bytes”. Which bus is the fastest, and would a person notice the difference?</li>
+<li>Choose “full OLED screen”, then compare it with the result of Example 5.6.</li>
+<li>Choose “full color screen”. Which bus can still show moving pictures?</li>
+</ol>
+<div class="sim" data-sim="lomba"></div>
+</div></div>
+</section>
+<section id="sec-pilihbus" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="sec-pilihbus"><span class="header-section-number">5.6</span> Choosing a bus for your sensor</h2>
+<p>No bus is the best for every situation. <a href="#tbl-bus" class="quarto-xref">Table&nbsp;<span>5.1</span></a> compares the three.</p>
+<div id="tbl-bus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.1: A comparison of UART, I2C, and SPI
+</figcaption>
+<div aria-describedby="tbl-bus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 24%">
+<col style="width: 24%">
+<col style="width: 24%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What is compared</th>
+<th style="text-align: left;">UART</th>
+<th style="text-align: left;">I2C</th>
+<th style="text-align: left;">SPI</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">data wires</td>
+<td style="text-align: left;">2 for every device</td>
+<td style="text-align: left;">2 for all</td>
+<td style="text-align: left;">3 shared, plus 1 for every device</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">clock wire</td>
+<td style="text-align: left;">none</td>
+<td style="text-align: left;">SCL</td>
+<td style="text-align: left;">SCK</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">how a device is selected</td>
+<td style="text-align: left;">not needed, only two sides</td>
+<td style="text-align: left;">7-bit address</td>
+<td style="text-align: left;">CS line</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">common speed</td>
+<td style="text-align: left;">9,600 to 115,200 baud</td>
+<td style="text-align: left;">100 to 400&nbsp;kHz</td>
+<td style="text-align: left;">a few MHz to tens of MHz</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">suited for</td>
+<td style="text-align: left;">GPS, dust sensor, talking to a laptop</td>
+<td style="text-align: left;">temperature, light, and motion sensors, small displays</td>
+<td style="text-align: left;">memory cards, color displays, RFID readers</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>When choosing, answer these four questions in order.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="A magnifying glass over the pin labels of a module"><img src="assets/img/il05-tulisanpin.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
+<ol>
+<li>Which bus does the module offer? Look at the labels next to its pins. SDA and SCL mean I2C, TX and RX mean UART, while SCK, MOSI, MISO, and CS mean SPI.</li>
+<li>How much data is sent every second? One temperature value per second is light for any bus. Color images need SPI.</li>
+<li>How many other devices use that bus, and are all their addresses different?</li>
+<li>Which pins on your board are still free?</li>
+</ol>
+</div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.9 (Buses for a lab room monitor)</span></div><div class="kotak-isi">
+<p>A student builds a temperature monitor for a lab room. The system uses a temperature sensor, a small OLED display, and a memory card that records data every minute. Which bus suits each of them?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The temperature sensor and the OLED use I2C. They have little data, their addresses differ, and D21 and D22 are enough for both. The memory card uses SPI, because its module offers only SPI. Altogether this takes <span class="math inline">\(2 + 4 = 6\)</span> pins. The first UART stays free for viewing messages on the laptop.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sensor and OLED over I2C, memory card over SPI"><img src="assets/img/il05-ruanglab.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.10 (How full is the line?)</span></div><div class="kotak-isi">
+<p>A motion sensor is read 100&nbsp;times per second. Every reading has 17 bytes, including the address. What percentage of the I2C bus time is used at 100&nbsp;kHz, and what percentage at 400&nbsp;kHz?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> In one second there are <span class="math inline">\(100 \cdot 17 \cdot 9 = 15{,}300\)</span> clock ticks. At 100&nbsp;kHz, the usage is <span class="math inline">\(15{,}300 \div 100{,}000 = 15.3\%\)</span>. At 400&nbsp;kHz, the usage is <span class="math inline">\(15{,}300 \div 400{,}000 \approx 3.8\%\)</span>. Both still leave plenty of room. If a full screen is also sent 10&nbsp;times per second, then 100&nbsp;kHz becomes tight, because the display alone needs about 92% of the bus time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bus usage bar filled to 15 percent"><img src="assets/img/il05-longgar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Which bus fits?">
+<script type="application/json">
+{"opsi": {"a": "UART", "b": "I2C", "c": "SPI"},
+ "soal": [
+  {"q": "A GPS module with pins labeled TX and RX", "a": "a", "why": "The labels TX and RX point to UART. Cross-connect them to RX2 and TX2."},
+  {"q": "A temperature sensor, a light sensor, and a small OLED on a board that is almost out of pins", "a": "b", "why": "All three can share two wires, as long as their addresses differ."},
+  {"q": "A 320 by 240 color display that shows animations", "a": "c", "why": "There is a lot of data. According to Example 5.8, I2C needs several seconds for one image."},
+  {"q": "Printing check messages to the laptop", "a": "a", "why": "Serial.println() uses the UART that is connected to USB."},
+  {"q": "An MFRC522 RFID reader with pins SCK, MOSI, MISO, and SDA/SS", "a": "c", "why": "SCK, MOSI, and MISO point to SPI. On this module, the label SDA means CS, not the I2C data wire."},
+  {"q": "Two sensors with the same fixed address, but both also have SPI pins", "a": "c", "why": "SPI selects a device with its CS line, so equal addresses are not a problem."},
+  {"q": "An air pressure sensor that is read once per minute, while only three pins are left", "a": "b", "why": "There is little data, and I2C needs only two pins."},
+  {"q": "A memory card that records sound from a microphone without a break", "a": "c", "why": "Sound produces a lot of data every second, and memory card modules do use SPI."}
+ ]}
+</script>
+</div>
+<div class="oto oto-mikir maskot-seno"><span class="oto-ava"><img src="../assets/img/seno-mikir.svg" alt="Seno, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Seno</div>
+<p>Read the labels next to the pins before you connect the wires. One minute of reading that small print is cheaper than one hour of hunting for a mistake in the program.</p>
+</div></div>
+</section>
+<section id="sec-perankan" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="sec-perankan"><span class="header-section-number">5.7</span> Practice 1: the class becomes an I2C bus</h2>
+<p>Before touching any wire, act out the conversation first. This activity takes about 20&nbsp;minutes. The whole class becomes one bus.</p>
+<div id="tbl-peranbus" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-peranbus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.2: Roles in the class I2C bus
+</figcaption>
+<div aria-describedby="tbl-peranbus-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 28%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">What they hold</th>
+<th style="text-align: left;">What they do</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Controller, 1 person</td>
+<td style="text-align: left;">a stick or pen as SCL</td>
+<td style="text-align: left;">taps the table, calls an address, and closes the conversation</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Devices, 5 people</td>
+<td style="text-align: left;">an address card and a data card</td>
+<td style="text-align: left;">answer only when their address is called</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Observers, everyone else</td>
+<td style="text-align: left;">a trace sheet</td>
+<td style="text-align: left;">write down every step of the conversation</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The five devices hold the addresses <code>0x23</code>, <code>0x3C</code>, <code>0x40</code>, <code>0x68</code>, and <code>0x76</code>. One piece of data is written on the back of each address card, for example “417&nbsp;lux” or “28.4&nbsp;°C”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five people hold addresses, and the owner of 0x68 raises a hand"><img src="assets/img/il05-perankan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: three rounds (about 20 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Round one, an ordinary conversation. The controller says “start”, calls <code>0x68</code>, and waits. Device <code>0x68</code> raises a hand as an ACK and then reads out its data. The controller says “stop”.</li>
+<li>Round two, an address that does not exist. The controller calls <code>0x50</code>. No hand goes up. The observers write that there is no ACK.</li>
+<li>Round three, conflicting addresses. The lecturer swaps the card <code>0x76</code> for <code>0x68</code> without telling the controller. The controller calls <code>0x68</code>, and two people answer at the same time. The observers write down the data they hear.</li>
+<li>Fill in the trace sheet, then answer: what must be changed to make round three succeed?</li>
+</ol>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.11 (Reading the trace sheet)</span></div><div class="kotak-isi">
+<p>In round three, one device wants to send 0110 and another wants to send 0101 at the same time. What does the controller read?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> By the rules of I2C, a device can only pull the line <code>LOW</code>. The line has the value 1 only if both let go. We compare bit by bit: 0 and 0 give 0, 1 and 1 give 1, 1 and 0 give 0, and 0 and 1 give 0. The controller reads 0100. That number belongs to neither device, and the controller does not know that anything is wrong.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="0110 and 0101 mix into 0100"><img src="assets/img/il05-tabrakan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-pindai" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="sec-pindai"><span class="header-section-number">5.8</span> Practice 2: scanning addresses</h2>
+<p>The first step every time you connect an I2C device is to make sure that it answers. First wire up the BH1750 light sensor and the OLED display as in <a href="#fig-rangkaian" class="quarto-xref">Figure&nbsp;<span>5.6</span></a>. This takes about 20&nbsp;minutes.</p>
+<div id="fig-rangkaian" class="quarto-float quarto-figure quarto-figure-center anchored" alt="An ESP32 DevKit on the left. Red and black wires go from pins 3V3 and GND to the BH1750 module and the OLED module. A green wire goes from D21 to the SDA pins of both modules, and a yellow wire from D22 to the SCL pins of both modules.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rangkaian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rangkaian.svg" class="img-fluid figure-img" alt="An ESP32 DevKit on the left. Red and black wires go from pins 3V3 and GND to the BH1750 module and the OLED module. A green wire goes from D21 to the SDA pins of both modules, and a yellow wire from D22 to the SCL pins of both modules.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rangkaian-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.6: The circuit of Practice 2 and 3. The light sensor and the OLED share D21 for SDA and D22 for SCL. Both use 3.3&nbsp;V.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The program below calls every address from <code>0x08</code> to <code>0x77</code> and prints the addresses that answer.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A magnifying glass finds 0x23 and 0x3C"><img src="assets/img/il05-pindai.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pemindai I2C</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>begin<span class="op">();</span>                               <span class="co">// SDA = D21, SCL = D22</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> ketemu <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span>byte alamat <span class="op">=</span> <span class="bn">0x08</span><span class="op">;</span> alamat <span class="op">&lt;=</span> <span class="bn">0x77</span><span class="op">;</span> alamat<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    Wire<span class="op">.</span>beginTransmission<span class="op">(</span>alamat<span class="op">);</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>endTransmission<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span>        <span class="co">// 0 berarti ada ACK</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>      Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"Ada perangkat di 0x</span><span class="sc">%02X\n</span><span class="st">"</span><span class="op">,</span> alamat<span class="op">);</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>      ketemu<span class="op">++;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"Selesai, ketemu </span><span class="sc">%d</span><span class="st"> perangkat</span><span class="sc">\n\n</span><span class="st">"</span><span class="op">,</span> ketemu<span class="op">);</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">5000</span><span class="op">);</span>                                <span class="co">// boleh: program uji</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>On the ESP32, <code>Wire.begin()</code> uses D21 for SDA and D22 for SCL. On an Arduino Uno, the I2C pins are A4 and A5, and <code>Serial.printf()</code> is not available, so replace it with several <code>Serial.print()</code> calls.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The I2C pins of an ESP32 and of an Arduino Uno"><img src="assets/img/il05-pinuno.svg" alt="" width="346" height="259"></div>
+</div>
+<p>If your circuit is right, the Serial Monitor shows two addresses: <code>0x23</code> for the light sensor and <code>0x3C</code> for the OLED. If not, follow <a href="#tbl-macet" class="quarto-xref">Table&nbsp;<span>5.3</span></a>.</p>
+<div id="tbl-macet" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-macet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.3: When the scan does not work
+</figcaption>
+<div aria-describedby="tbl-macet-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you see</th>
+<th style="text-align: left;">What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">no devices at all</td>
+<td style="text-align: left;">the module ground, then the power, then whether SDA and SCL are swapped</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">only one device</td>
+<td style="text-align: left;">the wires of the missing device, and whether both addresses are the same</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">OLED address <code>0x3D</code></td>
+<td style="text-align: left;">nothing is wrong, your module uses the second address option</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">almost every address is detected, or the program is very slow</td>
+<td style="text-align: left;">SDA or SCL is connected to ground or to the wrong pin</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.12 (From address to suspect)</span></div><div class="kotak-isi">
+<p>The scanner finds <code>0x23</code> and <code>0x68</code>, although the OLED is connected. The OLED stays dark. What is your first guess?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The bus works, because two devices answer. So the SDA, SCL, and ground wires at the ESP32 board are right. The mistake is in the wires that go only to the OLED: power, ground, SDA, or SCL on the OLED side. Check the power first with a multimeter. If there is no 3.3&nbsp;V at the VCC pin of the module, that is the loose wire.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The wire to the OLED has come loose"><img src="assets/img/il05-oledlepas.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-oled" class="level2" data-number="5.9">
+<h2 data-number="5.9" class="anchored" data-anchor-id="sec-oled"><span class="header-section-number">5.9</span> Practice 3: light on a small display</h2>
+<p>Now the sensor data is shown on the display. This takes about 40&nbsp;minutes. First install two libraries through the Library Manager menu of the Arduino IDE: Adafruit SSD1306 and Adafruit GFX.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The BH1750 light sensor is easy enough to read without a library, and doing so shows the real I2C conversation. First, the ESP32 writes one command byte <code>0x10</code>, which means “keep measuring with a resolution of 1&nbsp;lux”. After that, every time it is asked, the sensor sends two bytes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The ESP32 sends 0x10, the sensor replies with two bytes"><img src="assets/img/il05-perintah0x10.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.5 (Joining two bytes)</span></div><div class="kotak-isi">
+<p>If a sensor sends a high byte <span class="math inline">\(H\)</span> and then a low byte <span class="math inline">\(L\)</span>, the value is</p>
+<p><span class="math display">\[N = 256\,H + L.\]</span></p>
+<p>For the BH1750 in the 1&nbsp;lux resolution mode, the brightness is <span class="math inline">\(E = N \div 1.2\)</span> in units of lux.</p>
+<p>Source: <span class="citation" data-cites="rohm-bh1750">ROHM Semiconductor (<a href="bab01.html#ref-rohm-bh1750" role="doc-biblioref">2011</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.13 (From two bytes to lux)</span></div><div class="kotak-isi">
+<p>The sensor sends <code>0x01</code> and then <code>0xF4</code>. How bright is the light?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The byte <code>0x01</code> has the value 1. The byte <code>0xF4</code> has the value <span class="math inline">\(15 \cdot 16 + 4 = 244\)</span>. The joined value is <span class="math inline">\(256 \cdot 1 + 244 = 500\)</span>. The brightness is <span class="math inline">\(500 \div 1.2 \approx 417\)</span>&nbsp;lux, about as bright as a classroom with its lamps on.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="0x01 and 0xF4 are joined into 500"><img src="assets/img/il05-gabungbita.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Terang ruangan di OLED, tanpa delay()</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Adafruit_GFX.h&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Adafruit_SSD1306.h&gt;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> byte SENSOR <span class="op">=</span> <span class="bn">0x23</span><span class="op">,</span> LAYAR <span class="op">=</span> <span class="bn">0x3C</span><span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> SELANG <span class="op">=</span> <span class="dv">200</span><span class="op">;</span>             <span class="co">// lima kali tiap detik</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>Adafruit_SSD1306 layar<span class="op">(</span><span class="dv">128</span><span class="op">,</span> <span class="dv">64</span><span class="op">,</span> <span class="op">&amp;</span>Wire<span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> terakhir <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaLux<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>requestFrom<span class="op">(</span>SENSOR<span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span><span class="dv">2</span><span class="op">);</span>          <span class="co">// minta dua bita</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>available<span class="op">()</span> <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span>        <span class="co">// sensor tidak menjawab</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> tinggi <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">(),</span> rendah <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">();</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="fl">256.0</span> <span class="op">*</span> tinggi <span class="op">+</span> rendah<span class="op">)</span> <span class="op">/</span> <span class="fl">1.2</span><span class="op">;</span>     <span class="co">// Sifat 5.5</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>begin<span class="op">();</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span>SENSOR<span class="op">);</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x10</span><span class="op">);</span>                           <span class="co">// ukur terus, ketelitian 1 lux</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">();</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  layar<span class="op">.</span>begin<span class="op">(</span>SSD1306_SWITCHCAPVCC<span class="op">,</span> LAYAR<span class="op">);</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  layar<span class="op">.</span>setTextColor<span class="op">(</span>SSD1306_WHITE<span class="op">);</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> sekarang <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>sekarang <span class="op">-</span> terakhir <span class="op">&gt;=</span> SELANG<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    terakhir <span class="op">=</span> sekarang<span class="op">;</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> lux <span class="op">=</span> bacaLux<span class="op">();</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>println<span class="op">(</span>lux<span class="op">);</span>                      <span class="co">// untuk Serial Plotter</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>clearDisplay<span class="op">();</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setTextSize<span class="op">(</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setCursor<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>print<span class="op">(</span><span class="st">"Terang ruangan"</span><span class="op">);</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setTextSize<span class="op">(</span><span class="dv">3</span><span class="op">);</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>setCursor<span class="op">(</span><span class="dv">0</span><span class="op">,</span> <span class="dv">24</span><span class="op">);</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>lux <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> layar<span class="op">.</span>print<span class="op">(</span><span class="st">"PUTUS"</span><span class="op">);</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>         layar<span class="op">.</span>print<span class="op">(</span>lux<span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    layar<span class="op">.</span>display<span class="op">();</span>                          <span class="co">// kirim gambar ke OLED</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Look at the timing pattern. This program uses the same approach as Chapter 4, so a button or another sensor can still be added in <code>loop()</code>. The display library raises the bus frequency to 400&nbsp;kHz while it sends an image and then returns it to 100&nbsp;kHz <span class="citation" data-cites="adafruit-ssd1306">(<a href="bab01.html#ref-adafruit-ssd1306" role="doc-biblioref">Adafruit Industries, n.d.</a>)</span>. According to Example 5.6, that sending takes about 23&nbsp;milliseconds. In the program, <code>layar</code> means display, <code>tinggi</code> and <code>rendah</code> mean high and low, and the word PUTUS on the screen means disconnected.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five numbers in a row on the display within one second"><img src="assets/img/il05-limakali.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: testing your sensor (about 25 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Run the program. Cover the sensor with your hand, then bring a phone lamp close. Write down the lowest and highest numbers.</li>
+<li>Open the Serial Plotter and do the same. Record a 20-second video for Assignment 2, part 1A.</li>
+<li>Unplug the SDA wire of the sensor while the program is running. What appears on the display? Why is that word more honest than leaving the last number on the screen?</li>
+<li>Measure the brightness of your study desk, a corridor, and outdoors. Write the results in a table with the unit lux.</li>
+</ol>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>If you use Wokwi, the BH1750 sensor is not available there yet <span class="citation" data-cites="wokwi-hw">(<a href="bab01.html#ref-wokwi-hw" role="doc-biblioref">Wokwi, n.d.</a>)</span>. Use the MPU6050 motion sensor instead. Its address is <code>0x68</code>, and the acceleration along the Z axis is read from two bytes starting at register <code>0x3F</code>. In its default setting, a value of 16,384 means 1&nbsp;g <span class="citation" data-cites="invensense-mpu6050">(<a href="bab01.html#ref-invensense-mpu6050" role="doc-biblioref">InvenSense 2013</a>)</span>. In the program, <code>bangunkan</code> means wake up and <code>bacaZ</code> means read Z.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop with a simulated sensor at address 0x68"><img src="assets/img/il05-mpu.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pengganti bacaLux() untuk MPU6050 di Wokwi</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> bangunkan<span class="op">()</span> <span class="op">{</span>                            <span class="co">// panggil sekali di setup()</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span><span class="bn">0x68</span><span class="op">);</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x6B</span><span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="dv">0</span><span class="op">);</span>            <span class="co">// keluar dari mode tidur</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">();</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaZ<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span><span class="bn">0x68</span><span class="op">);</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x3F</span><span class="op">);</span>                           <span class="co">// register yang diminta</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">(</span><span class="kw">false</span><span class="op">);</span>                <span class="co">// tetap memegang bus</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>requestFrom<span class="op">((</span>byte<span class="op">)</span><span class="bn">0x68</span><span class="op">,</span> <span class="op">(</span>byte<span class="op">)</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Wire<span class="op">.</span>available<span class="op">()</span> <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="op">-</span><span class="dv">99</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int16_t</span> n <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">()</span> <span class="op">&lt;&lt;</span> <span class="dv">8</span><span class="op">;</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  n <span class="op">|=</span> Wire<span class="op">.</span>read<span class="op">();</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> n <span class="op">/</span> <span class="fl">16384.0</span><span class="op">;</span>                         <span class="co">// satuan g</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: forgetting to call display()</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The command <code>layar.print()</code> only writes to an image inside SRAM. The screen changes only after <code>layar.display()</code> sends that image over I2C. If the display stays dark although its address is detected, check this line first.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The image in SRAM is sent to the display by display()"><img src="assets/img/il05-display.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-perintah" class="level2" data-number="5.10">
+<h2 data-number="5.10" class="anchored" data-anchor-id="sec-perintah"><span class="header-section-number">5.10</span> Practice 4: giving commands over UART</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>So far UART has been used only for printing. But UART works in both directions, and a laptop can also give commands. This takes about 20&nbsp;minutes. Connect an LED with a 220&nbsp;Ω resistor to D23.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A laptop and an ESP32 sending to each other"><img src="assets/img/il05-duaarah.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Perintah dari Serial Monitor: 1 menyala, 0 padam, ? bertanya</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> PIN_LED <span class="op">=</span> <span class="dv">23</span><span class="op">;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> menyala <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>PIN_LED<span class="op">,</span> OUTPUT<span class="op">);</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>Serial<span class="op">.</span>available<span class="op">()</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span>               <span class="co">// ada huruf yang datang?</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> huruf <span class="op">=</span> Serial<span class="op">.</span>read<span class="op">();</span>               <span class="co">// ambil satu huruf</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>huruf <span class="op">==</span> <span class="ch">'1'</span><span class="op">)</span> menyala <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>huruf <span class="op">==</span> <span class="ch">'0'</span><span class="op">)</span> menyala <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>huruf <span class="op">==</span> <span class="ch">'?'</span><span class="op">)</span> Serial<span class="op">.</span>println<span class="op">(</span>menyala <span class="op">?</span> <span class="st">"LED menyala"</span> <span class="op">:</span> <span class="st">"LED padam"</span><span class="op">);</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    digitalWrite<span class="op">(</span>PIN_LED<span class="op">,</span> menyala<span class="op">);</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The command <code>Serial.available()</code> tells how many bytes have arrived and have not been read yet. If the result is zero, the program goes straight on to other work. The program never waits for a letter to arrive. In the program, <code>huruf</code> means letter and <code>menyala</code> means on.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="If there is a letter, read it; if not, go on"><img src="assets/img/il05-available.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.14 (The number 1 and the letter 1)</span></div><div class="kotak-isi">
+<p>A student writes <code>if (huruf == 1)</code> and the LED never turns on. Why?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The Serial Monitor sends letters, not numbers. The letter 1 is stored as the number 49, while the number 1 is just 1. The comparison <code>49 == 1</code> is never true. The right way to write it is <code>huruf == '1'</code>, with single quotes, which means the letter 1.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The letter 1 is not equal to the number 1"><img src="assets/img/il05-hurufangka.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Class activity: two new commands (about 10 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Run the program, then send 1, 0, and ? from the Serial Monitor.</li>
+<li>Add one command of your own, for example <code>k</code> to blink three times. Make sure the command <code>0</code> is still answered while the LED blinks.</li>
+<li>Change the baud rate in the Serial Monitor to 9,600. Send again, then explain what happens in terms of UART frames.</li>
+</ol>
+</div></div>
+<div class="oto oto-bangga maskot-seno"><span class="oto-ava"><img src="../assets/img/seno-bangga.svg" alt="Seno, the mascot of this book" width="72" height="94"></span><div class="oto-bubble"><div class="oto-nama">Seno</div>
+<p>Now your board can listen to a laptop, read a sensor, and write on a display. All of that happens over just a few wires.</p>
+</div></div>
+</section>
+<section id="sec-rekaman" class="level2" data-number="5.11">
+<h2 data-number="5.11" class="anchored" data-anchor-id="sec-rekaman"><span class="header-section-number">5.11</span> Seeing a bus with a logic analyzer (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading (about 20 minutes)</span></div><div class="kotak-isi">
+<p>This section introduces a tool for seeing the real conversation on the wires. You can try it in Wokwi without buying anything.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A multimeter shows only the average, so an I2C conversation looks like an unclear voltage. The right tool is a <strong>logic analyzer</strong>. It records when each line is <code>HIGH</code> or <code>LOW</code> and draws that as a timeline. Its companion software can even translate the lines into addresses and data.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A multimeter shows 2.9 volts, while the right tool shows the SDA wave clearly"><img src="assets/img/il05-dmmbingung.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Wokwi offers a logic analyzer as a component <span class="citation" data-cites="wokwi-hw">(<a href="bab01.html#ref-wokwi-hw" role="doc-biblioref">Wokwi, n.d.</a>)</span>. Connect channel D0 to SDA and D1 to SCL, run the simulation, then open the recorded file with the program PulseView. An example of the result is shown in <a href="#fig-rekaman" class="quarto-xref">Figure&nbsp;<span>5.7</span></a>.</p>
+<div id="fig-rekaman" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two timelines. The upper line is SDA and the lower line is SCL. SDA drops while SCL is HIGH as the start mark. After that there are nine SCL pulses. The SDA bits are 0, 1, 0, 0, 0, 1, 1, then 0 for the write direction, then 0 for the ACK.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-rekaman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-rekaman.svg" class="img-fluid figure-img" alt="Two timelines. The upper line is SDA and the lower line is SCL. SDA drops while SCL is HIGH as the start mark. After that there are nine SCL pulses. The SDA bits are 0, 1, 0, 0, 0, 1, 1, then 0 for the write direction, then 0 for the ACK.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-rekaman-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5.7: A recording of the scanner calling the address 0x23. A bit is read while SCL is HIGH.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.15 (Translating a recording)</span></div><div class="kotak-isi">
+<p>During the first nine SCL pulses after the start mark, SDA has the values 0, 1, 1, 1, 1, 0, 0, 0, 0. Which address is called, for what purpose, and does anyone answer?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The first seven bits are the address, 011 1100. In hexadecimal, 011 is 3 and 1100 is C, so the address is <code>0x3C</code>, the OLED display. The eighth bit is 0, which means that the controller is going to write. The ninth bit is 0, which means that someone pulls the line down, so there is an ACK. The display answers.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Nine bits translated into 0x3C, write, ACK"><img src="assets/img/il05-terjemah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-bentrok" class="level2" data-number="5.12">
+<h2 data-number="5.12" class="anchored" data-anchor-id="sec-bentrok"><span class="header-section-number">5.12</span> When two addresses conflict (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading (about 15 minutes)</span></div><div class="kotak-isi">
+<p>The answer in this section is asked for in Assignment 2, part 1B.</p>
+</div></div>
+<p>Two devices with the same address answer at the same time, and their data are damaged as in Example 5.11. There are four ways out. Try them starting with the simplest.</p>
+<div class="visual visual-samping visual-1 visual-apit">
+<div class="visual-gambar" role="img" aria-label="The sensor address changes from 0x23 to 0x5C"><img src="assets/img/il05-addr.svg" alt="" width="346" height="259"></div>
+<div class="visual-teks">
+<ol>
+<li><strong>Change the address with a pin.</strong> Many modules have an address pin. On the BH1750, connecting the ADDR pin to 3.3&nbsp;V changes the address <code>0x23</code> to <code>0x5C</code> <span class="citation" data-cites="rohm-bh1750">(<a href="bab01.html#ref-rohm-bh1750" role="doc-biblioref">ROHM Semiconductor 2011</a>)</span>. On the MPU6050, the AD0 pin changes <code>0x68</code> to <code>0x69</code> <span class="citation" data-cites="invensense-mpu6050">(<a href="bab01.html#ref-invensense-mpu6050" role="doc-biblioref">InvenSense 2013</a>)</span>.</li>
+<li><strong>Use a second bus.</strong> The ESP32 has two I2C peripherals <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>. The second one is used through <code>Wire1.begin(sda, scl)</code> on two other pins.</li>
+<li><strong>Use a multiplexer.</strong> The TCA9548A chip splits one bus into eight branches <span class="citation" data-cites="ti-tca9548a">(<a href="bab01.html#ref-ti-tca9548a" role="doc-biblioref">Texas Instruments 2024</a>)</span>. The program first selects a branch and then calls the sensor.</li>
+<li><strong>Use another type of sensor</strong>, or the same module over SPI.</li>
+</ol>
+</div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.16 (Four light sensors)</span></div><div class="kotak-isi">
+<p>A student wants to compare the brightness in four corners of a room with four BH1750 sensors. Can all of them be connected to one ESP32 without a multiplexer?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Yes. Every bus holds at most two BH1750 sensors, one at <code>0x23</code> and one at <code>0x5C</code>. The ESP32 has two buses, so the total is <span class="math inline">\(2 \cdot 2 = 4\)</span> sensors. Only a fifth sensor would need a TCA9548A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four light sensors on two buses"><img src="assets/img/il05-empatsensor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-level" class="level2" data-number="5.13">
+<h2 data-number="5.13" class="anchored" data-anchor-id="sec-level"><span class="header-section-number">5.13</span> Connecting 5&nbsp;V and 3.3&nbsp;V devices (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading (about 20 minutes)</span></div><div class="kotak-isi">
+<p>Read this section before you connect an Arduino Uno or a 5&nbsp;V module to an ESP32.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The input pins of the ESP32 are designed for a voltage of at most 0.3&nbsp;V above its supply, which is about 3.6&nbsp;V <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026, sec. 5.3</a>)</span>. An Arduino Uno puts out 5&nbsp;V. If the TX of the Uno is connected directly to the RX of the ESP32, the pin can be damaged, maybe not today, but next week.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A 5 volt signal from an Uno toward an ESP32"><img src="assets/img/il05-limavolt.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>For a one-way line such as UART, the voltage divider from Chapter 2 is enough. For I2C that does not work, because both sides take turns pulling the same line. A two-way line needs a level shifter module, which holds one small MOSFET and two pull-up resistors for every line <span class="citation" data-cites="nxp-an10441">(<a href="bab01.html#ref-nxp-an10441" role="doc-biblioref">NXP Semiconductors 2007</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A MOSFET connects a 3.3 volt line and a 5 volt line in both directions"><img src="assets/img/il05-duaarahlevel.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.17 (Lowering 5 V for RX)</span></div><div class="kotak-isi">
+<p>The 5&nbsp;V TX of an Arduino Uno is connected to RX2 of an ESP32 through a 1&nbsp;kΩ resistor, and a 2&nbsp;kΩ resistor goes from RX2 to ground. What is the voltage at RX2? Is it safe?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> By the voltage divider formula, <span class="math inline">\(V = 5 \cdot 2000 \div (1000 + 2000) \approx 3.33\)</span>&nbsp;V. That value is below 3.6&nbsp;V, so it is safe, and it is high enough to be read as <code>HIGH</code>. The opposite direction, from the TX of the ESP32 to the RX of the Uno, needs nothing extra, because the Uno reads 3.3&nbsp;V as <code>HIGH</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A voltage divider of 1 kiloohm and 2 kiloohms leading to RX2"><img src="assets/img/il05-pembagirx.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<section id="how-large-should-the-bus-pull-up-resistor-be" class="level3" data-number="5.13.1">
+<h3 data-number="5.13.1" class="anchored" data-anchor-id="how-large-should-the-bus-pull-up-resistor-be"><span class="header-section-number">5.13.1</span> How large should the bus pull-up resistor be?</h3>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A pull-up resistor that is too large makes the line rise too slowly, because the wires and pins behave like a small capacitor. This is exactly the charging of a capacitor in Chapter 3. A resistor that is too small leaves the devices unable to pull the line <code>LOW</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A signal that rises fast and a signal that rises too slowly"><img src="assets/img/il05-lambatnaik.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 5.6 (Limits of the I2C pull-up resistor)</span></div><div class="kotak-isi">
+<p>With a supply voltage <span class="math inline">\(V_{DD}\)</span>, a longest rise time <span class="math inline">\(t_r\)</span>, and a bus capacitance <span class="math inline">\(C_b\)</span>,</p>
+<p><span class="math display">\[R_{min} = \frac{V_{DD} - 0.4}{0.003} \qquad \text{and} \qquad R_{max} = \frac{t_r}{0.8473\,C_b}.\]</span></p>
+<p>The value of <span class="math inline">\(t_r\)</span> is 1,000 nanoseconds in standard mode and 300 nanoseconds in fast mode. The bus capacitance is at most 400&nbsp;pF.</p>
+<p>Source: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021, sec. 7.1</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.18 (Checking the resistors of the modules)</span></div><div class="kotak-isi">
+<p>Two modules each carry a 10&nbsp;kΩ pull-up resistor. The capacitance of the wires is estimated at 100&nbsp;pF, and the bus runs at 400&nbsp;kHz with a 3.3&nbsp;V supply. Is the pull-up suitable?</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 51%">
+<col style="width: 48%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(10 \div 2 = 5\)</span>&nbsp;kΩ</td>
+<td style="text-align: left;">Two 10&nbsp;kΩ resistors are connected in parallel.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_{min} = (3.3 - 0.4) \div 0.003 \approx 967\)</span>&nbsp;Ω</td>
+<td style="text-align: left;">A device can sink 3&nbsp;mA.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(R_{max} = 300 \cdot 10^{-9} \div (0.8473 \cdot 100 \cdot 10^{-12}) \approx 3.5\)</span>&nbsp;kΩ</td>
+<td style="text-align: left;">The rise time of fast mode is 300 nanoseconds.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A 5&nbsp;kΩ pull-up is still too large for fast mode. With short wires such a bus often works anyway, but it is not guaranteed. With one more 10&nbsp;kΩ resistor, the pull-up becomes 3.3&nbsp;kΩ and falls inside the range. The other choice is to go down to 100&nbsp;kHz, where the upper limit is about 11.8&nbsp;kΩ.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three parallel 10 kiloohm resistors make 3.3 kiloohms"><img src="assets/img/il05-tigaresistor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+</section>
+<section id="sec-1wire" class="level2" data-number="5.14">
+<h2 data-number="5.14" class="anchored" data-anchor-id="sec-1wire"><span class="header-section-number">5.14</span> 1-Wire: just one wire (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading (about 10 minutes)</span></div><div class="kotak-isi">
+<p>Read this section if your project measures the temperature of water, soil, or a refrigerator.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The DS18B20 temperature sensor uses another protocol named <strong>1-Wire</strong>. Its data and clock are merged on one wire, plus a 4.7&nbsp;kΩ pull-up resistor. Every sensor carries a different 64-bit serial number straight from the factory, so many sensors can share one wire without setting any addresses <span class="citation" data-cites="maxim-ds18b20">(<a href="bab01.html#ref-maxim-ds18b20" role="doc-biblioref">Maxim Integrated 2019</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three DS18B20 sensors on one data wire"><img src="assets/img/il05-satukabel.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Two things often cause trouble. First, this sensor needs up to 750&nbsp;milliseconds for one measurement at its finest resolution. Ask for the measurement, then collect the result later with the <code>millis()</code> pattern. Second, the DHT11 and DHT22 sensors also use one data wire, but their protocol is different and cannot be mixed with 1-Wire.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 5.19 (How many numbers are possible?)</span></div><div class="kotak-isi">
+<p>Of the 64 bits in the serial number of a DS18B20, 48 bits differ from sensor to sensor. How many sensors can be given different numbers? Compare this with I2C.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> There are <span class="math inline">\(2^{48} \approx 281\)</span> trillion numbers. I2C has only 112 addresses. That is why I2C addresses can conflict, while DS18B20 numbers do not.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="281 trillion numbers compared with 112 addresses"><img src="assets/img/il05-triliun.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-rumus4" class="level2" data-number="5.15">
+<h2 data-number="5.15" class="anchored" data-anchor-id="sec-rumus4"><span class="header-section-number">5.15</span> Formula Sheet 4 (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading (about 10 minutes)</span></div><div class="kotak-isi">
+<p>Add this sheet to Formula Sheets 1 to 3. Copy it in your own handwriting.</p>
+</div></div>
+<div id="tbl-rumus4" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-rumus4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.4: Formula Sheet 4
+</figcaption>
+<div aria-describedby="tbl-rumus4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">What you look for</th>
+<th style="text-align: left;">Formula</th>
+<th style="text-align: left;">When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">duration of one bit</td>
+<td style="text-align: left;"><span class="math inline">\(1 \div B\)</span></td>
+<td style="text-align: left;">UART with a baud rate <span class="math inline">\(B\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">duration of a UART message</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{10\,n}{B}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bytes, 10-bit frames</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">duration of an I2C conversation</td>
+<td style="text-align: left;"><span class="math inline">\(t \approx \dfrac{9\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bytes, including the address byte</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">duration of an SPI transfer</td>
+<td style="text-align: left;"><span class="math inline">\(t = \dfrac{8\,n}{f}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(n\)</span> bytes, no answer bits</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">number of I2C addresses</td>
+<td style="text-align: left;"><span class="math inline">\(2^7 - 16 = 112\)</span></td>
+<td style="text-align: left;">7-bit addresses</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">data wires for <span class="math inline">\(n\)</span> devices</td>
+<td style="text-align: left;"><span class="math inline">\(2n\)</span>; 2; <span class="math inline">\(3 + n\)</span></td>
+<td style="text-align: left;">UART; I2C; SPI</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">joining two bytes</td>
+<td style="text-align: left;"><span class="math inline">\(N = 256\,H + L\)</span></td>
+<td style="text-align: left;">high byte <span class="math inline">\(H\)</span>, low byte <span class="math inline">\(L\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bus usage</td>
+<td style="text-align: left;">clock ticks used divided by <span class="math inline">\(f\)</span></td>
+<td style="text-align: left;">calculated for one second</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-rangkuman5" class="level2" data-number="5.16">
+<h2 data-number="5.16" class="anchored" data-anchor-id="sec-rangkuman5"><span class="header-section-number">5.16</span> Summary</h2>
+<ul>
+<li>Serial communication sends data one bit after another. It uses few wires, but the sending takes time.</li>
+<li>UART connects two sides without a clock wire. TX and RX are cross-connected, and both baud rates must be the same.</li>
+<li>I2C connects many devices over two wires. Every device has an address, and only the one that is called may answer.</li>
+<li>I2C lines are pulled <code>HIGH</code> by resistors. A device may only pull them <code>LOW</code> or let them go.</li>
+<li>SPI selects a device with its CS line. This bus is much faster, but it needs more wires.</li>
+<li>Choose a bus from the pins on the module, the amount of data, the addresses in use, and the pins that are still free.</li>
+<li>The I2C scanner is the first check every time a new device is connected.</li>
+<li>Do not connect a 5&nbsp;V output directly to an ESP32 pin.</li>
+</ul>
+<p>All new symbols in this chapter and how to read them are listed in <a href="#tbl-lambang5" class="quarto-xref">Table&nbsp;<span>5.5</span></a>.</p>
+<div id="tbl-lambang5" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5.5: How to read the symbols in Chapter 5
+</figcaption>
+<div aria-describedby="tbl-lambang5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">UART</td>
+<td style="text-align: left;">you-art</td>
+<td style="text-align: left;">serial communication without a clock wire</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">TX, RX</td>
+<td style="text-align: left;">tee-ex, ar-ex</td>
+<td style="text-align: left;">the pin that sends, the pin that receives</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(B\)</span></td>
+<td style="text-align: left;">B</td>
+<td style="text-align: left;">baud rate, the number of bits per second</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">I2C</td>
+<td style="text-align: left;">I-squared-C</td>
+<td style="text-align: left;">a two-wire bus with addresses</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">SDA, SCL</td>
+<td style="text-align: left;">ess-dee-ay, ess-cee-ell</td>
+<td style="text-align: left;">data wire, clock wire</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">ACK</td>
+<td style="text-align: left;">ack</td>
+<td style="text-align: left;">the sign that a device answers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><code>0x23</code></td>
+<td style="text-align: left;">zero x two three</td>
+<td style="text-align: left;">a hexadecimal number with the value 35</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SPI</td>
+<td style="text-align: left;">ess-pee-eye</td>
+<td style="text-align: left;">a fast bus with CS lines</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">MOSI, MISO</td>
+<td style="text-align: left;">mosi, miso</td>
+<td style="text-align: left;">data from the controller, data to the controller</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">SCK, CS</td>
+<td style="text-align: left;">ess-cee-kay, cee-ess</td>
+<td style="text-align: left;">SPI clock, device selector</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(H\)</span>, <span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">H, L</td>
+<td style="text-align: left;">high byte, low byte</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(V_{DD}\)</span></td>
+<td style="text-align: left;">V D D</td>
+<td style="text-align: left;">the supply voltage of a chip</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Key terms: bit, byte, protocol, serial communication, synchronous, asynchronous, UART, baud rate, frame, I2C, controller, target, address, hexadecimal, ACK, SPI, CS, logic analyzer, multiplexer, level shifter, 1-Wire.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Mission of the week</span></div><div class="kotak-isi">
+<p>This week you work on parts 1A and 1B of Assignment 2. Assignment 2 is handed in once as a single PDF, one day before meeting 7. The full instructions are in RTM 02 on Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">1A The I2C scanner result that shows the addresses of the sensor and the OLED.</label></li>
+<li><label><input type="checkbox">1A A 20-second video: I2C sensor data shown on the OLED and in the Serial Plotter.</label></li>
+<li><label><input type="checkbox">1B A drawing of the bus connections with pin numbers, pull-up resistors, and voltages.</label></li>
+<li><label><input type="checkbox">1B An explanation of the bus that suits your project sensor, compared by number of wires, speed, and number of devices.</label></li>
+<li><label><input type="checkbox">1B An explanation of conflicting addresses and how to solve them.</label></li>
+<li><label><input type="checkbox">0A Literature study for the final project: add one article, then note the sensor it uses and the bus that connects it.</label></li>
+<li><label><input type="checkbox">Read Section <a href="#sec-rekaman" class="quarto-xref"><span>5.11</span></a> to Section <a href="#sec-rumus4" class="quarto-xref"><span>5.15</span></a>.</label></li>
+<li><label><input type="checkbox">Bring your final project sensor, if you already have it, to meeting 6.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham5" class="level2" data-number="5.17">
+<h2 data-number="5.17" class="anchored" data-anchor-id="sec-cek-paham5"><span class="header-section-number">5.17</span> Check Your Understanding</h2>
+<p>Answer in your own words first, and only then look at the answers.</p>
+<ol>
+<li>Why does UART need a start bit, while SPI does not?</li>
+<li>The Serial Monitor shows strange letters. What do you check first, and why?</li>
+<li>Two I2C wires can carry many sensors. How does the microcontroller make sure that only one answers?</li>
+<li>What would happen if an I2C device were allowed to push the line <code>HIGH</code>?</li>
+<li>The scanner finds no devices at all. Name three things you check, starting with the most likely one.</li>
+<li>Why does a color display use SPI, while a temperature sensor uses I2C?</li>
+<li>Why is the word “PUTUS” (disconnected) on the display better than leaving the last number there?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>UART has no clock wire, so the receiver needs a sign that tells it when to start counting time. In SPI, the SCK and CS wires already tell when data is sent.</li>
+<li>The baud rate. If the rates of the two sides differ, the receiver reads the bits at the wrong moments.</li>
+<li>Every conversation starts with an address. Devices whose address is not called stay silent.</li>
+<li>If one device pushes <code>HIGH</code> while another pulls <code>LOW</code>, there is a short circuit between power and ground through both chips.</li>
+<li>The module ground, then the module power, then whether SDA and SCL are swapped.</li>
+<li>One color image holds more than one million bits, while one temperature reading is only a few bytes.</li>
+<li>The last number looks like fresh data although the sensor is already disconnected. People who see it may make the wrong decision.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan5" class="level2" data-number="5.18">
+<h2 data-number="5.18" class="anchored" data-anchor-id="sec-latihan5"><span class="header-section-number">5.18</span> Exercises</h2>
+<p>These exercises are not graded. Work on them yourself, then check your answers.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Chapter 5 exercises</span></div><div class="kotak-isi">
+<ol>
+<li>The letter C has the value 67. Write its binary form, then write the ten bits in a UART frame in order, from the start bit to the stop bit.</li>
+<li>How long does it take to send 120 letters over UART at 9,600 baud and at 115,200 baud?</li>
+<li>A GPS module sends 480 bytes every second at 9,600 baud. What percentage of the line time is used?</li>
+<li>Convert to ordinary numbers: <code>0x40</code>, <code>0x68</code>, <code>0x76</code>, and <code>0x5C</code>.</li>
+<li>Convert 57 to a hexadecimal number and to 7-bit binary.</li>
+<li>A controller calls <code>0x68</code> to read. Write the first eight bits that appear on SDA after the start mark.</li>
+<li>A pressure sensor is read with 8 data bytes and 1 address byte at 400&nbsp;kHz. How long does one reading take?</li>
+<li>An OLED display has 128 by 32 dots. How long does it take to send one full image at 100&nbsp;kHz?</li>
+<li>A system uses four devices. How many data wires are needed for UART, I2C, and SPI? Which one is impossible for an ESP32?</li>
+<li>A BH1750 sends <code>0x03</code> and then <code>0x20</code>. What is the joined value, and how many lux is that?</li>
+<li>Two devices pull the I2C line at the same time. One sends 1101 and the other 1011. What is read?</li>
+<li>A 5&nbsp;V TX is connected to RX through a 2.2&nbsp;kΩ resistor, and a 3.3&nbsp;kΩ resistor goes from RX to ground. What is the voltage at RX, and is it safe for an ESP32?</li>
+<li>Calculate the lower and upper limits of the pull-up resistor for a 3.3&nbsp;V supply, standard mode, and a bus capacitance of 200&nbsp;pF.</li>
+<li>A program shows the temperature on an OLED in every round of <code>loop()</code>, and its button is often ignored. Explain the cause and fix it with one change.</li>
+<li>A friend writes <code>if (Serial.read() == 5)</code> to receive the number 5 from the Serial Monitor. Correct it and explain why.</li>
+<li>Choose a bus for your own project. Write the name of the module, the pins used, and two reasons.</li>
+<li>Also do the eight items of “Which bus fits?” in Section <a href="#sec-pilihbus" class="quarto-xref"><span>5.6</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Answers to the exercises</span></summary><div class="kotak-isi">
+<ol>
+<li>The binary form is 0100 0011. The order in the frame is 0, 1, 1, 0, 0, 0, 0, 1, 0, 1.</li>
+<li><span class="math inline">\(1200 \div 9600 = 0.125\)</span>&nbsp;s, which is 125&nbsp;milliseconds. At 115,200 baud, it takes about 10.4&nbsp;milliseconds.</li>
+<li><span class="math inline">\(480 \cdot 10 \div 9600 = 50\%\)</span>.</li>
+<li>64, 104, 118, and 92.</li>
+<li><span class="math inline">\(57 = 3 \cdot 16 + 9\)</span>, so <code>0x39</code>. The binary form is 011 1001.</li>
+<li>1, 1, 0, 1, 0, 0, 0, and then 1 for reading.</li>
+<li><span class="math inline">\(9 \cdot 9 \div 400{,}000 \approx 0.0002\)</span>&nbsp;s, which is about 0.2&nbsp;milliseconds.</li>
+<li><span class="math inline">\(128 \cdot 32 \div 8 = 512\)</span> bytes, which take <span class="math inline">\(9 \cdot 512 \div 100{,}000 \approx 0.046\)</span>&nbsp;s, or about 46&nbsp;milliseconds.</li>
+<li>UART needs 8 wires, I2C 2 wires, and SPI 7 wires. UART is impossible, because the ESP32 has only three UARTs.</li>
+<li><span class="math inline">\(256 \cdot 3 + 32 = 800\)</span>, and the brightness is <span class="math inline">\(800 \div 1.2 \approx 667\)</span>&nbsp;lux.</li>
+<li>1001, because the line has the value 1 only if both let go.</li>
+<li><span class="math inline">\(5 \cdot 3.3 \div 5.5 = 3.0\)</span>&nbsp;V. It is safe, because it is below 3.6&nbsp;V.</li>
+<li><span class="math inline">\(R_{min} \approx 967\)</span>&nbsp;Ω and <span class="math inline">\(R_{max} = 1000 \cdot 10^{-9} \div (0.8473 \cdot 200 \cdot 10^{-12}) \approx 5.9\)</span>&nbsp;kΩ.</li>
+<li>Sending an image takes tens of milliseconds, and the button is not read during that time. Refresh the display only a few times per second with the <code>millis()</code> pattern.</li>
+<li>The right way is <code>if (Serial.read() == '5')</code>, because what is sent is the letter 5 with the value 53, not the number 5.</li>
+<li>Your answer is right if the module really offers that bus, the pins are safe according to the pin map in Chapter 4, and the reasons mention the amount of data or the number of devices.</li>
+<li>(1) UART. (2) I2C. (3) SPI. (4) UART. (5) SPI. (6) SPI. (7) I2C. (8) SPI.</li>
+</ol>
+</div></details>
+</section>
+<section id="coming-up-in-chapter-6" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="coming-up-in-chapter-6">Coming up in Chapter 6</h2>
+<p>You can now collect data from a sensor. Next week the question changes: what does the sensor really measure, and how far can its numbers be trusted? You will walk around six sensor tables, turn ADC numbers into degrees Celsius, and choose the sensor for your final project.</p>
+<p>Further reading: <span class="citation" data-cites="nxp-um10204">NXP Semiconductors (<a href="bab01.html#ref-nxp-um10204" role="doc-biblioref">2021, sec. 3.1</a>)</span> on the full rules of I2C, <span class="citation" data-cites="dhaker2018">Dhaker (<a href="bab01.html#ref-dhaker2018" role="doc-biblioref">2018</a>)</span> on SPI, and <span class="citation" data-cites="leeseshia2017">Lee and Seshia (<a href="bab01.html#ref-leeseshia2017" role="doc-biblioref">2017, Chapter 10</a>)</span> on input and output interfaces.</p>
+</section>
+<section id="bibliography-of-chapter-5" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bibliography-of-chapter-5">Bibliography of Chapter 5</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-adafruit-ssd1306" class="csl-entry" role="listitem">
+Adafruit Industries. n.d. <span>“<span>Adafruit SSD1306 Library</span>.”</span> Accessed December 30, 2026. <a href="https://github.com/adafruit/Adafruit_SSD1306">https://github.com/adafruit/Adafruit_SSD1306</a>.
+</div>
+<div id="ref-dhaker2018" class="csl-entry" role="listitem">
+Dhaker, Piyu. 2018. <span>“Introduction to <span>SPI</span> Interface.”</span> <em>Analog Dialogue</em> 52 (3). <a href="https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html">https://www.analog.com/en/resources/analog-dialogue/articles/introduction-to-spi-interface.html</a>.
+</div>
+<div id="ref-espressif-esp32" class="csl-entry" role="listitem">
+Espressif Systems. 2026. <em>ESP32 Series Datasheet</em>. Espressif Systems. <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf</a>.
+</div>
+<div id="ref-invensense-mpu6050" class="csl-entry" role="listitem">
+InvenSense. 2013. <em><span class="nocase">MPU-6000 and MPU-6050 Register Map and Descriptions</span></em>.
+</div>
+<div id="ref-leeseshia2017" class="csl-entry" role="listitem">
+Lee, Edward A., and Sanjit A. Seshia. 2017. <em>Introduction to Embedded Systems: A Cyber-Physical Systems Approach</em>. 2nd ed. MIT Press. <a href="https://ptolemy.org/books/leeseshia/">https://ptolemy.org/books/leeseshia/</a>.
+</div>
+<div id="ref-maxim-ds18b20" class="csl-entry" role="listitem">
+Maxim Integrated. 2019. <em><span>DS18B20 Programmable Resolution 1-Wire Digital Thermometer</span></em>. <a href="https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf">https://www.analog.com/media/en/technical-documentation/data-sheets/ds18b20.pdf</a>.
+</div>
+<div id="ref-nxp-an10441" class="csl-entry" role="listitem">
+NXP Semiconductors. 2007. <em><span class="nocase">AN10441: Level Shifting Techniques in I2C-bus Design</span></em>. <a href="https://www.nxp.com/docs/en/application-note/AN10441.pdf">https://www.nxp.com/docs/en/application-note/AN10441.pdf</a>.
+</div>
+<div id="ref-nxp-um10204" class="csl-entry" role="listitem">
+NXP Semiconductors. 2021. <em><span class="nocase">UM10204: I2C-bus Specification and User Manual</span></em>. <a href="https://www.nxp.com/docs/en/user-guide/UM10204.pdf">https://www.nxp.com/docs/en/user-guide/UM10204.pdf</a>.
+</div>
+<div id="ref-rohm-bh1750" class="csl-entry" role="listitem">
+ROHM Semiconductor. 2011. <em><span>BH1750FVI: Digital 16bit Serial Output Type Ambient Light Sensor IC</span></em>.
+</div>
+<div id="ref-ti-tca9548a" class="csl-entry" role="listitem">
+Texas Instruments. 2024. <em><span class="nocase">TCA9548A Low-Voltage 8-Channel I2C Switch with Reset</span></em>. <a href="https://www.ti.com/product/TCA9548A">https://www.ti.com/product/TCA9548A</a>.
+</div>
+<div id="ref-wokwi-hw" class="csl-entry" role="listitem">
+Wokwi. n.d. <span>“<span>Wokwi Docs: Supported Hardware</span>.”</span> Accessed December 30, 2026. <a href="https://docs.wokwi.com/getting-started/supported-hardware">https://docs.wokwi.com/getting-started/supported-hardware</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab04.html" class="pagination-link" aria-label="A Small Brain on a Board: Microcontroller Architecture">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab06.html" class="pagination-link" aria-label="The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC">
+        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

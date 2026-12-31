@@ -1,0 +1,2576 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Is Your Sensor Lying? Calibrate It! – Embedded Systems and Sensors</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab14.html" rel="next">
+<link href="./bab12.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../../index.html" title="Course home page" aria-label="Course home page"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab13.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../../index.html"><i class="bi bi-house" aria-hidden="true"></i>Course home page</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Embedded Systems and Sensors</a> 
+        <div class="sidebar-tools-main">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Toggle reader mode">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Before You Start</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Hello, World of Automation! Embedded Systems Around Us</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Electricity without Fear: The Physics behind Circuits</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Meet the Components, and Solder License Day</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">A Small Brain on a Board: Microcontroller Architecture</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Chips Talking to Each Other: UART, I2C, and SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">The Senses of a System: Temperature, Light, and Motion Sensors, and the ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Progress Expo 1: Plan First, Build Later</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Putting Chapters 1 to 7 Together</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">From Sensor to Action: Actuators, Drivers, and Automation Logic</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Noisy Signal? Filter and Validate!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Automation Goes Online: Wi-Fi, HTTP, MQTT, and Dashboards</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Why Did It Fail?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Formula Sheets</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Dictionary of Sensors and Actuators</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#sec-duajawaban" id="toc-sec-duajawaban" class="nav-link active" data-scroll-target="#sec-duajawaban"><span class="header-section-number">13.1</span> Two sensors, two answers</a></li>
+  <li><a href="#sec-tigabentuk" id="toc-sec-tigabentuk" class="nav-link" data-scroll-target="#sec-tigabentuk"><span class="header-section-number">13.2</span> Offset, gain, and curvature</a></li>
+  <li><a href="#sec-duatitik" id="toc-sec-duatitik" class="nav-link" data-scroll-target="#sec-duatitik"><span class="header-section-number">13.3</span> One-point and two-point correction</a></li>
+  <li><a href="#sec-regresigaris" id="toc-sec-regresigaris" class="nav-link" data-scroll-target="#sec-regresigaris"><span class="header-section-number">13.4</span> Regression: a line from many points</a></li>
+  <li><a href="#sec-metrikgalat" id="toc-sec-metrikgalat" class="nav-link" data-scroll-target="#sec-metrikgalat"><span class="header-section-number">13.5</span> Bias, MAE, and RMSE</a></li>
+  <li><a href="#sec-kalibrasiotomatis" id="toc-sec-kalibrasiotomatis" class="nav-link" data-scroll-target="#sec-kalibrasiotomatis"><span class="header-section-number">13.6</span> Calibration that does itself</a></li>
+  <li><a href="#sec-keputusangeser" id="toc-sec-keputusangeser" class="nav-link" data-scroll-target="#sec-keputusangeser"><span class="header-section-number">13.7</span> Errors that change a decision</a></li>
+  <li><a href="#sec-airesair" id="toc-sec-airesair" class="nav-link" data-scroll-target="#sec-airesair"><span class="header-section-number">13.8</span> Practice 1: two temperature sensors in ice water and warm water</a></li>
+  <li><a href="#sec-kalibrasiproyek" id="toc-sec-kalibrasiproyek" class="nav-link" data-scroll-target="#sec-kalibrasiproyek"><span class="header-section-number">13.9</span> Practice 2: calibrating the sensor of your project</a></li>
+  <li><a href="#sec-konstantaflash" id="toc-sec-konstantaflash" class="nav-link" data-scroll-target="#sec-konstantaflash"><span class="header-section-number">13.10</span> Practice 3: constants that survive a power cut</a></li>
+  <li><a href="#sec-metrologi" id="toc-sec-metrologi" class="nav-link" data-scroll-target="#sec-metrologi"><span class="header-section-number">13.11</span> The language of people who measure (independent reading)</a></li>
+  <li><a href="#sec-kuadratterkecil" id="toc-sec-kuadratterkecil" class="nav-link" data-scroll-target="#sec-kuadratterkecil"><span class="header-section-number">13.12</span> Where the regression formula comes from (independent reading)</a></li>
+  <li><a href="#sec-giroskop" id="toc-sec-giroskop" class="nav-link" data-scroll-target="#sec-giroskop"><span class="header-section-number">13.13</span> A gyroscope that turns while it lies still (independent reading)</a></li>
+  <li><a href="#sec-loadcell" id="toc-sec-loadcell" class="nav-link" data-scroll-target="#sec-loadcell"><span class="header-section-number">13.14</span> Tare on a load cell (independent reading)</a></li>
+  <li><a href="#sec-rangkuman13" id="toc-sec-rangkuman13" class="nav-link" data-scroll-target="#sec-rangkuman13"><span class="header-section-number">13.15</span> Summary</a></li>
+  <li><a href="#sec-cek-paham13" id="toc-sec-cek-paham13" class="nav-link" data-scroll-target="#sec-cek-paham13"><span class="header-section-number">13.16</span> Check Your Understanding</a></li>
+  <li><a href="#sec-latihan13" id="toc-sec-latihan13" class="nav-link" data-scroll-target="#sec-latihan13"><span class="header-section-number">13.17</span> Exercises</a></li>
+  <li><a href="#next-in-chapter-14" id="toc-next-in-chapter-14" class="nav-link" data-scroll-target="#next-in-chapter-14">Next in Chapter 14</a></li>
+  <li><a href="#bibliography-of-chapter-13" id="toc-bibliography-of-chapter-13" class="nav-link" data-scroll-target="#bibliography-of-chapter-13">Bibliography of Chapter 13</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab13" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Is Your Sensor Lying? Calibrate It!</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab13-pembuka.png" class="img-fluid" alt="Illustration: on the left, a glass of ice water and a glass of warm water, each holding two thermistors and one reference thermometer. The two thermistors show different numbers. On the right, a ruler draws a straight line through five points on a graph board, and Seno stands next to it."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Map of Chapter 13</span></div><div class="kotak-isi">
+<p>After reading this chapter, you can analyze the error of a sensor against a reference, determine its correction from data, and explain how it affects the decisions of your system <em>(Sub-CPMK 123, level C4, analyzing)</em>.</p>
+<ul>
+<li>Theory in class (about 100&nbsp;minutes): Sections <a href="#sec-duajawaban" class="quarto-xref"><span>13.1</span></a> to <a href="#sec-keputusangeser" class="quarto-xref"><span>13.7</span></a>.</li>
+<li>Practice in class (about 100&nbsp;minutes): Sections <a href="#sec-airesair" class="quarto-xref"><span>13.8</span></a> to <a href="#sec-konstantaflash" class="quarto-xref"><span>13.10</span></a>, in which you calibrate two temperature sensors, calibrate the sensor of your project, and then store the result.</li>
+<li>Independent reading (about 120&nbsp;minutes): Sections <a href="#sec-metrologi" class="quarto-xref"><span>13.11</span></a> to <a href="#sec-loadcell" class="quarto-xref"><span>13.14</span></a>, and the Exercises.</li>
+<li>Result of this week: Assignment 5, parts 1A and 1B.</li>
+</ul>
+</div></div>
+<p>In simpler words, after this chapter you can do these four things.</p>
+<div class="kartu kartu-samping" data-judul="After this chapter, you can">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Test your sensor against a better reference</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two sensors next to a reference thermometer"><img src="assets/img/il13-banding-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Calculate a correction line from your own data</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Data points and a straight line through them"><img src="assets/img/il13-garis-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Prove that the error has really gone down</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A tall error bar becomes a short error bar"><img src="assets/img/il13-turun-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Store the correction so that it survives a power cut</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two numbers stored in a chip"><img src="assets/img/il13-flash-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Once the wiring is neat, Fajar adds a second thermistor to the hatching box as a spare. Both come from the same bag and sit side by side. Sensor A shows 38.6&nbsp;°C. Sensor B shows 37.4&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The hatching box with two displays, one showing 38.6 and the other 37.4"><img src="assets/img/il13-duaangka.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>“Just take the middle,” says Fajar. The middle is 38.0. Wulan puts a reference thermometer from the lab between the two sensors and waits. It settles at 37.0. Both sensors are off, and so is their middle.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Fajar points at the number 38.0 between the two other numbers"><img src="assets/img/il13-ditengah.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Chapter 10 taught your sensor to be calm. This chapter teaches it to be right. The two are not the same: sensor A is very calm, and every time you ask, it repeats the wrong number.</p>
+<section id="sec-duajawaban" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-duajawaban"><span class="header-section-number">13.1</span> Two sensors, two answers</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A tailor’s tape that has been pulled for years becomes a little longer. The tape cannot check itself. Only a ruler that you trust more can check it. Sensors are the same.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A stretched tailor's tape next to a steel ruler"><img src="assets/img/il13-penjahit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.1 (Reference and calibration)</span></div><div class="kotak-isi">
+<p>A <strong>reference</strong> is an instrument or a condition whose value you trust more than your sensor. <strong>Calibration</strong> means comparing the readings of a sensor with a reference, and then using the relation between the two to obtain a measurement result from a reading.</p>
+<p>Source: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, entry 2.39)</span>, simplified.</p>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.2 (Error)</span></div><div class="kotak-isi">
+<p>The <strong>error</strong> of a reading is the sensor reading minus the reference value:</p>
+<p><span class="math display">\[e = x - y.\]</span></p>
+<p>A positive error means that the sensor reads too high.</p>
+<p>Source: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, entry 2.16)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.1 (The middle of two sensors that are off)</span></div><div class="kotak-isi">
+<p>Sensor A shows 38.6&nbsp;°C and sensor B shows 37.4&nbsp;°C, while the reference is 37.0&nbsp;°C. Calculate the error of both, and the error of their average.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The error of A is <span class="math inline">\(38.6 - 37.0 = 1.6\)</span>&nbsp;°C, and the error of B is <span class="math inline">\(0.4\)</span>&nbsp;°C. The average reading is 38.0&nbsp;°C, so its error is <span class="math inline">\(1.0\)</span>&nbsp;°C, which is worse than sensor B alone. Averaging only helps if the error is sometimes positive and sometimes negative. Here both are positive.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three arrows to the right of the center, none of them on target"><img src="assets/img/il13-tigapanah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.2 (Two thermistors from the same bag)</span></div><div class="kotak-isi">
+<p>A 10&nbsp;kΩ thermistor is sold with a tolerance of 5%. One thermistor turns out to have a resistance of 10.5&nbsp;kΩ at 25&nbsp;°C, while your program assumes 10&nbsp;kΩ. Which temperature is displayed when the real temperature is 25&nbsp;°C?</p>
+<p><strong>Solution.</strong> We use the second form of Property 6.1 with <span class="math inline">\(B = 3950\)</span>&nbsp;K.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\ln(10.5 \div 10) = 0.0488\)</span></td>
+<td style="text-align: left;">The real resistance divided by the one the program assumes.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0.0488 \div 3950 = 0.00001235\)</span></td>
+<td style="text-align: left;">Divided by <span class="math inline">\(B\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{298.15} + 0.00001235 = 0.00336637\)</span></td>
+<td style="text-align: left;">The denominator in Property 6.1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1 \div 0.00336637 - 273.15 \approx 23.9\)</span>&nbsp;°C</td>
+<td style="text-align: left;">The error is about <span class="math inline">\(-1.1\)</span>&nbsp;°C.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A thermistor with a resistance of 9.5&nbsp;kΩ is off by 1.2&nbsp;°C in the other direction. Two thermistors that both keep the promise of their factory can differ by more than 2&nbsp;°C. Nothing is broken, and nobody is lying. They have simply not been introduced yet.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bag of thermistors that differ slightly in size"><img src="assets/img/il13-kantong.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-tigabentuk" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-tigabentuk"><span class="header-section-number">13.2</span> Offset, gain, and curvature</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A doctor does not prescribe a cure before knowing the disease. The error of a sensor has three shapes that keep coming back, and each shape has its own cure. To recognize them, plot the reading against the reference, and compare it with the line it should follow.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A doctor listens to a sensor with a stethoscope"><img src="assets/img/il13-dokter.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.3 (Offset, gain, and nonlinearity)</span></div><div class="kotak-isi">
+<p><strong>Offset</strong> is an error that has the same size at every value. A <strong>gain error</strong> is an error that grows in proportion to the value. <strong>Nonlinearity</strong> is a deviation from a straight line that cannot be removed by changing the offset and the gain.</p>
+<p>Source: compiled from <span class="citation" data-cites="fraden2016">Fraden (<a href="bab01.html#ref-fraden2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The shape can be seen in <a href="#fig-tigabentuk" class="quarto-xref">Figure&nbsp;<span>13.1</span></a>, and it can also be read from a table of errors. An error that stays the same means offset. An error that rises steadily means gain. An error that rises and falls again means curvature.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two small tables: an error that stays the same, and an error that grows"><img src="assets/img/il13-bacabentuk.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-tigabentuk" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three graphs of reading against reference. For offset, the thick line runs parallel above the dashed line. For gain, the two lines meet at zero and then move apart. For curvature, they meet at both ends, and the thick line bulges upward in the middle.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tigabentuk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tigabentuk.svg" class="img-fluid figure-img" alt="Three graphs of reading against reference. For offset, the thick line runs parallel above the dashed line. For gain, the two lines meet at zero and then move apart. For curvature, they meet at both ends, and the thick line bulges upward in the middle.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tigabentuk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.1: Three shapes of error. The dashed line is a perfect sensor, and the thick line is a sensor that is off.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.3 (The diseases of sensor A and sensor B)</span></div><div class="kotak-isi">
+<p>Both sensors are dipped together at five temperatures. Which shape of error does each of them have?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Reference (°C)</th>
+<th style="text-align: center;">0.0</th>
+<th style="text-align: center;">10.0</th>
+<th style="text-align: center;">20.0</th>
+<th style="text-align: center;">30.0</th>
+<th style="text-align: center;">40.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sensor A</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">10.7</td>
+<td style="text-align: center;">21.1</td>
+<td style="text-align: center;">31.5</td>
+<td style="text-align: center;">41.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor B</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">10.3</td>
+<td style="text-align: center;">20.5</td>
+<td style="text-align: center;">30.4</td>
+<td style="text-align: center;">40.4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution.</strong> First calculate the errors.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Error (°C)</th>
+<th style="text-align: center;">0.0</th>
+<th style="text-align: center;">10.0</th>
+<th style="text-align: center;">20.0</th>
+<th style="text-align: center;">30.0</th>
+<th style="text-align: center;">40.0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sensor A</td>
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0.7</td>
+<td style="text-align: center;">1.1</td>
+<td style="text-align: center;">1.5</td>
+<td style="text-align: center;">1.6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor B</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.3</td>
+<td style="text-align: center;">0.5</td>
+<td style="text-align: center;">0.4</td>
+<td style="text-align: center;">0.4</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The error of B is almost the same at all temperatures, so its disease is an offset of about 0.4&nbsp;°C. The error of A is not zero at 0&nbsp;°C and grows with the temperature, so A has both an offset and a gain error.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two rows of bars: A gets higher, B stays level"><img src="assets/img/il13-duagalat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Which disease is this?">
+<script type="application/json">
+{"opsi": {"a": "Offset", "b": "Gain", "c": "Curvature", "d": "Noise"},
+ "soal": [
+  {"q": "An empty scale shows 12 g, and a load of 500 g shows 512 g", "a": "a", "why": "It is always 12 g too much, with or without a load."},
+  {"q": "A distance sensor shows 10.2 cm at 10 cm, and 102 cm at 100 cm", "a": "b", "why": "It is 2% too much, so the error grows with the distance."},
+  {"q": "Exact at 0 °C and 50 °C, but 2 °C too high at 25 °C", "a": "c", "why": "Both ends are already right, so a straight line cannot remove the error in the middle."},
+  {"q": "The reading jumps between 24.6 and 25.4 around the correct value", "a": "d", "why": "Its average is right. The cure is a filter from Chapter 10, not calibration."},
+  {"q": "A gyroscope that lies still shows −2 degrees per second", "a": "a", "why": "The value that should be zero has moved to −2."},
+  {"q": "The error is 0 at 0 °C, 1 °C at 25 °C, and 2 °C at 50 °C", "a": "b", "why": "The error is proportional to the temperature."},
+  {"q": "The ADC is already stuck at 4095 before the sensor reaches the end of its range", "a": "c", "why": "In that region the reading stops rising. Avoid it, because no correction can guess the value there."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-duatitik" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-duatitik"><span class="header-section-number">13.3</span> One-point and two-point correction</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A wall clock that is always five minutes fast only needs to be set back by five minutes. That is one-point calibration: the error is measured in one condition and subtracted from every reading.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A wall clock is set back by five minutes"><img src="assets/img/il13-jammajumundur.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.4 (One point for two sensors)</span></div><div class="kotak-isi">
+<p>At 37.0&nbsp;°C, sensor A shows 38.6 and sensor B shows 37.4. Correct both with that single point. Then check the result in ice water with the data of Example 13.3.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The correction of A is <span class="math inline">\(x - 1.6\)</span>, and the correction of B is <span class="math inline">\(x - 0.4\)</span>. In ice water, B becomes <span class="math inline">\(0.4 - 0.4 = 0.0\)</span>&nbsp;°C, which is right. A, on the other hand, becomes <span class="math inline">\(0.6 - 1.6 = -1.0\)</span>&nbsp;°C. One point cures the offset, but the gain error stays behind. If your box only works around 37&nbsp;°C, what remains is small and one point is enough.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Line A is right at one point and drifts away at the other end, line B is right everywhere"><img src="assets/img/il13-satutitik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Two nails fix one straight line. If a sensor is measured in two conditions that are far apart, its offset and gain are found at the same time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A thread stretched straight between two nails"><img src="assets/img/il13-duapaku.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.1 (Two-point correction)</span></div><div class="kotak-isi">
+<p>If a sensor shows <span class="math inline">\(x_1\)</span> and <span class="math inline">\(x_2\)</span> at the references <span class="math inline">\(y_1\)</span> and <span class="math inline">\(y_2\)</span>, a reading <span class="math inline">\(x\)</span> is corrected with</p>
+<p><span class="math display">\[y = m\,x + c, \qquad m = \frac{y_2 - y_1}{x_2 - x_1}, \qquad c = y_1 - m\,x_1.\]</span></p>
+<p>Source: the equation of a straight line through two points. The method is exact if the relation between reading and reference is a straight line.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.5 (Sensor A with two points)</span></div><div class="kotak-isi">
+<p>Use the points 0.0&nbsp;°C and 40.0&nbsp;°C from Example 13.3 to correct sensor A. Then correct the reading 38.6.</p>
+<p><strong>Solution.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(m = (40.0 - 0.0) \div (41.6 - 0.6) = 0.976\)</span></td>
+<td style="text-align: left;">Its readings are too wide, so <span class="math inline">\(m\)</span> is below 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c = 0.0 - 0.976 \cdot 0.6 = -0.59\)</span>&nbsp;°C</td>
+<td style="text-align: left;">Moves its zero point.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0.976 \cdot 38.6 - 0.59 \approx 37.1\)</span>&nbsp;°C</td>
+<td style="text-align: left;">The reference is 37.0&nbsp;°C.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The error at 37&nbsp;°C drops from 1.6 to 0.1&nbsp;°C with just one multiplication and one addition. The correction is like a pair of glasses. The eyes do not change, but what they see becomes right.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sensor puts on glasses, and the number becomes sharp"><img src="assets/img/il13-kacamata.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.6 (Two points that are too close)</span></div><div class="kotak-isi">
+<p>Dimas does not feel like making ice water. He uses 30.0&nbsp;°C with the reading 31.5, and 32.0&nbsp;°C with the reading 33.4. What does his correction give in ice water, where sensor A shows 0.6?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The gain is <span class="math inline">\(m = 2.0 \div 1.9 = 1.053\)</span> and the offset is <span class="math inline">\(c = 30.0 - 1.053 \cdot 31.5 = -3.2\)</span>. In ice water the result is <span class="math inline">\(1.053 \cdot 0.6 - 3.2 \approx -2.5\)</span>&nbsp;°C, which is worse than no correction at all. Rounding to 0.1&nbsp;°C at points that are only 2&nbsp;°C apart is enough to tilt the whole line. Choose two points near both ends of your working range.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A long line drawn from two close points, with its end far off"><img src="assets/img/il13-penggarispendek.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.7 (Right at the ends, off in the middle)</span></div><div class="kotak-isi">
+<p>Another sensor shows 0.0, 11.6, 22.4, 32.4, 41.6, and 50.0 at the references 0, 10, 20, 30, 40, and 50&nbsp;°C. What does a two-point correction with 0 and 50&nbsp;°C do?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Those two points are already right, so <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(c = 0\)</span>, and nothing changes. In the middle, the sensor is still 2.4&nbsp;°C too high. There are two cures. First, narrow the range: with the points 30 and 40&nbsp;°C, the part between them is almost straight. Second, use the formula that belongs to the sensor, such as the beta equation for a thermistor.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bow: its string is straight, its wood is curved"><img src="assets/img/il13-busur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-regresigaris" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-regresigaris"><span class="header-section-number">13.4</span> Regression: a line from many points</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Every measured point carries a small mistake, so five points almost never lie exactly on one line. A two-point correction trusts just two points completely. <strong>Linear regression</strong> listens to all of them, and draws the line that is closest to them as a whole.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="People stand scattered, and a line is drawn through the middle of them"><img src="assets/img/il13-lapanganbola.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.2 (The least-squares line)</span></div><div class="kotak-isi">
+<p>For <span class="math inline">\(n\)</span> pairs of readings <span class="math inline">\(x_i\)</span> and references <span class="math inline">\(y_i\)</span> with averages <span class="math inline">\(\bar{x}\)</span> and <span class="math inline">\(\bar{y}\)</span>, the line <span class="math inline">\(y = m\,x + c\)</span> with the smallest sum of squared differences has</p>
+<p><span class="math display">\[m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}, \qquad c = \bar{y} - m\,\bar{x}.\]</span></p>
+<p>Source: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d., sec. 4.4.3.1</a>)</span>. Its origin is derived in Section <a href="#sec-kuadratterkecil" class="quarto-xref"><span>13.12</span></a>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.8 (The regression of sensor A by hand)</span></div><div class="kotak-isi">
+<p>Calculate the correction line of sensor A from the five points of Example 13.3.</p>
+<p><strong>Solution.</strong> The average reading is <span class="math inline">\(\bar{x} = 105.5 \div 5 = 21.1\)</span>, and the average reference is <span class="math inline">\(\bar{y} = 20.0\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i - \bar{y}\)</span></th>
+<th style="text-align: center;">product</th>
+<th style="text-align: center;">square of <span class="math inline">\(x_i - \bar{x}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0.6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−20.5</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">410</td>
+<td style="text-align: center;">420.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10.7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">−10.4</td>
+<td style="text-align: center;">−10</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">108.16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">21.1</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">31.5</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">10.4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">108.16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">41.6</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">20.5</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">410</td>
+<td style="text-align: center;">420.25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">sum</td>
+<td style="text-align: center;">1028</td>
+<td style="text-align: center;">1056.82</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>So <span class="math inline">\(m = 1028 \div 1056.82 \approx 0.973\)</span> and <span class="math inline">\(c = 20.0 - 0.973 \cdot 21.1 \approx -0.53\)</span>. If <span class="math inline">\(m\)</span> is not rounded first, <span class="math inline">\(c = -0.52\)</span>, and that is the number we use. The reading 38.6 becomes <span class="math inline">\(0.973 \cdot 38.6 - 0.52 \approx 37.0\)</span>&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A calculation sheet with two sums that are divided"><img src="assets/img/il13-hitungregresi.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>You do not have to do this by hand every time. In a spreadsheet, put the readings in column A and the references in column B, then use <code>=SLOPE(B2:B6,A2:A6)</code> for <span class="math inline">\(m\)</span> and <code>=INTERCEPT(B2:B6,A2:A6)</code> for <span class="math inline">\(c\)</span>. The reference comes first. If you swap them, you get the opposite line.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A worksheet with two columns and two formulas"><img src="assets/img/il13-spreadsheet.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Calibration Lab (about 10 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Measure the mystery sensor at two temperatures that are far apart, and choose the two-point correction. Write down its MAE.</li>
+<li>Take the same sensor, but use two temperatures that are close together. What happens at the end of the range?</li>
+<li>Add points until there are five, then use regression. Does the MAE go down?</li>
+<li>Press “new sensor” and guess the shape of its error before you open the answer.</li>
+</ol>
+<div class="sim" data-sim="labkalibrasi"></div>
+</div></div>
+</section>
+<section id="sec-metrikgalat" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-metrikgalat"><span class="header-section-number">13.5</span> Bias, MAE, and RMSE</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>“The error is small” does not answer anything yet. How small, and small for whom? The three numbers below summarize all your errors, and each answers a different question.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A report card for a sensor with three marks"><img src="assets/img/il13-rapor.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.4 (Bias, MAE, and RMSE)</span></div><div class="kotak-isi">
+<p>For <span class="math inline">\(n\)</span> errors <span class="math inline">\(e_1\)</span> to <span class="math inline">\(e_n\)</span>:</p>
+<p><span class="math display">\[\text{bias} = \frac{1}{n}\sum e_i, \qquad \text{MAE} = \frac{1}{n}\sum |e_i|, \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum e_i^2}.\]</span></p>
+<p><strong>Bias</strong> is the average of the errors including their signs. <strong>MAE</strong> (<em>mean absolute error</em>) is the average size of the errors without their signs. <strong>RMSE</strong> (<em>root mean square error</em>) is the square root of the average squared error, so large errors weigh more.</p>
+<p>Source: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, entry 2.18)</span> for bias, and <span class="citation" data-cites="willmott2005">Willmott and Matsuura (<a href="bab01.html#ref-willmott2005" role="doc-biblioref">2005</a>)</span> for MAE and RMSE.</p>
+</div></div>
+<div id="tbl-metrikgalat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrikgalat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.1: Three error metrics
+</figcaption>
+<div aria-describedby="tbl-metrikgalat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metric</th>
+<th style="text-align: left;">The question it answers</th>
+<th style="text-align: left;">If it is large, it means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bias</td>
+<td style="text-align: left;">in which direction is the sensor off?</td>
+<td style="text-align: left;">there is an offset that can be corrected</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MAE</td>
+<td style="text-align: left;">how far off is it usually?</td>
+<td style="text-align: left;">its readings are far from the reference</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RMSE</td>
+<td style="text-align: left;">are there any very large errors?</td>
+<td style="text-align: left;">far above the MAE means that a few readings are very far off</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Redoing questions whose answers you have already read proves nothing. The same goes for a correction line. The line was made from those five points, so of course it fits there. Test it with points it has never seen, which are called <strong>test points</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Practice questions on the left, different exam questions on the right"><img src="assets/img/il13-ujianbeda.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.9 (Before the correction)</span></div><div class="kotak-isi">
+<p>Sensor A is measured again at three other temperatures: the references are 15.0, 25.0, and 37.0&nbsp;°C, and the readings are 16.1, 26.1, and 38.6. Calculate the bias, MAE, and RMSE before the correction.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The errors are 1.1, 1.1, and 1.6. The bias <span class="math inline">\(= 3.8 \div 3 \approx 1.27\)</span>&nbsp;°C. All of them are positive, so the MAE is also 1.27&nbsp;°C. The sum of the squares is <span class="math inline">\(1.21 + 1.21 + 2.56 = 4.98\)</span>, so the RMSE <span class="math inline">\(= \sqrt{4.98 \div 3} \approx 1.29\)</span>&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Three positive error bars"><img src="assets/img/il13-tigagalat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.10 (After the correction)</span></div><div class="kotak-isi">
+<p>Use <span class="math inline">\(y = 0.973\,x - 0.52\)</span> from Example 13.8 on those three test points. Does the correction work?</p>
+<p><strong>Solution.</strong> Put the three readings into that equation, and then calculate the errors again.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Reference</th>
+<th style="text-align: center;">Reading</th>
+<th style="text-align: center;">After the correction</th>
+<th style="text-align: center;">Error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">15.0</td>
+<td style="text-align: center;">16.1</td>
+<td style="text-align: center;">15.15</td>
+<td style="text-align: center;">0.15</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">25.0</td>
+<td style="text-align: center;">26.1</td>
+<td style="text-align: center;">24.88</td>
+<td style="text-align: center;">−0.12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">37.0</td>
+<td style="text-align: center;">38.6</td>
+<td style="text-align: center;">37.04</td>
+<td style="text-align: center;">0.04</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The bias <span class="math inline">\(= 0.07 \div 3 \approx 0.02\)</span>&nbsp;°C, the MAE <span class="math inline">\(= 0.31 \div 3 \approx 0.10\)</span>&nbsp;°C, and the RMSE <span class="math inline">\(\approx 0.11\)</span>&nbsp;°C. The MAE drops from 1.27 to 0.10&nbsp;°C at points that were not used to calculate the line. That sentence, with its numbers, is the proof that Assignment 5 asks for.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Error bars before and after the correction"><img src="assets/img/il13-sebelumsesudah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Look at the green points in <a href="#fig-galatkoreksi" class="quarto-xref">Figure&nbsp;<span>13.2</span></a>. What remains no longer leans to one side, and its size is about the same as rounding to 0.1&nbsp;°C. That means a straight line has nothing left to repair.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Small dots around a zero line"><img src="assets/img/il13-sisagalat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-galatkoreksi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Graph of error against reference from 0 to 40 degrees. The red points before the correction rise from 0.6 to 1.6 degrees. The green points after the correction lie close around zero. Three test points are drawn as open circles at 15, 25, and 37 degrees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-galatkoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-galatkoreksi.svg" class="img-fluid figure-img" alt="Graph of error against reference from 0 to 40 degrees. The red points before the correction rise from 0.6 to 1.6 degrees. The green points after the correction lie close around zero. Three test points are drawn as open circles at 15, 25, and 37 degrees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-galatkoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.2: The error of sensor A before and after the correction. Open circles are test points, which did not help to determine the line.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.11 (A zero bias that deceives)</span></div><div class="kotak-isi">
+<p>Two sensors are tested. The errors of sensor P are 2.0, −2.0, 1.5, and −1.5. The errors of sensor Q are 0.3, 0.2, 0.3, and 0.2. Which one has the smaller bias, and which one is better?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The bias of P is 0, while the bias of Q is 0.25. But the MAE of P is 1.75, while the MAE of Q is only 0.25. Q is better, and it can even be improved by subtracting 0.25. Bias must never stand alone, because positive and negative errors hide each other.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two arrows miss to the left and to the right, and their average is in the middle"><img src="assets/img/il13-biasnol.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.12 (The same MAE, a different story)</span></div><div class="kotak-isi">
+<p>Sensor R is always off by 0.8&nbsp;°C. Sensor S is off by 0.2&nbsp;°C four times, and by 3.2&nbsp;°C once. Compare the MAE and RMSE of both.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Both have an MAE of 0.8&nbsp;°C. The RMSE of R is also 0.8&nbsp;°C, while the RMSE of S is <span class="math inline">\(\sqrt{(4 \cdot 0.04 + 10.24) \div 5} \approx 1.44\)</span>&nbsp;°C. The gap between RMSE and MAE tells you that S has a rare but large event. For the hatching box, a single event of 3.2&nbsp;°C can be more dangerous than being off by 0.8&nbsp;°C all the time.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five bars of equal height, and four short bars with one tall bar"><img src="assets/img/il13-satubesar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-kalibrasiotomatis" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-kalibrasiotomatis"><span class="header-section-number">13.6</span> Calibration that does itself</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A kitchen scale has a zero button. Put an empty bowl on it, press the button, and the scale forgets the weight of the bowl. A condition whose value is known for certain can serve as a reference without any instrument.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="An empty bowl on a kitchen scale, and a finger that presses the zero button"><img src="assets/img/il13-tombolnol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.5 (Zeroing)</span></div><div class="kotak-isi">
+<p><strong>Zeroing</strong> (<em>tare</em> on a scale) is a one-point calibration against a condition whose value is known to be zero. The reading in that condition is stored, and then subtracted from all later readings.</p>
+<p>Source: compiled from <span class="citation" data-cites="fraden2016">Fraden (<a href="bab01.html#ref-fraden2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<p>There are three ways to put the correction numbers into your device.</p>
+<div id="tbl-tigacarakoreksi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tigacarakoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.2: Three ways to provide a correction
+</figcaption>
+<div aria-describedby="tbl-tigacarakoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Method</th>
+<th style="text-align: left;">When it happens</th>
+<th style="text-align: left;">Suitable for</th>
+<th style="text-align: left;">The danger</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">zeroing at power-on</td>
+<td style="text-align: left;">each time it starts</td>
+<td style="text-align: left;">gyroscopes, vibration sensors</td>
+<td style="text-align: left;">the device is not at zero when it starts</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">a zero button</td>
+<td style="text-align: left;">when the user presses it</td>
+<td style="text-align: left;">scales</td>
+<td style="text-align: left;">it is pressed at the wrong moment</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">constants in flash</td>
+<td style="text-align: left;">once, in the lab</td>
+<td style="text-align: left;">temperature, light, distance</td>
+<td style="text-align: left;">the sensor is replaced or ages</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.13 (A power cut while the tank is half full)</span></div><div class="kotak-isi">
+<p>The level gauge of a 1,000-liter tank uses a load cell, and its program zeroes itself each time it starts. One night the power fails for a moment while the tank holds 500 liters. What does it show when the power is back?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The device takes 500 liters as zero. Its display says 0, the pump starts, and the tank overflows when the display has only reached 500. Zeroing is safe only if the zero condition is certain. For a tank, store the zero in flash. Zero it just once, when the tank is really empty.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A half-full tank with a display that says 0"><img src="assets/img/il13-tandonnol.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Automatic zeroing also needs checks like the ones in Chapter 10. Reject the result if the reading moves while it is being collected, or if the zero is too far from a sensible number. In both cases, keep using the old constant.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A guard checks the zero value before letting it in"><img src="assets/img/il13-pagarnol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.14 (How often are the constants written?)</span></div><div class="kotak-isi">
+<p>Fajar writes both constants to flash inside <code>loop()</code>, once per second. The datasheet of the ESP32 module promises that the flash can be erased and written more than 100,000&nbsp;times <span class="citation" data-cites="espressif-wroom32e">(<a href="bab01.html#ref-espressif-wroom32e" role="doc-biblioref">Espressif Systems, n.d.-a</a>)</span>. In the worst case, when does that flash start to fail?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> If every write needs one erase, <span class="math inline">\(100{,}000 \div 3600 \approx 28\)</span>&nbsp;hours. The storage library of the ESP32 spreads its writes over many places, so the flash lasts much longer, but there is still no reason to keep writing. The constants only change when you calibrate, so write them only then.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A flash chip with a counter that keeps rising"><img src="assets/img/il13-flashaus.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-keputusangeser" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-keputusangeser"><span class="header-section-number">13.7</span> Errors that change a decision</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>An error of 1.6&nbsp;°C sounds small. Not to an egg. The heater does not know the real temperature. All it sees is the number in the program, and it obeys that number completely.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Eggs shiver in a box whose display says 37.5"><img src="assets/img/il13-telurdingin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Property 13.3 (The shifted threshold)</span></div><div class="kotak-isi">
+<p>If the correction of a sensor is <span class="math inline">\(y = m\,x + c\)</span>, a decision that is made when the reading reaches the threshold <span class="math inline">\(x_0\)</span> really happens at</p>
+<p><span class="math display">\[y_0 = m\,x_0 + c.\]</span></p>
+<p>Source: the correction in Property 13.1 and Property 13.2, applied to the threshold value.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.15 (The heater that switches off too early)</span></div><div class="kotak-isi">
+<p>The hatching box switches its heater on below 37.0 and off at 37.5&nbsp;°C. It uses sensor A without a correction. At which real temperatures do these two decisions happen? How do you fix it?</p>
+<p><strong>Solution.</strong> The correction of sensor A is <span class="math inline">\(y = 0.973\,x - 0.52\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 21%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Decision</th>
+<th style="text-align: center;">Reading</th>
+<th style="text-align: left;">Real temperature</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">heater on</td>
+<td style="text-align: center;">37.0</td>
+<td style="text-align: left;"><span class="math inline">\(0.973 \cdot 37.0 - 0.52 \approx 35.5\)</span>&nbsp;°C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">heater off</td>
+<td style="text-align: center;">37.5</td>
+<td style="text-align: left;"><span class="math inline">\(0.973 \cdot 37.5 - 0.52 \approx 36.0\)</span>&nbsp;°C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">high-temperature protection</td>
+<td style="text-align: center;">39.0</td>
+<td style="text-align: left;"><span class="math inline">\(0.973 \cdot 39.0 - 0.52 \approx 37.4\)</span>&nbsp;°C</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The eggs live 1.5&nbsp;°C colder than the display says. There are two ways to fix it. The first way moves the thresholds to 38.6 and 39.1, but the display, the reports, and the protection stay wrong. The second way corrects the reading once, right after the sensor is read. All other parts become right as well, and the thresholds stay easy to read. Choose the second way.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two roads: change the threshold, or correct the reading"><img src="assets/img/il13-duacara.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The place of the correction in the program matters too. First check whether the reading makes sense, then correct it, and only then filter it and decide. In that order, <code>NAN</code> stays <code>NAN</code>, and the limits from Chapter 10 are compared with the right temperature. <a href="#fig-ambanggeser" class="quarto-xref">Figure&nbsp;<span>13.3</span></a> shows the result.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Four boxes in a row: read, check, correct, filter"><img src="assets/img/il13-urutanolah.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-ambanggeser" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two graphs of the real temperature over time. Left, without the correction: the temperature goes up and down between 35.5 and 36.0 degrees, below the green band that is wanted. Right, with the correction: the temperature goes up and down inside the green band between 37.0 and 37.5 degrees.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ambanggeser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ambanggeser.svg" class="img-fluid figure-img" alt="Two graphs of the real temperature over time. Left, without the correction: the temperature goes up and down between 35.5 and 36.0 degrees, below the green band that is wanted. Right, with the correction: the temperature goes up and down inside the green band between 37.0 and 37.5 degrees.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ambanggeser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.3: The hatching box with sensor A. Without the correction, the real temperature is kept in the wrong range.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: The Shifted Threshold (about 8 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Enter sensor A, and compare the three temperatures with Example 13.15.</li>
+<li>Make a sensor with an offset of 0 and a gain error of 3%. At which temperature is its error the smallest?</li>
+<li>Enter the threshold and the error of your own project. Does the error change the decision?</li>
+</ol>
+<div class="sim" data-sim="ambangbergeser"></div>
+</div></div>
+</section>
+<section id="sec-airesair" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="sec-airesair"><span class="header-section-number">13.8</span> Practice 1: two temperature sensors in ice water and warm water</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Two thermistors and one reference thermometer are tied together, with their three tips touching. The bundle is dipped into five different conditions. Ice water is chosen because nature itself keeps its temperature. This takes about 45&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Five containers at different temperatures, from ice water to warm water"><img src="assets/img/il13-empatgelas.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Before you touch the water</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Wrap the tips of the thermistors in thin plastic or a watertight sleeve. Keep the board, the laptop, and the adapter away from the glasses. Do not use water that is hotter than 50&nbsp;°C. Dry a wet table before you continue.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The ESP32 board far from the glass, and the sensor tips wrapped in plastic"><img src="assets/img/il13-amanair.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<ol>
+<li><strong>Make proper ice water.</strong> Fill a glass with crushed ice, and add water until the gaps are filled. There must be more ice than water. The mixture is very close to 0&nbsp;°C <span class="citation" data-cites="nist-es">(<a href="bab01.html#ref-nist-es" role="doc-biblioref">National Institute of Standards and Technology, n.d.</a>)</span>.</li>
+<li><strong>Prepare four other conditions</strong>, for example cold water at about 15&nbsp;°C, room air, water at about 35&nbsp;°C, and water at about 45&nbsp;°C.</li>
+<li><strong>Dip, stir gently, and wait</strong> until the reference has not changed for 30&nbsp;seconds. A thermistor and a thermometer have different speeds, as in Chapter 6.</li>
+<li><strong>Type the reference value</strong> in the Serial Monitor. The program records both sensors at the same moment.</li>
+<li><strong>Keep two conditions apart as test points</strong> by typing the letter <code>u</code> in front of the number. Choose them before you see the results.</li>
+</ol>
+<p>Connect thermistor A to D34 and thermistor B to D35, each with a 10&nbsp;kΩ resistor as in Chapter 6. Set the Serial Monitor to 115200 baud with the line ending “New Line”.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Kalibrator dua sensor: ketik acuan, "u" untuk titik uji, h, s, atau x</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Preferences.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> PIN<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">34</span><span class="op">,</span> <span class="dv">35</span><span class="op">},</span> MAKS <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> KM<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="st">"mA"</span><span class="op">,</span> <span class="st">"mB"</span><span class="op">};</span>             <span class="co">// nama konstanta di flash</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> KC<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="st">"cA"</span><span class="op">,</span> <span class="st">"cB"</span><span class="op">};</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> x<span class="op">[</span><span class="dv">2</span><span class="op">][</span>MAKS<span class="op">],</span> y<span class="op">[</span>MAKS<span class="op">],</span> m<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">1</span><span class="op">,</span> <span class="dv">1</span><span class="op">},</span> c<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">};</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> uji<span class="op">[</span>MAKS<span class="op">];</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaMentah<span class="op">(</span><span class="dt">int</span> pin<span class="op">)</span> <span class="op">{</span>                   <span class="co">// ganti dengan sensor proyekmu</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">64</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span> jumlah <span class="op">+=</span> analogRead<span class="op">(</span>pin<span class="op">);</span> delay<span class="op">(</span><span class="dv">5</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> a <span class="op">=</span> jumlah <span class="op">/</span> <span class="fl">64.0</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">&lt;</span> <span class="dv">100</span> <span class="op">||</span> a <span class="op">&gt;</span> <span class="dv">4000</span><span class="op">)</span> <span class="cf">return</span> NAN<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> r <span class="op">=</span> <span class="fl">10000.0</span> <span class="op">*</span> <span class="op">(</span><span class="fl">4095.0</span> <span class="op">/</span> a <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> <span class="op">(</span><span class="dv">1</span> <span class="op">/</span> <span class="fl">298.15</span> <span class="op">+</span> log<span class="op">(</span>r <span class="op">/</span> <span class="fl">10000.0</span><span class="op">)</span> <span class="op">/</span> <span class="dv">3950</span><span class="op">)</span> <span class="op">-</span> <span class="fl">273.15</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> catat<span class="op">(</span><span class="dt">float</span> acuan<span class="op">,</span> <span class="dt">bool</span> u<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> a <span class="op">=</span> bacaMentah<span class="op">(</span>PIN<span class="op">[</span><span class="dv">0</span><span class="op">]),</span> b <span class="op">=</span> bacaMentah<span class="op">(</span>PIN<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>n <span class="op">==</span> MAKS <span class="op">||</span> isnan<span class="op">(</span>a<span class="op">)</span> <span class="op">||</span> isnan<span class="op">(</span>b<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"tidak dicatat"</span><span class="op">);</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  x<span class="op">[</span><span class="dv">0</span><span class="op">][</span>n<span class="op">]</span> <span class="op">=</span> a<span class="op">;</span> x<span class="op">[</span><span class="dv">1</span><span class="op">][</span>n<span class="op">]</span> <span class="op">=</span> b<span class="op">;</span> y<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> acuan<span class="op">;</span> uji<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> u<span class="op">;</span> n<span class="op">++;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">;</span><span class="sc">%.1f</span><span class="st">;</span><span class="sc">%.2f</span><span class="st">;</span><span class="sc">%.2f</span><span class="st">;</span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> n<span class="op">,</span> acuan<span class="op">,</span> a<span class="op">,</span> b<span class="op">,</span> u <span class="op">?</span> <span class="st">"uji"</span> <span class="op">:</span> <span class="st">"hitung"</span><span class="op">);</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> hitung<span class="op">(</span><span class="dt">int</span> s<span class="op">)</span> <span class="op">{</span>                          <span class="co">// Sifat 13.2</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> rx <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> ry <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> sxy <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> sxx <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>uji<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span> rx <span class="op">+=</span> x<span class="op">[</span>s<span class="op">][</span>i<span class="op">];</span> ry <span class="op">+=</span> y<span class="op">[</span>i<span class="op">];</span> k<span class="op">++;</span> <span class="op">}</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>k <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  rx <span class="op">/=</span> k<span class="op">;</span> ry <span class="op">/=</span> k<span class="op">;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="cf">if</span> <span class="op">(!</span>uji<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    sxy <span class="op">+=</span> <span class="op">(</span>x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> rx<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>y<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> ry<span class="op">);</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    sxx <span class="op">+=</span> <span class="op">(</span>x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> rx<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> rx<span class="op">);</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>sxx <span class="op">&lt;</span> <span class="dv">50</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>                 <span class="co">// titiknya terlalu berdekatan</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  m<span class="op">[</span>s<span class="op">]</span> <span class="op">=</span> sxy <span class="op">/</span> sxx<span class="op">;</span> c<span class="op">[</span>s<span class="op">]</span> <span class="op">=</span> ry <span class="op">-</span> m<span class="op">[</span>s<span class="op">]</span> <span class="op">*</span> rx<span class="op">;</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> galat<span class="op">(</span><span class="dt">int</span> s<span class="op">,</span> <span class="dt">float</span> g<span class="op">,</span> <span class="dt">float</span> o<span class="op">,</span> <span class="at">const</span> <span class="dt">char</span><span class="op">*</span> kapan<span class="op">)</span> <span class="op">{</span>   <span class="co">// hanya titik uji</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> b <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> a <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> kuadrat <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="cf">if</span> <span class="op">(</span>uji<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> e <span class="op">=</span> g <span class="op">*</span> x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">+</span> o <span class="op">-</span> y<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    b <span class="op">+=</span> e<span class="op">;</span> a <span class="op">+=</span> fabs<span class="op">(</span>e<span class="op">);</span> kuadrat <span class="op">+=</span> e <span class="op">*</span> e<span class="op">;</span> k<span class="op">++;</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>k<span class="op">)</span> Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"  </span><span class="sc">%s</span><span class="st">: bias </span><span class="sc">%.2f</span><span class="st">, MAE </span><span class="sc">%.2f</span><span class="st">, RMSE </span><span class="sc">%.2f\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>                       kapan<span class="op">,</span> b <span class="op">/</span> k<span class="op">,</span> a <span class="op">/</span> k<span class="op">,</span> sqrt<span class="op">(</span>kuadrat <span class="op">/</span> k<span class="op">));</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> simpan<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  Preferences flash<span class="op">;</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>begin<span class="op">(</span><span class="st">"kalibrasi"</span><span class="op">,</span> <span class="kw">false</span><span class="op">);</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> s <span class="op">&lt;</span> <span class="dv">2</span><span class="op">;</span> s<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    flash<span class="op">.</span>putFloat<span class="op">(</span>KM<span class="op">[</span>s<span class="op">],</span> m<span class="op">[</span>s<span class="op">]);</span> flash<span class="op">.</span>putFloat<span class="op">(</span>KC<span class="op">[</span>s<span class="op">],</span> c<span class="op">[</span>s<span class="op">]);</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>end<span class="op">();</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"tersimpan di flash"</span><span class="op">);</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"nomor;acuan;A;B;jenis"</span><span class="op">);</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>Serial<span class="op">.</span>available<span class="op">())</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  String p <span class="op">=</span> Serial<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">);</span> p<span class="op">.</span>trim<span class="op">();</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"h"</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> s <span class="op">&lt;</span> <span class="dv">2</span><span class="op">;</span> s<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> <span class="op">(!</span>hitung<span class="op">(</span>s<span class="op">))</span> <span class="op">{</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"titik kurang atau berdekatan"</span><span class="op">);</span> <span class="cf">continue</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>      Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"sensor </span><span class="sc">%c</span><span class="st">: y = </span><span class="sc">%.4f</span><span class="st"> x </span><span class="sc">%+.3f\n</span><span class="st">"</span><span class="op">,</span> <span class="ch">'A'</span> <span class="op">+</span> s<span class="op">,</span> m<span class="op">[</span>s<span class="op">],</span> c<span class="op">[</span>s<span class="op">]);</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>      galat<span class="op">(</span>s<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="st">"sebelum"</span><span class="op">);</span> galat<span class="op">(</span>s<span class="op">,</span> m<span class="op">[</span>s<span class="op">],</span> c<span class="op">[</span>s<span class="op">],</span> <span class="st">"sesudah"</span><span class="op">);</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"s"</span><span class="op">)</span> simpan<span class="op">();</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"x"</span><span class="op">)</span> <span class="op">{</span> <span class="cf">if</span> <span class="op">(</span>n <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> n<span class="op">--;</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"titik terakhir dihapus"</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p<span class="op">.</span>startsWith<span class="op">(</span><span class="st">"u"</span><span class="op">))</span> catat<span class="op">(</span>p<span class="op">.</span>substring<span class="op">(</span><span class="dv">1</span><span class="op">).</span>toFloat<span class="op">(),</span> <span class="kw">true</span><span class="op">);</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p<span class="op">.</span>length<span class="op">()</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> catat<span class="op">(</span>p<span class="op">.</span>toFloat<span class="op">(),</span> <span class="kw">false</span><span class="op">);</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.16 (Reading the results of the calibrator)</span></div><div class="kotak-isi">
+<p>The Serial Monitor of one table prints the results below. Which sensor is better before the correction, and which one after it?</p>
+<pre class="text"><code>sensor A: y = 0.9727 x -0.525
+  sebelum: bias 1.27, MAE 1.27, RMSE 1.29
+  sesudah: bias 0.01, MAE 0.10, RMSE 0.11
+sensor B: y = 0.9990 x -0.379
+  sebelum: bias 0.43, MAE 0.43, RMSE 0.44
+  sesudah: bias 0.03, MAE 0.04, RMSE 0.06</code></pre>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> Before the correction, B is much better. After it, both are far below 0.5&nbsp;°C and equally fit for use. A sensor that is off in a regular way can be cured. The gain of B is almost 1 and its offset is about −0.4, which agrees with the guess in Example 13.3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two sensor report cards, before and after"><img src="assets/img/il13-duarapor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Copy all lines from the Serial Monitor to a CSV file. Also write down the name of the reference instrument, the room temperature, and the time of the measurement. That file is the calibration data that part 1A of Assignment 5 asks for.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lines of numbers copied from the Serial Monitor to a spreadsheet"><img src="assets/img/il13-csv.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-kalibrasiproyek" class="level2" data-number="13.9">
+<h2 data-number="13.9" class="anchored" data-anchor-id="sec-kalibrasiproyek"><span class="header-section-number">13.9</span> Practice 2: calibrating the sensor of your project</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The sensor of your project is calibrated in its place, not taken out first. The wires, the box, and the power supply all affect the reading, so all of them must be present. It is the reference that comes to the sensor. This takes about 35&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The sensor stays in its box, and the reference comes to it"><img src="assets/img/il13-ditempat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-acuanproyek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acuanproyek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.3: References for project sensors
+</figcaption>
+<div aria-describedby="tbl-acuanproyek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Your sensor measures</th>
+<th style="text-align: left;">References you can use</th>
+<th style="text-align: left;">Five points that are easy to make</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">temperature</td>
+<td style="text-align: left;">lab thermometer</td>
+<td style="text-align: left;">ice water, cold, room, warm, 45&nbsp;°C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">distance</td>
+<td style="text-align: left;">tape measure</td>
+<td style="text-align: left;">10, 20, 40, 80, and 150&nbsp;cm from a wall</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">light</td>
+<td style="text-align: left;">BH1750 or a phone app, as a rough comparison</td>
+<td style="text-align: left;">dark, dim, desk, window, lamp</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">weight</td>
+<td style="text-align: left;">objects whose weight is known</td>
+<td style="text-align: left;">empty, 100, 200, 500&nbsp;g, and 1&nbsp;kg</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">soil moisture</td>
+<td style="text-align: left;">soil that has been weighed</td>
+<td style="text-align: left;">dry, three mixtures, and wet</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">air humidity</td>
+<td style="text-align: left;">lab hygrometer</td>
+<td style="text-align: left;">room, near steam, closed box</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Choose the points so that they enclose the working range of your system, including its thresholds. If your pump starts at a distance of 30&nbsp;cm, points at 20 and 40&nbsp;cm are worth more than a point at 2&nbsp;m.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A long ruler with its working range marked in color"><img src="assets/img/il13-daerahkerja.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.17 (One sensor, two places)</span></div><div class="kotak-isi">
+<p>Fajar wants to know whether the top of his box is warmer than the bottom. He uses only sensor A, without a correction: 38.9&nbsp;°C at the top and 37.2&nbsp;°C at the bottom. How far off is his conclusion because the sensor has not been calibrated?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The difference he reads is 1.7&nbsp;°C. The true difference is <span class="math inline">\(m\,(x_1 - x_2) = 0.973 \cdot 1.7 \approx 1.65\)</span>&nbsp;°C. The offset disappears when the two are subtracted, and only 0.05&nbsp;°C remains. This is why Chapter 8 recommends one sensor for two places. Two sensors that have not been calibrated can add a false difference of more than 1&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="One sensor is moved from the top to the bottom of the box"><img src="assets/img/il13-atasbawah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-konstantaflash" class="level2" data-number="13.10">
+<h2 data-number="13.10" class="anchored" data-anchor-id="sec-konstantaflash"><span class="header-section-number">13.10</span> Practice 3: constants that survive a power cut</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The two constants do not have to be written in the program. All devices can use the same program, while each device stores its own constants. They live in a part of the flash that is managed by the <code>Preferences</code> library <span class="citation" data-cites="espressif-prefs">(<a href="bab01.html#ref-espressif-prefs" role="doc-biblioref">Espressif Systems, n.d.-b</a>)</span>. This takes about 20&nbsp;minutes.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Two numbers written in a small book inside the chip"><img src="assets/img/il13-buku.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Rename the sensor function that is already in your project to <code>bacaMentah()</code>, then add the part below. The constants are read once at power-on, checked, and then used for every reading. Do not copy <code>bacaMentah()</code> from the calibrator, because that function holds up the program for a third of a second.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Preferences.h&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> m <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> c <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                           <span class="co">// tanpa koreksi</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> muatKalibrasi<span class="op">()</span> <span class="op">{</span>                        <span class="co">// dipanggil satu kali di setup()</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  Preferences flash<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>begin<span class="op">(</span><span class="st">"kalibrasi"</span><span class="op">,</span> <span class="kw">true</span><span class="op">);</span>             <span class="co">// true berarti hanya membaca</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> a <span class="op">=</span> flash<span class="op">.</span>getFloat<span class="op">(</span><span class="st">"mA"</span><span class="op">,</span> <span class="dv">1</span><span class="op">),</span> b <span class="op">=</span> flash<span class="op">.</span>getFloat<span class="op">(</span><span class="st">"cA"</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>end<span class="op">();</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">&gt;</span> <span class="fl">0.8</span> <span class="op">&amp;&amp;</span> a <span class="op">&lt;</span> <span class="fl">1.25</span> <span class="op">&amp;&amp;</span> fabs<span class="op">(</span>b<span class="op">)</span> <span class="op">&lt;</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span> m <span class="op">=</span> a<span class="op">;</span> c <span class="op">=</span> b<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"kalibrasi tidak wajar, dipakai tanpa koreksi"</span><span class="op">);</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"koreksi: y = </span><span class="sc">%.4f</span><span class="st"> x </span><span class="sc">%+.3f\n</span><span class="st">"</span><span class="op">,</span> m<span class="op">,</span> c<span class="op">);</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaSuhu<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> x <span class="op">=</span> bacaMentah<span class="op">();</span>                     <span class="co">// fungsi lamamu, misalnya dari Bab 9</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> isnan<span class="op">(</span>x<span class="op">)</span> <span class="op">?</span> NAN <span class="op">:</span> m <span class="op">*</span> x <span class="op">+</span> c<span class="op">;</span>          <span class="co">// satu-satunya tempat koreksi</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Prove that the constants survive. Disconnect the power for ten seconds, connect it again, and read the first line in the Serial Monitor. The numbers must be the same as the result of your calibrator. Uploading a new program does not erase them either, unless you choose to erase the whole flash.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The power cable is pulled and plugged in again, and the number stays the same"><img src="assets/img/il13-cabutuji.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Common mistake: applying the correction twice</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The reading is corrected in <code>bacaSuhu()</code>, and then corrected again before it is sent to the dashboard. The result is off in the opposite direction. Keep the correction in just one place. When you calibrate again, use the raw reading, not the one that has already been corrected.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sensor wears two pairs of glasses at once and gets dizzy"><img src="assets/img/il13-duakacamata.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Checkpoint in week 13: your table contains at least five points with the name of the reference, the MAE is calculated at test points before and after the correction, and the constants are still there after the power has been disconnected. Show all three to your lecturer in the lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A checklist with three check marks"><img src="assets/img/il13-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-metrologi" class="level2" data-number="13.11">
+<h2 data-number="13.11" class="anchored" data-anchor-id="sec-metrologi"><span class="header-section-number">13.11</span> The language of people who measure (independent reading)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Independent reading</span></div><div class="kotak-isi">
+<p>Read this section and the next three sections at home. All of them are part of this week’s outcome.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Your sensor is checked with a lab thermometer. Who checks the lab thermometer? A calibration laboratory. Who checks that laboratory? The chain goes up to the national metrology institute, which in Indonesia is SNSU BSN <span class="citation" data-cites="bsn-snsu">(<a href="bab01.html#ref-bsn-snsu" role="doc-biblioref">Badan Standardisasi Nasional 2024</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Steps from a sensor to a lab thermometer, a calibration laboratory, and a national institute"><img src="assets/img/il13-rantaiacuan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.6 (Traceability)</span></div><div class="kotak-isi">
+<p><strong>Metrological traceability</strong> is the property of a measurement result that can be related to a stated reference through an unbroken and documented chain of calibrations. Each link adds its own uncertainty.</p>
+<p>Source: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, entry 2.41)</span>.</p>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definition 13.7 (Uncertainty)</span></div><div class="kotak-isi">
+<p><strong>Measurement uncertainty</strong> is a number that states how wide the spread is of the values that are still reasonable for a measurement result. A result is written together with its uncertainty, for example 37.0 ± 0.5&nbsp;°C.</p>
+<p>Source: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, entry 2.26)</span>.</p>
+</div></div>
+<p>Error and uncertainty are often confused. An error is a difference that can be calculated if there is a reference, and it can be corrected. Uncertainty is the doubt that remains after all corrections have been made.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.18 (Never better than the reference)</span></div><div class="kotak-isi">
+<p>After the calibration, the MAE of sensor A against the lab thermometer is 0.10&nbsp;°C. The lab thermometer itself is promised to be right within ±0.5&nbsp;°C. May Fajar write that his box is accurate to 0.1&nbsp;°C?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> No.&nbsp;The number 0.10&nbsp;°C only says how much sensor A resembles the lab thermometer. If that thermometer is itself off by 0.5&nbsp;°C, sensor A is now obediently off by 0.5&nbsp;°C as well. Write both: “MAE 0.10&nbsp;°C against a lab thermometer with an accuracy of ±0.5&nbsp;°C”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A line drawn with a ruler that is slightly bent"><img src="assets/img/il13-penggarisbengkok.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ice water gives you a cheap way to check your own reference. Dip the lab thermometer into ice water that was made properly. If it shows 0.3, you know that your reference also needs a correction around that point.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A lab thermometer is checked in a glass of ice water"><img src="assets/img/il13-esacuan.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-kuadratterkecil" class="level2" data-number="13.12">
+<h2 data-number="13.12" class="anchored" data-anchor-id="sec-kuadratterkecil"><span class="header-section-number">13.12</span> Where the regression formula comes from (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Imagine five nails in a board and one straight wooden rod. Each nail is connected to the rod with a rubber band. The rod comes to rest where the pull of all the bands is most balanced. A regression line works like that, with a pull that gets stronger for nails that are farther away.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A wooden rod is pulled by five rubber bands toward five nails"><img src="assets/img/il13-karet.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-kuadrat" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two graphs with the same five points. Left: a guessed line, with three squares of equal size and a sum of squares of 3.0. Right: the least-squares line, with five small squares and a sum of squares of 1.2.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kuadrat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kuadrat.svg" class="img-fluid figure-img" alt="Two graphs with the same five points. Left: a guessed line, with three squares of equal size and a sum of squares of 3.0. Right: the least-squares line, with five small squares and a sum of squares of 1.2.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kuadrat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;13.4: The difference of each point is drawn as a square. The best line is the one with the smallest total area.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Each difference in <a href="#fig-kuadrat" class="quarto-xref">Figure&nbsp;<span>13.4</span></a> is squared, so it can be drawn as a square. Moving the line changes the total area of the squares, just as walking through a valley changes your height. The best line lies at the bottom of that valley.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A ball comes to rest at the bottom of a valley"><img src="assets/img/il13-lembah.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The difference between point <span class="math inline">\(i\)</span> and the line is <span class="math inline">\(s_i = y_i - (m\,x_i + c)\)</span>. Positive and negative differences must not cancel each other, so all of them are squared first, and then added:</p>
+<p><span class="math display">\[J = \sum \left(y_i - m\,x_i - c\right)^2.\]</span></p>
+<p>At the bottom of the valley, <span class="math inline">\(J\)</span> no longer goes down in any direction, so its derivatives with respect to <span class="math inline">\(c\)</span> and to <span class="math inline">\(m\)</span> are both zero.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(-2\sum (y_i - m\,x_i - c) = 0\)</span></td>
+<td style="text-align: left;">The derivative with respect to <span class="math inline">\(c\)</span> is set to zero.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c = \bar{y} - m\,\bar{x}\)</span></td>
+<td style="text-align: left;">Divided by <span class="math inline">\(n\)</span>. The line always passes through the average point.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum (x_i - \bar{x})\left((y_i - \bar{y}) - m\,(x_i - \bar{x})\right) = 0\)</span></td>
+<td style="text-align: left;">The derivative with respect to <span class="math inline">\(m\)</span> is set to zero, using the <span class="math inline">\(c\)</span> that was just found.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}\)</span></td>
+<td style="text-align: left;">Property 13.2.</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.19 (A guessed line against the best line)</span></div><div class="kotak-isi">
+<p>Five points have <span class="math inline">\(x\)</span> = 1, 2, 3, 4, 5 and <span class="math inline">\(y\)</span> = 2, 2, 4, 4, 6. Wulan guesses the line <span class="math inline">\(y = x\)</span>. Compare its sum of squares with that of the least-squares line.</p>
+<p><strong>Solution.</strong> The averages are <span class="math inline">\(\bar{x} = 3\)</span> and <span class="math inline">\(\bar{y} = 3.6\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(J = 1 + 0 + 1 + 0 + 1 = 3\)</span></td>
+<td style="text-align: left;">Wulan’s line, <span class="math inline">\(y = x\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m = 10 \div 10 = 1.0\)</span></td>
+<td style="text-align: left;">The sum of the products divided by the sum of the squares.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c = 3.6 - 1.0 \cdot 3 = 0.6\)</span></td>
+<td style="text-align: left;">Passes through the average point.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(J = 0.16 + 0.36 + 0.16 + 0.36 + 0.16 = 1.2\)</span></td>
+<td style="text-align: left;">The best line, <span class="math inline">\(y = x + 0.6\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The slope of Wulan’s guess is right, but her line is too low. No other straight line has a sum of squares below 1.2 for these five points.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="The line is moved up until it lies in the middle of its points"><img src="assets/img/il13-geserkeatas.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Try It Yourself: Move the Line (about 6 minutes)</span></div><div class="kotak-isi">
+<ol>
+<li>Move the slope and the height until the total area of the squares is as small as possible.</li>
+<li>Press “show the best line”. How close was your guess?</li>
+<li>Take new data with one odd point. Where is the best line pulled to?</li>
+</ol>
+<div class="sim" data-sim="geragaris"></div>
+</div></div>
+</section>
+<section id="sec-giroskop" class="level2" data-number="13.13">
+<h2 data-number="13.13" class="anchored" data-anchor-id="sec-giroskop"><span class="header-section-number">13.13</span> A gyroscope that turns while it lies still (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>The gyroscope in the MPU6050 measures the speed of rotation. Put it on a table, and its number is almost never zero. Its datasheet allows an offset of up to 20 degrees per second <span class="citation" data-cites="invensense-mpu6050ps">(<a href="bab01.html#ref-invensense-mpu6050ps" role="doc-biblioref">InvenSense 2013</a>)</span>. Fortunately, its zero condition is easy to make: just do not touch it.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A sensor board lies still, but its display shows a rotation"><img src="assets/img/il13-giro.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Example 13.20 (Two degrees per second)</span></div><div class="kotak-isi">
+<p>A gyroscope that lies still shows −262 on average, with a scale of 131 counts for every degree per second. What is its offset? If an angle is calculated by adding up the speed of rotation, how large is the wrong angle after one minute?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Solution.</strong> The offset is <span class="math inline">\(-262 \div 131 = -2.0\)</span> degrees per second. After 60&nbsp;seconds, the angle is off by <span class="math inline">\(-2.0 \cdot 60 = -120\)</span> degrees, although the device has not moved at all. A small error becomes large if it keeps being added up, so the offset of a gyroscope must be subtracted before the summing.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A cat sits still, while the display draws a spinning cat"><img src="assets/img/il13-pusing.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>The program below zeroes the gyroscope at power-on. It rejects the result if the board moves during the measurement.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pengenolan giroskop MPU6050 dengan pemeriksaan</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> ALAMAT <span class="op">=</span> <span class="bn">0x68</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> nolZ <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int16_t</span> bacaZ<span class="op">()</span> <span class="op">{</span>                             <span class="co">// register 0x47 dan 0x48</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span>ALAMAT<span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x47</span><span class="op">);</span> Wire<span class="op">.</span>endTransmission<span class="op">(</span><span class="kw">false</span><span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>requestFrom<span class="op">(</span>ALAMAT<span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> atas <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">(),</span> bawah <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">();</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="dt">int16_t</span><span class="op">)((</span>atas <span class="op">&lt;&lt;</span> <span class="dv">8</span><span class="op">)</span> <span class="op">|</span> <span class="op">(</span>bawah <span class="op">&amp;</span> <span class="bn">0xFF</span><span class="op">));</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> kenolkan<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> rendah <span class="op">=</span> <span class="dv">32767</span><span class="op">,</span> tinggi <span class="op">=</span> <span class="op">-</span><span class="dv">32768</span><span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">500</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> z <span class="op">=</span> bacaZ<span class="op">();</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    jumlah <span class="op">+=</span> z<span class="op">;</span> rendah <span class="op">=</span> min<span class="op">(</span>rendah<span class="op">,</span> z<span class="op">);</span> tinggi <span class="op">=</span> max<span class="op">(</span>tinggi<span class="op">,</span> z<span class="op">);</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> rata <span class="op">=</span> jumlah <span class="op">/</span> <span class="fl">500.0</span><span class="op">;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>tinggi <span class="op">-</span> rendah <span class="op">&gt;</span> <span class="dv">260</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>    <span class="co">// bergerak lebih dari 2 derajat/detik</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>rata<span class="op">)</span> <span class="op">&gt;</span> <span class="dv">20</span> <span class="op">*</span> <span class="dv">131</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>    <span class="co">// di luar janji lembar data</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  nolZ <span class="op">=</span> rata<span class="op">;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span> Wire<span class="op">.</span>begin<span class="op">();</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span>ALAMAT<span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x6B</span><span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">();</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">100</span><span class="op">);</span>                                 <span class="co">// sensor bangun dari tidurnya</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(!</span>kenolkan<span class="op">())</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"letakkan papan, jangan disentuh"</span><span class="op">);</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"offset </span><span class="sc">%.2f</span><span class="st"> derajat/detik</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> nolZ <span class="op">/</span> <span class="fl">131.0</span><span class="op">);</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">((</span>bacaZ<span class="op">()</span> <span class="op">-</span> nolZ<span class="op">)</span> <span class="op">/</span> <span class="fl">131.0</span><span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">100</span><span class="op">);</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-loadcell" class="level2" data-number="13.14">
+<h2 data-number="13.14" class="anchored" data-anchor-id="sec-loadcell"><span class="header-section-number">13.14</span> Tare on a load cell (independent reading)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>A load cell is a metal bar that bends by a tiny amount. The bending changes its resistance, and the HX711 module turns that into a large number <span class="citation" data-cites="avia-hx711">(<a href="bab01.html#ref-avia-hx711" role="doc-biblioref">Avia Semiconductor, n.d.</a>)</span>. The number is not in grams yet. Its zero point and its scale both have to be found with a two-point calibration.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A metal bar that bends slightly under a load, with a small module beside it"><img src="assets/img/il13-selbeban.svg" alt="" width="346" height="259"></div>
+</div>
+<p>The first point is the empty scale. The second point is an object whose weight is known. For example, the raw number is 84,210 when empty and 296,710 with a load of 500&nbsp;g.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Step</th>
+<th style="text-align: left;">Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((296{,}710 - 84{,}210) \div 500 = 425\)</span> counts per gram</td>
+<td style="text-align: left;">The scale.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((169{,}210 - 84{,}210) \div 425 = 200\)</span>&nbsp;g</td>
+<td style="text-align: left;">A new reading of 169,210 is turned into grams.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Now put a 200&nbsp;g bowl on it, and press the zero button. Only the zero point changes, from 84,210 to 169,210. The scale stays 425, because the metal bar has not changed. That is why the user may press the zero button at any time, while the scale is determined only once in the lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="A bowl on the scale, and only the zero value changes"><img src="assets/img/il13-mangkuk.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rangkuman13" class="level2" data-number="13.15">
+<h2 data-number="13.15" class="anchored" data-anchor-id="sec-rangkuman13"><span class="header-section-number">13.15</span> Summary</h2>
+<ul>
+<li>A sensor cannot check itself. A reference that you trust more has to check it.</li>
+<li>An error is the reading minus the reference. Its shape can be offset, gain, or curvature.</li>
+<li>One point removes the offset. Two points that are far apart remove the offset and the gain error.</li>
+<li>Regression uses all points, so a mistake in one point does not tilt the whole line.</li>
+<li>Bias shows the direction, MAE shows the usual size of the error, and RMSE warns you about large errors.</li>
+<li>A correction is tested at points that were not used to calculate it.</li>
+<li>Automatic zeroing is safe only if the zero condition is certain.</li>
+<li>The correction sits in one place, right after the sensor is read, and its constants are stored in flash.</li>
+<li>The result of a calibration cannot be better than its reference.</li>
+</ul>
+<p>All new symbols in this chapter and how to read them are collected in <a href="#tbl-lambang13" class="quarto-xref">Table&nbsp;<span>13.4</span></a>.</p>
+<div id="tbl-lambang13" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;13.4: How to read the symbols in Chapter 13
+</figcaption>
+<div aria-describedby="tbl-lambang13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Symbol</th>
+<th style="text-align: left;">Read as</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: left;">x</td>
+<td style="text-align: left;">sensor reading before the correction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: left;">y</td>
+<td style="text-align: left;">reference value, or the reading after the correction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e\)</span></td>
+<td style="text-align: left;">e</td>
+<td style="text-align: left;">error, that is, <span class="math inline">\(x - y\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">m</td>
+<td style="text-align: left;">gain of the correction</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">c</td>
+<td style="text-align: left;">offset of the correction</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(\bar{y}\)</span></td>
+<td style="text-align: left;">x bar, y bar</td>
+<td style="text-align: left;">the average of all <span class="math inline">\(x\)</span>, and the average of all <span class="math inline">\(y\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum\)</span></td>
+<td style="text-align: left;">sigma</td>
+<td style="text-align: left;">add them all up</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_0\)</span>, <span class="math inline">\(y_0\)</span></td>
+<td style="text-align: left;">x zero, y zero</td>
+<td style="text-align: left;">the threshold in the program, and the real value when that threshold is reached</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(J\)</span></td>
+<td style="text-align: left;">J</td>
+<td style="text-align: left;">sum of the squared differences</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Important terms: reference, calibration, error, offset, gain error, nonlinearity, one-point correction, two-point correction, linear regression, least squares, test point, bias, MAE, RMSE, zeroing, tare, calibration constant, traceability, uncertainty.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">This week’s mission</span></div><div class="kotak-isi">
+<p>This week you start Assignment 5, parts 1A and 1B. Part 2 is done in week 14, and everything is handed in together seven days after meeting 14. The full instructions are in RTM 05 on Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">1A At least five points of your project sensor against a reference, in a CSV file, with the name of the reference and the conditions during the measurement.</label></li>
+<li><label><input type="checkbox">1A The correction equation from two points or from regression, and how you obtained it.</label></li>
+<li><label><input type="checkbox">1B The bias, MAE, and RMSE before and after the correction, at test points.</label></li>
+<li><label><input type="checkbox">1B Constants that are stored in flash and still there after the power has been disconnected.</label></li>
+<li><label><input type="checkbox">1B The effect of the correction on the decisions of your system, as in Example 13.15.</label></li>
+<li><label><input type="checkbox">L A draft of the Methods section on calibration.</label></li>
+<li><label><input type="checkbox">Read Sections <a href="#sec-metrologi" class="quarto-xref"><span>13.11</span></a> to <a href="#sec-loadcell" class="quarto-xref"><span>13.14</span></a>, and do the Exercises of this chapter.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham13" class="level2" data-number="13.16">
+<h2 data-number="13.16" class="anchored" data-anchor-id="sec-cek-paham13"><span class="header-section-number">13.16</span> Check Your Understanding</h2>
+<p>Answer in your own words first, and only then look at the key.</p>
+<ol>
+<li>Why is the average of two uncalibrated sensors not necessarily better?</li>
+<li>What is the difference between the job of a filter in Chapter 10 and calibration in this chapter?</li>
+<li>Why must the two calibration points be far apart?</li>
+<li>Why is the MAE after the correction not calculated from the points that were used to make the line?</li>
+<li>When is the bias zero although the sensor is bad?</li>
+<li>Why is correcting the reading better than moving the threshold?</li>
+<li>When is automatic zeroing dangerous?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to Check Your Understanding</span></summary><div class="kotak-isi">
+<ol>
+<li>If both errors point the same way, the error of the average points that way too. Averaging only removes errors that are sometimes positive and sometimes negative.</li>
+<li>A filter reduces noise, that is, readings that keep changing. Calibration removes an error that stays the same, which never disappears no matter how long you filter.</li>
+<li>A small mistake in both points tilts the line. The closer the two points are, the larger that wrong tilt, and its effect grows outside the two points.</li>
+<li>The line has already been fitted to those points, so the result is bound to look good. Test points show what happens to new readings.</li>
+<li>When its positive and negative errors hide each other. Its MAE and RMSE are still large.</li>
+<li>If you correct the reading, the display, the reports, the protection limit, and the thresholds all become right at once. Moving a threshold repairs just one decision.</li>
+<li>When the device may not be in its zero condition at the moment of zeroing, for example a tank that still holds water or a board that is moving.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan13" class="level2" data-number="13.17">
+<h2 data-number="13.17" class="anchored" data-anchor-id="sec-latihan13"><span class="header-section-number">13.17</span> Exercises</h2>
+<p>These exercises are not graded. Do them on your own, then compare with the key.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Exercises for Chapter 13</span></div><div class="kotak-isi">
+<ol>
+<li>A temperature sensor shows 26.3&nbsp;°C, while the reference is 25.0&nbsp;°C. What is its error? Another sensor shows 24.1&nbsp;°C in the same place. What is its error?</li>
+<li>Determine the shape of the error of these three sensors at four points in a row: P (−0.5, −0.5, −0.4, −0.5), Q (0, 0.4, 0.8, 1.2), and R (0, 0.9, 0.8, 0).</li>
+<li>A thermistor has a resistance of 9.6&nbsp;kΩ at 25&nbsp;°C, while the program assumes 10&nbsp;kΩ with <span class="math inline">\(B = 3950\)</span>&nbsp;K. Which temperature is displayed?</li>
+<li>A distance sensor shows 11.2&nbsp;cm at 10&nbsp;cm, and 103.6&nbsp;cm at 100&nbsp;cm. Calculate <span class="math inline">\(m\)</span> and <span class="math inline">\(c\)</span>, then correct a reading of 55.0&nbsp;cm.</li>
+<li>The sensor in exercise 4 is corrected with one point only, namely at 100&nbsp;cm. What does it give at a distance of 10&nbsp;cm?</li>
+<li>Calculate the least-squares line for the readings <span class="math inline">\(x\)</span> = 2, 4, 6, 8 and the references <span class="math inline">\(y\)</span> = 1.9, 3.7, 5.9, 7.7.</li>
+<li>The errors at four test points are 0.4, −0.2, 0.6, and 0.0&nbsp;°C. Calculate the bias, MAE, and RMSE.</li>
+<li>A sensor has an MAE of 0.5&nbsp;°C and an RMSE of 1.9&nbsp;°C. What do you suspect, and what do you check?</li>
+<li>A friend measures five points, calculates the line from those five points, and then reports an MAE of 0.05&nbsp;°C from the same points. What do you suggest?</li>
+<li>The correction of the sensor in a network cabinet is <span class="math inline">\(y = 1.02\,x - 1.5\)</span>. Without a correction, the fan starts at a reading of 30.0 and stops at 28.0&nbsp;°C. At which real temperatures do these happen?</li>
+<li>In exercise 10, if you change the thresholds instead, what must they be so that the fan starts at a real 30.0 and stops at a real 28.0&nbsp;°C?</li>
+<li>May these be zeroed automatically at power-on? (i) The gyroscope of a robot that is always switched on while it stands on the floor, (ii) a scale in a henhouse that a chicken may be standing on, (iii) a current sensor that starts before all the loads, and (iv) a river level gauge.</li>
+<li>A load cell shows 52,300 when empty and 468,300 with a load of 1&nbsp;kg. How many grams is a reading of 260,300?</li>
+<li>A gyroscope that lies still shows 393 on average, with a scale of 131. What is its offset, and by how many degrees is its angle off after 10&nbsp;seconds?</li>
+<li>At power-on, the program reads <span class="math inline">\(m = 0\)</span> from flash. What does <code>muatKalibrasi()</code> do, and why is that check needed?</li>
+<li>A sensor with the correction <span class="math inline">\(m = 0.95\)</span> shows 31.0&nbsp;°C on the porch and 28.0&nbsp;°C in the bedroom. What is the true difference in temperature? Why is <span class="math inline">\(c\)</span> not needed?</li>
+<li>Also do the seven symptoms of “Which disease is this?” in Section <a href="#sec-tigabentuk" class="quarto-xref"><span>13.2</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Key to the Exercises</span></summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\(26.3 - 25.0 = 1.3\)</span>&nbsp;°C, and <span class="math inline">\(24.1 - 25.0 = -0.9\)</span>&nbsp;°C. The minus sign means that the sensor reads too low.</li>
+<li>P has an offset of about −0.5. Q has a gain error. R is curved, because both ends are right and the middle is off.</li>
+<li><span class="math inline">\(\ln(0.96) = -0.0408\)</span>, so the denominator is <span class="math inline">\(0.00335402 - 0.00001033 = 0.00334369\)</span>. The temperature is about 25.9&nbsp;°C, which is 0.9&nbsp;°C too high.</li>
+<li><span class="math inline">\(m = 90 \div 92.4 = 0.974\)</span> and <span class="math inline">\(c = 10 - 0.974 \cdot 11.2 = -0.91\)</span>. The reading 55.0 becomes about 52.7&nbsp;cm.</li>
+<li>The correction is <span class="math inline">\(x - 3.6\)</span>, so the result is <span class="math inline">\(11.2 - 3.6 = 7.6\)</span>&nbsp;cm, which is 2.4&nbsp;cm too low. The gain error stays behind.</li>
+<li><span class="math inline">\(\bar{x} = 5\)</span> and <span class="math inline">\(\bar{y} = 4.8\)</span>. <span class="math inline">\(m = 19.6 \div 20 = 0.98\)</span> and <span class="math inline">\(c = 4.8 - 0.98 \cdot 5 = -0.1\)</span>.</li>
+<li>The bias <span class="math inline">\(= 0.8 \div 4 = 0.2\)</span>&nbsp;°C. The MAE <span class="math inline">\(= 1.2 \div 4 = 0.3\)</span>&nbsp;°C. The RMSE <span class="math inline">\(= \sqrt{0.56 \div 4} \approx 0.37\)</span>&nbsp;°C.</li>
+<li>There are a few readings that are very far off. Find the reading with the largest error, and check when it happened. Suspect loose wires and jumps in the data first (Chapter 10 and Chapter 12).</li>
+<li>Measure at least two new points that were not used to calculate the line, and report the MAE of those points.</li>
+<li>It starts at <span class="math inline">\(1.02 \cdot 30.0 - 1.5 = 29.1\)</span>&nbsp;°C, and stops at <span class="math inline">\(1.02 \cdot 28.0 - 1.5 \approx 27.1\)</span>&nbsp;°C.</li>
+<li><span class="math inline">\((30.0 + 1.5) \div 1.02 \approx 30.9\)</span> and <span class="math inline">\((28.0 + 1.5) \div 1.02 \approx 28.9\)</span>&nbsp;°C.</li>
+<li>(i) Yes, provided that you check that the robot is standing still. (ii) No, because the zero condition is not certain. (iii) Yes, because the current is certainly zero. (iv) No, because the water can be at any level at power-on.</li>
+<li>The scale is <span class="math inline">\((468{,}300 - 52{,}300) \div 1000 = 416\)</span> counts per gram. The weight is <span class="math inline">\((260{,}300 - 52{,}300) \div 416 = 500\)</span>&nbsp;g.</li>
+<li>The offset is <span class="math inline">\(393 \div 131 = 3.0\)</span> degrees per second. After 10&nbsp;seconds the angle is off by 30 degrees.</li>
+<li>The function rejects it, uses <span class="math inline">\(m = 1\)</span> and <span class="math inline">\(c = 0\)</span>, and prints a warning. Without the check, every reading would equal <span class="math inline">\(c\)</span>, and the system would make decisions from a number that never changes.</li>
+<li><span class="math inline">\(0.95 \cdot (31.0 - 28.0) = 2.85\)</span>&nbsp;°C. The value <span class="math inline">\(c\)</span> appears in both results and disappears when they are subtracted.</li>
+<li>(1) Offset. (2) Gain. (3) Curvature. (4) Noise. (5) Offset. (6) Gain. (7) Curvature.</li>
+</ol>
+</div></details>
+</section>
+<section id="next-in-chapter-14" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="next-in-chapter-14">Next in Chapter 14</h2>
+<p>Your sensor now speaks honestly, at least on a lab table. But your system was not made for a lab table. In Chapter 14 you take it to the place where the problem really happens, and test it ten times in the same way every time.</p>
+<p>Further reading: <span class="citation" data-cites="fraden2016">Fraden (<a href="bab01.html#ref-fraden2016" role="doc-biblioref">2016</a>)</span> on the properties of sensors and how to calibrate them, and <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">n.d.</a>)</span> on regression and how to check its result.</p>
+</section>
+<section id="bibliography-of-chapter-13" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="bibliography-of-chapter-13">Bibliography of Chapter 13</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-avia-hx711" class="csl-entry" role="listitem">
+Avia Semiconductor. n.d. <em><span class="nocase">HX711: 24-Bit Analog-to-Digital Converter for Weigh Scales</span></em>. Accessed December 30, 2026. <a href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf">https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf</a>.
+</div>
+<div id="ref-bsn-snsu" class="csl-entry" role="listitem">
+Badan Standardisasi Nasional. 2024. <span>“<span>Katalog Bahan Acuan Bersertifikat</span>.”</span> <a href="https://sparta.bsn.go.id/downloads/Katalog_CRM_ind_rev_19april24_cp.pdf">https://sparta.bsn.go.id/downloads/Katalog_CRM_ind_rev_19april24_cp.pdf</a>.
+</div>
+<div id="ref-espressif-wroom32e" class="csl-entry" role="listitem">
+Espressif Systems. n.d.-a. <em><span class="nocase">ESP32-WROOM-32E and ESP32-WROOM-32UE Datasheet</span></em>. <a href="https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf</a>.
+</div>
+<div id="ref-espressif-prefs" class="csl-entry" role="listitem">
+Espressif Systems. n.d.-b. <span>“<span>Preferences</span>.”</span> Accessed December 31, 2026. <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/preferences.html">https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/preferences.html</a>.
+</div>
+<div id="ref-fraden2016" class="csl-entry" role="listitem">
+Fraden, Jacob. 2016. <em>Handbook of Modern Sensors: Physics, Designs, and Applications</em>. 5th ed. Springer. <a href="https://doi.org/10.1007/978-3-319-19303-8">https://doi.org/10.1007/978-3-319-19303-8</a>.
+</div>
+<div id="ref-invensense-mpu6050ps" class="csl-entry" role="listitem">
+InvenSense. 2013. <em><span class="nocase">MPU-6000 and MPU-6050 Product Specification</span></em>.
+</div>
+<div id="ref-vim2012" class="csl-entry" role="listitem">
+JCGM. 2012. <em><span class="nocase">International Vocabulary of Metrology: Basic and General Concepts and Associated Terms (VIM), JCGM 200:2012</span></em>. <a href="https://jcgm.bipm.org/vim/en/">https://jcgm.bipm.org/vim/en/</a>.
+</div>
+<div id="ref-nist-es" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. n.d. <span>“<span>Mercury Thermometer Alternatives: Verification Methods</span>.”</span> Accessed December 31, 2026. <a href="https://www.nist.gov/pml/mercury-thermometer-alternatives/mercury-thermometer-alternatives-verification-methods">https://www.nist.gov/pml/mercury-thermometer-alternatives/mercury-thermometer-alternatives-verification-methods</a>.
+</div>
+<div id="ref-nist-handbook" class="csl-entry" role="listitem">
+NIST/SEMATECH. n.d. <span>“<span class="nocase">e-Handbook of Statistical Methods</span>.”</span> Accessed December 31, 2026. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a>.
+</div>
+<div id="ref-willmott2005" class="csl-entry" role="listitem">
+Willmott, Cort J., and Kenji Matsuura. 2005. <span>“<span class="nocase">Advantages of the Mean Absolute Error (MAE) over the Root Mean Square Error (RMSE) in Assessing Average Model Performance</span>.”</span> <em>Climate Research</em> 30 (1): 79–82. <a href="https://doi.org/10.3354/cr030079">https://doi.org/10.3354/cr030079</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="../assets/js/bahasa.js" defer=""></script>
+<script src="../assets/js/baca.js" defer=""></script>
+<script src="../assets/js/loop.js" defer=""></script>
+<script src="../assets/js/listrik.js" defer=""></script>
+<script src="../assets/js/komponen.js" defer=""></script>
+<script src="../assets/js/mikro.js" defer=""></script>
+<script src="../assets/js/komunikasi.js" defer=""></script>
+<script src="../assets/js/sensor.js" defer=""></script>
+<script src="../assets/js/rencana.js" defer=""></script>
+<script src="../assets/js/penetas.js" defer=""></script>
+<script src="../assets/js/otomasi.js" defer=""></script>
+<script src="../assets/js/saring.js" defer=""></script>
+<script src="../assets/js/internet.js" defer=""></script>
+<script src="../assets/js/rakit.js" defer=""></script>
+<script src="../assets/js/analisis.js" defer=""></script>
+<script src="../assets/js/ujilapangan.js" defer=""></script>
+<script src="../assets/js/kalibrasi.js" defer=""></script>
+<script src="../assets/js/kuis-umum.js" defer=""></script>
+<script src="../assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab12.html" class="pagination-link" aria-label="Building It Neatly and Joining the System">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Building It Neatly and Joining the System</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab14.html" class="pagination-link" aria-label="Out of the Lab: Testing in the Real World">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Out of the Lab: Testing in the Real World</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Embedded Systems and Sensors Textbook · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

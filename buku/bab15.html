@@ -1,0 +1,2416 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>15&nbsp; Kenapa Gagal? – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./lampiran-a.html" rel="next">
+<link href="./bab14.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab15.html"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-gejalasebab" id="toc-sec-gejalasebab" class="nav-link active" data-scroll-target="#sec-gejalasebab"><span class="header-section-number">15.1</span> Gejala bukan sebab</a></li>
+  <li><a href="#sec-ujidugaan" id="toc-sec-ujidugaan" class="nav-link" data-scroll-target="#sec-ujidugaan"><span class="header-section-number">15.2</span> Menguji dugaan, bukan membelanya</a></li>
+  <li><a href="#sec-limamengapa" id="toc-sec-limamengapa" class="nav-link" data-scroll-target="#sec-limamengapa"><span class="header-section-number">15.3</span> Lima Mengapa</a></li>
+  <li><a href="#sec-usulanbaik" id="toc-sec-usulanbaik" class="nav-link" data-scroll-target="#sec-usulanbaik"><span class="header-section-number">15.4</span> Dari akar ke usulan perbaikan</a></li>
+  <li><a href="#sec-artikeldata" id="toc-sec-artikeldata" class="nav-link" data-scroll-target="#sec-artikeldata"><span class="header-section-number">15.5</span> Menulis artikel dari data</a></li>
+  <li><a href="#sec-grafikjujur" id="toc-sec-grafikjujur" class="nav-link" data-scroll-target="#sec-grafikjujur"><span class="header-section-number">15.6</span> Grafik yang jujur</a></li>
+  <li><a href="#sec-postervideo" id="toc-sec-postervideo" class="nav-link" data-scroll-target="#sec-postervideo"><span class="header-section-number">15.7</span> Poster yang terbaca dan video yang jujur</a></li>
+  <li><a href="#sec-dokterkerusakan" id="toc-sec-dokterkerusakan" class="nav-link" data-scroll-target="#sec-dokterkerusakan"><span class="header-section-number">15.8</span> Praktik 1: dokter kerusakan</a></li>
+  <li><a href="#sec-usulanku" id="toc-sec-usulanku" class="nav-link" data-scroll-target="#sec-usulanku"><span class="header-section-number">15.9</span> Praktik 2: usulan perbaikan dari datamu</a></li>
+  <li><a href="#sec-gladidemo" id="toc-sec-gladidemo" class="nav-link" data-scroll-target="#sec-gladidemo"><span class="header-section-number">15.10</span> Praktik 3: masukan draf dan gladi demo</a></li>
+  <li><a href="#sec-fmea" id="toc-sec-fmea" class="nav-link" data-scroll-target="#sec-fmea"><span class="header-section-number">15.11</span> Mencari kegagalan sebelum terjadi: FMEA (baca mandiri)</a></li>
+  <li><a href="#sec-pulihotomatis" id="toc-sec-pulihotomatis" class="nav-link" data-scroll-target="#sec-pulihotomatis"><span class="header-section-number">15.12</span> Pulih sendiri dan mencatat sebabnya (baca mandiri)</a></li>
+  <li><a href="#sec-grafikmenyesatkan" id="toc-sec-grafikmenyesatkan" class="nav-link" data-scroll-target="#sec-grafikmenyesatkan"><span class="header-section-number">15.13</span> Lima grafik yang menyesatkan (baca mandiri)</a></li>
+  <li><a href="#sec-lisensikode" id="toc-sec-lisensikode" class="nav-link" data-scroll-target="#sec-lisensikode"><span class="header-section-number">15.14</span> Lisensi kode (baca mandiri)</a></li>
+  <li><a href="#sec-kebijakanai" id="toc-sec-kebijakanai" class="nav-link" data-scroll-target="#sec-kebijakanai"><span class="header-section-number">15.15</span> AI dalam tulisan ilmiah (baca mandiri)</a></li>
+  <li><a href="#sec-rangkuman15" id="toc-sec-rangkuman15" class="nav-link" data-scroll-target="#sec-rangkuman15"><span class="header-section-number">15.16</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham15" id="toc-sec-cek-paham15" class="nav-link" data-scroll-target="#sec-cek-paham15"><span class="header-section-number">15.17</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan15" id="toc-sec-latihan15" class="nav-link" data-scroll-target="#sec-latihan15"><span class="header-section-number">15.18</span> Latihan</a></li>
+  <li><a href="#sesudah-bab-ini" id="toc-sesudah-bab-ini" class="nav-link" data-scroll-target="#sesudah-bab-ini">Sesudah bab ini</a></li>
+  <li><a href="#daftar-pustaka-bab-15" id="toc-daftar-pustaka-bab-15" class="nav-link" data-scroll-target="#daftar-pustaka-bab-15">Daftar Pustaka Bab 15</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab15" class="quarto-section-identifier"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab15-pembuka.png" class="img-fluid" alt="Ilustrasi: di kiri, kotak penetas dengan sekat kecil di depan lubang ventilasinya, dan kipas kandang yang anginnya berbelok. Di tengah, Seno memegang kaca pembesar dan mengikuti lima jejak kaki yang menuju sebuah akar pohon. Di kanan, Fajar berdiri di samping poster dengan satu grafik yang besar."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 15</span></div><div class="kotak-isi">
+<p>Setelah membaca bab ini, kamu mampu mencari akar masalah dari data ujimu, menentukan usulan perbaikan yang bisa diperiksa, dan menyajikan semuanya dengan runtut dan jujur <em>(Sub-CPMK 123, tingkat C4, menganalisis)</em>.</p>
+<ul>
+<li>Teori di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-gejalasebab" class="quarto-xref"><span>15.1</span></a> sampai <a href="#sec-postervideo" class="quarto-xref"><span>15.7</span></a>.</li>
+<li>Praktik di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-dokterkerusakan" class="quarto-xref"><span>15.8</span></a> sampai <a href="#sec-gladidemo" class="quarto-xref"><span>15.10</span></a>, yaitu mendiagnosis satu kerusakan, menulis usulan perbaikan, dan gladi demo.</li>
+<li>Baca mandiri (sekitar 120&nbsp;menit): Subbab <a href="#sec-fmea" class="quarto-xref"><span>15.11</span></a> sampai <a href="#sec-kebijakanai" class="quarto-xref"><span>15.15</span></a>, serta Latihan.</li>
+<li>Hasil minggu ini: usulan perbaikan yang lengkap, dan draf paket akhir yang siap diberi masukan.</li>
+</ul>
+</div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membedakan dugaan dari sebab yang sudah terbukti</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga kotak dugaan, dua di antaranya dicoret"><img src="assets/img/il15-dugaan-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bertanya “mengapa” sampai ke akarnya</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tanaman dengan akar yang terlihat di bawah tanah"><img src="assets/img/il15-akar-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menggambar grafik yang tidak menipu</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Grafik batang dengan sumbu yang mulai dari nol"><img src="assets/img/il15-grafik-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membuat poster yang terbaca dari jarak 2 meter</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Orang membaca poster dari jarak dua meter"><img src="assets/img/il15-poster-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dua dari sepuluh percobaan Fajar gagal, dan semua orang punya pendapat. “Pemanasnya lemah,” kata Dimas. “Listrik di gudang memang jelek,” kata Paman. “Sensornya kedinginan,” kata Wulan. Ketiganya masuk akal, dan ketiganya diucapkan dengan sangat yakin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga orang menunjuk tiga hal yang berbeda pada kotak penetas"><img src="assets/img/il15-tigapendapat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Fajar hampir membeli pemanas yang lebih besar. Untungnya, sebelum mengeluarkan uang, ia mengajukan satu pertanyaan yang murah: kalau pendapat itu benar, apa lagi yang seharusnya terlihat?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Keranjang belanja berisi pemanas baru, adaptor baru, dan sensor baru"><img src="assets/img/il15-belanja.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Bab terakhir ini mengikuti pertanyaan itu sampai ke akarnya, lalu menceritakan hasilnya kepada orang lain tanpa menambah dan tanpa mengurangi.</p>
+<section id="sec-gejalasebab" class="level2" data-number="15.1">
+<h2 data-number="15.1" class="anchored" data-anchor-id="sec-gejalasebab"><span class="header-section-number">15.1</span> Gejala bukan sebab</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Demam bukan penyakit. Demam adalah tanda bahwa ada penyakit, dan tanda yang sama bisa berasal dari banyak penyakit. Obat penurun panas membuat angkanya turun, tetapi penyakitnya tetap tinggal. “Waktu pulihnya lama” adalah demam milik kotak penetas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Termometer di dahi, dan tiga kemungkinan penyakit di sampingnya"><img src="assets/img/il15-demam.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.1 (Gejala, hipotesis, dan akar masalah)</span></div><div class="kotak-isi">
+<p><strong>Gejala</strong> (<em>symptom</em>) adalah hal yang teramati atau terukur. <strong>Hipotesis</strong> (<em>hypothesis</em>) adalah dugaan sebab yang bisa diuji, karena menyebutkan apa yang seharusnya terlihat kalau dugaan itu benar. <strong>Akar masalah</strong> (<em>root cause</em>) adalah sebab paling dalam yang masih bisa kamu perbaiki, dan yang kalau diperbaiki membuat gejalanya tidak kembali.</p>
+<p>Sumber: disusun untuk mata kuliah ini dari <span class="citation" data-cites="card2017">Card (<a href="bab01.html#ref-card2017" role="doc-biblioref">2017</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.1 (Tiga kalimat dari gudang)</span></div><div class="kotak-isi">
+<p>Tentukan golongan ketiga kalimat ini: (i) “Waktu pulihnya 342&nbsp;detik pada percobaan ke-5.” (ii) “Pemanasnya lemah.” (iii) “Kalau angin kipas penyebabnya, waktu pulih akan panjang setiap kali kipas menyala, dan pendek setiap kali kipas mati.”</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kalimat (i) adalah gejala, lengkap dengan angkanya. Kalimat (ii) baru berupa pendapat, karena tidak menyebutkan apa yang seharusnya terlihat. Kalimat (iii) adalah hipotesis, karena bisa dibuktikan salah dalam satu pagi. Pendapat berubah menjadi hipotesis begitu kamu menambahkan kata “kalau” dan sebuah ramalan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga keranjang untuk kalimat: gejala, pendapat, dan hipotesis"><img src="assets/img/il15-tigakeranjang.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Kalimat ini termasuk apa?">
+<script type="application/json">
+{"opsi": {"a": "Gejala", "b": "Hipotesis", "c": "Hasil uji", "d": "Pendapat"},
+ "soal": [
+  {"q": "Dasbor tidak menerima laporan nomor 131 sampai 142", "a": "a", "why": "Itu yang teramati. Sebabnya belum disebut."},
+  {"q": "Kalau Wi-Fi penyebabnya, kuat sinyal pada nomor yang hilang akan lebih rendah daripada biasanya", "a": "b", "why": "Ada dugaan, dan ada ramalan yang bisa diperiksa."},
+  {"q": "Modulnya memang barang murah", "a": "d", "why": "Tidak ada yang bisa diperiksa dari kalimat itu."},
+  {"q": "Setelah kabelnya diganti, 10 dari 10 percobaan berhasil", "a": "c", "why": "Satu hal diubah, dan hasilnya diukur."},
+  {"q": "OLED kosong setiap kali pompa menyala", "a": "a", "why": "Dua hal yang muncul bersama masih berupa gejala, belum sebab."},
+  {"q": "Kalau tegangannya turun, multimeter akan menunjukkan kurang dari 4,5 V saat pompa menyala", "a": "b", "why": "Ramalannya berupa angka, jadi mudah dibantah."},
+  {"q": "Tegangan 5 V turun menjadi 4,1 V saat pompa menyala", "a": "c", "why": "Hasil ukur ini mendukung hipotesis sebelumnya."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-ujidugaan" class="level2" data-number="15.2">
+<h2 data-number="15.2" class="anchored" data-anchor-id="sec-ujidugaan"><span class="header-section-number">15.2</span> Menguji dugaan, bukan membelanya</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Detektif yang baik tidak mencari bukti untuk tersangka favoritnya. Ia mencari bukti yang bisa membebaskan setiap tersangka. Yang tersisa di akhir adalah yang paling sulit dibebaskan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Detektif mencoret foto tersangka satu per satu"><img src="assets/img/il15-detektif.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Tulis sedikitnya tiga hipotesis sebelum menguji yang pertama. Untuk setiap hipotesis, tulis ramalannya, lalu pilih uji yang paling murah dan paling banyak mencoret.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.2 (Empat tersangka, empat ramalan)</span></div><div class="kotak-isi">
+<p>Ubah ketiga pendapat di awal bab menjadi hipotesis, tambahkan dugaan Fajar tentang angin kipas, lalu periksa keempatnya.</p>
+<p><strong>Penyelesaian.</strong> Dua baris pertama diperiksa dengan data yang sudah ada. Dua baris terakhir memerlukan pengukuran baru.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 30%">
+<col style="width: 30%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hipotesis</th>
+<th style="text-align: left;">Ramalannya</th>
+<th style="text-align: left;">Yang terukur</th>
+<th style="text-align: left;">Putusan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pemanasnya lemah (Dimas)</td>
+<td style="text-align: left;">semua percobaan lambat</td>
+<td style="text-align: left;">delapan dari sepuluh di bawah 190&nbsp;detik</td>
+<td style="text-align: left;">dicoret</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensornya yang kedinginan (Wulan)</td>
+<td style="text-align: left;">bacaannya jauh di bawah termometer acuan</td>
+<td style="text-align: left;">galat saat pulih hanya 0,2 dan 0,1&nbsp;°C</td>
+<td style="text-align: left;">dicoret</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tegangannya turun (Paman)</td>
+<td style="text-align: left;">tegangan turun jauh saat kipas menyala</td>
+<td style="text-align: left;">turun dari 12,1 menjadi 12,0&nbsp;V</td>
+<td style="text-align: left;">dicoret</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">angin kipas mendinginkan kotak (Fajar)</td>
+<td style="text-align: left;">pemanas bekerja lebih lama saat kipas menyala</td>
+<td style="text-align: left;">bagian waktu menyala naik dari 61% menjadi 92%</td>
+<td style="text-align: left;">bertahan</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tiga hipotesis dicoret tanpa membeli apa pun. Hipotesis yang bertahan belum terbukti. Ia hanya belum berhasil dibantah, jadi berikutnya ia diuji dengan sengaja.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat kartu tersangka, tiga di antaranya dicoret merah"><img src="assets/img/il15-tigacoret.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.3 (Berapa besar pengaruh 0,1 volt?)</span></div><div class="kotak-isi">
+<p>Tegangan memang turun sedikit, dari 12,1 menjadi 12,0&nbsp;V. Bisakah itu menjelaskan waktu pulih yang menjadi dua kali lipat?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Daya pemanas sebanding dengan kuadrat tegangannya, jadi tinggal <span class="math inline">\((12{,}0 : 12{,}1)^2 \approx 98\%\)</span>. Kehilangan 2% tidak mungkin menggandakan waktunya. Sebuah hal bisa benar-benar terjadi, tetapi terlalu kecil untuk menjadi sebabnya. Karena itu, periksa bukan hanya arahnya, melainkan juga besarnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua batang daya yang hampir sama tinggi"><img src="assets/img/il15-volt.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-pohonsebab" class="quarto-xref">Gambar&nbsp;<span>15.1</span></a> merangkum penyelidikan itu. Gejalanya di atas, keempat hipotesis di tengah, dan bukti yang memutuskan setiap hipotesis di bawahnya. Diagram seperti ini cukup satu lembar, dan bisa langsung masuk ke laporanmu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pohon dengan empat dahan, tiga di antaranya dipotong"><img src="assets/img/il15-pohon.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-pohonsebab" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Diagram pohon. Di atas: waktu pulih 342 dan 356 detik. Empat cabang di bawahnya. Pemanas lemah, buktinya delapan percobaan lain normal, dicoret. Sensor kedinginan, buktinya galat paling besar 0,2 derajat, dicoret. Tegangan turun, buktinya hanya 0,1 volt, dicoret. Angin kipas, buktinya pemanas menyala 61 persen menjadi 92 persen, diberi tanda bertahan.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-pohonsebab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-pohonsebab.svg" class="img-fluid figure-img" alt="Diagram pohon. Di atas: waktu pulih 342 dan 356 detik. Empat cabang di bawahnya. Pemanas lemah, buktinya delapan percobaan lain normal, dicoret. Sensor kedinginan, buktinya galat paling besar 0,2 derajat, dicoret. Tegangan turun, buktinya hanya 0,1 volt, dicoret. Angin kipas, buktinya pemanas menyala 61 persen menjadi 92 persen, diberi tanda bertahan.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-pohonsebab-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;15.1: Pohon sebab untuk waktu pulih yang panjang. Setiap dahan berakhir pada bukti.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.4 (Kipas dinyalakan dan dimatikan bergantian)</span></div><div class="kotak-isi">
+<p>Paman menyalakan dan mematikan kipasnya bergantian. Hasil saat mati: 172, 178, 169, 181, dan 175&nbsp;detik. Hasil saat menyala: 351, 338, 360, 347, dan 344&nbsp;detik. Apa kesimpulannya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Rata-ratanya 175&nbsp;detik saat mati, dan 348&nbsp;detik saat menyala. Selisihnya 173&nbsp;detik, sedangkan simpangan baku setiap kelompok di bawah 9&nbsp;detik, dan kedua kelompok tidak pernah bertemu. Karena hanya kipasnya yang diubah, urutannya selang-seling, dan hasilnya ikut berubah setiap kali, sekarang boleh ditulis: angin kipas menyebabkan waktu pulih yang panjang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sakelar kipas yang dinaikkan dan diturunkan bergantian, dengan dua kelompok titik"><img src="assets/img/il15-gantian.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-limamengapa" class="level2" data-number="15.3">
+<h2 data-number="15.3" class="anchored" data-anchor-id="sec-limamengapa"><span class="header-section-number">15.3</span> Lima Mengapa</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Anak kecil punya cara menyelidiki yang ampuh: ia terus bertanya “mengapa?” sampai orang dewasa berhenti menjawab. Pabrik mobil Toyota menjadikannya metode kerja <span class="citation" data-cites="ohno1988">(<a href="bab01.html#ref-ohno1988" role="doc-biblioref">Ohno 1988</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Anak kecil terus bertanya kepada ayahnya"><img src="assets/img/il15-anakkecil.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.2 (Lima Mengapa)</span></div><div class="kotak-isi">
+<p><strong>Lima Mengapa</strong> (<em>5 Whys</em>) adalah cara mencari akar masalah dengan bertanya “mengapa?” berulang kali, dan setiap jawaban menjadi bahan pertanyaan berikutnya. Angka lima bukan aturan. Berhentilah saat jawabannya sudah bisa diperbaiki dan sudah punya bukti.</p>
+<p>Sumber: <span class="citation" data-cites="ohno1988">Ohno (<a href="bab01.html#ref-ohno1988" role="doc-biblioref">1988</a>)</span>, dengan syarat bukti dari <span class="citation" data-cites="card2017">Card (<a href="bab01.html#ref-card2017" role="doc-biblioref">2017</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.5 (Lima Mengapa untuk kotak Fajar)</span></div><div class="kotak-isi">
+<p>Mulai dari gejalanya, lalu telusuri sampai ke akar. Tulis bukti untuk setiap jawaban.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 35%">
+<col style="width: 35%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mengapa?</th>
+<th style="text-align: left;">Jawaban</th>
+<th style="text-align: left;">Buktinya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Mengapa pulihnya sampai 350&nbsp;detik?</td>
+<td style="text-align: left;">Kotaknya kehilangan panas lebih cepat.</td>
+<td style="text-align: left;">Pemanas menyala 92% dari waktunya.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mengapa panasnya hilang lebih cepat?</td>
+<td style="text-align: left;">Angin kipas melewati bagian dalam kotak.</td>
+<td style="text-align: left;">Kertas tisu di lubang seberang ikut bergerak.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mengapa anginnya bisa masuk?</td>
+<td style="text-align: left;">Lubang ventilasinya menghadap kipas tanpa sekat.</td>
+<td style="text-align: left;">Foto pemasangan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mengapa tidak ada sekatnya?</td>
+<td style="text-align: left;">Rancangannya dibuat untuk udara yang diam.</td>
+<td style="text-align: left;">Proposal tidak menyebut angin.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Mengapa anginnya tidak disebut?</td>
+<td style="text-align: left;">Tempatnya tidak pernah dikunjungi sebelum merancang.</td>
+<td style="text-align: left;">Catatan proyek Fajar.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ada dua akar yang bisa diperbaiki. Jawaban ketiga memperbaiki kotak ini, yaitu dengan sekat. Jawaban kelima memperbaiki semua proyek Fajar berikutnya, yaitu dengan mengunjungi tempatnya sebelum merancang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima jejak kaki menuju akar pohon"><img src="assets/img/il15-limajejak.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.6 (Berhenti di orangnya)</span></div><div class="kotak-isi">
+<p>Dimas menulis: “Mengapa lubangnya tidak bersekat? Karena Fajar ceroboh.” Mengapa jawaban itu tidak berguna?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> “Ceroboh” tidak bisa diukur dan tidak bisa diperbaiki dengan obeng. Orang yang lain pun akan lupa, kalau tidak ada yang mengingatkannya. Tanyakan apa yang membuat kesalahan itu mudah terjadi. Jawabannya, tidak ada langkah “lihat tempatnya” di daftar kerja, dan itu bisa ditambahkan hari ini juga.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jari yang menunjuk orang berubah menjadi jari yang menunjuk proses"><img src="assets/img/il15-tunjuk.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: satu rantai yang terlalu rapi</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Lima Mengapa sering dikritik karena hanya mengikuti satu jalur, padahal kegagalan bisa punya beberapa sebab sekaligus <span class="citation" data-cites="card2017">(<a href="bab01.html#ref-card2017" role="doc-biblioref">Card 2017</a>)</span>. Orang yang berbeda juga bisa sampai ke akar yang berbeda. Lindungi dirimu dengan dua kebiasaan: tulis bukti di setiap langkah, dan tanyakan “apa lagi?” sebelum melanjutkan ke langkah berikutnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rantai lurus di kiri, dan akar yang bercabang di kanan"><img src="assets/img/il15-cabang.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.7 (Kegagalan yang belum terjadi)</span></div><div class="kotak-isi">
+<p>Pemanas 24&nbsp;W menahan kotak 37,25&nbsp;°C di gudang yang bersuhu 26&nbsp;°C. Bagian waktu menyalanya 61% saat kipas mati, dan 92% saat kipas menyala. Pada malam hari gudangnya bisa 22&nbsp;°C. Apa yang terjadi kalau kipas menyala semalaman?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0{,}92 \cdot 24 = 22{,}1\)</span>&nbsp;W</td>
+<td style="text-align: left;">Panas yang hilang saat kipas menyala.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(22{,}1 : 11{,}25 \approx 1{,}96\)</span>&nbsp;W tiap derajat</td>
+<td style="text-align: left;">Selisih suhunya <span class="math inline">\(37{,}25 - 26\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1{,}96 \cdot 15{,}25 \approx 29{,}9\)</span>&nbsp;W</td>
+<td style="text-align: left;">Yang diperlukan pada 22&nbsp;°C.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(22 + 24 : 1{,}96 \approx 34{,}2\)</span>&nbsp;°C</td>
+<td style="text-align: left;">Suhu tertinggi yang bisa dicapai.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pemanasnya tidak sanggup, dan suhu kotaknya turun sampai sekitar 34&nbsp;°C. Dua percobaan yang lambat di pagi hari ternyata peringatan dari kegagalan yang jauh lebih besar. Inilah alasan sebuah gejala kecil layak ditelusuri sampai angkanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak penetas di malam hari dengan suhu 34 derajat"><img src="assets/img/il15-malam.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Klinik Kerusakan (sekitar 10 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Baca gejalanya, lalu pilih uji pertama. Uji yang murah belum tentu uji yang banyak mencoret.</li>
+<li>Selesaikan satu kasus dengan waktu sesedikit mungkin.</li>
+<li>Coba menebak tanpa menguji sama sekali. Berapa kali tebakanmu benar dari lima kasus?</li>
+</ol>
+<div class="sim" data-sim="klinik"></div>
+</div></div>
+</section>
+<section id="sec-usulanbaik" class="level2" data-number="15.4">
+<h2 data-number="15.4" class="anchored" data-anchor-id="sec-usulanbaik"><span class="header-section-number">15.4</span> Dari akar ke usulan perbaikan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Resep dokter tidak berbunyi “semoga lekas sembuh”. Isinya nama obat, dosisnya, dan kapan harus kembali untuk diperiksa. Usulan perbaikan yang baik juga begitu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Resep dokter dengan nama obat, dosis, dan jadwal kontrol"><img src="assets/img/il15-resepdokter.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.3 (Usulan perbaikan)</span></div><div class="kotak-isi">
+<p><strong>Usulan perbaikan</strong> adalah satu perubahan yang mengikuti akar masalah, disertai data yang mendukungnya, ramalan hasilnya dalam angka, dan cara memeriksa ramalan itu.</p>
+<p>Sumber: disusun untuk mata kuliah ini, sesuai dengan RTM 06.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.8 (Dua usulan untuk masalah yang sama)</span></div><div class="kotak-isi">
+<p>Usulan A: “Sistem sebaiknya dibuat lebih baik dan sensornya diganti yang lebih akurat.” Usulan B: “Pasang sekat 5&nbsp;cm di depan lubang ventilasi yang menghadap kipas. Waktu pulih saat kipas menyala diperkirakan turun dari 348 menjadi di bawah 200&nbsp;detik, dan diperiksa dengan lima percobaan memakai protokol yang sama.” Mana yang lebih kuat?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Usulan B. Perubahannya satu, asalnya dari akar masalah, angkanya bisa meleset, dan cara memeriksanya jelas. Usulan A tidak bisa salah, dan justru karena itu tidak berguna. Sensornya bahkan sudah terbukti bukan penyebabnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua lembar usulan: satu kabur, satu dengan angka dan tanda centang"><img src="assets/img/il15-duausulan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.9 (Memilih di antara tiga obat)</span></div><div class="kotak-isi">
+<p>Ada tiga cara mengatasi angin kipas: memasang sekat di depan lubang, mengganti pemanas menjadi 40&nbsp;W, atau mematikan kipasnya. Tulis untung dan harganya, lalu pilih satu.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Usulan</th>
+<th style="text-align: left;">Untungnya</th>
+<th style="text-align: left;">Harganya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sekat di depan lubang</td>
+<td style="text-align: left;">menghilangkan sebabnya</td>
+<td style="text-align: left;">potongan papan, dan udara segar harus tetap masuk</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pemanas 40&nbsp;W</td>
+<td style="text-align: left;">pulih lebih cepat</td>
+<td style="text-align: left;">adaptor, sekring, kabel, dan modulnya harus dihitung ulang, dan akinya lebih cepat habis</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kipas dimatikan</td>
+<td style="text-align: left;">tidak memerlukan alat</td>
+<td style="text-align: left;">ayam Paman kepanasan</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Fajar memilih sekat. Pemanas yang lebih besar hanya melawan gejalanya, dan mengubah anggaran daya dari Bab 12. Perhatikan juga syarat pada usulan pertama. Telur memerlukan udara segar, jadi lubangnya dilindungi dari angin, bukan ditutup.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga botol obat dengan harga yang berbeda"><img src="assets/img/il15-tigaobat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.10 (Obatnya bekerja?)</span></div><div class="kotak-isi">
+<p>Sesudah sekat dipasang, lima percobaan dengan kipas menyala memerlukan 183, 190, 179, 188, dan 185&nbsp;detik. Bagian waktu menyala pemanas menjadi 64%. Apakah usulannya berhasil?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Rata-ratanya 185&nbsp;detik, dibandingkan dengan 348&nbsp;detik sebelumnya, dan ramalannya di bawah 200&nbsp;detik terpenuhi. Hasilnya masih 10&nbsp;detik lebih lama daripada saat kipas mati. Tulis itu juga. Dengan cara Contoh 15.7, pada malam 22&nbsp;°C kotak itu kini memerlukan sekitar 21&nbsp;W dari 24&nbsp;W yang tersedia, jadi cukup, tetapi kelonggarannya tipis.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Angin kipas dibelokkan oleh sekat di depan lubang kotak"><img src="assets/img/il15-sekat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-ujikipas" class="quarto-xref">Gambar&nbsp;<span>15.2</span></a> menempatkan ketiga kelompok itu pada satu sumbu. Pembaca laporanmu bisa melihat sebab dan obatnya sekaligus, tanpa membaca satu kalimat pun.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga deret titik, deret tengahnya jauh di kanan"><img src="assets/img/il15-tigadereret.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-ujikipas" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga deret titik di atas sumbu waktu dari 100 sampai 400 detik. Kipas mati: lima titik di sekitar 175. Kipas menyala: lima titik di sekitar 348, melewati garis batas 300. Kipas menyala dengan sekat: lima titik di sekitar 185.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ujikipas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ujikipas.svg" class="img-fluid figure-img" alt="Tiga deret titik di atas sumbu waktu dari 100 sampai 400 detik. Kipas mati: lima titik di sekitar 175. Kipas menyala: lima titik di sekitar 348, melewati garis batas 300. Kipas menyala dengan sekat: lima titik di sekitar 185.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ujikipas-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;15.2: Waktu pulih dalam tiga keadaan. Satu titik mewakili satu percobaan.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memperbaiki dan menguji ulang bersifat pilihan di mata kuliah ini. Yang wajib adalah usulannya. Kalau kamu sempat mengerjakannya, ubah satu hal saja setiap kali, dan laporkan hasilnya apa adanya, termasuk kalau tidak berhasil.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panel dengan banyak kenop, dan hanya satu yang diputar"><img src="assets/img/il15-satukenop.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-artikeldata" class="level2" data-number="15.5">
+<h2 data-number="15.5" class="anchored" data-anchor-id="sec-artikeldata"><span class="header-section-number">15.5</span> Menulis artikel dari data</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Draf artikelmu memakai templat JoDENS, yaitu jurnal Fakultas Komputer Universitas Universal <span class="citation" data-cites="jodens">(<a href="bab01.html#ref-jodens" role="doc-biblioref">Fakultas Komputer Universitas Universal, t.t.</a>)</span>. Kerangkanya sudah tersedia, dan sebagian besar dagingnya sudah kamu tulis sedikit demi sedikit sejak Tugas 2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kerangka tubuh dengan empat bagian yang diberi nama"><img src="assets/img/il15-tulang.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-bagianartikel" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-bagianartikel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;15.1: Dari tugas ke bagian artikel
+</figcaption>
+<div aria-describedby="tbl-bagianartikel-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bagian</th>
+<th style="text-align: left;">Menjawab pertanyaan</th>
+<th style="text-align: left;">Bahan yang sudah kamu punya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pendahuluan</td>
+<td style="text-align: left;">masalah apa, milik siapa, dan apa yang sudah dicoba orang lain?</td>
+<td style="text-align: left;">proposal di Tugas 2</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Metode</td>
+<td style="text-align: left;">apa yang dibuat, dan bagaimana mengujinya?</td>
+<td style="text-align: left;">draf Tugas 3 sampai 5, skema, protokol</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hasil dan Pembahasan</td>
+<td style="text-align: left;">apa yang terukur, dan apa artinya?</td>
+<td style="text-align: left;">data kalibrasi, data uji, analisis kegagalan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Kesimpulan</td>
+<td style="text-align: left;">apa jawabannya, dan apa berikutnya?</td>
+<td style="text-align: left;">usulan perbaikan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Daftar Pustaka</td>
+<td style="text-align: left;">dari mana pengetahuan itu berasal?</td>
+<td style="text-align: left;">sumber dari proposal dan buku ini</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Ambil templat dan panduan penulis yang terbaru dari situs jurnalnya. Panjang naskah, gaya kutipan, dan bentuk tabel mengikuti panduan itu, bukan buku ini.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.11 (Satu temuan, tiga kalimat)</span></div><div class="kotak-isi">
+<p>Tulis temuan tentang kipas di bagian Metode, Hasil, dan Pembahasan.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Metode: “Kipas kandang dinyalakan dan dimatikan bergantian, masing-masing lima percobaan, dengan protokol yang sama.” Hasil: “Waktu pulih rata-rata 175&nbsp;detik saat kipas mati dan 348&nbsp;detik saat menyala.” Pembahasan: “Bagian waktu menyala pemanas naik dari 61% menjadi 92%, jadi angin mempercepat kehilangan panas.” Hasil memuat angkanya, dan Pembahasan memuat artinya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga rak bertuliskan metode, hasil, dan pembahasan"><img src="assets/img/il15-tigarak.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.12 (Kalimat yang melebihi datanya)</span></div><div class="kotak-isi">
+<p>Perbaiki kalimat ini: “Sistem terbukti sangat akurat dan andal di semua kondisi.”</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> “Pada sepuluh percobaan di gudang samping kandang, pukul 08.10 sampai 09.53, delapan percobaan memenuhi batas 300&nbsp;detik. Galat sensornya paling besar 0,2&nbsp;°C terhadap termometer lab.” Kata “sangat”, “terbukti”, dan “semua” diganti dengan angka, tempat, dan waktu. Kalimat yang baru lebih panjang, tetapi tidak ada yang bisa membantahnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Balon besar bertuliskan sangat, ditusuk dengan jarum bertuliskan data"><img src="assets/img/il15-balon.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ada satu ujian sederhana untuk seluruh drafmu. Tunjuk angka mana pun di dalamnya, lalu temukan baris di data mentah yang menjadi asalnya. Kalau tidak ketemu, angkanya dihapus atau dihitung ulang.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Benang menghubungkan angka di artikel dengan satu baris di berkas CSV"><img src="assets/img/il15-benang.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-grafikjujur" class="level2" data-number="15.6">
+<h2 data-number="15.6" class="anchored" data-anchor-id="sec-grafikjujur"><span class="header-section-number">15.6</span> Grafik yang jujur</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Cermin di taman hiburan tidak berbohong tentang siapa yang berdiri di depannya. Ia hanya mengubah ukurannya. Grafik juga bisa begitu: semua angkanya benar, tetapi kesannya salah.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Cermin biasa di kiri, cermin taman hiburan yang memanjangkan di kanan"><img src="assets/img/il15-cermin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.4 (Faktor kebohongan)</span></div><div class="kotak-isi">
+<p><strong>Faktor kebohongan</strong> (<em>lie factor</em>) adalah besar perubahan yang tampak di gambar dibagi besar perubahan di datanya:</p>
+<p><span class="math display">\[F = \frac{\text{perubahan di gambar (\%)}}{\text{perubahan di data (\%)}}.\]</span></p>
+<p>Grafik yang jujur mempunyai <span class="math inline">\(F\)</span> di sekitar 1.</p>
+<p>Sumber: <span class="citation" data-cites="tufte2001">Tufte (<a href="bab01.html#ref-tufte2001" role="doc-biblioref">2001</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.13 (Sumbu yang dipotong)</span></div><div class="kotak-isi">
+<p>Waktu pulih saat kipas mati 175&nbsp;detik, dan dengan sekat 185&nbsp;detik. Dimas menggambar dua batang dengan sumbu yang mulai dari 170. Berapa faktor kebohongannya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Di gambar, tinggi batangnya <span class="math inline">\(175 - 170 = 5\)</span> dan <span class="math inline">\(185 - 170 = 15\)</span>, jadi batang kedua tampak tiga kali lebih tinggi, yaitu naik 200%. Di datanya, kenaikannya hanya <span class="math inline">\(10 : 175 \approx 5{,}7\%\)</span>. Maka <span class="math inline">\(F = 200 : 5{,}7 \approx 35\)</span>. Tidak ada angka yang dipalsukan, tetapi pembacanya tetap tertipu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gunting memotong bagian bawah grafik batang"><img src="assets/img/il15-potong.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Batang dibaca dari panjangnya, jadi sumbunya harus mulai dari nol, seperti gambar kanan di <a href="#fig-sumbupotong" class="quarto-xref">Gambar&nbsp;<span>15.3</span></a>. Kalau kamu ingin memperlihatkan selisih yang kecil, pakai titik, bukan batang. Titik dibaca dari letaknya, jadi sumbunya boleh mulai dari angka lain, asalkan tertulis jelas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penggaris yang selalu mulai dari nol di bawah setiap batang"><img src="assets/img/il15-nolmeter.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-sumbupotong" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua grafik batang dengan data 175 dan 185 detik. Pada grafik kiri sumbunya mulai dari 170, dan batang kedua tampak tiga kali lebih tinggi. Pada grafik kanan sumbunya mulai dari 0, dan kedua batang tampak hampir sama tinggi.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-sumbupotong-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-sumbupotong.svg" class="img-fluid figure-img" alt="Dua grafik batang dengan data 175 dan 185 detik. Pada grafik kiri sumbunya mulai dari 170, dan batang kedua tampak tiga kali lebih tinggi. Pada grafik kanan sumbunya mulai dari 0, dan kedua batang tampak hampir sama tinggi.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-sumbupotong-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;15.3: Data yang sama digambar dua kali. Kiri, sumbu mulai dari 170. Kanan, sumbu mulai dari 0.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Grafik yang Menipu (sekitar 6 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Geser awal sumbunya dari 0 sampai 170. Kapan kesannya mulai berubah?</li>
+<li>Cocokkan faktor kebohongannya dengan Contoh 15.13.</li>
+<li>Tampilkan titik percobaannya. Apakah selisihnya masih meyakinkan?</li>
+</ol>
+<div class="sim" data-sim="sumbu"></div>
+</div></div>
+<p>Setiap grafik di laporan dan postermu memuat lima hal: nama kedua sumbu, satuannya, banyaknya percobaan, batas lulusnya, dan satu kalimat keterangan yang menyebutkan tempat pengujian.</p>
+</section>
+<section id="sec-postervideo" class="level2" data-number="15.7">
+<h2 data-number="15.7" class="anchored" data-anchor-id="sec-postervideo"><span class="header-section-number">15.7</span> Poster yang terbaca dan video yang jujur</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pengunjung Demo Day berjalan. Posternya tidak dibaca seperti buku, melainkan dilirik dari jarak sekitar 2 meter. Dalam beberapa detik itu, orang memutuskan akan mendekat atau tidak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pengunjung berjalan melewati deretan poster"><img src="assets/img/il15-lewat.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 15.1 (Tinggi huruf dan jarak baca)</span></div><div class="kotak-isi">
+<p>Mata yang normal mulai mengenali huruf yang tingginya membentuk sudut 5&nbsp;menit busur, yaitu <span class="math inline">\(\frac{5}{60}\)</span> derajat. Supaya terbaca dengan mudah, buku ini memakai sedikitnya dua kali lipatnya. Untuk jarak baca <span class="math inline">\(L\)</span>, tinggi huruf besarnya</p>
+<p><span class="math display">\[h \ge 2\,L\,\tan\left(\tfrac{5}{60}^{\circ}\right) \approx \frac{L}{344}.\]</span></p>
+<p>Sumber: batas 5&nbsp;menit busur dari <span class="citation" data-cites="nist-acuity">National Institute of Standards and Technology (<a href="bab01.html#ref-nist-acuity" role="doc-biblioref">2006</a>)</span>. Kelipatan dua adalah pilihan buku ini.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.14 (Huruf 12 pt di jarak 2 meter)</span></div><div class="kotak-isi">
+<p>Satu pt adalah 0,353&nbsp;mm, dan tinggi huruf besar pada kebanyakan jenis huruf sekitar 0,7 dari ukurannya. Terbacakah huruf 12 pt dari jarak 2 meter? Berapa ukuran yang disarankan?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(12 \cdot 0{,}353 \cdot 0{,}7 \approx 3{,}0\)</span>&nbsp;mm</td>
+<td style="text-align: left;">Tinggi huruf besar pada 12 pt.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(2000 \cdot \tan\left(\frac{5}{60}^{\circ}\right) \approx 2{,}9\)</span>&nbsp;mm</td>
+<td style="text-align: left;">Batas mata normal di jarak 2&nbsp;m.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(2000 : 344 \approx 5{,}8\)</span>&nbsp;mm</td>
+<td style="text-align: left;">Tinggi yang disarankan.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(5{,}8 : (0{,}353 \cdot 0{,}7) \approx 24\)</span> pt</td>
+<td style="text-align: left;">Ukuran huruf isi yang disarankan.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Huruf 12 pt tepat berada di batas penglihatan. Orang yang matanya normal harus berhenti dan menyipit, dan orang lain tidak akan mencobanya. Pakai sedikitnya 24 pt untuk isi, 48 pt untuk kepala bagian, dan 72 pt untuk judul.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mata yang menyipit membaca huruf kecil di poster yang jauh"><img src="assets/img/il15-hurufkecil.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Akibatnya, tulisan di postermu harus sedikit. <a href="#fig-poster" class="quarto-xref">Gambar&nbsp;<span>15.4</span></a> memperlihatkan satu susunan yang memenuhi RTM 06. Ruang terbesar diberikan kepada satu grafik hasil utama, karena itulah yang membuat orang mendekat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Poster dengan judul besar, satu grafik besar, dan sedikit tulisan"><img src="assets/img/il15-lembarposter.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-poster" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Kerangka poster tegak. Paling atas judul 72 pt dan nama. Di bawahnya masalah dalam dua kalimat, 24 pt. Di kiri foto sistem dan diagram blok, dan di kanan diagram keadaan. Di tengah satu grafik hasil utama yang besar dengan keterangan 10 percobaan di gudang. Di bawahnya dua kotak kecil, yaitu galat sebelum dan sesudah kalibrasi, serta usulan perbaikan. Di sudut kanan bawah kode QR ke video dan repositori.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-poster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-poster.svg" class="img-fluid figure-img" alt="Kerangka poster tegak. Paling atas judul 72 pt dan nama. Di bawahnya masalah dalam dua kalimat, 24 pt. Di kiri foto sistem dan diagram blok, dan di kanan diagram keadaan. Di tengah satu grafik hasil utama yang besar dengan keterangan 10 percobaan di gudang. Di bawahnya dua kotak kecil, yaitu galat sebelum dan sesudah kalibrasi, serta usulan perbaikan. Di sudut kanan bawah kode QR ke video dan repositori.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-poster-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;15.4: Satu contoh susunan poster A2, lengkap dengan ukuran hurufnya.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.15 (Memeriksa poster tanpa mencetaknya besar-besar)</span></div><div class="kotak-isi">
+<p>Mencetak poster A2 berkali-kali itu mahal. Bagaimana memeriksanya dengan kertas A4?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> A4 adalah A2 yang panjang dan lebarnya dibagi dua, jadi semua hurufnya juga menjadi separuhnya. Poster A2 yang dilihat dari 2 meter tampak sama besar dengan cetakan A4-nya yang dilihat dari 1 meter. Cetak di A4, tempel di dinding, mundur satu meter, lalu minta temanmu menyebutkan judul, angka utama, dan usulan perbaikannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Orang berdiri satu meter dari kertas A4 yang ditempel di dinding"><img src="assets/img/il15-a4satu.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Dari Jarak Dua Meter (sekitar 5 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Pasang jarak 2&nbsp;m dan huruf 12 pt.&nbsp;Cocokkan dengan Contoh 15.14.</li>
+<li>Cari ukuran huruf terkecil yang masih nyaman dari jarak 3&nbsp;m.</li>
+<li>Periksa ukuran huruf isi di draf postermu sendiri.</li>
+</ol>
+<div class="sim" data-sim="jarakbaca"></div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Video demo lamanya 2 sampai 3&nbsp;menit, direkam dalam satu kali pengambilan. Tidak ada potongan yang menyembunyikan percobaan gagal. Kalau kamu harus memotong untuk memperpendek waktu tunggu, tulis di layar berapa menit yang dilewati.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan sutradara bertuliskan satu kali rekam"><img src="assets/img/il15-satupengambilan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.16 (Susunan video 150 detik)</span></div><div class="kotak-isi">
+<p>Susun video demo kotak penetas selama 150&nbsp;detik.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Detik</th>
+<th style="text-align: left;">Yang terlihat</th>
+<th style="text-align: left;">Yang diucapkan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0 sampai 15</td>
+<td style="text-align: left;">telur dan kotaknya</td>
+<td style="text-align: left;">masalah Paman, dan siapa yang merasakannya</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">15 sampai 60</td>
+<td style="text-align: left;">tutup dibuka 30&nbsp;detik, layar dan pemanas terlihat bersama</td>
+<td style="text-align: left;">apa yang diukur, dan apa yang diputuskan program</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">60 sampai 90</td>
+<td style="text-align: left;">kabel sensor dicabut, kotaknya masuk keadaan aman</td>
+<td style="text-align: left;">mengapa sistemnya memilih mati</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">90 sampai 125</td>
+<td style="text-align: left;">grafik titik dari <a href="#fig-ujikipas" class="quarto-xref">Gambar&nbsp;<span>15.2</span></a></td>
+<td style="text-align: left;">hasil uji, termasuk dua kegagalannya</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">125 sampai 150</td>
+<td style="text-align: left;">sekat di depan lubang</td>
+<td style="text-align: left;">usulan perbaikan, dan hasilnya kalau ada</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tulis naskahnya, baca dengan suara keras sambil melihat stopwatch, lalu potong kalimatnya sampai pas. Simpan satu salinan di laptop. Jaringan internet di tempat pameran belum tentu ada.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima kotak papan cerita berurutan"><img src="assets/img/il15-papancerita.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-dokterkerusakan" class="level2" data-number="15.8">
+<h2 data-number="15.8" class="anchored" data-anchor-id="sec-dokterkerusakan"><span class="header-section-number">15.8</span> Praktik 1: dokter kerusakan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dosen menyisipkan satu kerusakan pada rangkaian yang tadinya bekerja. Tugasmu menemukan akarnya dalam 30&nbsp;menit. Yang dilatih bukan kecepatan tanganmu, melainkan urutan berpikirmu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rangkaian terbaring di tempat tidur rumah sakit"><img src="assets/img/il15-pasien.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li><strong>Amati tanpa menyentuh</strong> selama dua menit. Tulis gejalanya dalam satu kalimat yang memuat angka atau keadaan.</li>
+<li><strong>Tulis tiga hipotesis</strong> beserta ramalannya. Belum boleh memegang obeng.</li>
+<li><strong>Pilih uji pertama</strong>: yang murah, aman, dan mencoret paling banyak. Multimeter dan Serial Monitor hampir selalu lebih murah daripada mengganti komponen.</li>
+<li><strong>Ubah satu hal saja</strong> setiap kali, dan kembalikan kalau tidak menolong.</li>
+<li><strong>Buktikan akarnya</strong>: perbaiki, lihat gejalanya hilang, lalu munculkan lagi kerusakannya dengan sengaja kalau aman.</li>
+</ol>
+<div id="tbl-lembardiagnosis" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lembardiagnosis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;15.2: Lembar diagnosis yang diisi untuk satu kasus
+</figcaption>
+<div aria-describedby="tbl-lembardiagnosis-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 41%">
+<col style="width: 58%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Bagian</th>
+<th style="text-align: left;">Contoh isian</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">gejala</td>
+<td style="text-align: left;">OLED kosong setiap kali pompa menyala, dan kembali 2&nbsp;detik sesudahnya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hipotesis</td>
+<td style="text-align: left;">tegangan 5&nbsp;V turun; kabel OLED terganggu getaran; programnya memulai ulang</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">ramalan</td>
+<td style="text-align: left;">multimeter di bawah 4,5&nbsp;V; OLED juga kosong saat pompa digoyang tanpa daya; Serial Monitor menulis baris pembuka lagi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">uji pertama</td>
+<td style="text-align: left;">ukur 5&nbsp;V sambil menyalakan pompa, sekitar satu menit</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hasil</td>
+<td style="text-align: left;">5,0&nbsp;V turun menjadi 4,1&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">akar masalah</td>
+<td style="text-align: left;">pompa dan papan mengambil daya dari jalur yang sama dan terlalu kecil</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: mengganti semuanya sekaligus</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kabel diganti, papannya diganti, programnya diunggah ulang, lalu alatnya hidup. Apa penyebabnya? Tidak ada yang tahu, dan kerusakan yang sama bisa datang lagi saat Demo Day. Alat yang hidup tanpa diketahui sebabnya belum selesai diperbaiki.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tumpukan kabel, papan, dan sensor bekas di samping alat yang kini hidup"><img src="assets/img/il15-gantisemua.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.17 (Uji mana yang pertama?)</span></div><div class="kotak-isi">
+<p>Ada tiga hipotesis: catu dayanya, kabel sensornya, atau programnya. Uji P memerlukan 1&nbsp;menit dan hanya bisa mencoret catu daya. Uji Q memerlukan 2&nbsp;menit, dan hasilnya memisahkan bagian perangkat keras dari program. Uji R memerlukan 15&nbsp;menit dan memeriksa ketiganya satu per satu. Mana yang dipilih?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Uji Q. Apa pun hasilnya, sedikitnya satu hipotesis tercoret, dan kadang dua. Uji P paling murah, tetapi kalau catu dayanya baik, dua hipotesis masih tersisa. Untuk rantai yang panjang, uji yang paling baik biasanya berada di tengah: ukur di sana, lalu kamu tahu separuh mana yang harus dicari.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis panjang dibelah tepat di tengah"><img src="assets/img/il15-belahdua.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-usulanku" class="level2" data-number="15.9">
+<h2 data-number="15.9" class="anchored" data-anchor-id="sec-usulanku"><span class="header-section-number">15.9</span> Praktik 2: usulan perbaikan dari datamu</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Ambil kegagalan utama dari Tugas 5 bagian 2C. Lanjutkan dari dugaan sampai ke usulan perbaikan. Waktunya sekitar 30&nbsp;menit, dan hasilnya menjadi bagian B paket akhirmu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lembar dengan lima baris isian yang bertanda panah ke bawah"><img src="assets/img/il15-lembarusulan.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li>Telusuri dengan Lima Mengapa, dan tulis bukti di setiap langkah. Kalau belum ada buktinya, tulis “belum diuji” beserta cara mengujinya.</li>
+<li>Tulis satu usulan perbaikan menurut Definisi 15.3: perubahannya, datanya, ramalannya, dan cara memeriksanya.</li>
+<li>Tulis satu pilihan lain yang kamu tolak, dan alasannya.</li>
+<li>Tukarkan lembarmu dengan teman sebangku. Ia mencari satu langkah yang tidak punya bukti.</li>
+</ol>
+<p>Kalau semua percobaanmu berhasil, pakai percobaan yang paling lambat atau paling meleset. Usulannya boleh berupa kelonggaran yang lebih besar.</p>
+</section>
+<section id="sec-gladidemo" class="level2" data-number="15.10">
+<h2 data-number="15.10" class="anchored" data-anchor-id="sec-gladidemo"><span class="header-section-number">15.10</span> Praktik 3: masukan draf dan gladi demo</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Empat puluh menit terakhir dipakai untuk mencoba Demo Day dalam ukuran kecil. Tidak ada yang dinilai hari ini. Masukan yang tidak enak didengar sekarang jauh lebih murah daripada pertanyaan yang sama dari penguji.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Orang memaparkan di samping meja, dan temannya memegang stopwatch"><img src="assets/img/il15-gladidemo.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li><strong>Poster</strong>: tempel cetakan A4, lalu temanmu membacanya dari jarak satu meter seperti pada Contoh 15.15.</li>
+<li><strong>Paparan</strong>: 2&nbsp;menit dengan stopwatch, memakai susunan di RTM 06. Berhenti saat waktunya habis, walaupun belum selesai.</li>
+<li><strong>Peragaan</strong>: nyalakan sistemmu dari keadaan mati, ubah satu keadaan, lalu tunjukkan keadaan amannya.</li>
+<li><strong>Satu pertanyaan</strong>: temanmu menunjuk satu angka di poster, dan kamu menyebutkan asal datanya.</li>
+</ol>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Titik periksa pada minggu ke-15: akar masalahmu punya bukti, usulan perbaikanmu memuat satu ramalan berupa angka, dan paparanmu selesai dalam 2&nbsp;menit. Ketiganya ditunjukkan kepada dosen untuk diberi masukan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Daftar periksa dengan tiga tanda centang"><img src="assets/img/il15-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-fmea" class="level2" data-number="15.11">
+<h2 data-number="15.11" class="anchored" data-anchor-id="sec-fmea"><span class="header-section-number">15.11</span> Mencari kegagalan sebelum terjadi: FMEA (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Bacaan mandiri</span></div><div class="kotak-isi">
+<p>Subbab ini dan empat subbab berikutnya dibaca di rumah. Semuanya tetap bagian dari capaian minggu ini.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pilot tidak menunggu mesinnya mati untuk memikirkan apa yang bisa rusak. Ia sudah membahasnya di darat. Cara membahas kegagalan secara berurutan seperti itu disebut FMEA.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pilot memeriksa daftar periksa sebelum pesawat berangkat"><img src="assets/img/il15-sebelumterbang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.5 (FMEA)</span></div><div class="kotak-isi">
+<p><strong>FMEA</strong> (<em>failure mode and effects analysis</em>) adalah daftar cara sebuah sistem bisa gagal, beserta akibat dan prioritas penanganannya. Di buku ini setiap cara gagal diberi tiga nilai dari 1 sampai 5: akibatnya <span class="math inline">\(a\)</span>, kekerapannya <span class="math inline">\(k\)</span>, dan sulitnya terlihat <span class="math inline">\(t\)</span>. <strong>Angka prioritas</strong> (<em>risk priority number</em>) adalah</p>
+<p><span class="math display">\[N = a \cdot k \cdot t.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="asq-fmea">American Society for Quality (<a href="bab01.html#ref-asq-fmea" role="doc-biblioref">t.t.</a>)</span>, dengan skala yang disederhanakan dari 1 sampai 10 menjadi 1 sampai 5.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.18 (Lima cara gagal kotak penetas)</span></div><div class="kotak-isi">
+<p>Kotak penetas punya lima cara gagal, masing-masing dengan nilai (<span class="math inline">\(a\)</span>, <span class="math inline">\(k\)</span>, <span class="math inline">\(t\)</span>): angin mendinginkan kotak (4, 4, 4), sensor bergeser setelah lama dipakai (4, 2, 5), konektor pemanas longgar (5, 2, 3), kabel sensor putus (5, 2, 1), dan Wi-Fi putus (2, 4, 1). Hitung angka prioritasnya, lalu urutkan.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 38%">
+<col style="width: 26%">
+<col style="width: 34%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cara gagal</th>
+<th style="text-align: left;">Angka prioritas</th>
+<th style="text-align: left;">Yang sudah ada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">angin mendinginkan kotak</td>
+<td style="text-align: left;"><span class="math inline">\(4 \cdot 4 \cdot 4 = 64\)</span></td>
+<td style="text-align: left;">belum ada</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor bergeser setelah lama dipakai</td>
+<td style="text-align: left;"><span class="math inline">\(4 \cdot 2 \cdot 5 = 40\)</span></td>
+<td style="text-align: left;">kalibrasi sekali</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">konektor pemanas longgar</td>
+<td style="text-align: left;"><span class="math inline">\(5 \cdot 2 \cdot 3 = 30\)</span></td>
+<td style="text-align: left;">uji goyang</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kabel sensor putus</td>
+<td style="text-align: left;"><span class="math inline">\(5 \cdot 2 \cdot 1 = 10\)</span></td>
+<td style="text-align: left;">keadaan aman</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wi-Fi putus</td>
+<td style="text-align: left;"><span class="math inline">\(2 \cdot 4 \cdot 1 = 8\)</span></td>
+<td style="text-align: left;">keputusan dibuat di papan</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Wi-Fi yang putus sering terjadi dan langsung terlihat, tetapi prioritasnya paling rendah, karena telurnya tidak terpengaruh. Sensor yang bergeser justru berbahaya karena tidak ada yang menyadarinya. Usulan yang mengikutinya sederhana: periksa ulang sensor di air es sebulan sekali.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima batang prioritas dari yang tertinggi sampai terendah"><img src="assets/img/il15-limabatang.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.19 (Angka yang sama, bahaya yang berbeda)</span></div><div class="kotak-isi">
+<p>Cara gagal P punya <span class="math inline">\(a = 5\)</span>, <span class="math inline">\(k = 1\)</span>, <span class="math inline">\(t = 2\)</span>. Cara gagal Q punya <span class="math inline">\(a = 1\)</span>, <span class="math inline">\(k = 5\)</span>, <span class="math inline">\(t = 2\)</span>. Keduanya menghasilkan <span class="math inline">\(N = 10\)</span>. Mana yang didahulukan?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> P. Kegagalan yang akibatnya paling berat ditangani lebih dahulu, walaupun jarang. Hasil kali menyamakan dua hal yang tidak sama, dan karena itulah pedoman yang lebih baru tidak lagi mengurutkan hanya dengan hasil kalinya. Pakai <span class="math inline">\(N\)</span> untuk memulai pembicaraan, bukan untuk mengakhirinya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kebakaran kecil yang jarang di satu sisi, lampu berkedip yang sering di sisi lain"><img src="assets/img/il15-duabahaya.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-pulihotomatis" class="level2" data-number="15.12">
+<h2 data-number="15.12" class="anchored" data-anchor-id="sec-pulihotomatis"><span class="header-section-number">15.12</span> Pulih sendiri dan mencatat sebabnya (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Di Bab 11 kamu memasang penjaga program, yang memulai ulang papan ketika programnya macet. Itu baru separuh pekerjaan. Papan yang bangkit lagi harus kembali ke keadaan aman, dan meninggalkan catatan mengapa ia tadi jatuh.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mainan yang selalu berdiri lagi setelah didorong"><img src="assets/img/il15-bangkit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.6 (Pemulihan otomatis)</span></div><div class="kotak-isi">
+<p><strong>Pemulihan otomatis</strong> (<em>automatic recovery</em>) adalah kemampuan sistem untuk kembali ke keadaan yang diketahui aman tanpa bantuan orang, dan mencatat sebab gangguannya.</p>
+<p>Sumber: disusun untuk mata kuliah ini.</p>
+</div></div>
+<p>Program berikut ditempelkan ke program proyekmu. Ia mencatat sebab setiap mulai ulang, lalu menghitung berapa kali gangguan terjadi berturut-turut <span class="citation" data-cites="espressif-reset">(<a href="bab01.html#ref-espressif-reset" role="doc-biblioref">Espressif Systems, t.t.</a>)</span>. Papan yang dinyalakan orang atau bangun dari tidur dalam tidak dihitung sebagai gangguan.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Catatan mulai ulang: ditempelkan ke program proyekmu</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Preferences.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;esp_system.h&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">unsigned</span> <span class="dt">long</span> STABIL <span class="op">=</span> <span class="dv">600000</span><span class="op">;</span>            <span class="co">// 10 menit tanpa gangguan</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> BATAS_ULANG <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>Preferences buku<span class="op">;</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> sudahStabil <span class="op">=</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> sebabMulai<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span> <span class="op">(</span>esp_reset_reason<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_POWERON<span class="op">:</span>   <span class="cf">return</span> <span class="st">"daya baru menyala atau tombol EN"</span><span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_BROWNOUT<span class="op">:</span>  <span class="cf">return</span> <span class="st">"tegangan sempat turun"</span><span class="op">;</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_PANIC<span class="op">:</span>     <span class="cf">return</span> <span class="st">"program rusak"</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_TASK_WDT<span class="op">:</span>  <span class="cf">return</span> <span class="st">"loop() terlalu lama"</span><span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_DEEPSLEEP<span class="op">:</span> <span class="cf">return</span> <span class="st">"bangun dari tidur dalam"</span><span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">default</span><span class="op">:</span>                <span class="cf">return</span> <span class="st">"sebab lain"</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> terlaluSering<span class="op">()</span> <span class="op">{</span>                          <span class="co">// panggil sekali di setup()</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">esp_reset_reason_t</span> r <span class="op">=</span> esp_reset_reason<span class="op">();</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">bool</span> wajar <span class="op">=</span> r <span class="op">==</span> ESP_RST_POWERON <span class="op">||</span> r <span class="op">==</span> ESP_RST_DEEPSLEEP<span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  buku<span class="op">.</span>begin<span class="op">(</span><span class="st">"mulai"</span><span class="op">,</span> <span class="kw">false</span><span class="op">);</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> n <span class="op">=</span> wajar <span class="op">?</span> <span class="dv">0</span> <span class="op">:</span> buku<span class="op">.</span>getInt<span class="op">(</span><span class="st">"beruntun"</span><span class="op">,</span> <span class="dv">0</span><span class="op">)</span> <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  buku<span class="op">.</span>putInt<span class="op">(</span><span class="st">"beruntun"</span><span class="op">,</span> n<span class="op">);</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"mulai karena: </span><span class="sc">%s</span><span class="st">, beruntun </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> sebabMulai<span class="op">(),</span> n<span class="op">);</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> n <span class="op">&gt;=</span> BATAS_ULANG<span class="op">;</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> tandaiStabil<span class="op">()</span> <span class="op">{</span>                           <span class="co">// panggil di setiap loop()</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>sudahStabil <span class="op">||</span> millis<span class="op">()</span> <span class="op">&lt;</span> STABIL<span class="op">)</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  sudahStabil <span class="op">=</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  buku<span class="op">.</span>putInt<span class="op">(</span><span class="st">"beruntun"</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.20 (Tiga kali dalam satu menit)</span></div><div class="kotak-isi">
+<p>Di <code>setup()</code> proyeknya, Fajar menulis <code>if (terlaluSering()) pindah(AMAN);</code>. Kabel dayanya longgar, sehingga setiap kali pemanas menyala, tegangannya turun dan papannya memulai ulang. Apa yang terjadi dengan dan tanpa baris itu?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Tanpa baris itu, papannya menyala, memanaskan, dan jatuh lagi tanpa akhir. Dari luar, layarnya tampak hidup. Dengan baris itu, sesudah tiga kali berturut-turut ia berhenti di <code>AMAN</code>, dan Serial Monitor menulis “tegangan sempat turun”. Kegagalannya tetap ada, tetapi sekarang ia diam, aman, dan sudah menyebutkan sebabnya sendiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan yang jatuh tiga kali, lalu duduk dengan tanda berhenti"><img src="assets/img/il15-tigakali.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-grafikmenyesatkan" class="level2" data-number="15.13">
+<h2 data-number="15.13" class="anchored" data-anchor-id="sec-grafikmenyesatkan"><span class="header-section-number">15.13</span> Lima grafik yang menyesatkan (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setelah bisa membuat grafik yang jujur, kamu juga bisa mengenali yang tidak. Lima pola berikut paling sering muncul, juga di laporan yang ditulis dengan niat baik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaca pembesar menyoroti bagian bawah sebuah grafik"><img src="assets/img/il15-kacapembesar.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-grafiksesat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-grafiksesat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;15.3: Lima pola yang menyesatkan
+</figcaption>
+<div aria-describedby="tbl-grafiksesat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 28%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Pola</th>
+<th style="text-align: left;">Mengapa menyesatkan</th>
+<th style="text-align: left;">Pertanyaan yang membongkarnya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sumbu batang tidak mulai dari nol</td>
+<td style="text-align: left;">selisih kecil tampak raksasa</td>
+<td style="text-align: left;">di mana nolnya?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">hanya rata-rata yang ditampilkan</td>
+<td style="text-align: left;">kelompok dan nilai jauh tersembunyi</td>
+<td style="text-align: left;">mana titik-titiknya, dan berapa banyak?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">hanya percobaan terbaik yang ditampilkan</td>
+<td style="text-align: left;">kegagalannya hilang</td>
+<td style="text-align: left;">berapa percobaan seluruhnya?</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dua sumbu tegak yang berbeda</td>
+<td style="text-align: left;">dua garis tampak berhubungan karena skalanya dipilih</td>
+<td style="text-align: left;">apa yang terjadi kalau skalanya diubah?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">gambar tiga dimensi</td>
+<td style="text-align: left;">bagian depan tampak lebih besar</td>
+<td style="text-align: left;">apa bedanya kalau digambar datar?</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.21 (Akurasi yang naik dua kali lipat)</span></div><div class="kotak-isi">
+<p>Sebuah poster menulis: “Akurasi naik dua kali lipat!” dengan dua batang tanpa angka. Catatan kecil di bawahnya berbunyi “dari 1 menjadi 2 percobaan yang berhasil, dari 10”. Apa yang salah?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Perbandingannya benar, tetapi keadaannya disembunyikan: sistem itu masih gagal delapan dari sepuluh kali, dan selisih satu percobaan bisa jadi kebetulan. Tulis “2 dari 10, sebelumnya 1 dari 10”. Kalimat itu tidak semeriah yang pertama, dan pembacanya tidak akan kecewa ketika melihat alatnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua batang besar tanpa angka, dan catatan kecil di bawahnya"><img src="assets/img/il15-duakali.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-lisensikode" class="level2" data-number="15.14">
+<h2 data-number="15.14" class="anchored" data-anchor-id="sec-lisensikode"><span class="header-section-number">15.14</span> Lisensi kode (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kode di repositori publik bisa dilihat semua orang. Bisa dilihat tidak sama dengan boleh dipakai. Pintu yang terbuka belum berarti undangan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rumah dengan pintu terbuka, tetapi tanpa papan izin masuk"><img src="assets/img/il15-kunci.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 15.7 (Lisensi)</span></div><div class="kotak-isi">
+<p><strong>Lisensi</strong> (<em>license</em>) adalah izin tertulis dari pemilik karya yang menyebutkan apa yang boleh dilakukan orang lain, dan dengan syarat apa.</p>
+<p>Sumber: disusun dari <span class="citation" data-cites="choosealicense">GitHub (<a href="bab01.html#ref-choosealicense" role="doc-biblioref">t.t.</a>)</span>.</p>
+</div></div>
+<p>Repositori yang tidak memuat lisensi tetap dilindungi hak cipta, jadi secara umum orang lain tidak punya izin untuk menyalin atau mengubahnya <span class="citation" data-cites="choosealicense">(<a href="bab01.html#ref-choosealicense" role="doc-biblioref">GitHub, t.t.</a>)</span>. Kalau kamu ingin kodemu dipakai orang, tambahkan berkas <code>LICENSE</code>. Lisensi MIT pendek dan sering dipakai: orang boleh memakai dan mengubah kodemu, asalkan pemberitahuan hak cipta dan izinnya disertakan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.22 (Kode dari tiga tempat)</span></div><div class="kotak-isi">
+<p>Proyek Dimas memakai pustaka OLED berlisensi MIT, satu fungsi dari repositori tanpa lisensi, dan contoh program dari buku ini. Apa yang harus ia lakukan?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Pustaka MIT boleh dipakai, dan pemberitahuan lisensinya tidak dihapus. Untuk fungsi tanpa lisensi, ia meminta izin kepada pembuatnya, atau menulis sendiri fungsi itu dari pemahamannya. Contoh dari buku ini disebutkan sumbernya di README, seperti yang diatur di Kontrak Perkuliahan. Menyebutkan sumber selalu perlu, tetapi tidak menggantikan izin.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga potongan kode dengan label yang berbeda"><img src="assets/img/il15-tigakode.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-kebijakanai" class="level2" data-number="15.15">
+<h2 data-number="15.15" class="anchored" data-anchor-id="sec-kebijakanai"><span class="header-section-number">15.15</span> AI dalam tulisan ilmiah (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kalau sebuah artikel salah, harus ada orang yang bisa ditanya. Alat AI tidak bisa ditanya di sidang, tidak bisa meminta maaf, dan tidak bisa memperbaiki datanya. Karena itu, namanya tidak boleh ada di daftar penulis.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pena manusia menandatangani artikel, dan robot membantu di belakangnya"><img src="assets/img/il15-tandatangan.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Komite etika penerbitan COPE menyatakan bahwa alat AI tidak bisa menjadi penulis, dan bahwa pemakaiannya harus diungkapkan: alat yang mana, dan dipakai untuk apa <span class="citation" data-cites="cope-ai">(<a href="bab01.html#ref-cope-ai" role="doc-biblioref">Committee on Publication Ethics 2023</a>)</span>. Aturan di Kontrak Perkuliahan sejalan dengan itu. AI boleh menolongmu belajar dan mencari kesalahan program, setiap tugas memuat deklarasi AI, dan setiap bagian harus bisa kamu jelaskan sendiri.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 15.23 (Dua deklarasi)</span></div><div class="kotak-isi">
+<p>Bandingkan deklarasi (i) “Kami dibantu AI” dengan deklarasi (ii) “Saya memakai sebuah asisten AI untuk mencari kesalahan di fungsi <code>sudahPulih()</code> dan memeriksa ejaan bagian Metode. Semua data, grafik, dan analisis saya kerjakan sendiri. Fungsi yang diperbaiki sudah saya uji ulang.”</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Deklarasi (i) tidak menjawab apa pun. Deklarasi (ii) menyebutkan alatnya, bagiannya, keperluannya, dan pemeriksaannya. Di laporanmu, tulis juga nama alatnya. Deklarasi yang rinci tidak mengurangi nilai. Yang mengurangi nilai adalah bagian yang tidak bisa kamu jelaskan saat tanya jawab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua lembar deklarasi: satu kosong, satu terisi rinci"><img src="assets/img/il15-duadeklarasi.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Dua hal yang tidak boleh dikerjakan AI</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>AI tidak boleh membuat data percobaan, dan tidak boleh menjadi sumber kutipan. Alat seperti itu bisa menulis judul artikel yang terdengar nyata tetapi tidak pernah ada. Buka setiap sumber di Daftar Pustakamu, dan baca sedikitnya bagian yang kamu kutip.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mesin mencetak angka palsu, dicoret merah"><img src="assets/img/il15-datakarangan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-rangkuman15" class="level2" data-number="15.16">
+<h2 data-number="15.16" class="anchored" data-anchor-id="sec-rangkuman15"><span class="header-section-number">15.16</span> Rangkuman</h2>
+<ul>
+<li>Gejala adalah yang teramati. Hipotesis adalah dugaan yang punya ramalan. Akar masalah adalah sebab yang kalau diperbaiki membuat gejalanya tidak kembali.</li>
+<li>Tulis sedikitnya tiga hipotesis, lalu pilih uji yang murah dan paling banyak mencoret.</li>
+<li>Periksa arah dan besar sebuah sebab. Hal yang benar-benar terjadi bisa terlalu kecil untuk menjelaskan gejalanya.</li>
+<li>Lima Mengapa berhenti pada sebab yang bisa diperbaiki, bukan pada orangnya. Setiap jawaban memerlukan bukti.</li>
+<li>Usulan perbaikan memuat satu perubahan, data pendukung, ramalan berupa angka, dan cara memeriksanya.</li>
+<li>Setiap angka di artikel harus bisa ditemukan di data mentah.</li>
+<li>Batang mulai dari nol. Titik percobaan lebih jujur daripada rata-rata yang berdiri sendiri.</li>
+<li>Huruf isi poster sedikitnya 24 pt supaya terbaca dari jarak 2 meter.</li>
+<li>Lisensi memberi izin, dan menyebutkan sumber memberi penghargaan. Keduanya diperlukan.</li>
+</ul>
+<p>Semua lambang baru di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang15" class="quarto-xref">Tabel&nbsp;<span>15.4</span></a>.</p>
+<div id="tbl-lambang15" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;15.4: Cara membaca lambang di Bab 15
+</figcaption>
+<div aria-describedby="tbl-lambang15-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(F\)</span></td>
+<td style="text-align: left;">ef</td>
+<td style="text-align: left;">faktor kebohongan sebuah grafik</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(L\)</span></td>
+<td style="text-align: left;">el</td>
+<td style="text-align: left;">jarak baca</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(h\)</span></td>
+<td style="text-align: left;">ha</td>
+<td style="text-align: left;">tinggi huruf besar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(a\)</span></td>
+<td style="text-align: left;">a</td>
+<td style="text-align: left;">nilai akibat sebuah kegagalan, 1 sampai 5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(k\)</span></td>
+<td style="text-align: left;">ka</td>
+<td style="text-align: left;">nilai kekerapannya, 1 sampai 5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(t\)</span></td>
+<td style="text-align: left;">te</td>
+<td style="text-align: left;">nilai sulitnya terlihat, 1 sampai 5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(N\)</span></td>
+<td style="text-align: left;">en besar</td>
+<td style="text-align: left;">angka prioritas, yaitu <span class="math inline">\(a\,k\,t\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: gejala, hipotesis, akar masalah, ramalan, Lima Mengapa, usulan perbaikan, uji ulang, faktor kebohongan, menit busur, FMEA, angka prioritas, pemulihan otomatis, lisensi, deklarasi AI.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
+<p>Minggu ini kamu menyelesaikan draf paket akhir untuk UAS. Pertemuan ini tidak dinilai. Paketnya diunggah sehari sebelum Demo Day, dan petunjuk lengkapnya ada di RTM 06 di Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">A Draf artikel dengan templat JoDENS, dan setiap angkanya punya asal di data mentah.</label></li>
+<li><label><input type="checkbox">B Usulan perbaikan yang mengikuti analisis akar masalah.</label></li>
+<li><label><input type="checkbox">C Poster A2 yang lolos uji A4 dari jarak satu meter.</label></li>
+<li><label><input type="checkbox">D Video 2 sampai 3&nbsp;menit dalam satu kali rekam, dan repositori yang rapi beserta lisensinya.</label></li>
+<li><label><input type="checkbox">E Paparan 2&nbsp;menit yang sudah dicoba dengan stopwatch.</label></li>
+<li><label><input type="checkbox">Deklarasi AI yang rinci.</label></li>
+<li><label><input type="checkbox">Baca Subbab <a href="#sec-fmea" class="quarto-xref"><span>15.11</span></a> sampai <a href="#sec-kebijakanai" class="quarto-xref"><span>15.15</span></a>, lalu kerjakan Latihan bab ini.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham15" class="level2" data-number="15.17">
+<h2 data-number="15.17" class="anchored" data-anchor-id="sec-cek-paham15"><span class="header-section-number">15.17</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Apa yang membuat sebuah pendapat berubah menjadi hipotesis?</li>
+<li>Mengapa hipotesis yang bertahan belum tentu benar?</li>
+<li>Kapan Lima Mengapa boleh berhenti?</li>
+<li>Mengapa “orangnya ceroboh” bukan akar masalah?</li>
+<li>Apa saja isi usulan perbaikan yang baik?</li>
+<li>Mengapa grafik batang harus mulai dari nol, sedangkan grafik titik tidak harus?</li>
+<li>Mengapa alat AI tidak bisa menjadi penulis artikel?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
+<ol>
+<li>Ramalan yang bisa diperiksa, yaitu apa yang seharusnya terlihat kalau dugaan itu benar.</li>
+<li>Ia hanya belum berhasil dibantah. Ia menjadi kuat kalau sebabnya sengaja dinyalakan dan dimatikan, lalu gejalanya ikut muncul dan hilang.</li>
+<li>Kalau jawabannya sudah bisa diperbaiki dan sudah punya bukti. Jumlahnya boleh kurang atau lebih dari lima.</li>
+<li>Itu tidak bisa diukur, dan orang lain bisa membuat kesalahan yang sama. Yang diperbaiki adalah hal yang membuat kesalahan itu mudah terjadi.</li>
+<li>Satu perubahan, data yang mendukungnya, ramalan berupa angka, dan cara memeriksa ramalan itu.</li>
+<li>Batang dibaca dari panjangnya, jadi memotong bagian bawahnya mengubah perbandingannya. Titik dibaca dari letaknya terhadap sumbu.</li>
+<li>Ia tidak bisa bertanggung jawab atas isi artikelnya, dan tidak bisa menjawab kalau ada yang salah.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan15" class="level2" data-number="15.18">
+<h2 data-number="15.18" class="anchored" data-anchor-id="sec-latihan15"><span class="header-section-number">15.18</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan sendiri, lalu cocokkan dengan kunci.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 15</span></div><div class="kotak-isi">
+<ol>
+<li>Lampu taman otomatis kadang menyala di siang hari. Tulis dua hipotesis lengkap dengan ramalannya.</li>
+<li>Sebuah kipas menerima 11,4&nbsp;V, padahal seharusnya 12&nbsp;V. Berapa persen dayanya yang tersisa kalau dayanya sebanding dengan kuadrat tegangan? Bisakah itu menjelaskan aliran udara yang tinggal separuh?</li>
+<li>Waktu respons dengan filter lama adalah 4,1; 4,3; 3,9; 4,2; dan 4,0&nbsp;detik. Dengan filter baru 4,2; 4,4; 4,0; 4,3; dan 4,1&nbsp;detik. Bolehkah ditulis bahwa filter baru lebih lambat?</li>
+<li>Sebuah rantai berbunyi: “OLED kosong, karena pompanya menyala, karena pompanya rusak.” Langkah mana yang tidak punya bukti, dan apa ujinya?</li>
+<li>Sebuah kotak dengan pemanas 30&nbsp;W menyala 70% dari waktunya ketika suhunya 10&nbsp;°C di atas ruangan. Berapa panas yang hilang tiap derajat? Berapa selisih suhu terbesar yang sanggup dijaganya?</li>
+<li>Perbaiki usulan ini: “Koneksi Wi-Fi sebaiknya ditingkatkan.”</li>
+<li>Tentukan bagian artikel untuk setiap kalimat: (i) “Sensor dikalibrasi pada lima titik antara 0 dan 45&nbsp;°C.” (ii) “MAE turun dari 1,27 menjadi 0,10&nbsp;°C.” (iii) “Penurunan itu membuat pemanas menyala pada suhu yang benar.”</li>
+<li>Perbaiki kalimat ini: “Alat ini selalu berhasil mendeteksi semua orang yang lewat.” Datanya 17 dari 20 orang, di pintu kantin, pada siang hari.</li>
+<li>Data 40 dan 44 digambar sebagai batang dengan sumbu yang mulai dari 36. Hitung faktor kebohongannya.</li>
+<li>Hitung faktor kebohongan untuk data pada Contoh 15.13 kalau sumbunya mulai dari 100.</li>
+<li>Judul poster harus terbaca dari jarak 4&nbsp;m. Berapa pt paling kecil ukurannya?</li>
+<li>Huruf isi sebuah poster 18 pt.&nbsp;Sampai jarak berapa huruf itu masih terbaca dengan mudah?</li>
+<li>Tiga cara gagal punya nilai <span class="math inline">\(a\)</span>, <span class="math inline">\(k\)</span>, dan <span class="math inline">\(t\)</span> sebagai berikut: P (3, 4, 2), Q (5, 1, 4), dan R (2, 5, 2). Hitung <span class="math inline">\(N\)</span> masing-masing. Mana yang dibahas paling dahulu?</li>
+<li>Papan Fajar jatuh dua kali karena tegangan, bekerja stabil 15&nbsp;menit, lalu jatuh dua kali lagi. Apakah <code>terlaluSering()</code> menghentikannya?</li>
+<li>Sebuah poster menulis “90% pengguna puas”. Pertanyaan apa yang pertama kali kamu ajukan?</li>
+<li>Kamu menemukan fungsi yang bagus di repositori publik tanpa berkas lisensi. Apa yang boleh dan tidak boleh kamu lakukan?</li>
+<li>Kerjakan juga tujuh kalimat di “Kalimat ini termasuk apa?” pada Subbab <a href="#sec-gejalasebab" class="quarto-xref"><span>15.1</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan</span></summary><div class="kotak-isi">
+<ol>
+<li>Contohnya: “Kalau sensor cahayanya tertutup daun, bacaannya akan rendah di siang hari dan naik lagi begitu daunnya diangkat.” Dan: “Kalau kabel sensornya longgar, bacaannya akan melompat saat kabelnya digoyang.”</li>
+<li><span class="math inline">\((11{,}4 : 12)^2 \approx 90\%\)</span>. Tidak bisa. Pengaruhnya searah, tetapi terlalu kecil, jadi masih ada sebab lain.</li>
+<li>Belum. Rata-ratanya 4,1 dan 4,2&nbsp;detik, sedangkan simpangan baku keduanya sekitar 0,16&nbsp;detik dan kedua kelompok bertumpang tindih. Tulis bahwa selisihnya belum terlihat pada lima percobaan.</li>
+<li>Langkah kedua. Pompa yang menyala memang terlihat bersamaan dengan OLED yang kosong, tetapi pompa yang rusak belum diperiksa. Ujinya: ukur tegangan 5&nbsp;V dan arus pompa saat pompanya menyala.</li>
+<li><span class="math inline">\(0{,}7 \cdot 30 : 10 = 2{,}1\)</span>&nbsp;W tiap derajat. Selisih terbesarnya <span class="math inline">\(30 : 2{,}1 \approx 14{,}3\)</span>&nbsp;°C.</li>
+<li>Contohnya: “Pindahkan router 5&nbsp;m lebih dekat ke gudang. Kuat sinyalnya diperkirakan naik dari −81 menjadi di atas −70 dBm, dan keandalan kirim data di atas 99%. Diperiksa dengan 240 laporan selama empat jam.”</li>
+<li>(i) Metode. (ii) Hasil. (iii) Pembahasan.</li>
+<li>Contohnya: “Di pintu kantin pada siang hari, alat ini mendeteksi 17 dari 20 orang yang lewat.”</li>
+<li>Di gambar, batangnya 4 dan 8, jadi naik 100%. Di data naik 10%. Maka <span class="math inline">\(F = 100 : 10 = 10\)</span>.</li>
+<li>Di gambar, batangnya 75 dan 85, jadi naik 13,3%. Maka <span class="math inline">\(F = 13{,}3 : 5{,}7 \approx 2{,}3\)</span>.</li>
+<li><span class="math inline">\(4000 : 344 \approx 11{,}6\)</span>&nbsp;mm, dan <span class="math inline">\(11{,}6 : (0{,}353 \cdot 0{,}7) \approx 47\)</span> pt.</li>
+<li>Tinggi huruf besarnya <span class="math inline">\(18 \cdot 0{,}353 \cdot 0{,}7 \approx 4{,}4\)</span>&nbsp;mm, jadi jaraknya <span class="math inline">\(4{,}4 \cdot 344 \approx 1500\)</span>&nbsp;mm, yaitu 1,5&nbsp;m.</li>
+<li>P 24, Q 20, dan R 20. Q dibahas paling dahulu, karena akibatnya bernilai 5, walaupun angka prioritasnya bukan yang terbesar.</li>
+<li>Tidak. Sesudah 10&nbsp;menit stabil, hitungannya kembali ke nol, jadi paling banyak ia mencapai dua. Sebabnya tetap tercatat setiap kali, dan itulah yang perlu dibaca.</li>
+<li>Berapa orang yang ditanya, dan siapa mereka? Sembilan dari sepuluh teman sekelas berbeda artinya dengan 900 dari 1.000 pengunjung.</li>
+<li>Kamu boleh melihat dan mempelajarinya. Kamu tidak boleh menyalinnya tanpa izin. Mintalah izin kepada pembuatnya, atau tulis sendiri.</li>
+<li>(1) Gejala. (2) Hipotesis. (3) Pendapat. (4) Hasil uji. (5) Gejala. (6) Hipotesis. (7) Hasil uji.</li>
+</ol>
+</div></details>
+</section>
+<section id="sesudah-bab-ini" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="sesudah-bab-ini">Sesudah bab ini</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dengan sekat selebar telapak tangan, kotak penetas itu bekerja di gudang Paman sampai telurnya siap. Pada suatu pagi, terdengar bunyi kecil dari dalamnya. Enam dari delapan telur menetas. Fajar menulis angka itu apa adanya, lengkap dengan tanggalnya, lalu mulai bertanya mengapa dua yang lain tidak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Anak ayam keluar dari cangkang telur di dalam kotak penetas"><img src="assets/img/il15-menetas.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Pada minggu ke-1, sistem tertanam mungkin hanya sebuah istilah bagimu. Sekarang kamu bisa memilih sensor, menghitung arusnya, menulis keputusannya, merakitnya dengan rapi, mengujinya di tempat yang sebenarnya, dan mengatakan dengan jujur di mana ia gagal. Kemampuan yang terakhir itu yang paling jarang, dan yang paling dicari.</p>
+<p>Sampai bertemu di Demo Day.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="tufte2001">Tufte (<a href="bab01.html#ref-tufte2001" role="doc-biblioref">2001</a>)</span> tentang grafik yang jujur, dan <span class="citation" data-cites="card2017">Card (<a href="bab01.html#ref-card2017" role="doc-biblioref">2017</a>)</span> tentang batas metode Lima Mengapa.</p>
+</section>
+<section id="daftar-pustaka-bab-15" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-15">Daftar Pustaka Bab 15</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-asq-fmea" class="csl-entry" role="listitem">
+American Society for Quality. t.t. <span>“<span>Failure Mode and Effects Analysis (FMEA)</span>.”</span> Diakses 31 Desember 2026. <a href="https://asq.org/quality-resources/fmea">https://asq.org/quality-resources/fmea</a>.
+</div>
+<div id="ref-card2017" class="csl-entry" role="listitem">
+Card, Alan J. 2017. <span>“<span>The Problem with ’5 Whys’</span>.”</span> <em>BMJ Quality &amp; Safety</em> 26 (8): 671–77. <a href="https://doi.org/10.1136/bmjqs-2016-005849">https://doi.org/10.1136/bmjqs-2016-005849</a>.
+</div>
+<div id="ref-cope-ai" class="csl-entry" role="listitem">
+Committee on Publication Ethics. 2023. <span>“<span>Authorship and AI Tools: COPE Position Statement</span>.”</span> <a href="https://publicationethics.org/cope-position-statements/ai-author">https://publicationethics.org/cope-position-statements/ai-author</a>.
+</div>
+<div id="ref-espressif-reset" class="csl-entry" role="listitem">
+Espressif Systems. t.t. <span>“<span>Miscellaneous System APIs</span>.”</span> Diakses 31 Desember 2026. <a href="https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/system/system.html">https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/system/system.html</a>.
+</div>
+<div id="ref-jodens" class="csl-entry" role="listitem">
+Fakultas Komputer Universitas Universal. t.t. <span>“<span>JoDENS: Journal of Digital Ecosystem for Natural Sustainability</span>.”</span> Diakses 31 Desember 2026. <a href="https://journal.uvers.ac.id/index.php/jodens">https://journal.uvers.ac.id/index.php/jodens</a>.
+</div>
+<div id="ref-choosealicense" class="csl-entry" role="listitem">
+GitHub. t.t. <span>“<span>No License</span>.”</span> Diakses 31 Desember 2026. <a href="https://choosealicense.com/no-permission/">https://choosealicense.com/no-permission/</a>.
+</div>
+<div id="ref-nist-acuity" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. 2006. <span>“<span>Standards for Visual Acuity</span>.”</span> <a href="https://www.nist.gov/system/files/documents/el/isd/ks/Visual_Acuity_Standards_1.pdf">https://www.nist.gov/system/files/documents/el/isd/ks/Visual_Acuity_Standards_1.pdf</a>.
+</div>
+<div id="ref-ohno1988" class="csl-entry" role="listitem">
+Ohno, Taiichi. 1988. <em><span>Toyota Production System: Beyond Large-Scale Production</span></em>. Productivity Press.
+</div>
+<div id="ref-tufte2001" class="csl-entry" role="listitem">
+Tufte, Edward R. 2001. <em><span>The Visual Display of Quantitative Information</span></em>. 2 ed. Graphics Press.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab14.html" class="pagination-link" aria-label="Keluar dari Lab: Uji di Dunia Nyata">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./lampiran-a.html" class="pagination-link" aria-label="Lembar Rumus">
+        <span class="nav-page-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,2587 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>13&nbsp; Sensormu Bohong? Kalibrasi! – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab14.html" rel="next">
+<link href="./bab12.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab13.html"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-duajawaban" id="toc-sec-duajawaban" class="nav-link active" data-scroll-target="#sec-duajawaban"><span class="header-section-number">13.1</span> Dua sensor, dua jawaban</a></li>
+  <li><a href="#sec-tigabentuk" id="toc-sec-tigabentuk" class="nav-link" data-scroll-target="#sec-tigabentuk"><span class="header-section-number">13.2</span> Offset, gain, dan lengkung</a></li>
+  <li><a href="#sec-duatitik" id="toc-sec-duatitik" class="nav-link" data-scroll-target="#sec-duatitik"><span class="header-section-number">13.3</span> Koreksi satu titik dan dua titik</a></li>
+  <li><a href="#sec-regresigaris" id="toc-sec-regresigaris" class="nav-link" data-scroll-target="#sec-regresigaris"><span class="header-section-number">13.4</span> Regresi: garis dari banyak titik</a></li>
+  <li><a href="#sec-metrikgalat" id="toc-sec-metrikgalat" class="nav-link" data-scroll-target="#sec-metrikgalat"><span class="header-section-number">13.5</span> Bias, MAE, dan RMSE</a></li>
+  <li><a href="#sec-kalibrasiotomatis" id="toc-sec-kalibrasiotomatis" class="nav-link" data-scroll-target="#sec-kalibrasiotomatis"><span class="header-section-number">13.6</span> Kalibrasi yang mengerjakan dirinya sendiri</a></li>
+  <li><a href="#sec-keputusangeser" id="toc-sec-keputusangeser" class="nav-link" data-scroll-target="#sec-keputusangeser"><span class="header-section-number">13.7</span> Galat yang mengubah keputusan</a></li>
+  <li><a href="#sec-airesair" id="toc-sec-airesair" class="nav-link" data-scroll-target="#sec-airesair"><span class="header-section-number">13.8</span> Praktik 1: dua sensor suhu di air es dan air hangat</a></li>
+  <li><a href="#sec-kalibrasiproyek" id="toc-sec-kalibrasiproyek" class="nav-link" data-scroll-target="#sec-kalibrasiproyek"><span class="header-section-number">13.9</span> Praktik 2: mengalibrasi sensor proyekmu</a></li>
+  <li><a href="#sec-konstantaflash" id="toc-sec-konstantaflash" class="nav-link" data-scroll-target="#sec-konstantaflash"><span class="header-section-number">13.10</span> Praktik 3: konstanta yang bertahan saat listrik padam</a></li>
+  <li><a href="#sec-metrologi" id="toc-sec-metrologi" class="nav-link" data-scroll-target="#sec-metrologi"><span class="header-section-number">13.11</span> Bahasa para pengukur (baca mandiri)</a></li>
+  <li><a href="#sec-kuadratterkecil" id="toc-sec-kuadratterkecil" class="nav-link" data-scroll-target="#sec-kuadratterkecil"><span class="header-section-number">13.12</span> Dari mana rumus regresi berasal (baca mandiri)</a></li>
+  <li><a href="#sec-giroskop" id="toc-sec-giroskop" class="nav-link" data-scroll-target="#sec-giroskop"><span class="header-section-number">13.13</span> Giroskop yang berputar saat diam (baca mandiri)</a></li>
+  <li><a href="#sec-loadcell" id="toc-sec-loadcell" class="nav-link" data-scroll-target="#sec-loadcell"><span class="header-section-number">13.14</span> Tare pada sel beban (baca mandiri)</a></li>
+  <li><a href="#sec-rangkuman13" id="toc-sec-rangkuman13" class="nav-link" data-scroll-target="#sec-rangkuman13"><span class="header-section-number">13.15</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham13" id="toc-sec-cek-paham13" class="nav-link" data-scroll-target="#sec-cek-paham13"><span class="header-section-number">13.16</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan13" id="toc-sec-latihan13" class="nav-link" data-scroll-target="#sec-latihan13"><span class="header-section-number">13.17</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-14" id="toc-selanjutnya-di-bab-14" class="nav-link" data-scroll-target="#selanjutnya-di-bab-14">Selanjutnya di Bab 14</a></li>
+  <li><a href="#daftar-pustaka-bab-13" id="toc-daftar-pustaka-bab-13" class="nav-link" data-scroll-target="#daftar-pustaka-bab-13">Daftar Pustaka Bab 13</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab13" class="quarto-section-identifier"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab13-pembuka.png" class="img-fluid" alt="Ilustrasi: di kiri, segelas air es dan segelas air hangat, masing-masing berisi dua termistor dan satu termometer acuan. Kedua termistor menunjukkan angka yang berbeda. Di kanan, sebuah penggaris menarik garis lurus melewati lima titik di papan grafik, dan Seno berdiri di sampingnya."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 13</span></div><div class="kotak-isi">
+<p>Setelah membaca bab ini, kamu mampu menganalisis galat sensor terhadap acuan, menentukan koreksinya dari data, dan menjelaskan pengaruhnya pada keputusan sistemmu <em>(Sub-CPMK 123, tingkat C4, menganalisis)</em>.</p>
+<ul>
+<li>Teori di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-duajawaban" class="quarto-xref"><span>13.1</span></a> sampai <a href="#sec-keputusangeser" class="quarto-xref"><span>13.7</span></a>.</li>
+<li>Praktik di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-airesair" class="quarto-xref"><span>13.8</span></a> sampai <a href="#sec-konstantaflash" class="quarto-xref"><span>13.10</span></a>, yaitu mengalibrasi dua sensor suhu, mengalibrasi sensor proyekmu, lalu menyimpan hasilnya.</li>
+<li>Baca mandiri (sekitar 120&nbsp;menit): Subbab <a href="#sec-metrologi" class="quarto-xref"><span>13.11</span></a> sampai <a href="#sec-loadcell" class="quarto-xref"><span>13.14</span></a>, serta Latihan.</li>
+<li>Hasil minggu ini: Tugas 5 bagian 1A dan 1B.</li>
+</ul>
+</div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menguji sensormu dengan acuan yang lebih baik</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua sensor di samping satu termometer acuan"><img src="assets/img/il13-banding-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menghitung garis koreksi dari datamu sendiri</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik-titik data dan garis lurus yang melewatinya"><img src="assets/img/il13-garis-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membuktikan bahwa galatnya memang turun</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang galat tinggi menjadi batang galat rendah"><img src="assets/img/il13-turun-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menyimpan koreksinya supaya bertahan saat listrik padam</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua angka disimpan ke dalam chip"><img src="assets/img/il13-flash-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setelah rakitannya rapi, Fajar menambah termistor kedua di kotak penetas sebagai cadangan. Keduanya berasal dari kantong yang sama dan ditempelkan berdampingan. Sensor A menunjukkan 38,6&nbsp;°C. Sensor B menunjukkan 37,4&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak penetas dengan dua layar, satu menunjukkan 38,6 dan satu lagi 37,4"><img src="assets/img/il13-duaangka.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>“Ambil saja tengahnya,” kata Fajar. Tengahnya 38,0. Wulan menaruh termometer acuan dari lab di antara kedua sensor itu, lalu menunggu. Angkanya berhenti di 37,0. Kedua sensor meleset, dan tengahnya pun meleset.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Fajar menunjuk angka 38,0 di antara dua angka lainnya"><img src="assets/img/il13-ditengah.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Bab 10 mengajari sensormu untuk tenang. Bab ini mengajarinya untuk benar. Keduanya tidak sama: sensor A sangat tenang, dan setiap kali ditanya ia mengulang angka yang salah.</p>
+<section id="sec-duajawaban" class="level2" data-number="13.1">
+<h2 data-number="13.1" class="anchored" data-anchor-id="sec-duajawaban"><span class="header-section-number">13.1</span> Dua sensor, dua jawaban</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pita ukur penjahit yang sudah bertahun-tahun ditarik menjadi sedikit lebih panjang. Pita itu tidak bisa memeriksa dirinya sendiri. Yang bisa memeriksanya hanya penggaris yang lebih dipercaya. Sensor juga begitu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pita ukur penjahit yang sudah molor di sebelah penggaris baja"><img src="assets/img/il13-penjahit.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.1 (Acuan dan kalibrasi)</span></div><div class="kotak-isi">
+<p><strong>Acuan</strong> (<em>reference</em>) adalah alat atau keadaan yang nilainya lebih dipercaya daripada sensormu. <strong>Kalibrasi</strong> (<em>calibration</em>) adalah membandingkan bacaan sensor dengan acuan, lalu memakai hubungan di antara keduanya untuk mendapat hasil ukur dari bacaan itu.</p>
+<p>Sumber: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, butir 2.39)</span>, disederhanakan.</p>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.2 (Galat)</span></div><div class="kotak-isi">
+<p><strong>Galat</strong> (<em>error</em>) sebuah bacaan adalah bacaan sensor dikurangi nilai acuan:</p>
+<p><span class="math display">\[e = x - y.\]</span></p>
+<p>Galat yang positif berarti sensornya membaca terlalu tinggi.</p>
+<p>Sumber: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, butir 2.16)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.1 (Tengahnya dua sensor yang meleset)</span></div><div class="kotak-isi">
+<p>Sensor A menunjukkan 38,6&nbsp;°C dan sensor B menunjukkan 37,4&nbsp;°C, sedangkan acuannya 37,0&nbsp;°C. Hitung galat keduanya, dan galat rata-ratanya.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Galat A adalah <span class="math inline">\(38{,}6 - 37{,}0 = 1{,}6\)</span>&nbsp;°C, dan galat B adalah <span class="math inline">\(0{,}4\)</span>&nbsp;°C. Rata-rata bacaannya 38,0&nbsp;°C, jadi galatnya <span class="math inline">\(1{,}0\)</span>&nbsp;°C, lebih buruk daripada sensor B sendirian. Rata-rata hanya menolong kalau galatnya kadang positif dan kadang negatif. Di sini keduanya positif.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga anak panah di sebelah kanan pusat, tidak ada yang tepat"><img src="assets/img/il13-tigapanah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.2 (Dua termistor dari kantong yang sama)</span></div><div class="kotak-isi">
+<p>Termistor 10&nbsp;kΩ dijual dengan toleransi 5%. Sebuah termistor ternyata berhambatan 10,5&nbsp;kΩ pada 25&nbsp;°C, sedangkan programmu menganggapnya 10&nbsp;kΩ. Berapa suhu yang ditampilkan saat suhu sebenarnya 25&nbsp;°C?</p>
+<p><strong>Penyelesaian.</strong> Kita memakai bentuk kedua Sifat 6.1 dengan <span class="math inline">\(B = 3950\)</span>&nbsp;K.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\ln(10{,}5 : 10) = 0{,}0488\)</span></td>
+<td style="text-align: left;">Hambatan sebenarnya, dibagi yang dianggap program.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0{,}0488 : 3950 = 0{,}00001235\)</span></td>
+<td style="text-align: left;">Dibagi <span class="math inline">\(B\)</span>.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\frac{1}{298{,}15} + 0{,}00001235 = 0{,}00336637\)</span></td>
+<td style="text-align: left;">Penyebut pada Sifat 6.1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(1 : 0{,}00336637 - 273{,}15 \approx 23{,}9\)</span>&nbsp;°C</td>
+<td style="text-align: left;">Galatnya sekitar <span class="math inline">\(-1{,}1\)</span>&nbsp;°C.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Termistor yang hambatannya 9,5&nbsp;kΩ meleset 1,2&nbsp;°C ke arah sebaliknya. Dua termistor yang sama-sama memenuhi janji pabriknya bisa berselisih lebih dari 2&nbsp;°C. Tidak ada yang rusak, dan tidak ada yang bohong. Mereka hanya belum dikenalkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kantong berisi termistor yang ukurannya sedikit berbeda"><img src="assets/img/il13-kantong.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-tigabentuk" class="level2" data-number="13.2">
+<h2 data-number="13.2" class="anchored" data-anchor-id="sec-tigabentuk"><span class="header-section-number">13.2</span> Offset, gain, dan lengkung</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dokter tidak memberi obat sebelum tahu penyakitnya. Galat sensor punya tiga bentuk yang berulang, dan setiap bentuk punya obatnya sendiri. Untuk mengenalinya, gambar bacaan terhadap acuan, lalu bandingkan dengan garis yang seharusnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dokter mendengarkan sensor dengan stetoskop"><img src="assets/img/il13-dokter.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.3 (Offset, gain, dan ketidaklinearan)</span></div><div class="kotak-isi">
+<p><strong>Offset</strong> adalah galat yang besarnya sama di semua nilai. <strong>Galat gain</strong> (<em>gain error</em>) adalah galat yang bertambah sebanding dengan nilainya. <strong>Ketidaklinearan</strong> (<em>nonlinearity</em>) adalah penyimpangan dari garis lurus yang tidak bisa dihilangkan dengan mengubah offset dan gain.</p>
+<p>Sumber: disusun dari <span class="citation" data-cites="fraden2016">Fraden (<a href="bab01.html#ref-fraden2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bentuknya bisa dilihat pada <a href="#fig-tigabentuk" class="quarto-xref">Gambar&nbsp;<span>13.1</span></a>, dan bisa juga dibaca dari tabel galat. Galat yang sama terus berarti offset. Galat yang naik teratur berarti gain. Galat yang naik lalu turun lagi berarti lengkung.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua tabel kecil: galat yang sama terus, dan galat yang membesar"><img src="assets/img/il13-bacabentuk.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-tigabentuk" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Tiga grafik bacaan terhadap acuan. Pada offset, garis tebal sejajar di atas garis putus-putus. Pada gain, kedua garis bertemu di nol lalu makin berjauhan. Pada lengkung, keduanya bertemu di kedua ujung, dan garis tebal melengkung ke atas di tengah.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tigabentuk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tigabentuk.svg" class="img-fluid figure-img" alt="Tiga grafik bacaan terhadap acuan. Pada offset, garis tebal sejajar di atas garis putus-putus. Pada gain, kedua garis bertemu di nol lalu makin berjauhan. Pada lengkung, keduanya bertemu di kedua ujung, dan garis tebal melengkung ke atas di tengah.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tigabentuk-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.1: Tiga bentuk galat. Garis putus-putus adalah sensor yang sempurna, dan garis tebal adalah sensor yang meleset.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.3 (Penyakit sensor A dan sensor B)</span></div><div class="kotak-isi">
+<p>Kedua sensor dicelupkan bersama di lima suhu. Bentuk galat apa yang dimiliki masing-masing?</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Acuan (°C)</th>
+<th style="text-align: center;">0,0</th>
+<th style="text-align: center;">10,0</th>
+<th style="text-align: center;">20,0</th>
+<th style="text-align: center;">30,0</th>
+<th style="text-align: center;">40,0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sensor A</td>
+<td style="text-align: center;">0,6</td>
+<td style="text-align: center;">10,7</td>
+<td style="text-align: center;">21,1</td>
+<td style="text-align: center;">31,5</td>
+<td style="text-align: center;">41,6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor B</td>
+<td style="text-align: center;">0,4</td>
+<td style="text-align: center;">10,3</td>
+<td style="text-align: center;">20,5</td>
+<td style="text-align: center;">30,4</td>
+<td style="text-align: center;">40,4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Penyelesaian.</strong> Hitung dahulu galatnya.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Galat (°C)</th>
+<th style="text-align: center;">0,0</th>
+<th style="text-align: center;">10,0</th>
+<th style="text-align: center;">20,0</th>
+<th style="text-align: center;">30,0</th>
+<th style="text-align: center;">40,0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">sensor A</td>
+<td style="text-align: center;">0,6</td>
+<td style="text-align: center;">0,7</td>
+<td style="text-align: center;">1,1</td>
+<td style="text-align: center;">1,5</td>
+<td style="text-align: center;">1,6</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor B</td>
+<td style="text-align: center;">0,4</td>
+<td style="text-align: center;">0,3</td>
+<td style="text-align: center;">0,5</td>
+<td style="text-align: center;">0,4</td>
+<td style="text-align: center;">0,4</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Galat B hampir sama di semua suhu, jadi penyakitnya offset sekitar 0,4&nbsp;°C. Galat A tidak nol di 0&nbsp;°C dan membesar bersama suhunya, jadi A punya offset dan galat gain sekaligus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua deret batang: A makin tinggi, B rata"><img src="assets/img/il13-duagalat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Penyakit apa ini?">
+<script type="application/json">
+{"opsi": {"a": "Offset", "b": "Gain", "c": "Lengkung", "d": "Derau"},
+ "soal": [
+  {"q": "Timbangan kosong menunjukkan 12 g, dan beban 500 g menunjukkan 512 g", "a": "a", "why": "Lebihnya selalu 12 g, dengan atau tanpa beban."},
+  {"q": "Sensor jarak menunjukkan 10,2 cm pada 10 cm, dan 102 cm pada 100 cm", "a": "b", "why": "Lebihnya 2% dari nilainya, jadi membesar bersama jaraknya."},
+  {"q": "Tepat pada 0 °C dan 50 °C, tetapi lebih 2 °C pada 25 °C", "a": "c", "why": "Kedua ujungnya sudah benar, jadi garis lurus tidak bisa menghilangkan galat di tengah."},
+  {"q": "Bacaannya melompat antara 24,6 dan 25,4 di sekitar nilai yang benar", "a": "d", "why": "Rata-ratanya benar. Obatnya filter dari Bab 10, bukan kalibrasi."},
+  {"q": "Giroskop yang diam menunjukkan −2 derajat tiap detik", "a": "a", "why": "Nilai yang seharusnya nol bergeser ke −2."},
+  {"q": "Galatnya 0 pada 0 °C, 1 °C pada 25 °C, dan 2 °C pada 50 °C", "a": "b", "why": "Galatnya sebanding dengan suhunya."},
+  {"q": "Angka ADC sudah mentok di 4095 sebelum sensornya mencapai ujung rentangnya", "a": "c", "why": "Di daerah itu bacaannya berhenti naik. Hindari daerahnya, karena tidak ada koreksi yang bisa menebak nilainya."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-duatitik" class="level2" data-number="13.3">
+<h2 data-number="13.3" class="anchored" data-anchor-id="sec-duatitik"><span class="header-section-number">13.3</span> Koreksi satu titik dan dua titik</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Jam dinding yang selalu lebih cepat lima menit cukup diputar mundur lima menit. Itulah kalibrasi satu titik: galat diukur di satu keadaan, lalu dikurangkan dari semua bacaan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jam dinding diputar mundur lima menit"><img src="assets/img/il13-jammajumundur.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.4 (Satu titik untuk dua sensor)</span></div><div class="kotak-isi">
+<p>Pada 37,0&nbsp;°C, sensor A menunjukkan 38,6 dan sensor B menunjukkan 37,4. Koreksi keduanya dengan satu titik itu. Lalu periksa hasilnya di air es dengan data Contoh 13.3.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Koreksi A adalah <span class="math inline">\(x - 1{,}6\)</span>, dan koreksi B adalah <span class="math inline">\(x - 0{,}4\)</span>. Di air es, B menjadi <span class="math inline">\(0{,}4 - 0{,}4 = 0{,}0\)</span>&nbsp;°C, jadi tepat. Sebaliknya, A menjadi <span class="math inline">\(0{,}6 - 1{,}6 = -1{,}0\)</span>&nbsp;°C. Satu titik menyembuhkan offset, tetapi galat gain masih tertinggal. Kalau kotakmu hanya bekerja di sekitar 37&nbsp;°C, sisanya kecil dan satu titik sudah cukup.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis A tepat di satu titik dan menjauh di ujung lain, garis B tepat di mana-mana"><img src="assets/img/il13-satutitik.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dua paku menentukan satu garis lurus. Kalau sensor diukur di dua keadaan yang berjauhan, offset dan gain-nya didapat sekaligus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Benang lurus direntangkan di antara dua paku"><img src="assets/img/il13-duapaku.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.1 (Koreksi dua titik)</span></div><div class="kotak-isi">
+<p>Kalau sensor menunjukkan <span class="math inline">\(x_1\)</span> dan <span class="math inline">\(x_2\)</span> pada acuan <span class="math inline">\(y_1\)</span> dan <span class="math inline">\(y_2\)</span>, bacaan <span class="math inline">\(x\)</span> dikoreksi dengan</p>
+<p><span class="math display">\[y = m\,x + c, \qquad m = \frac{y_2 - y_1}{x_2 - x_1}, \qquad c = y_1 - m\,x_1.\]</span></p>
+<p>Sumber: persamaan garis lurus melalui dua titik. Cara ini tepat kalau hubungan bacaan dan acuannya lurus.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.5 (Sensor A dengan dua titik)</span></div><div class="kotak-isi">
+<p>Pakai titik 0,0&nbsp;°C dan 40,0&nbsp;°C dari Contoh 13.3 untuk mengoreksi sensor A. Lalu koreksi bacaan 38,6.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(m = (40{,}0 - 0{,}0) : (41{,}6 - 0{,}6) = 0{,}976\)</span></td>
+<td style="text-align: left;">Bacaannya terlalu lebar, jadi <span class="math inline">\(m\)</span> di bawah 1.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c = 0{,}0 - 0{,}976 \cdot 0{,}6 = -0{,}59\)</span>&nbsp;°C</td>
+<td style="text-align: left;">Menggeser titik nolnya.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0{,}976 \cdot 38{,}6 - 0{,}59 \approx 37{,}1\)</span>&nbsp;°C</td>
+<td style="text-align: left;">Acuannya 37,0&nbsp;°C.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Galat pada 37&nbsp;°C turun dari 1,6 menjadi 0,1&nbsp;°C hanya dengan satu perkalian dan satu penjumlahan. Koreksi itu seperti kacamata. Matanya tidak berubah, tetapi yang dilihatnya menjadi benar.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sensor memakai kacamata, dan angkanya menjadi jelas"><img src="assets/img/il13-kacamata.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.6 (Dua titik yang terlalu berdekatan)</span></div><div class="kotak-isi">
+<p>Dimas malas membuat air es. Ia memakai 30,0&nbsp;°C dengan bacaan 31,5 dan 32,0&nbsp;°C dengan bacaan 33,4. Berapa hasil koreksinya di air es, tempat sensor A menunjukkan 0,6?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Gain-nya <span class="math inline">\(m = 2{,}0 : 1{,}9 = 1{,}053\)</span> dan offset-nya <span class="math inline">\(c = 30{,}0 - 1{,}053 \cdot 31{,}5 = -3{,}2\)</span>. Di air es hasilnya <span class="math inline">\(1{,}053 \cdot 0{,}6 - 3{,}2 \approx -2{,}5\)</span>&nbsp;°C, lebih buruk daripada tanpa koreksi. Pembulatan 0,1&nbsp;°C pada titik yang berjarak 2&nbsp;°C sudah cukup untuk memiringkan seluruh garis. Pilih dua titik di dekat kedua ujung daerah kerjamu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis panjang ditarik dari dua titik yang berdekatan dan ujungnya meleset jauh"><img src="assets/img/il13-penggarispendek.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.7 (Tepat di ujung, meleset di tengah)</span></div><div class="kotak-isi">
+<p>Sensor lain menunjukkan 0,0; 11,6; 22,4; 32,4; 41,6; dan 50,0 pada acuan 0, 10, 20, 30, 40, dan 50&nbsp;°C. Apa yang dilakukan koreksi dua titik dengan 0 dan 50&nbsp;°C?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kedua titik itu sudah tepat, jadi <span class="math inline">\(m = 1\)</span> dan <span class="math inline">\(c = 0\)</span>, dan tidak ada yang berubah. Di tengah, sensor tetap terlalu tinggi 2,4&nbsp;°C. Ada dua obat. Pertama, persempit daerahnya: dengan titik 30 dan 40&nbsp;°C, daerah di antaranya hampir lurus. Kedua, pakai rumus yang sesuai dengan sensornya, seperti persamaan beta untuk termistor.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Busur panah: talinya lurus, kayunya melengkung"><img src="assets/img/il13-busur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-regresigaris" class="level2" data-number="13.4">
+<h2 data-number="13.4" class="anchored" data-anchor-id="sec-regresigaris"><span class="header-section-number">13.4</span> Regresi: garis dari banyak titik</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setiap titik ukur membawa sedikit kesalahan, jadi lima titik hampir tidak pernah tepat segaris. Koreksi dua titik percaya penuh pada dua titik saja. <strong>Regresi linear</strong> mendengarkan semuanya, lalu menarik garis yang jaraknya paling kecil secara keseluruhan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Orang berdiri berserakan, dan sebuah garis ditarik di tengah mereka"><img src="assets/img/il13-lapanganbola.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.2 (Garis kuadrat terkecil)</span></div><div class="kotak-isi">
+<p>Untuk <span class="math inline">\(n\)</span> pasangan bacaan <span class="math inline">\(x_i\)</span> dan acuan <span class="math inline">\(y_i\)</span> dengan rata-rata <span class="math inline">\(\bar{x}\)</span> dan <span class="math inline">\(\bar{y}\)</span>, garis <span class="math inline">\(y = m\,x + c\)</span> yang jumlah kuadrat selisihnya paling kecil mempunyai</p>
+<p><span class="math display">\[m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}, \qquad c = \bar{y} - m\,\bar{x}.\]</span></p>
+<p>Sumber: <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">t.t.</a>, Subbab 4.4.3.1)</span>. Asalnya diturunkan pada Subbab <a href="#sec-kuadratterkecil" class="quarto-xref"><span>13.12</span></a>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.8 (Regresi sensor A dengan tangan)</span></div><div class="kotak-isi">
+<p>Hitung garis koreksi sensor A dari kelima titik Contoh 13.3.</p>
+<p><strong>Penyelesaian.</strong> Rata-rata bacaannya <span class="math inline">\(\bar{x} = 105{,}5 : 5 = 21{,}1\)</span>, dan rata-rata acuannya <span class="math inline">\(\bar{y} = 20{,}0\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;"><span class="math inline">\(x_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(x_i - \bar{x}\)</span></th>
+<th style="text-align: center;"><span class="math inline">\(y_i - \bar{y}\)</span></th>
+<th style="text-align: center;">hasil kali</th>
+<th style="text-align: center;">kuadrat <span class="math inline">\(x_i - \bar{x}\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">0,6</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">−20,5</td>
+<td style="text-align: center;">−20</td>
+<td style="text-align: center;">410</td>
+<td style="text-align: center;">420,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">10,7</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">−10,4</td>
+<td style="text-align: center;">−10</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">108,16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">21,1</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">31,5</td>
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">10,4</td>
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">104</td>
+<td style="text-align: center;">108,16</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">41,6</td>
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">20,5</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">410</td>
+<td style="text-align: center;">420,25</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;">jumlah</td>
+<td style="text-align: center;">1028</td>
+<td style="text-align: center;">1056,82</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Jadi, <span class="math inline">\(m = 1028 : 1056{,}82 \approx 0{,}973\)</span> dan <span class="math inline">\(c = 20{,}0 - 0{,}973 \cdot 21{,}1 \approx -0{,}53\)</span>. Kalau <span class="math inline">\(m\)</span> tidak dibulatkan dahulu, <span class="math inline">\(c = -0{,}52\)</span>, dan angka itulah yang kita pakai. Bacaan 38,6 menjadi <span class="math inline">\(0{,}973 \cdot 38{,}6 - 0{,}52 \approx 37{,}0\)</span>&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kertas hitungan dengan dua jumlah yang dibagi"><img src="assets/img/il13-hitungregresi.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kamu tidak perlu mengerjakannya dengan tangan setiap kali. Di lembar kerja, tulis bacaan di kolom A dan acuan di kolom B, lalu pakai <code>=SLOPE(B2:B6,A2:A6)</code> untuk <span class="math inline">\(m\)</span> dan <code>=INTERCEPT(B2:B6,A2:A6)</code> untuk <span class="math inline">\(c\)</span>. Acuan ditulis lebih dahulu. Kalau tertukar, yang kamu dapat adalah garis kebalikannya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lembar kerja dengan dua kolom dan dua rumus"><img src="assets/img/il13-spreadsheet.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Laboratorium Kalibrasi (sekitar 10 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Ukur sensor misterius itu di dua suhu yang berjauhan, lalu pilih koreksi dua titik. Catat MAE-nya.</li>
+<li>Ambil sensor yang sama, tetapi pakai dua suhu yang berdekatan. Apa yang terjadi pada ujung daerahnya?</li>
+<li>Tambahkan titik sampai lima, lalu pakai regresi. Apakah MAE-nya turun?</li>
+<li>Tekan “sensor baru” dan tebak bentuk galatnya sebelum membuka jawabannya.</li>
+</ol>
+<div class="sim" data-sim="labkalibrasi"></div>
+</div></div>
+</section>
+<section id="sec-metrikgalat" class="level2" data-number="13.5">
+<h2 data-number="13.5" class="anchored" data-anchor-id="sec-metrikgalat"><span class="header-section-number">13.5</span> Bias, MAE, dan RMSE</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>“Galatnya kecil” belum menjawab apa pun. Seberapa kecil, dan kecil menurut siapa? Tiga angka berikut meringkas semua galatmu, dan masing-masing menjawab pertanyaan yang berbeda.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rapor sensor dengan tiga baris nilai"><img src="assets/img/il13-rapor.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.4 (Bias, MAE, dan RMSE)</span></div><div class="kotak-isi">
+<p>Untuk <span class="math inline">\(n\)</span> galat <span class="math inline">\(e_1\)</span> sampai <span class="math inline">\(e_n\)</span>:</p>
+<p><span class="math display">\[\text{bias} = \frac{1}{n}\sum e_i, \qquad \text{MAE} = \frac{1}{n}\sum |e_i|, \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum e_i^2}.\]</span></p>
+<p><strong>Bias</strong> adalah rata-rata galat beserta tandanya. <strong>MAE</strong> (<em>mean absolute error</em>) adalah rata-rata besarnya galat tanpa tanda. <strong>RMSE</strong> (<em>root mean square error</em>) adalah akar dari rata-rata kuadrat galat, sehingga galat yang besar lebih berpengaruh.</p>
+<p>Sumber: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, butir 2.18)</span> untuk bias, dan <span class="citation" data-cites="willmott2005">Willmott dan Matsuura (<a href="bab01.html#ref-willmott2005" role="doc-biblioref">2005</a>)</span> untuk MAE dan RMSE.</p>
+</div></div>
+<div id="tbl-metrikgalat" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-metrikgalat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;13.1: Tiga metrik galat
+</figcaption>
+<div aria-describedby="tbl-metrikgalat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 40%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Metrik</th>
+<th style="text-align: left;">Pertanyaan yang dijawab</th>
+<th style="text-align: left;">Kalau besar, artinya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">bias</td>
+<td style="text-align: left;">ke arah mana sensornya meleset?</td>
+<td style="text-align: left;">ada offset yang bisa dikoreksi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">MAE</td>
+<td style="text-align: left;">seberapa jauh melesetnya, biasanya?</td>
+<td style="text-align: left;">bacaannya jauh dari acuan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">RMSE</td>
+<td style="text-align: left;">adakah galat yang sangat besar?</td>
+<td style="text-align: left;">jauh di atas MAE berarti ada beberapa bacaan yang sangat meleset</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Mengerjakan ulang soal yang kuncinya sudah dibaca tidak membuktikan apa pun. Garis koreksi juga begitu. Garis itu dibuat dari lima titik tadi, jadi pasti cocok di sana. Ujilah dengan titik yang belum pernah dilihatnya, yang disebut <strong>titik uji</strong>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Soal latihan di kiri, soal ujian yang berbeda di kanan"><img src="assets/img/il13-ujianbeda.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.9 (Sebelum koreksi)</span></div><div class="kotak-isi">
+<p>Sensor A diukur lagi pada tiga suhu lain: acuan 15,0; 25,0; dan 37,0&nbsp;°C, dengan bacaan 16,1; 26,1; dan 38,6. Hitung bias, MAE, dan RMSE sebelum koreksi.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Galatnya 1,1; 1,1; dan 1,6. Bias <span class="math inline">\(= 3{,}8 : 3 \approx 1{,}27\)</span>&nbsp;°C. Semuanya positif, jadi MAE juga 1,27&nbsp;°C. Jumlah kuadratnya <span class="math inline">\(1{,}21 + 1{,}21 + 2{,}56 = 4{,}98\)</span>, jadi RMSE <span class="math inline">\(= \sqrt{4{,}98 : 3} \approx 1{,}29\)</span>&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga batang galat positif"><img src="assets/img/il13-tigagalat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.10 (Sesudah koreksi)</span></div><div class="kotak-isi">
+<p>Pakai <span class="math inline">\(y = 0{,}973\,x - 0{,}52\)</span> dari Contoh 13.8 pada ketiga titik uji itu. Apakah koreksinya berhasil?</p>
+<p><strong>Penyelesaian.</strong> Masukkan ketiga bacaannya ke persamaan itu, lalu hitung galatnya lagi.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Acuan</th>
+<th style="text-align: center;">Bacaan</th>
+<th style="text-align: center;">Sesudah koreksi</th>
+<th style="text-align: center;">Galat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">15,0</td>
+<td style="text-align: center;">16,1</td>
+<td style="text-align: center;">15,15</td>
+<td style="text-align: center;">0,15</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">25,0</td>
+<td style="text-align: center;">26,1</td>
+<td style="text-align: center;">24,88</td>
+<td style="text-align: center;">−0,12</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">37,0</td>
+<td style="text-align: center;">38,6</td>
+<td style="text-align: center;">37,04</td>
+<td style="text-align: center;">0,04</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bias <span class="math inline">\(= 0{,}07 : 3 \approx 0{,}02\)</span>&nbsp;°C, MAE <span class="math inline">\(= 0{,}31 : 3 \approx 0{,}10\)</span>&nbsp;°C, dan RMSE <span class="math inline">\(\approx 0{,}11\)</span>&nbsp;°C. MAE turun dari 1,27 menjadi 0,10&nbsp;°C pada titik yang tidak dipakai untuk menghitung garisnya. Kalimat itu, lengkap dengan angkanya, adalah bukti yang diminta Tugas 5.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang galat sebelum dan sesudah koreksi"><img src="assets/img/il13-sebelumsesudah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Lihat titik hijau pada <a href="#fig-galatkoreksi" class="quarto-xref">Gambar&nbsp;<span>13.2</span></a>. Sisanya tidak lagi condong ke satu arah, dan besarnya hampir sama dengan pembulatan 0,1&nbsp;°C. Artinya tidak ada lagi yang bisa diperbaiki dengan garis lurus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Titik-titik kecil di sekitar garis nol"><img src="assets/img/il13-sisagalat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-galatkoreksi" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Grafik galat terhadap acuan dari 0 sampai 40 derajat. Titik merah sebelum koreksi naik dari 0,6 sampai 1,6 derajat. Titik hijau sesudah koreksi tersebar rapat di sekitar nol. Tiga titik uji digambar sebagai lingkaran kosong pada 15, 25, dan 37 derajat.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-galatkoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-galatkoreksi.svg" class="img-fluid figure-img" alt="Grafik galat terhadap acuan dari 0 sampai 40 derajat. Titik merah sebelum koreksi naik dari 0,6 sampai 1,6 derajat. Titik hijau sesudah koreksi tersebar rapat di sekitar nol. Tiga titik uji digambar sebagai lingkaran kosong pada 15, 25, dan 37 derajat.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-galatkoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.2: Galat sensor A sebelum dan sesudah koreksi. Lingkaran kosong adalah titik uji, yang tidak ikut menentukan garisnya.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.11 (Bias nol yang menipu)</span></div><div class="kotak-isi">
+<p>Dua sensor diuji. Galat sensor P adalah 2,0; −2,0; 1,5; dan −1,5. Galat sensor Q adalah 0,3; 0,2; 0,3; dan 0,2. Mana yang biasnya lebih kecil, dan mana yang lebih baik?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Bias P adalah 0, sedangkan bias Q 0,25. Namun, MAE P adalah 1,75, sedangkan MAE Q hanya 0,25. Q lebih baik, dan bahkan bisa diperbaiki lagi dengan mengurangi 0,25. Bias tidak boleh berdiri sendiri, karena galat positif dan negatif saling menutupi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua panah meleset ke kiri dan ke kanan, rata-ratanya di tengah"><img src="assets/img/il13-biasnol.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.12 (MAE yang sama, cerita yang berbeda)</span></div><div class="kotak-isi">
+<p>Sensor R selalu meleset 0,8&nbsp;°C. Sensor S meleset 0,2&nbsp;°C empat kali, lalu 3,2&nbsp;°C satu kali. Bandingkan MAE dan RMSE keduanya.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> MAE keduanya 0,8&nbsp;°C. RMSE R juga 0,8&nbsp;°C, sedangkan RMSE S adalah <span class="math inline">\(\sqrt{(4 \cdot 0{,}04 + 10{,}24) : 5} \approx 1{,}44\)</span>&nbsp;°C. Selisih RMSE dan MAE memberi tahu bahwa S punya kejadian langka yang besar. Untuk kotak penetas, satu kejadian 3,2&nbsp;°C bisa lebih berbahaya daripada meleset 0,8&nbsp;°C terus-menerus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima batang sama tinggi, dan empat batang pendek dengan satu batang tinggi"><img src="assets/img/il13-satubesar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-kalibrasiotomatis" class="level2" data-number="13.6">
+<h2 data-number="13.6" class="anchored" data-anchor-id="sec-kalibrasiotomatis"><span class="header-section-number">13.6</span> Kalibrasi yang mengerjakan dirinya sendiri</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Timbangan dapur punya tombol nol. Letakkan mangkuk kosong, tekan tombolnya, dan timbangan melupakan berat mangkuk itu. Keadaan yang nilainya sudah pasti bisa dipakai sebagai acuan tanpa alat apa pun.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mangkuk kosong di timbangan dapur, dan jari menekan tombol nol"><img src="assets/img/il13-tombolnol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.5 (Pengenolan)</span></div><div class="kotak-isi">
+<p><strong>Pengenolan</strong> (<em>zeroing</em>, atau <em>tare</em> pada timbangan) adalah kalibrasi satu titik terhadap keadaan yang nilainya diketahui nol. Bacaan pada keadaan itu disimpan, lalu dikurangkan dari semua bacaan berikutnya.</p>
+<p>Sumber: disusun dari <span class="citation" data-cites="fraden2016">Fraden (<a href="bab01.html#ref-fraden2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<p>Ada tiga cara menyediakan angka koreksi di dalam alatmu.</p>
+<div id="tbl-tigacarakoreksi" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-tigacarakoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;13.2: Tiga cara menyediakan koreksi
+</figcaption>
+<div aria-describedby="tbl-tigacarakoreksi-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Cara</th>
+<th style="text-align: left;">Kapan dilakukan</th>
+<th style="text-align: left;">Cocok untuk</th>
+<th style="text-align: left;">Bahayanya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pengenolan saat dinyalakan</td>
+<td style="text-align: left;">setiap kali menyala</td>
+<td style="text-align: left;">giroskop, sensor getaran</td>
+<td style="text-align: left;">alat tidak sedang nol saat menyala</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tombol nol</td>
+<td style="text-align: left;">saat pengguna menekannya</td>
+<td style="text-align: left;">timbangan</td>
+<td style="text-align: left;">ditekan pada saat yang salah</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">konstanta di flash</td>
+<td style="text-align: left;">satu kali di lab</td>
+<td style="text-align: left;">suhu, cahaya, jarak</td>
+<td style="text-align: left;">sensornya diganti atau menua</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.13 (Listrik padam saat tandon setengah penuh)</span></div><div class="kotak-isi">
+<p>Pengukur isi tandon 1.000 liter memakai sel beban, dan programnya mengenolkan diri setiap kali menyala. Pada suatu malam listrik padam sebentar ketika tandon berisi 500 liter. Apa yang ditampilkan setelah listrik kembali?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Alat itu menganggap 500 liter sebagai nol. Layarnya menulis 0, pompa menyala, dan tandon meluap ketika layarnya baru menulis 500. Pengenolan hanya aman kalau keadaan nolnya pasti. Untuk tandon, simpan angka nolnya di flash. Kenolkan satu kali saja saat tandon benar-benar kosong.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tandon setengah penuh dengan layar bertuliskan 0"><img src="assets/img/il13-tandonnol.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pengenolan otomatis juga perlu pemeriksaan seperti pada Bab 10. Tolak hasilnya kalau bacaannya bergerak selama dikumpulkan, atau kalau nolnya terlalu jauh dari angka yang wajar. Dalam kedua keadaan itu, pakai konstanta yang lama.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satpam memeriksa angka nol sebelum mempersilakannya masuk"><img src="assets/img/il13-pagarnol.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.14 (Seberapa sering konstanta ditulis?)</span></div><div class="kotak-isi">
+<p>Fajar menulis kedua konstanta ke flash di dalam <code>loop()</code>, satu kali tiap detik. Lembar data modul ESP32 menjanjikan flash bisa dihapus dan ditulis lebih dari 100.000&nbsp;kali <span class="citation" data-cites="espressif-wroom32e">(<a href="bab01.html#ref-espressif-wroom32e" role="doc-biblioref">Espressif Systems, t.t.-a</a>)</span>. Dalam keadaan paling buruk, kapan flash itu mulai rusak?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kalau setiap tulisan memerlukan satu penghapusan, <span class="math inline">\(100.000 : 3600 \approx 28\)</span>&nbsp;jam. Pustaka penyimpanan ESP32 menyebar tulisannya ke banyak tempat, jadi umurnya jauh lebih panjang, tetapi tetap tidak ada alasan untuk menulisnya terus. Konstanta hanya berubah saat kamu mengalibrasi, jadi tulislah hanya pada saat itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Chip flash dengan tanda hitungan yang terus bertambah"><img src="assets/img/il13-flashaus.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-keputusangeser" class="level2" data-number="13.7">
+<h2 data-number="13.7" class="anchored" data-anchor-id="sec-keputusangeser"><span class="header-section-number">13.7</span> Galat yang mengubah keputusan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Galat 1,6&nbsp;°C terdengar kecil. Bagi telur, tidak. Pemanas tidak tahu suhu yang sebenarnya. Yang dilihatnya hanya angka di program, dan ia patuh sepenuhnya kepada angka itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Telur menggigil di kotak yang layarnya menunjukkan 37,5"><img src="assets/img/il13-telurdingin.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 13.3 (Ambang yang bergeser)</span></div><div class="kotak-isi">
+<p>Kalau koreksi sensor adalah <span class="math inline">\(y = m\,x + c\)</span>, keputusan yang diambil saat bacaan mencapai ambang <span class="math inline">\(x_0\)</span> sebenarnya terjadi pada</p>
+<p><span class="math display">\[y_0 = m\,x_0 + c.\]</span></p>
+<p>Sumber: koreksi pada Sifat 13.1 dan Sifat 13.2, dipakai pada nilai ambangnya.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.15 (Pemanas yang mati terlalu cepat)</span></div><div class="kotak-isi">
+<p>Kotak penetas menyalakan pemanas di bawah 37,0 dan mematikannya pada 37,5&nbsp;°C. Sensor yang dipakai adalah sensor A tanpa koreksi. Pada suhu sebenarnya berapa kedua keputusan itu terjadi? Bagaimana memperbaikinya?</p>
+<p><strong>Penyelesaian.</strong> Koreksi sensor A adalah <span class="math inline">\(y = 0{,}973\,x - 0{,}52\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 31%">
+<col style="width: 21%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Keputusan</th>
+<th style="text-align: center;">Bacaan</th>
+<th style="text-align: left;">Suhu sebenarnya</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pemanas menyala</td>
+<td style="text-align: center;">37,0</td>
+<td style="text-align: left;"><span class="math inline">\(0{,}973 \cdot 37{,}0 - 0{,}52 \approx 35{,}5\)</span>&nbsp;°C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pemanas mati</td>
+<td style="text-align: center;">37,5</td>
+<td style="text-align: left;"><span class="math inline">\(0{,}973 \cdot 37{,}5 - 0{,}52 \approx 36{,}0\)</span>&nbsp;°C</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">pengaman suhu tinggi</td>
+<td style="text-align: center;">39,0</td>
+<td style="text-align: left;"><span class="math inline">\(0{,}973 \cdot 39{,}0 - 0{,}52 \approx 37{,}4\)</span>&nbsp;°C</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Telurnya hidup 1,5&nbsp;°C lebih dingin daripada yang tertulis di layar. Ada dua cara memperbaikinya. Cara pertama menggeser ambangnya menjadi 38,6 dan 39,1, tetapi layar, laporan, dan pengamannya tetap salah. Cara kedua mengoreksi bacaannya satu kali, tepat sesudah sensor dibaca. Semua bagian lain ikut benar, dan ambangnya tetap mudah dibaca. Pilih cara kedua.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua jalan: mengubah ambang, atau mengoreksi bacaan"><img src="assets/img/il13-duacara.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Letak koreksi di dalam program juga penting. Periksa dahulu apakah bacaannya masuk akal, lalu koreksi, baru saring dan putuskan. Dengan urutan itu, <code>NAN</code> tetap <code>NAN</code>, dan batas di Bab 10 dibandingkan dengan suhu yang benar. <a href="#fig-ambanggeser" class="quarto-xref">Gambar&nbsp;<span>13.3</span></a> menunjukkan hasilnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat kotak berurutan: baca, periksa, koreksi, saring"><img src="assets/img/il13-urutanolah.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-ambanggeser" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua grafik suhu sebenarnya terhadap waktu. Kiri, tanpa koreksi: suhu naik turun di antara 35,5 dan 36,0 derajat, di bawah pita hijau yang diinginkan. Kanan, dengan koreksi: suhu naik turun di dalam pita hijau antara 37,0 dan 37,5 derajat.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-ambanggeser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-ambanggeser.svg" class="img-fluid figure-img" alt="Dua grafik suhu sebenarnya terhadap waktu. Kiri, tanpa koreksi: suhu naik turun di antara 35,5 dan 36,0 derajat, di bawah pita hijau yang diinginkan. Kanan, dengan koreksi: suhu naik turun di dalam pita hijau antara 37,0 dan 37,5 derajat.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-ambanggeser-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.3: Kotak penetas dengan sensor A. Tanpa koreksi, suhu yang sebenarnya dijaga di daerah yang salah.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Ambang yang Bergeser (sekitar 8 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Masukkan sensor A, lalu cocokkan ketiga suhunya dengan Contoh 13.15.</li>
+<li>Buat sensor dengan offset 0 dan galat gain 3%. Pada suhu berapa galatnya paling kecil?</li>
+<li>Masukkan ambang dan galat proyekmu sendiri. Apakah galatnya mengubah keputusan?</li>
+</ol>
+<div class="sim" data-sim="ambangbergeser"></div>
+</div></div>
+</section>
+<section id="sec-airesair" class="level2" data-number="13.8">
+<h2 data-number="13.8" class="anchored" data-anchor-id="sec-airesair"><span class="header-section-number">13.8</span> Praktik 1: dua sensor suhu di air es dan air hangat</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dua termistor dan satu termometer acuan diikat menjadi satu, dengan ketiga ujungnya bersentuhan. Ikatan itu dicelupkan ke lima keadaan yang berbeda. Air es dipilih karena alam sendiri yang menjaga suhunya. Waktunya sekitar 45&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima wadah dengan suhu yang berbeda, dari air es sampai air hangat"><img src="assets/img/il13-empatgelas.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sebelum menyentuh air</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bungkus ujung termistor dengan plastik tipis atau selongsong yang kedap air. Jauhkan papan, laptop, dan adaptor dari gelas. Jangan memakai air yang lebih panas dari 50&nbsp;°C. Lap meja yang basah sebelum melanjutkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan ESP32 jauh dari gelas, dan ujung sensor dibungkus plastik"><img src="assets/img/il13-amanair.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<ol>
+<li><strong>Buat air es yang benar.</strong> Isi gelas dengan es yang dihancurkan sampai penuh, lalu tambahkan air sampai celahnya terisi. Esnya harus lebih banyak daripada airnya. Campuran itu bersuhu sangat dekat dengan 0&nbsp;°C <span class="citation" data-cites="nist-es">(<a href="bab01.html#ref-nist-es" role="doc-biblioref">National Institute of Standards and Technology, t.t.</a>)</span>.</li>
+<li><strong>Siapkan empat keadaan lain</strong>, misalnya air dingin sekitar 15&nbsp;°C, udara ruangan, air sekitar 35&nbsp;°C, dan air sekitar 45&nbsp;°C.</li>
+<li><strong>Celupkan, aduk pelan, lalu tunggu</strong> sampai acuannya tidak berubah selama 30&nbsp;detik. Termistor dan termometer punya kecepatan yang berbeda, seperti pada Bab 6.</li>
+<li><strong>Ketik angka acuannya</strong> di Serial Monitor. Program mencatat kedua sensor pada saat yang sama.</li>
+<li><strong>Sisihkan dua keadaan sebagai titik uji</strong> dengan mengetik huruf <code>u</code> di depan angkanya. Pilih sebelum melihat hasilnya.</li>
+</ol>
+<p>Sambungkan termistor A ke D34 dan termistor B ke D35, masing-masing dengan resistor 10&nbsp;kΩ seperti di Bab 6. Atur Serial Monitor ke 115200 baud dengan akhir baris “New Line”.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Kalibrator dua sensor: ketik acuan, "u" untuk titik uji, h, s, atau x</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Preferences.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> PIN<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">34</span><span class="op">,</span> <span class="dv">35</span><span class="op">},</span> MAKS <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> KM<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="st">"mA"</span><span class="op">,</span> <span class="st">"mB"</span><span class="op">};</span>             <span class="co">// nama konstanta di flash</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> KC<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="st">"cA"</span><span class="op">,</span> <span class="st">"cB"</span><span class="op">};</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> x<span class="op">[</span><span class="dv">2</span><span class="op">][</span>MAKS<span class="op">],</span> y<span class="op">[</span>MAKS<span class="op">],</span> m<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">1</span><span class="op">,</span> <span class="dv">1</span><span class="op">},</span> c<span class="op">[</span><span class="dv">2</span><span class="op">]</span> <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">,</span> <span class="dv">0</span><span class="op">};</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> uji<span class="op">[</span>MAKS<span class="op">];</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaMentah<span class="op">(</span><span class="dt">int</span> pin<span class="op">)</span> <span class="op">{</span>                   <span class="co">// ganti dengan sensor proyekmu</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">64</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span> jumlah <span class="op">+=</span> analogRead<span class="op">(</span>pin<span class="op">);</span> delay<span class="op">(</span><span class="dv">5</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> a <span class="op">=</span> jumlah <span class="op">/</span> <span class="fl">64.0</span><span class="op">;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">&lt;</span> <span class="dv">100</span> <span class="op">||</span> a <span class="op">&gt;</span> <span class="dv">4000</span><span class="op">)</span> <span class="cf">return</span> NAN<span class="op">;</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> r <span class="op">=</span> <span class="fl">10000.0</span> <span class="op">*</span> <span class="op">(</span><span class="fl">4095.0</span> <span class="op">/</span> a <span class="op">-</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> <span class="op">(</span><span class="dv">1</span> <span class="op">/</span> <span class="fl">298.15</span> <span class="op">+</span> log<span class="op">(</span>r <span class="op">/</span> <span class="fl">10000.0</span><span class="op">)</span> <span class="op">/</span> <span class="dv">3950</span><span class="op">)</span> <span class="op">-</span> <span class="fl">273.15</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> catat<span class="op">(</span><span class="dt">float</span> acuan<span class="op">,</span> <span class="dt">bool</span> u<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> a <span class="op">=</span> bacaMentah<span class="op">(</span>PIN<span class="op">[</span><span class="dv">0</span><span class="op">]),</span> b <span class="op">=</span> bacaMentah<span class="op">(</span>PIN<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>n <span class="op">==</span> MAKS <span class="op">||</span> isnan<span class="op">(</span>a<span class="op">)</span> <span class="op">||</span> isnan<span class="op">(</span>b<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"tidak dicatat"</span><span class="op">);</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  x<span class="op">[</span><span class="dv">0</span><span class="op">][</span>n<span class="op">]</span> <span class="op">=</span> a<span class="op">;</span> x<span class="op">[</span><span class="dv">1</span><span class="op">][</span>n<span class="op">]</span> <span class="op">=</span> b<span class="op">;</span> y<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> acuan<span class="op">;</span> uji<span class="op">[</span>n<span class="op">]</span> <span class="op">=</span> u<span class="op">;</span> n<span class="op">++;</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st">;</span><span class="sc">%.1f</span><span class="st">;</span><span class="sc">%.2f</span><span class="st">;</span><span class="sc">%.2f</span><span class="st">;</span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> n<span class="op">,</span> acuan<span class="op">,</span> a<span class="op">,</span> b<span class="op">,</span> u <span class="op">?</span> <span class="st">"uji"</span> <span class="op">:</span> <span class="st">"hitung"</span><span class="op">);</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> hitung<span class="op">(</span><span class="dt">int</span> s<span class="op">)</span> <span class="op">{</span>                          <span class="co">// Sifat 13.2</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> rx <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> ry <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> sxy <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> sxx <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>uji<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span> rx <span class="op">+=</span> x<span class="op">[</span>s<span class="op">][</span>i<span class="op">];</span> ry <span class="op">+=</span> y<span class="op">[</span>i<span class="op">];</span> k<span class="op">++;</span> <span class="op">}</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>k <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>  rx <span class="op">/=</span> k<span class="op">;</span> ry <span class="op">/=</span> k<span class="op">;</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="cf">if</span> <span class="op">(!</span>uji<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    sxy <span class="op">+=</span> <span class="op">(</span>x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> rx<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>y<span class="op">[</span>i<span class="op">]</span> <span class="op">-</span> ry<span class="op">);</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    sxx <span class="op">+=</span> <span class="op">(</span>x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> rx<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">-</span> rx<span class="op">);</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>sxx <span class="op">&lt;</span> <span class="dv">50</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>                 <span class="co">// titiknya terlalu berdekatan</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>  m<span class="op">[</span>s<span class="op">]</span> <span class="op">=</span> sxy <span class="op">/</span> sxx<span class="op">;</span> c<span class="op">[</span>s<span class="op">]</span> <span class="op">=</span> ry <span class="op">-</span> m<span class="op">[</span>s<span class="op">]</span> <span class="op">*</span> rx<span class="op">;</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> galat<span class="op">(</span><span class="dt">int</span> s<span class="op">,</span> <span class="dt">float</span> g<span class="op">,</span> <span class="dt">float</span> o<span class="op">,</span> <span class="at">const</span> <span class="dt">char</span><span class="op">*</span> kapan<span class="op">)</span> <span class="op">{</span>   <span class="co">// hanya titik uji</span></span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> b <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> a <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> kuadrat <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> n<span class="op">;</span> i<span class="op">++)</span> <span class="cf">if</span> <span class="op">(</span>uji<span class="op">[</span>i<span class="op">])</span> <span class="op">{</span></span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="dt">float</span> e <span class="op">=</span> g <span class="op">*</span> x<span class="op">[</span>s<span class="op">][</span>i<span class="op">]</span> <span class="op">+</span> o <span class="op">-</span> y<span class="op">[</span>i<span class="op">];</span></span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    b <span class="op">+=</span> e<span class="op">;</span> a <span class="op">+=</span> fabs<span class="op">(</span>e<span class="op">);</span> kuadrat <span class="op">+=</span> e <span class="op">*</span> e<span class="op">;</span> k<span class="op">++;</span></span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>k<span class="op">)</span> Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"  </span><span class="sc">%s</span><span class="st">: bias </span><span class="sc">%.2f</span><span class="st">, MAE </span><span class="sc">%.2f</span><span class="st">, RMSE </span><span class="sc">%.2f\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>                       kapan<span class="op">,</span> b <span class="op">/</span> k<span class="op">,</span> a <span class="op">/</span> k<span class="op">,</span> sqrt<span class="op">(</span>kuadrat <span class="op">/</span> k<span class="op">));</span></span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> simpan<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>  Preferences flash<span class="op">;</span></span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>begin<span class="op">(</span><span class="st">"kalibrasi"</span><span class="op">,</span> <span class="kw">false</span><span class="op">);</span></span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> s <span class="op">&lt;</span> <span class="dv">2</span><span class="op">;</span> s<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    flash<span class="op">.</span>putFloat<span class="op">(</span>KM<span class="op">[</span>s<span class="op">],</span> m<span class="op">[</span>s<span class="op">]);</span> flash<span class="op">.</span>putFloat<span class="op">(</span>KC<span class="op">[</span>s<span class="op">],</span> c<span class="op">[</span>s<span class="op">]);</span></span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>end<span class="op">();</span></span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"tersimpan di flash"</span><span class="op">);</span></span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"nomor;acuan;A;B;jenis"</span><span class="op">);</span></span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>Serial<span class="op">.</span>available<span class="op">())</span> <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>  String p <span class="op">=</span> Serial<span class="op">.</span>readStringUntil<span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">);</span> p<span class="op">.</span>trim<span class="op">();</span></span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"h"</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> s <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> s <span class="op">&lt;</span> <span class="dv">2</span><span class="op">;</span> s<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>      <span class="cf">if</span> <span class="op">(!</span>hitung<span class="op">(</span>s<span class="op">))</span> <span class="op">{</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"titik kurang atau berdekatan"</span><span class="op">);</span> <span class="cf">continue</span><span class="op">;</span> <span class="op">}</span></span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>      Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"sensor </span><span class="sc">%c</span><span class="st">: y = </span><span class="sc">%.4f</span><span class="st"> x </span><span class="sc">%+.3f\n</span><span class="st">"</span><span class="op">,</span> <span class="ch">'A'</span> <span class="op">+</span> s<span class="op">,</span> m<span class="op">[</span>s<span class="op">],</span> c<span class="op">[</span>s<span class="op">]);</span></span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>      galat<span class="op">(</span>s<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">,</span> <span class="st">"sebelum"</span><span class="op">);</span> galat<span class="op">(</span>s<span class="op">,</span> m<span class="op">[</span>s<span class="op">],</span> c<span class="op">[</span>s<span class="op">],</span> <span class="st">"sesudah"</span><span class="op">);</span></span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"s"</span><span class="op">)</span> simpan<span class="op">();</span></span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p <span class="op">==</span> <span class="st">"x"</span><span class="op">)</span> <span class="op">{</span> <span class="cf">if</span> <span class="op">(</span>n <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> n<span class="op">--;</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"titik terakhir dihapus"</span><span class="op">);</span> <span class="op">}</span></span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p<span class="op">.</span>startsWith<span class="op">(</span><span class="st">"u"</span><span class="op">))</span> catat<span class="op">(</span>p<span class="op">.</span>substring<span class="op">(</span><span class="dv">1</span><span class="op">).</span>toFloat<span class="op">(),</span> <span class="kw">true</span><span class="op">);</span></span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>p<span class="op">.</span>length<span class="op">()</span> <span class="op">&gt;</span> <span class="dv">0</span><span class="op">)</span> catat<span class="op">(</span>p<span class="op">.</span>toFloat<span class="op">(),</span> <span class="kw">false</span><span class="op">);</span></span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.16 (Membaca hasil kalibrator)</span></div><div class="kotak-isi">
+<p>Serial Monitor sebuah meja menulis hasil berikut. Sensor mana yang lebih baik sebelum dikoreksi, dan mana sesudahnya?</p>
+<pre class="text"><code>sensor A: y = 0.9727 x -0.525
+  sebelum: bias 1.27, MAE 1.27, RMSE 1.29
+  sesudah: bias 0.01, MAE 0.10, RMSE 0.11
+sensor B: y = 0.9990 x -0.379
+  sebelum: bias 0.43, MAE 0.43, RMSE 0.44
+  sesudah: bias 0.03, MAE 0.04, RMSE 0.06</code></pre>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Sebelum dikoreksi, B jauh lebih baik. Sesudahnya, keduanya sama-sama jauh di bawah 0,5&nbsp;°C dan sama-sama layak dipakai. Sensor yang meleset dengan teratur bisa disembuhkan. Gain B hampir 1 dan offset-nya sekitar −0,4, sesuai dengan dugaan di Contoh 13.3.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua rapor sensor, sebelum dan sesudah"><img src="assets/img/il13-duarapor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Salin semua baris dari Serial Monitor ke berkas CSV. Tulis juga nama alat acuannya, suhu ruangan, dan jam pengukurannya. Berkas itu adalah data kalibrasi yang diminta Tugas 5 bagian 1A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baris-baris angka dari Serial Monitor disalin ke lembar kerja"><img src="assets/img/il13-csv.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-kalibrasiproyek" class="level2" data-number="13.9">
+<h2 data-number="13.9" class="anchored" data-anchor-id="sec-kalibrasiproyek"><span class="header-section-number">13.9</span> Praktik 2: mengalibrasi sensor proyekmu</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sensor proyekmu dikalibrasi di tempatnya, bukan dilepas dahulu. Kabel, kotak, dan sumber dayanya ikut memengaruhi bacaan, jadi semuanya harus ikut hadir. Acuannya yang datang ke sensor. Waktunya sekitar 35&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sensor tetap terpasang di kotaknya, dan acuan yang mendatanginya"><img src="assets/img/il13-ditempat.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-acuanproyek" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-acuanproyek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;13.3: Acuan untuk sensor proyek
+</figcaption>
+<div aria-describedby="tbl-acuanproyek-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 31%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sensormu mengukur</th>
+<th style="text-align: left;">Acuan yang bisa dipakai</th>
+<th style="text-align: left;">Lima titik yang mudah dibuat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">suhu</td>
+<td style="text-align: left;">termometer lab</td>
+<td style="text-align: left;">air es, dingin, ruangan, hangat, 45&nbsp;°C</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jarak</td>
+<td style="text-align: left;">meteran</td>
+<td style="text-align: left;">10, 20, 40, 80, dan 150&nbsp;cm dari dinding</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cahaya</td>
+<td style="text-align: left;">BH1750 atau aplikasi ponsel, sebagai pembanding kasar</td>
+<td style="text-align: left;">gelap, redup, meja, jendela, lampu</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">berat</td>
+<td style="text-align: left;">benda yang beratnya diketahui</td>
+<td style="text-align: left;">kosong, 100, 200, 500&nbsp;g, dan 1&nbsp;kg</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">kelembapan tanah</td>
+<td style="text-align: left;">tanah yang ditimbang</td>
+<td style="text-align: left;">kering, tiga campuran, dan basah</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">kelembapan udara</td>
+<td style="text-align: left;">higrometer lab</td>
+<td style="text-align: left;">ruangan, dekat uap air, kotak tertutup</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pilih titiknya supaya mengapit daerah kerja sistemmu, termasuk nilai ambangnya. Kalau pompamu menyala pada jarak 30&nbsp;cm, titik di 20 dan 40&nbsp;cm lebih berharga daripada titik di 2&nbsp;m.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Penggaris panjang dengan daerah kerja yang diberi warna"><img src="assets/img/il13-daerahkerja.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.17 (Satu sensor, dua tempat)</span></div><div class="kotak-isi">
+<p>Fajar ingin tahu apakah bagian atas kotaknya lebih panas daripada bagian bawah. Ia hanya memakai sensor A tanpa koreksi: 38,9&nbsp;°C di atas dan 37,2&nbsp;°C di bawah. Seberapa jauh kesimpulannya meleset karena sensornya belum dikalibrasi?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Selisih yang terbaca 1,7&nbsp;°C. Selisih yang benar <span class="math inline">\(m\,(x_1 - x_2) = 0{,}973 \cdot 1{,}7 \approx 1{,}65\)</span>&nbsp;°C. Offset-nya hilang saat keduanya dikurangkan, dan sisanya hanya 0,05&nbsp;°C. Inilah alasan Bab 8 menyarankan satu sensor untuk dua tempat. Dua sensor yang belum dikalibrasi bisa menambahkan selisih palsu lebih dari 1&nbsp;°C.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Satu sensor dipindahkan dari bagian atas ke bagian bawah kotak"><img src="assets/img/il13-atasbawah.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-konstantaflash" class="level2" data-number="13.10">
+<h2 data-number="13.10" class="anchored" data-anchor-id="sec-konstantaflash"><span class="header-section-number">13.10</span> Praktik 3: konstanta yang bertahan saat listrik padam</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kedua konstanta tidak perlu ditulis di dalam program. Program yang sama bisa dipakai semua alat, sedangkan setiap alat menyimpan konstantanya sendiri. Tempatnya adalah bagian flash yang diurus pustaka <code>Preferences</code> <span class="citation" data-cites="espressif-prefs">(<a href="bab01.html#ref-espressif-prefs" role="doc-biblioref">Espressif Systems, t.t.-b</a>)</span>. Waktunya sekitar 20&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua angka ditulis di buku kecil di dalam chip"><img src="assets/img/il13-buku.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Ganti nama fungsi baca sensor yang sudah ada di proyekmu menjadi <code>bacaMentah()</code>, lalu tambahkan bagian berikut. Konstantanya dibaca satu kali saat dinyalakan, diperiksa, lalu dipakai di setiap bacaan. Jangan menyalin <code>bacaMentah()</code> dari kalibrator, karena fungsi itu menahan program selama sepertiga detik.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Preferences.h&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> m <span class="op">=</span> <span class="dv">1</span><span class="op">,</span> c <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                           <span class="co">// tanpa koreksi</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> muatKalibrasi<span class="op">()</span> <span class="op">{</span>                        <span class="co">// dipanggil satu kali di setup()</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  Preferences flash<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>begin<span class="op">(</span><span class="st">"kalibrasi"</span><span class="op">,</span> <span class="kw">true</span><span class="op">);</span>             <span class="co">// true berarti hanya membaca</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> a <span class="op">=</span> flash<span class="op">.</span>getFloat<span class="op">(</span><span class="st">"mA"</span><span class="op">,</span> <span class="dv">1</span><span class="op">),</span> b <span class="op">=</span> flash<span class="op">.</span>getFloat<span class="op">(</span><span class="st">"cA"</span><span class="op">,</span> <span class="dv">0</span><span class="op">);</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  flash<span class="op">.</span>end<span class="op">();</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>a <span class="op">&gt;</span> <span class="fl">0.8</span> <span class="op">&amp;&amp;</span> a <span class="op">&lt;</span> <span class="fl">1.25</span> <span class="op">&amp;&amp;</span> fabs<span class="op">(</span>b<span class="op">)</span> <span class="op">&lt;</span> <span class="dv">10</span><span class="op">)</span> <span class="op">{</span> m <span class="op">=</span> a<span class="op">;</span> c <span class="op">=</span> b<span class="op">;</span> <span class="op">}</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">else</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"kalibrasi tidak wajar, dipakai tanpa koreksi"</span><span class="op">);</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"koreksi: y = </span><span class="sc">%.4f</span><span class="st"> x </span><span class="sc">%+.3f\n</span><span class="st">"</span><span class="op">,</span> m<span class="op">,</span> c<span class="op">);</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaSuhu<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> x <span class="op">=</span> bacaMentah<span class="op">();</span>                     <span class="co">// fungsi lamamu, misalnya dari Bab 9</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> isnan<span class="op">(</span>x<span class="op">)</span> <span class="op">?</span> NAN <span class="op">:</span> m <span class="op">*</span> x <span class="op">+</span> c<span class="op">;</span>          <span class="co">// satu-satunya tempat koreksi</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Buktikan bahwa konstantanya bertahan. Cabut dayanya selama sepuluh detik, pasang lagi, lalu baca baris pertama di Serial Monitor. Angkanya harus sama dengan hasil kalibratormu. Mengunggah program baru juga tidak menghapusnya, kecuali kamu memilih menghapus seluruh flash.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel daya dicabut dan dipasang lagi, angkanya tetap sama"><img src="assets/img/il13-cabutuji.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: koreksi dipasang dua kali</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bacaan dikoreksi di <code>bacaSuhu()</code>, lalu dikoreksi lagi sebelum dikirim ke dasbor. Hasilnya meleset ke arah sebaliknya. Simpan koreksi di satu tempat saja. Saat mengalibrasi ulang, pakai bacaan mentah, bukan bacaan yang sudah dikoreksi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Sensor memakai dua kacamata sekaligus dan menjadi pusing"><img src="assets/img/il13-duakacamata.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Titik periksa pada minggu ke-13: tabelmu berisi sedikitnya lima titik dengan nama acuannya, MAE dihitung pada titik uji sebelum dan sesudah koreksi, dan konstantanya masih ada setelah daya dicabut. Tunjukkan ketiganya kepada dosen di lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Daftar periksa dengan tiga tanda centang"><img src="assets/img/il13-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-metrologi" class="level2" data-number="13.11">
+<h2 data-number="13.11" class="anchored" data-anchor-id="sec-metrologi"><span class="header-section-number">13.11</span> Bahasa para pengukur (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Bacaan mandiri</span></div><div class="kotak-isi">
+<p>Subbab ini dan tiga subbab berikutnya dibaca di rumah. Semuanya tetap bagian dari capaian minggu ini.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sensormu diperiksa dengan termometer lab. Siapa yang memeriksa termometer lab? Laboratorium kalibrasi. Siapa yang memeriksa laboratorium itu? Rantainya terus naik sampai lembaga metrologi nasional, yang di Indonesia dijalankan oleh SNSU BSN <span class="citation" data-cites="bsn-snsu">(<a href="bab01.html#ref-bsn-snsu" role="doc-biblioref">Badan Standardisasi Nasional 2024</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tangga dari sensor, termometer lab, laboratorium kalibrasi, sampai lembaga nasional"><img src="assets/img/il13-rantaiacuan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.6 (Ketertelusuran)</span></div><div class="kotak-isi">
+<p><strong>Ketertelusuran</strong> (<em>metrological traceability</em>) adalah sifat hasil ukur yang bisa dihubungkan dengan acuan tertentu melalui rantai kalibrasi yang tidak terputus dan tercatat. Setiap mata rantai menambah ketidakpastiannya sendiri.</p>
+<p>Sumber: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, butir 2.41)</span>.</p>
+</div></div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 13.7 (Ketidakpastian)</span></div><div class="kotak-isi">
+<p><strong>Ketidakpastian</strong> (<em>measurement uncertainty</em>) adalah angka yang menyatakan selebar apa sebaran nilai yang masih masuk akal bagi sebuah hasil ukur. Hasil ukur ditulis bersama ketidakpastiannya, misalnya 37,0 ± 0,5&nbsp;°C.</p>
+<p>Sumber: <span class="citation" data-cites="vim2012">JCGM (<a href="bab01.html#ref-vim2012" role="doc-biblioref">2012</a>, butir 2.26)</span>.</p>
+</div></div>
+<p>Galat dan ketidakpastian sering tertukar. Galat adalah selisih yang bisa dihitung kalau acuannya ada, dan bisa dikoreksi. Ketidakpastian adalah keraguan yang masih tersisa sesudah semua koreksi dilakukan.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.18 (Sebaik apa pun, tidak lebih baik daripada acuannya)</span></div><div class="kotak-isi">
+<p>Sesudah kalibrasi, MAE sensor A terhadap termometer lab adalah 0,10&nbsp;°C. Termometer lab itu sendiri dijanjikan benar sampai ±0,5&nbsp;°C. Bolehkah Fajar menulis bahwa kotaknya akurat sampai 0,1&nbsp;°C?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Tidak boleh. Angka 0,10&nbsp;°C hanya menyatakan seberapa mirip sensor A dengan termometer lab. Kalau termometer itu sendiri meleset 0,5&nbsp;°C, sensor A sekarang ikut meleset 0,5&nbsp;°C dengan sangat patuh. Tulis keduanya: “MAE 0,10&nbsp;°C terhadap termometer lab yang akurasinya ±0,5&nbsp;°C”.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis lurus ditarik dengan penggaris yang sedikit bengkok"><img src="assets/img/il13-penggarisbengkok.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Air es memberi cara murah untuk memeriksa acuanmu sendiri. Celupkan termometer lab ke air es yang dibuat dengan benar. Kalau angkanya 0,3, kamu tahu bahwa acuanmu juga perlu dikoreksi di sekitar titik itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Termometer lab diperiksa di gelas air es"><img src="assets/img/il13-esacuan.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-kuadratterkecil" class="level2" data-number="13.12">
+<h2 data-number="13.12" class="anchored" data-anchor-id="sec-kuadratterkecil"><span class="header-section-number">13.12</span> Dari mana rumus regresi berasal (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bayangkan lima paku di papan dan satu batang kayu lurus. Setiap paku dihubungkan ke batang itu dengan karet gelang. Batangnya akan berhenti di tempat tarikan semua karet paling seimbang. Garis regresi bekerja seperti itu, dengan tarikan yang makin kuat untuk paku yang makin jauh.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang kayu ditarik lima karet gelang ke arah lima paku"><img src="assets/img/il13-karet.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-kuadrat" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Dua grafik dengan lima titik yang sama. Kiri: garis yang ditebak, dengan tiga persegi yang sama besar dan jumlah kuadrat 3,0. Kanan: garis kuadrat terkecil, dengan lima persegi kecil dan jumlah kuadrat 1,2.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-kuadrat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-kuadrat.svg" class="img-fluid figure-img" alt="Dua grafik dengan lima titik yang sama. Kiri: garis yang ditebak, dengan tiga persegi yang sama besar dan jumlah kuadrat 3,0. Kanan: garis kuadrat terkecil, dengan lima persegi kecil dan jumlah kuadrat 1,2.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-kuadrat-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;13.4: Selisih setiap titik digambar sebagai persegi. Garis terbaik adalah garis yang jumlah luas perseginya paling kecil.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Setiap selisih pada <a href="#fig-kuadrat" class="quarto-xref">Gambar&nbsp;<span>13.4</span></a> dikuadratkan, jadi bisa digambar sebagai persegi. Menggeser garisnya mengubah jumlah luas persegi, seperti berjalan di lembah mengubah ketinggianmu. Garis terbaik berada di dasar lembah itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Bola berhenti di dasar lembah"><img src="assets/img/il13-lembah.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Selisih titik ke-<span class="math inline">\(i\)</span> terhadap garis adalah <span class="math inline">\(s_i = y_i - (m\,x_i + c)\)</span>. Selisih positif dan negatif tidak boleh saling menghapus, jadi semuanya dikuadratkan dahulu, lalu dijumlahkan:</p>
+<p><span class="math display">\[J = \sum \left(y_i - m\,x_i - c\right)^2.\]</span></p>
+<p>Di dasar lembah, <span class="math inline">\(J\)</span> tidak lagi turun ke arah mana pun, jadi turunannya terhadap <span class="math inline">\(c\)</span> dan terhadap <span class="math inline">\(m\)</span> sama-sama nol.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(-2\sum (y_i - m\,x_i - c) = 0\)</span></td>
+<td style="text-align: left;">Turunan terhadap <span class="math inline">\(c\)</span> dibuat nol.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(c = \bar{y} - m\,\bar{x}\)</span></td>
+<td style="text-align: left;">Dibagi <span class="math inline">\(n\)</span>. Garisnya selalu melewati titik rata-rata.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum (x_i - \bar{x})\left((y_i - \bar{y}) - m\,(x_i - \bar{x})\right) = 0\)</span></td>
+<td style="text-align: left;">Turunan terhadap <span class="math inline">\(m\)</span> dibuat nol, dengan <span class="math inline">\(c\)</span> yang sudah didapat.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m = \frac{\sum (x_i - \bar{x})(y_i - \bar{y})}{\sum (x_i - \bar{x})^2}\)</span></td>
+<td style="text-align: left;">Sifat 13.2.</td>
+</tr>
+</tbody>
+</table>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.19 (Garis tebakan melawan garis terbaik)</span></div><div class="kotak-isi">
+<p>Lima titik mempunyai <span class="math inline">\(x\)</span> = 1, 2, 3, 4, 5 dan <span class="math inline">\(y\)</span> = 2, 2, 4, 4, 6. Wulan menebak garis <span class="math inline">\(y = x\)</span>. Bandingkan jumlah kuadratnya dengan garis kuadrat terkecil.</p>
+<p><strong>Penyelesaian.</strong> Rata-ratanya <span class="math inline">\(\bar{x} = 3\)</span> dan <span class="math inline">\(\bar{y} = 3{,}6\)</span>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(J = 1 + 0 + 1 + 0 + 1 = 3\)</span></td>
+<td style="text-align: left;">Garis Wulan, <span class="math inline">\(y = x\)</span>.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m = 10 : 10 = 1{,}0\)</span></td>
+<td style="text-align: left;">Jumlah hasil kali dibagi jumlah kuadrat.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c = 3{,}6 - 1{,}0 \cdot 3 = 0{,}6\)</span></td>
+<td style="text-align: left;">Melewati titik rata-rata.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(J = 0{,}16 + 0{,}36 + 0{,}16 + 0{,}36 + 0{,}16 = 1{,}2\)</span></td>
+<td style="text-align: left;">Garis terbaik, <span class="math inline">\(y = x + 0{,}6\)</span>.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kemiringan tebakan Wulan sudah tepat, tetapi garisnya terlalu rendah. Tidak ada garis lurus lain yang jumlah kuadratnya di bawah 1,2 untuk kelima titik itu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis digeser ke atas sampai berada di tengah titik-titiknya"><img src="assets/img/il13-geserkeatas.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Geser Garisnya (sekitar 6 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Geser kemiringan dan tingginya sampai jumlah luas perseginya sekecil mungkin.</li>
+<li>Tekan “tampilkan garis terbaik”. Seberapa dekat tebakanmu?</li>
+<li>Ambil data baru yang punya satu titik nyeleneh. Ke mana garis terbaiknya tertarik?</li>
+</ol>
+<div class="sim" data-sim="geragaris"></div>
+</div></div>
+</section>
+<section id="sec-giroskop" class="level2" data-number="13.13">
+<h2 data-number="13.13" class="anchored" data-anchor-id="sec-giroskop"><span class="header-section-number">13.13</span> Giroskop yang berputar saat diam (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Giroskop di MPU6050 mengukur kecepatan putar. Letakkan di meja, dan angkanya hampir tidak pernah nol. Lembar datanya mengizinkan offset sampai 20 derajat tiap detik <span class="citation" data-cites="invensense-mpu6050ps">(<a href="bab01.html#ref-invensense-mpu6050ps" role="doc-biblioref">InvenSense 2013</a>)</span>. Untungnya, keadaan nolnya mudah dibuat: cukup jangan disentuh.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan sensor tergeletak diam, tetapi layarnya menunjukkan putaran"><img src="assets/img/il13-giro.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 13.20 (Dua derajat tiap detik)</span></div><div class="kotak-isi">
+<p>Giroskop yang diam menunjukkan rata-rata −262, dengan skala 131 angka untuk setiap derajat tiap detik. Berapa offset-nya? Kalau sudut dihitung dengan menjumlahkan kecepatan putar, berapa sudut yang salah setelah satu menit?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Offset-nya <span class="math inline">\(-262 : 131 = -2{,}0\)</span> derajat tiap detik. Setelah 60&nbsp;detik, sudutnya meleset <span class="math inline">\(-2{,}0 \cdot 60 = -120\)</span> derajat, padahal alatnya tidak bergerak sama sekali. Galat yang kecil menjadi besar kalau dijumlahkan terus-menerus, jadi offset giroskop harus dikurangkan sebelum dijumlahkan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Seekor kucing duduk diam, sedangkan layarnya menggambar kucing berputar"><img src="assets/img/il13-pusing.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Program berikut mengenolkan giroskop saat dinyalakan. Program ini menolak hasilnya kalau papan bergerak selama pengukuran.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pengenolan giroskop MPU6050 dengan pemeriksaan</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> ALAMAT <span class="op">=</span> <span class="bn">0x68</span><span class="op">;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> nolZ <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int16_t</span> bacaZ<span class="op">()</span> <span class="op">{</span>                             <span class="co">// register 0x47 dan 0x48</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span>ALAMAT<span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x47</span><span class="op">);</span> Wire<span class="op">.</span>endTransmission<span class="op">(</span><span class="kw">false</span><span class="op">);</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>requestFrom<span class="op">(</span>ALAMAT<span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> atas <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">(),</span> bawah <span class="op">=</span> Wire<span class="op">.</span>read<span class="op">();</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="dt">int16_t</span><span class="op">)((</span>atas <span class="op">&lt;&lt;</span> <span class="dv">8</span><span class="op">)</span> <span class="op">|</span> <span class="op">(</span>bawah <span class="op">&amp;</span> <span class="bn">0xFF</span><span class="op">));</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="dt">bool</span> kenolkan<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">long</span> jumlah <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> <span class="dt">int</span> rendah <span class="op">=</span> <span class="dv">32767</span><span class="op">,</span> tinggi <span class="op">=</span> <span class="op">-</span><span class="dv">32768</span><span class="op">;</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">500</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> z <span class="op">=</span> bacaZ<span class="op">();</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    jumlah <span class="op">+=</span> z<span class="op">;</span> rendah <span class="op">=</span> min<span class="op">(</span>rendah<span class="op">,</span> z<span class="op">);</span> tinggi <span class="op">=</span> max<span class="op">(</span>tinggi<span class="op">,</span> z<span class="op">);</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> rata <span class="op">=</span> jumlah <span class="op">/</span> <span class="fl">500.0</span><span class="op">;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>tinggi <span class="op">-</span> rendah <span class="op">&gt;</span> <span class="dv">260</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>    <span class="co">// bergerak lebih dari 2 derajat/detik</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>rata<span class="op">)</span> <span class="op">&gt;</span> <span class="dv">20</span> <span class="op">*</span> <span class="dv">131</span><span class="op">)</span> <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span>    <span class="co">// di luar janji lembar data</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  nolZ <span class="op">=</span> rata<span class="op">;</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="kw">true</span><span class="op">;</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span> Wire<span class="op">.</span>begin<span class="op">();</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>beginTransmission<span class="op">(</span>ALAMAT<span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="bn">0x6B</span><span class="op">);</span> Wire<span class="op">.</span>write<span class="op">(</span><span class="dv">0</span><span class="op">);</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>  Wire<span class="op">.</span>endTransmission<span class="op">();</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">100</span><span class="op">);</span>                                 <span class="co">// sensor bangun dari tidurnya</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(!</span>kenolkan<span class="op">())</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"letakkan papan, jangan disentuh"</span><span class="op">);</span></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"offset </span><span class="sc">%.2f</span><span class="st"> derajat/detik</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> nolZ <span class="op">/</span> <span class="fl">131.0</span><span class="op">);</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-34"><a href="#cb4-34" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>println<span class="op">((</span>bacaZ<span class="op">()</span> <span class="op">-</span> nolZ<span class="op">)</span> <span class="op">/</span> <span class="fl">131.0</span><span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb4-35"><a href="#cb4-35" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">100</span><span class="op">);</span></span>
+<span id="cb4-36"><a href="#cb4-36" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="sec-loadcell" class="level2" data-number="13.14">
+<h2 data-number="13.14" class="anchored" data-anchor-id="sec-loadcell"><span class="header-section-number">13.14</span> Tare pada sel beban (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sel beban adalah batang logam yang melentur sangat sedikit. Lenturan itu mengubah hambatannya, dan modul HX711 mengubahnya menjadi angka besar <span class="citation" data-cites="avia-hx711">(<a href="bab01.html#ref-avia-hx711" role="doc-biblioref">Avia Semiconductor, t.t.</a>)</span>. Angka itu belum bersatuan gram. Keduanya, titik nol dan skalanya, harus dicari dengan kalibrasi dua titik.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Batang logam yang sedikit melentur di bawah beban, dengan modul kecil di sampingnya"><img src="assets/img/il13-selbeban.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Titik pertama adalah timbangan yang kosong. Titik kedua adalah benda yang beratnya sudah diketahui. Misalnya, angka mentahnya 84.210 saat kosong dan 296.710 dengan beban 500&nbsp;g.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\((296.710 - 84.210) : 500 = 425\)</span> angka tiap gram</td>
+<td style="text-align: left;">Skalanya.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\((169.210 - 84.210) : 425 = 200\)</span>&nbsp;g</td>
+<td style="text-align: left;">Bacaan baru 169.210 diubah menjadi gram.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sekarang letakkan mangkuk 200&nbsp;g, lalu tekan tombol nol. Yang berubah hanya titik nolnya, dari 84.210 menjadi 169.210. Skalanya tetap 425, karena batang logamnya tidak berubah. Itulah sebabnya tombol nol boleh ditekan pengguna setiap saat, sedangkan skala hanya ditentukan sekali di lab.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Mangkuk di atas timbangan, dan hanya angka nolnya yang berganti"><img src="assets/img/il13-mangkuk.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rangkuman13" class="level2" data-number="13.15">
+<h2 data-number="13.15" class="anchored" data-anchor-id="sec-rangkuman13"><span class="header-section-number">13.15</span> Rangkuman</h2>
+<ul>
+<li>Sensor tidak bisa memeriksa dirinya sendiri. Yang memeriksanya adalah acuan yang lebih dipercaya.</li>
+<li>Galat adalah bacaan dikurangi acuan. Bentuknya bisa berupa offset, gain, atau lengkung.</li>
+<li>Satu titik menghilangkan offset. Dua titik yang berjauhan menghilangkan offset dan galat gain.</li>
+<li>Regresi memakai semua titik, sehingga kesalahan satu titik tidak memiringkan seluruh garisnya.</li>
+<li>Bias menunjukkan arah, MAE menunjukkan besar galat yang biasa, dan RMSE memberi peringatan tentang galat yang besar.</li>
+<li>Koreksi diuji pada titik yang tidak dipakai untuk menghitungnya.</li>
+<li>Pengenolan otomatis hanya aman kalau keadaan nolnya pasti.</li>
+<li>Koreksi dipasang di satu tempat, tepat sesudah sensor dibaca, dan konstantanya disimpan di flash.</li>
+<li>Hasil kalibrasi tidak bisa lebih baik daripada acuannya.</li>
+</ul>
+<p>Semua lambang baru di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang13" class="quarto-xref">Tabel&nbsp;<span>13.4</span></a>.</p>
+<div id="tbl-lambang13" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;13.4: Cara membaca lambang di Bab 13
+</figcaption>
+<div aria-describedby="tbl-lambang13-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 46%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(x\)</span></td>
+<td style="text-align: left;">eks</td>
+<td style="text-align: left;">bacaan sensor sebelum dikoreksi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(y\)</span></td>
+<td style="text-align: left;">ye</td>
+<td style="text-align: left;">nilai acuan, atau bacaan sesudah dikoreksi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(e\)</span></td>
+<td style="text-align: left;">e</td>
+<td style="text-align: left;">galat, yaitu <span class="math inline">\(x - y\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(m\)</span></td>
+<td style="text-align: left;">em</td>
+<td style="text-align: left;">gain koreksi</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c\)</span></td>
+<td style="text-align: left;">ce</td>
+<td style="text-align: left;">offset koreksi</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\bar{x}\)</span>, <span class="math inline">\(\bar{y}\)</span></td>
+<td style="text-align: left;">eks bar, ye bar</td>
+<td style="text-align: left;">rata-rata semua <span class="math inline">\(x\)</span>, dan rata-rata semua <span class="math inline">\(y\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\sum\)</span></td>
+<td style="text-align: left;">sigma</td>
+<td style="text-align: left;">jumlahkan semuanya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(x_0\)</span>, <span class="math inline">\(y_0\)</span></td>
+<td style="text-align: left;">eks nol, ye nol</td>
+<td style="text-align: left;">ambang di program, dan nilai sebenarnya saat ambang itu tercapai</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(J\)</span></td>
+<td style="text-align: left;">je</td>
+<td style="text-align: left;">jumlah kuadrat selisih</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: acuan, kalibrasi, galat, offset, galat gain, ketidaklinearan, koreksi satu titik, koreksi dua titik, regresi linear, kuadrat terkecil, titik uji, bias, MAE, RMSE, pengenolan, tare, konstanta kalibrasi, ketertelusuran, ketidakpastian.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
+<p>Minggu ini kamu memulai Tugas 5, yaitu bagian 1A dan 1B. Bagian 2 dikerjakan pada minggu ke-14, dan semuanya dikumpulkan bersama tujuh hari setelah pertemuan ke-14. Petunjuk lengkapnya ada di RTM 05 di Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">1A Sedikitnya lima titik sensor proyekmu terhadap acuan, dalam berkas CSV, lengkap dengan nama acuannya dan keadaan saat mengukur.</label></li>
+<li><label><input type="checkbox">1A Persamaan koreksi dari dua titik atau regresi, beserta cara mendapatkannya.</label></li>
+<li><label><input type="checkbox">1B Bias, MAE, dan RMSE sebelum dan sesudah koreksi, pada titik uji.</label></li>
+<li><label><input type="checkbox">1B Konstanta yang tersimpan di flash dan tetap ada setelah daya dicabut.</label></li>
+<li><label><input type="checkbox">1B Pengaruh koreksi pada keputusan sistemmu, dengan cara Contoh 13.15.</label></li>
+<li><label><input type="checkbox">L Draf bagian Metode tentang kalibrasi.</label></li>
+<li><label><input type="checkbox">Baca Subbab <a href="#sec-metrologi" class="quarto-xref"><span>13.11</span></a> sampai <a href="#sec-loadcell" class="quarto-xref"><span>13.14</span></a>, lalu kerjakan Latihan bab ini.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham13" class="level2" data-number="13.16">
+<h2 data-number="13.16" class="anchored" data-anchor-id="sec-cek-paham13"><span class="header-section-number">13.16</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa rata-rata dua sensor yang belum dikalibrasi belum tentu lebih baik?</li>
+<li>Apa beda tugas filter di Bab 10 dan kalibrasi di bab ini?</li>
+<li>Mengapa dua titik kalibrasi harus berjauhan?</li>
+<li>Mengapa MAE sesudah koreksi tidak dihitung dari titik yang dipakai untuk membuat garisnya?</li>
+<li>Kapan bias bernilai nol, padahal sensornya buruk?</li>
+<li>Mengapa mengoreksi bacaan lebih baik daripada menggeser ambang?</li>
+<li>Kapan pengenolan otomatis berbahaya?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
+<ol>
+<li>Kalau galat keduanya searah, galat rata-ratanya tetap searah. Rata-rata hanya menghapus galat yang kadang positif dan kadang negatif.</li>
+<li>Filter mengurangi derau, yaitu bacaan yang berubah-ubah. Kalibrasi menghilangkan galat yang tetap, yang tidak akan hilang walaupun disaring selama apa pun.</li>
+<li>Kesalahan kecil di kedua titik memiringkan garis. Makin dekat kedua titiknya, makin besar kemiringan yang salah itu, dan akibatnya membesar di luar kedua titik.</li>
+<li>Garis itu sudah disesuaikan dengan titik-titik tersebut, jadi hasilnya pasti terlihat bagus. Titik uji menunjukkan apa yang terjadi pada bacaan baru.</li>
+<li>Kalau galat positif dan negatifnya saling menutupi. MAE dan RMSE-nya tetap besar.</li>
+<li>Dengan mengoreksi bacaan, layar, laporan, batas pengaman, dan ambang ikut benar sekaligus. Menggeser ambang hanya membetulkan satu keputusan.</li>
+<li>Kalau alatnya belum tentu berada pada keadaan nol saat pengenolan terjadi, misalnya tandon yang masih berisi atau papan yang sedang bergerak.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan13" class="level2" data-number="13.17">
+<h2 data-number="13.17" class="anchored" data-anchor-id="sec-latihan13"><span class="header-section-number">13.17</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan sendiri, lalu cocokkan dengan kunci.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 13</span></div><div class="kotak-isi">
+<ol>
+<li>Sensor suhu menunjukkan 26,3&nbsp;°C, sedangkan acuannya 25,0&nbsp;°C. Berapa galatnya? Sensor lain menunjukkan 24,1&nbsp;°C di tempat yang sama. Berapa galatnya?</li>
+<li>Tentukan bentuk galat ketiga sensor ini pada empat titik yang berurutan: P (−0,5; −0,5; −0,4; −0,5), Q (0; 0,4; 0,8; 1,2), dan R (0; 0,9; 0,8; 0).</li>
+<li>Termistor berhambatan 9,6&nbsp;kΩ pada 25&nbsp;°C, sedangkan program menganggapnya 10&nbsp;kΩ dengan <span class="math inline">\(B = 3950\)</span>&nbsp;K. Berapa suhu yang ditampilkan?</li>
+<li>Sensor jarak menunjukkan 11,2&nbsp;cm pada 10&nbsp;cm, dan 103,6&nbsp;cm pada 100&nbsp;cm. Hitung <span class="math inline">\(m\)</span> dan <span class="math inline">\(c\)</span>, lalu koreksi bacaan 55,0&nbsp;cm.</li>
+<li>Sensor pada soal 4 dikoreksi dengan satu titik saja, yaitu pada 100&nbsp;cm. Berapa hasilnya pada jarak 10&nbsp;cm?</li>
+<li>Hitung garis kuadrat terkecil untuk bacaan <span class="math inline">\(x\)</span> = 2, 4, 6, 8 dan acuan <span class="math inline">\(y\)</span> = 1,9; 3,7; 5,9; 7,7.</li>
+<li>Galat empat titik uji adalah 0,4; −0,2; 0,6; dan 0,0&nbsp;°C. Hitung bias, MAE, dan RMSE.</li>
+<li>Sebuah sensor punya MAE 0,5&nbsp;°C dan RMSE 1,9&nbsp;°C. Apa yang kamu curigai, dan apa yang kamu periksa?</li>
+<li>Temanmu mengukur lima titik, menghitung garisnya dari kelima titik itu, lalu melaporkan MAE 0,05&nbsp;°C dari titik yang sama. Apa yang kamu sarankan?</li>
+<li>Koreksi sensor sebuah lemari jaringan adalah <span class="math inline">\(y = 1{,}02\,x - 1{,}5\)</span>. Tanpa koreksi, kipas menyala pada bacaan 30,0 dan mati pada 28,0&nbsp;°C. Pada suhu sebenarnya berapa keduanya terjadi?</li>
+<li>Pada soal 10, kalau yang diubah adalah ambangnya, berapa ambang barunya supaya kipas menyala pada 30,0 dan mati pada 28,0&nbsp;°C yang sebenarnya?</li>
+<li>Bolehkah dikenolkan otomatis saat dinyalakan? (i) Giroskop robot yang selalu dinyalakan di lantai, (ii) timbangan di kandang yang mungkin sedang diinjak ayam, (iii) sensor arus yang menyala sebelum semua beban, dan (iv) pengukur tinggi air sungai.</li>
+<li>Sel beban menunjukkan 52.300 saat kosong dan 468.300 dengan beban 1&nbsp;kg. Berapa gram kalau angkanya 260.300?</li>
+<li>Giroskop yang diam menunjukkan rata-rata 393, dengan skala 131. Berapa offset-nya, dan berapa derajat sudutnya meleset setelah 10&nbsp;detik?</li>
+<li>Saat dinyalakan, program membaca <span class="math inline">\(m = 0\)</span> dari flash. Apa yang dilakukan <code>muatKalibrasi()</code>, dan mengapa pemeriksaan itu perlu?</li>
+<li>Sebuah sensor dengan koreksi <span class="math inline">\(m = 0{,}95\)</span> menunjukkan 31,0&nbsp;°C di teras dan 28,0&nbsp;°C di kamar. Berapa selisih suhu yang sebenarnya? Mengapa <span class="math inline">\(c\)</span> tidak diperlukan?</li>
+<li>Kerjakan juga tujuh gejala “Penyakit apa ini?” pada Subbab <a href="#sec-tigabentuk" class="quarto-xref"><span>13.2</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan</span></summary><div class="kotak-isi">
+<ol>
+<li><span class="math inline">\(26{,}3 - 25{,}0 = 1{,}3\)</span>&nbsp;°C, dan <span class="math inline">\(24{,}1 - 25{,}0 = -0{,}9\)</span>&nbsp;°C. Tanda minus berarti sensornya membaca terlalu rendah.</li>
+<li>P punya offset sekitar −0,5. Q punya galat gain. R melengkung, karena kedua ujungnya tepat dan tengahnya meleset.</li>
+<li><span class="math inline">\(\ln(0{,}96) = -0{,}0408\)</span>, jadi penyebutnya <span class="math inline">\(0{,}00335402 - 0{,}00001033 = 0{,}00334369\)</span>. Suhunya sekitar 25,9&nbsp;°C, terlalu tinggi 0,9&nbsp;°C.</li>
+<li><span class="math inline">\(m = 90 : 92{,}4 = 0{,}974\)</span> dan <span class="math inline">\(c = 10 - 0{,}974 \cdot 11{,}2 = -0{,}91\)</span>. Bacaan 55,0 menjadi sekitar 52,7&nbsp;cm.</li>
+<li>Koreksinya <span class="math inline">\(x - 3{,}6\)</span>, jadi hasilnya <span class="math inline">\(11{,}2 - 3{,}6 = 7{,}6\)</span>&nbsp;cm, terlalu rendah 2,4&nbsp;cm. Galat gain-nya masih tertinggal.</li>
+<li><span class="math inline">\(\bar{x} = 5\)</span> dan <span class="math inline">\(\bar{y} = 4{,}8\)</span>. <span class="math inline">\(m = 19{,}6 : 20 = 0{,}98\)</span> dan <span class="math inline">\(c = 4{,}8 - 0{,}98 \cdot 5 = -0{,}1\)</span>.</li>
+<li>Bias <span class="math inline">\(= 0{,}8 : 4 = 0{,}2\)</span>&nbsp;°C. MAE <span class="math inline">\(= 1{,}2 : 4 = 0{,}3\)</span>&nbsp;°C. RMSE <span class="math inline">\(= \sqrt{0{,}56 : 4} \approx 0{,}37\)</span>&nbsp;°C.</li>
+<li>Ada sedikit bacaan yang melesetnya sangat besar. Cari bacaan dengan galat terbesar, lalu periksa kapan terjadinya. Kabel longgar dan lompatan data (Bab 10 dan Bab 12) patut dicurigai lebih dahulu.</li>
+<li>Ukur sedikitnya dua titik baru yang tidak dipakai untuk menghitung garisnya, lalu laporkan MAE dari titik-titik itu.</li>
+<li>Menyala pada <span class="math inline">\(1{,}02 \cdot 30{,}0 - 1{,}5 = 29{,}1\)</span>&nbsp;°C, dan mati pada <span class="math inline">\(1{,}02 \cdot 28{,}0 - 1{,}5 \approx 27{,}1\)</span>&nbsp;°C.</li>
+<li><span class="math inline">\((30{,}0 + 1{,}5) : 1{,}02 \approx 30{,}9\)</span> dan <span class="math inline">\((28{,}0 + 1{,}5) : 1{,}02 \approx 28{,}9\)</span>&nbsp;°C.</li>
+<li>(i) Boleh, asalkan diperiksa bahwa robotnya diam. (ii) Tidak, karena keadaan nolnya tidak pasti. (iii) Boleh, karena arusnya pasti nol. (iv) Tidak, karena tinggi air saat dinyalakan bisa berapa saja.</li>
+<li>Skalanya <span class="math inline">\((468.300 - 52.300) : 1000 = 416\)</span> angka tiap gram. Beratnya <span class="math inline">\((260.300 - 52.300) : 416 = 500\)</span>&nbsp;g.</li>
+<li>Offset-nya <span class="math inline">\(393 : 131 = 3{,}0\)</span> derajat tiap detik. Setelah 10&nbsp;detik sudutnya meleset 30 derajat.</li>
+<li>Fungsi itu menolaknya, memakai <span class="math inline">\(m = 1\)</span> dan <span class="math inline">\(c = 0\)</span>, lalu menulis peringatan. Tanpa pemeriksaan, setiap bacaan menjadi sama dengan <span class="math inline">\(c\)</span>, dan sistem mengambil keputusan dari angka yang tidak pernah berubah.</li>
+<li><span class="math inline">\(0{,}95 \cdot (31{,}0 - 28{,}0) = 2{,}85\)</span>&nbsp;°C. Nilai <span class="math inline">\(c\)</span> muncul di kedua hasil dan hilang saat keduanya dikurangkan.</li>
+<li>(1) Offset. (2) Gain. (3) Lengkung. (4) Derau. (5) Offset. (6) Gain. (7) Lengkung.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-14" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-14">Selanjutnya di Bab 14</h2>
+<p>Sensormu sekarang bicara jujur, setidaknya di meja lab. Namun, sistemmu tidak dibuat untuk meja lab. Di Bab 14 kamu membawanya ke tempat masalahnya benar-benar terjadi, lalu mengujinya sepuluh kali dengan cara yang sama setiap kali.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="fraden2016">Fraden (<a href="bab01.html#ref-fraden2016" role="doc-biblioref">2016</a>)</span> untuk sifat-sifat sensor dan cara mengalibrasinya, serta <span class="citation" data-cites="nist-handbook">NIST/SEMATECH (<a href="bab01.html#ref-nist-handbook" role="doc-biblioref">t.t.</a>)</span> untuk regresi dan cara memeriksa hasilnya.</p>
+</section>
+<section id="daftar-pustaka-bab-13" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-13">Daftar Pustaka Bab 13</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-avia-hx711" class="csl-entry" role="listitem">
+Avia Semiconductor. t.t. <em><span>HX711: 24-Bit Analog-to-Digital Converter for Weigh Scales</span></em>. Diakses 30 Desember 2026. <a href="https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf">https://e2e.ti.com/cfs-file/__key/communityserver-discussions-components-files/73/HX711.pdf</a>.
+</div>
+<div id="ref-bsn-snsu" class="csl-entry" role="listitem">
+Badan Standardisasi Nasional. 2024. <span>“<span>Katalog Bahan Acuan Bersertifikat</span>.”</span> <a href="https://sparta.bsn.go.id/downloads/Katalog_CRM_ind_rev_19april24_cp.pdf">https://sparta.bsn.go.id/downloads/Katalog_CRM_ind_rev_19april24_cp.pdf</a>.
+</div>
+<div id="ref-espressif-wroom32e" class="csl-entry" role="listitem">
+Espressif Systems. t.t.-a. <em><span>ESP32-WROOM-32E and ESP32-WROOM-32UE Datasheet</span></em>. <a href="https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf</a>.
+</div>
+<div id="ref-espressif-prefs" class="csl-entry" role="listitem">
+Espressif Systems. t.t.-b. <span>“<span>Preferences</span>.”</span> Diakses 31 Desember 2026. <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/preferences.html">https://docs.espressif.com/projects/arduino-esp32/en/latest/tutorials/preferences.html</a>.
+</div>
+<div id="ref-fraden2016" class="csl-entry" role="listitem">
+Fraden, Jacob. 2016. <em>Handbook of Modern Sensors: Physics, Designs, and Applications</em>. 5 ed. Springer. <a href="https://doi.org/10.1007/978-3-319-19303-8">https://doi.org/10.1007/978-3-319-19303-8</a>.
+</div>
+<div id="ref-invensense-mpu6050ps" class="csl-entry" role="listitem">
+InvenSense. 2013. <em><span>MPU-6000 and MPU-6050 Product Specification</span></em>.
+</div>
+<div id="ref-vim2012" class="csl-entry" role="listitem">
+JCGM. 2012. <em><span>International Vocabulary of Metrology: Basic and General Concepts and Associated Terms (VIM), JCGM 200:2012</span></em>. <a href="https://jcgm.bipm.org/vim/en/">https://jcgm.bipm.org/vim/en/</a>.
+</div>
+<div id="ref-nist-es" class="csl-entry" role="listitem">
+National Institute of Standards and Technology. t.t. <span>“<span>Mercury Thermometer Alternatives: Verification Methods</span>.”</span> Diakses 31 Desember 2026. <a href="https://www.nist.gov/pml/mercury-thermometer-alternatives/mercury-thermometer-alternatives-verification-methods">https://www.nist.gov/pml/mercury-thermometer-alternatives/mercury-thermometer-alternatives-verification-methods</a>.
+</div>
+<div id="ref-nist-handbook" class="csl-entry" role="listitem">
+NIST/SEMATECH. t.t. <span>“<span>e-Handbook of Statistical Methods</span>.”</span> Diakses 31 Desember 2026. <a href="https://www.itl.nist.gov/div898/handbook/">https://www.itl.nist.gov/div898/handbook/</a>.
+</div>
+<div id="ref-willmott2005" class="csl-entry" role="listitem">
+Willmott, Cort J., dan Kenji Matsuura. 2005. <span>“<span>Advantages of the Mean Absolute Error (MAE) over the Root Mean Square Error (RMSE) in Assessing Average Model Performance</span>.”</span> <em>Climate Research</em> 30 (1): 79–82. <a href="https://doi.org/10.3354/cr030079">https://doi.org/10.3354/cr030079</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab12.html" class="pagination-link" aria-label="Merakit Rapi dan Menyatukan Sistem">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab14.html" class="pagination-link" aria-label="Keluar dari Lab: Uji di Dunia Nyata">
+        <span class="nav-page-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

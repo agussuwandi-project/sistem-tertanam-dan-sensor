@@ -1,0 +1,2596 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="id" xml:lang="id"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>12&nbsp; Merakit Rapi dan Menyatukan Sistem – Sistem Tertanam dan Sensor</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./bab13.html" rel="next">
+<link href="./bab11.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-4c32c6d34817a83bec6f7f8287961574.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-0d03878fed8da18bf6c52072959b97e8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-a8dc416b2f0d6fbf7bc83c3d823eece8.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-2099a7448b5a81349bbe69bd7dc84c3e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Tidak ada hasil",
+    "search-matching-documents-text": "dokumen cocok",
+    "search-copy-link-title": "Salin tautan untuk mencari",
+    "search-hide-matches-text": "Sembunyikan kecocokan lainnya",
+    "search-more-match-text": "kecocokan lainnya di dokumen ini",
+    "search-more-matches-text": "kecocokan lainnya di dokumen ini",
+    "search-clear-button-title": "Hapus",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Batal",
+    "search-submit-button-title": "Kirim",
+    "search-label": "Mencari"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+/* Pembaca yang pernah memilih bahasa Inggris langsung dibawa ke halaman yang sama di en/. Bawaan: Indonesia. */
+(function () {
+  try {
+    if (localStorage.getItem("bahasa-buku") !== "en" || /(^|[?&])b=/.test(location.search)) return;
+    var n = location.pathname.split("/").pop(); if (!n || n.slice(-5) !== ".html") n = "index.html";
+    location.replace("en/" + n + location.search + location.hash);
+  } catch (e) { /* penyimpanan ditolak: tetap bahasa Indonesia */ }
+})();
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<style>.ke-beranda{display:inline-flex;align-items:center;gap:.45rem;min-height:2.4rem;color:inherit;font-family:'Space Grotesk',system-ui,sans-serif;font-size:.92rem;text-decoration:none}.ke-beranda:hover{text-decoration:underline;text-underline-offset:4px}.ke-beranda-kecil{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:2.4rem;min-height:2.4rem;color:inherit}.ke-beranda:focus-visible,.ke-beranda-kecil:focus-visible{outline:3px solid #B7791F;outline-offset:1px}@media print{.ke-beranda,.ke-beranda-kecil{display:none}}</style></head>
+
+<body class="nav-sidebar docked quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Bilah alat">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button><a class="ke-beranda-kecil" href="../index.html" title="Beranda kuliah" aria-label="Beranda kuliah"><i class="bi bi-house" aria-hidden="true"></i></a>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./bab12.html"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Situs web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header"><a class="ke-beranda" href="../index.html"><i class="bi bi-house" aria-hidden="true"></i>Beranda kuliah</a>
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Sistem Tertanam dan Sensor</a> 
+        <div class="sidebar-tools-main tools-wide">
+    <a href="./Sistem-Tertanam-dan-Sensor.pdf" title="Download PDF" class="quarto-navigation-tool px-1" aria-label="Download PDF"><i class="bi bi-file-pdf"></i></a>
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alihkan mode gelap" aria-label="Alihkan mode gelap"><i class="bi"></i></button>
+  <a href="" class="quarto-reader-toggle quarto-navigation-tool px-1" onclick="window.quartoToggleReader(); return false;" title="Alihkan mode pembaca">
+  <div class="quarto-reader-toggle-btn">
+  <i class="bi"></i>
+  </div>
+</a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Mencari"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Sebelum Mulai</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab01.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Halo, Dunia Otomasi! Sistem Tertanam di Sekitar Kita</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab02.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Listrik Tanpa Takut: Fisika di Balik Rangkaian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab03.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Kenalan dengan Komponen dan Hari Lisensi Solder</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab04.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Otak Kecil di Papan: Arsitektur Mikrokontroler</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab05.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Ngobrol Antar-Chip: UART, I2C, dan SPI</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab06.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Indra Sistem: Sensor Suhu, Cahaya, Gerak, dan ADC</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab07.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Expo Progres 1: Rencanakan Dulu, Rakit Kemudian</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab08.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Merangkai Bab 1 sampai 7</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab09.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Dari Sensor ke Aksi: Aktuator, Driver, dan Logika Otomasi</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab10.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Sinyal Berisik? Saring dan Validasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab11.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab12.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Keluar dari Lab: Uji di Dunia Nyata</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./bab15.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">Kenapa Gagal?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Lampiran</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-a.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">A</span>&nbsp; <span class="chapter-title">Lembar Rumus</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./lampiran-b.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">B</span>&nbsp; <span class="chapter-title">Kamus Sensor dan Aktuator</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Di halaman ini</h2>
+   
+  <ul>
+  <li><a href="#sec-satuujung" id="toc-sec-satuujung" class="nav-link active" data-scroll-target="#sec-satuujung"><span class="header-section-number">12.1</span> Satu ujung kabel sudah cukup</a></li>
+  <li><a href="#sec-tataletak" id="toc-sec-tataletak" class="nav-link" data-scroll-target="#sec-tataletak"><span class="header-section-number">12.2</span> Tata letak: digambar dahulu, dirakit kemudian</a></li>
+  <li><a href="#sec-jalurdaya" id="toc-sec-jalurdaya" class="nav-link" data-scroll-target="#sec-jalurdaya"><span class="header-section-number">12.3</span> Jalur daya, ground, dan ukuran kabel</a></li>
+  <li><a href="#sec-konektorkotak" id="toc-sec-konektorkotak" class="nav-link" data-scroll-target="#sec-konektorkotak"><span class="header-section-number">12.4</span> Konektor, sekring, dan kotak</a></li>
+  <li><a href="#sec-anggaranfinal" id="toc-sec-anggaranfinal" class="nav-link" data-scroll-target="#sec-anggaranfinal"><span class="header-section-number">12.5</span> Anggaran daya final</a></li>
+  <li><a href="#sec-tidurdalam" id="toc-sec-tidurdalam" class="nav-link" data-scroll-target="#sec-tidurdalam"><span class="header-section-number">12.6</span> Tidur di antara dua pekerjaan</a></li>
+  <li><a href="#sec-rakitblok" id="toc-sec-rakitblok" class="nav-link" data-scroll-target="#sec-rakitblok"><span class="header-section-number">12.7</span> Praktik 1: merakit per blok, lalu memeriksa jalurnya</a></li>
+  <li><a href="#sec-empatarus" id="toc-sec-empatarus" class="nav-link" data-scroll-target="#sec-empatarus"><span class="header-section-number">12.8</span> Praktik 2: mengukur arus pada empat keadaan</a></li>
+  <li><a href="#sec-ujigoyang" id="toc-sec-ujigoyang" class="nav-link" data-scroll-target="#sec-ujigoyang"><span class="header-section-number">12.9</span> Praktik 3: menggoyang sistem yang hidup</a></li>
+  <li><a href="#sec-sumberdaya" id="toc-sec-sumberdaya" class="nav-link" data-scroll-target="#sec-sumberdaya"><span class="header-section-number">12.10</span> Memilih sumber daya (baca mandiri)</a></li>
+  <li><a href="#sec-ina219" id="toc-sec-ina219" class="nav-link" data-scroll-target="#sec-ina219"><span class="header-section-number">12.11</span> Mengukur arus dengan INA219 (baca mandiri)</a></li>
+  <li><a href="#sec-papanpcb" id="toc-sec-papanpcb" class="nav-link" data-scroll-target="#sec-papanpcb"><span class="header-section-number">12.12</span> Papan permanen dan PCB (baca mandiri, pengayaan)</a></li>
+  <li><a href="#sec-perbaikisolder" id="toc-sec-perbaikisolder" class="nav-link" data-scroll-target="#sec-perbaikisolder"><span class="header-section-number">12.13</span> Memeriksa dan memperbaiki solder (baca mandiri)</a></li>
+  <li><a href="#sec-rangkuman12" id="toc-sec-rangkuman12" class="nav-link" data-scroll-target="#sec-rangkuman12"><span class="header-section-number">12.14</span> Rangkuman</a></li>
+  <li><a href="#sec-cek-paham12" id="toc-sec-cek-paham12" class="nav-link" data-scroll-target="#sec-cek-paham12"><span class="header-section-number">12.15</span> Cek Paham</a></li>
+  <li><a href="#sec-latihan12" id="toc-sec-latihan12" class="nav-link" data-scroll-target="#sec-latihan12"><span class="header-section-number">12.16</span> Latihan</a></li>
+  <li><a href="#selanjutnya-di-bab-13" id="toc-selanjutnya-di-bab-13" class="nav-link" data-scroll-target="#selanjutnya-di-bab-13">Selanjutnya di Bab 13</a></li>
+  <li><a href="#daftar-pustaka-bab-12" id="toc-daftar-pustaka-bab-12" class="nav-link" data-scroll-target="#daftar-pustaka-bab-12">Daftar Pustaka Bab 12</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span id="sec-bab12" class="quarto-section-identifier"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Merakit Rapi dan Menyatukan Sistem</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="pembuka">
+<p><img src="assets/img/bab12-pembuka.png" class="img-fluid" alt="Ilustrasi: di kiri, Fajar mengikat kotak penetas di jok sepeda motor. Di tengah, isi kotaknya diperlihatkan dua kali: sebelum dirapikan kabelnya kusut, sesudah dirapikan semuanya sejajar dan berlabel. Di kanan, Seno memegang multimeter."></p>
+</div>
+<div class="kotak kotak-peta"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Peta Bab 12</span></div><div class="kotak-isi">
+<p>Setelah membaca bab ini, kamu mampu merakit semua bagian proyekmu menjadi satu sistem yang rapi, lolos uji kontinuitas, tetap hidup saat digoyang, dan punya anggaran daya dari arus yang diukur <em>(Sub-CPMK 122, tingkat C3, menerapkan)</em>.</p>
+<ul>
+<li>Teori di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-satuujung" class="quarto-xref"><span>12.1</span></a> sampai <a href="#sec-tidurdalam" class="quarto-xref"><span>12.6</span></a>.</li>
+<li>Praktik di kelas (sekitar 100&nbsp;menit): Subbab <a href="#sec-rakitblok" class="quarto-xref"><span>12.7</span></a> sampai <a href="#sec-ujigoyang" class="quarto-xref"><span>12.9</span></a>, yaitu merakit per blok, mengukur arus, lalu menggoyang sistem yang hidup.</li>
+<li>Baca mandiri (sekitar 120&nbsp;menit): Subbab <a href="#sec-sumberdaya" class="quarto-xref"><span>12.10</span></a> sampai <a href="#sec-perbaikisolder" class="quarto-xref"><span>12.13</span></a>, serta Latihan.</li>
+<li>Hasil minggu ini: Tugas 4 bagian 2A dan 2B.</li>
+</ul>
+</div></div>
+<p>Dalam kalimat yang lebih sederhana, setelah bab ini kamu bisa melakukan empat hal berikut.</p>
+<div class="kartu kartu-samping" data-judul="Setelah bab ini, kamu bisa">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Merakit rangkaian yang rapi dan mudah diperiksa</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rangkaian dengan kabel yang sejajar dan berlabel"><img src="assets/img/il12-rapi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Memeriksa setiap jalur sebelum daya dinyalakan</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Multimeter berbunyi saat dua ujung kabel disentuh"><img src="assets/img/il12-bunyi-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Menyusun anggaran daya dari arus yang diukur</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat batang arus dengan tinggi yang berbeda"><img src="assets/img/il12-arus-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membuat baterai bertahan lebih lama dengan tidur</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan ESP32 yang tidur di bawah bulan"><img src="assets/img/il12-tidur-kartu.svg" alt="" width="302" height="194"></div>
+</div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kotak penetas akhirnya siap diserahkan. Fajar mengikatnya di jok sepeda motor, lalu mengantarkannya sejauh 12&nbsp;km ke rumah Paman Wulan. Tadi malam kotak itu masih bekerja sempurna di mejanya. Begitu dinyalakan di sana, tidak ada satu lampu pun yang menyala.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak penetas diikat di jok sepeda motor yang melewati jalan berlubang"><img src="assets/img/il12-motor.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Penutupnya dibuka. Di dalamnya ada 22 kabel jumper yang saling melilit, dan setengahnya berwarna sama. Fajar memerlukan satu jam untuk menemukan penyebabnya: satu ujung kabel ground terlepas sejauh dua milimeter. Programnya, sensornya, dan pemanasnya tidak salah apa-apa.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Gumpalan kabel jumper kusut di atas breadboard"><img src="assets/img/il12-kusut.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Selama sebelas minggu kamu membuat bagian-bagian yang benar. Minggu ini kamu menyatukannya dengan cara yang membuat benar itu bertahan setelah dipindahkan, disenggol, dan dinyalakan berhari-hari.</p>
+<section id="sec-satuujung" class="level2" data-number="12.1">
+<h2 data-number="12.1" class="anchored" data-anchor-id="sec-satuujung"><span class="header-section-number">12.1</span> Satu ujung kabel sudah cukup</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kotak penetas Fajar hanya bekerja kalau semua sambungannya baik. Sambungan yang tersusun seperti ini mirip rantai: yang menentukan bukan mata yang paling kuat, melainkan ada tidaknya mata yang lepas. Makin panjang rantainya, makin kecil peluang semuanya selamat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Rantai dengan banyak mata, satu di antaranya terbuka"><img src="assets/img/il12-rantai.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 12.1 (Peluang semua sambungan selamat)</span></div><div class="kotak-isi">
+<p>Kalau setiap sambungan selamat dengan peluang <span class="math inline">\(p\)</span> dan tidak saling memengaruhi, peluang semua <span class="math inline">\(n\)</span> sambungan selamat adalah</p>
+<p><span class="math display">\[P = p^n.\]</span></p>
+<p>Sumber: aturan perkalian untuk kejadian yang saling bebas, diterapkan pada sistem yang mati kalau satu sambungannya lepas.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.1 (Dua puluh dua kabel jumper)</span></div><div class="kotak-isi">
+<p>Setiap ujung kabel jumper punya peluang 99% untuk tetap terpasang selama perjalanan. Kotak Fajar punya 22 kabel jumper. Berapa peluang kotaknya sampai dalam keadaan hidup? Berapa kalau hampir semuanya diganti kabel yang disolder, sehingga tinggal 8 ujung yang bisa lepas?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n = 22 \cdot 2 = 44\)</span> ujung</td>
+<td style="text-align: left;">Setiap kabel punya dua ujung.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0{,}99^{44} \approx 0{,}64\)</span></td>
+<td style="text-align: left;">Satu dari tiga perjalanan gagal.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0{,}99^{8} \approx 0{,}92\)</span></td>
+<td style="text-align: left;">Sambungannya lebih sedikit, bukan lebih hebat.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Angka 99% terdengar aman, tetapi 44&nbsp;kali “hampir pasti” tidak lagi pasti. Ada dua cara memperbaikinya: membuat setiap sambungan lebih kuat, dan mengurangi banyaknya sambungan. Merakit rapi mengerjakan keduanya sekaligus.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga sepeda motor, satu di antaranya membawa kotak yang mati"><img src="assets/img/il12-tigajalan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-tataletak" class="level2" data-number="12.2">
+<h2 data-number="12.2" class="anchored" data-anchor-id="sec-tataletak"><span class="header-section-number">12.2</span> Tata letak: digambar dahulu, dirakit kemudian</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dapur yang nyaman punya tempat cuci, meja potong, dan kompor yang terpisah, tetapi berdekatan menurut urutan kerjanya. Rangkaian juga begitu. Bagian yang bekerja bersama didekatkan, dan bagian yang berisik dijauhkan dari yang peka.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dapur dengan tempat cuci, meja potong, dan kompor yang terpisah"><img src="assets/img/il12-dapur.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-tataletak" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Denah kotak dari atas. Di kiri daerah sensor dengan termistor dan resistornya. Di tengah daerah otak dengan ESP32 dan OLED. Di kanan atas daerah daya dengan colokan, sekring, dan modul buck. Di kanan bawah daerah aktuator dengan modul MOSFET dan terminalnya. Kabel daya yang tebal hanya berada di sisi kanan, dan tidak bersilangan dengan kabel sinyal.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-tataletak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-tataletak.svg" class="img-fluid figure-img" alt="Denah kotak dari atas. Di kiri daerah sensor dengan termistor dan resistornya. Di tengah daerah otak dengan ESP32 dan OLED. Di kanan atas daerah daya dengan colokan, sekring, dan modul buck. Di kanan bawah daerah aktuator dengan modul MOSFET dan terminalnya. Kabel daya yang tebal hanya berada di sisi kanan, dan tidak bersilangan dengan kabel sinyal.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-tataletak-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.1: Empat daerah di dalam kotak. Arus besar tinggal di sisi kanan, dan sensor tinggal di sisi kiri.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Gambar denah seperti <a href="#fig-tataletak" class="quarto-xref">Gambar&nbsp;<span>12.1</span></a> di kertas sebelum kabel pertama dipotong. Kertas bisa dihapus dalam sepuluh detik, sedangkan sambungan solder tidak.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kertas denah dengan empat daerah berwarna dan sebuah pensil"><img src="assets/img/il12-empataturan.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Lima kebiasaan berikut berlaku untuk breadboard yang rapi maupun papan permanen.</p>
+<ol>
+<li><strong>Pisahkan daerahnya.</strong> Jauhkan kabel motor, relay, dan modul buck dari kabel sensor analog.</li>
+<li><strong>Bedakan warnanya.</strong> Merah untuk plus, hitam untuk ground, dan warna lain untuk sinyal. Jangan memakai merah atau hitam untuk sinyal, walaupun kabel lain sedang habis.</li>
+<li><strong>Beri label pada kedua ujungnya.</strong> Tulis nama jaringannya, misalnya “D34”, bukan “kabel 7”.</li>
+<li><strong>Potong sesuai jaraknya.</strong> Kabel yang pas tidak melilit, dan ujungnya tidak tertarik.</li>
+<li><strong>Sisakan titik uji.</strong> Kamu akan memerlukannya saat sesuatu tidak bekerja.</li>
+</ol>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 12.1 (Titik uji)</span></div><div class="kotak-isi">
+<p><strong>Titik uji</strong> (<em>test point</em>) adalah tempat yang sengaja dibiarkan terbuka supaya ujung multimeter bisa menyentuhnya tanpa melepas apa pun. Titik uji diberi nama dan nilai yang seharusnya.</p>
+<p>Sumber: disusun dari <span class="citation" data-cites="scherz2016">Scherz dan Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.2 (Titik uji mana yang diperlukan?)</span></div><div class="kotak-isi">
+<p>Kotak penetas memakai adaptor 12&nbsp;V, sekring, modul buck 5&nbsp;V, ESP32, termistor di D34, dan modul MOSFET di D25. Pilih enam titik uji, lalu tulis nilai yang seharusnya.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> (1) 12&nbsp;V sesudah sekring: 12&nbsp;V. (2) Keluaran modul buck: 5&nbsp;V. (3) Pin 3V3 ESP32: 3,3&nbsp;V. (4) Ground: 0&nbsp;V, tempat ujung hitam. (5) D34: antara 1 dan 2,5&nbsp;V pada suhu ruangan. (6) D25: 0 atau 3,3&nbsp;V. Dengan enam angka itu, kamu bisa menemukan bagian yang mati dalam satu menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan dengan enam lingkaran kecil bernama"><img src="assets/img/il12-titikuji.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Breadboard yang rapi dan papan permanen sama nilainya di Tugas 4. <a href="#tbl-breadboardpermanen" class="quarto-xref">Tabel&nbsp;<span>12.1</span></a> membantu memilihnya.</p>
+<div id="tbl-breadboardpermanen" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-breadboardpermanen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.1: Breadboard yang rapi atau papan permanen?
+</figcaption>
+<div aria-describedby="tbl-breadboardpermanen-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Hal</th>
+<th style="text-align: left;">Breadboard yang rapi</th>
+<th style="text-align: left;">Papan permanen</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">mengubah rangkaian</td>
+<td style="text-align: left;">mudah</td>
+<td style="text-align: left;">harus melepas solder</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">tahan digoyang</td>
+<td style="text-align: left;">cukup, kalau kabelnya pendek dan ditahan</td>
+<td style="text-align: left;">baik</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">arus beban</td>
+<td style="text-align: left;">paling besar 1&nbsp;A, seperti di Bab 3</td>
+<td style="text-align: left;">menurut kabel dan jalur soldernya</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">waktu merakit</td>
+<td style="text-align: left;">sekitar 1&nbsp;jam</td>
+<td style="text-align: left;">sekitar 3&nbsp;jam</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">cocok kalau</td>
+<td style="text-align: left;">rangkaiannya masih mungkin berubah</td>
+<td style="text-align: left;">rangkaiannya sudah selesai diuji</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-jalurdaya" class="level2" data-number="12.3">
+<h2 data-number="12.3" class="anchored" data-anchor-id="sec-jalurdaya"><span class="header-section-number">12.3</span> Jalur daya, ground, dan ukuran kabel</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Selang yang kurus dan panjang menahan air. Kabel yang kurus dan panjang menahan arus. Selama ini kabelmu pendek dan arusnya kecil, jadi hambatannya kita abaikan. Begitu ada pemanas 2&nbsp;A, hambatan itu tidak bisa diabaikan lagi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Selang kecil dan selang besar mengisi dua ember yang sama besar"><img src="assets/img/il12-selang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 12.2 (Ukuran kabel AWG)</span></div><div class="kotak-isi">
+<p><strong>AWG</strong> (<em>American wire gauge</em>) adalah nomor ukuran kawat. Makin besar nomornya, makin tipis kawatnya. Setiap ukuran punya luas penampang dan hambatan tiap meter yang tetap.</p>
+<p>Sumber: <span class="citation" data-cites="nbs-kabel">National Bureau of Standards (<a href="bab01.html#ref-nbs-kabel" role="doc-biblioref">1966</a>)</span>.</p>
+</div></div>
+<div id="tbl-awg" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-awg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.2: Kabel tembaga pada 20&nbsp;°C. Hambatannya menurut <span class="citation" data-cites="nbs-kabel">National Bureau of Standards (<a href="bab01.html#ref-nbs-kabel" role="doc-biblioref">1966</a>)</span>, dan batas arusnya separuh dari angka untuk kabel di dalam kotak pada <span class="citation" data-cites="hyperphysics-awg">Nave (<a href="bab01.html#ref-hyperphysics-awg" role="doc-biblioref">t.t.</a>)</span>.
+</figcaption>
+<div aria-describedby="tbl-awg-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">AWG</th>
+<th style="text-align: center;">Luas (mm<sup>2</sup>)</th>
+<th style="text-align: center;">Hambatan tiap meter</th>
+<th style="text-align: center;">Arus paling besar di mata kuliah ini</th>
+<th style="text-align: left;">Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">28</td>
+<td style="text-align: center;">0,08</td>
+<td style="text-align: center;">213&nbsp;mΩ</td>
+<td style="text-align: center;">0,7&nbsp;A</td>
+<td style="text-align: left;">sinyal, kabel jumper pita</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">26</td>
+<td style="text-align: center;">0,13</td>
+<td style="text-align: center;">134&nbsp;mΩ</td>
+<td style="text-align: center;">1,1&nbsp;A</td>
+<td style="text-align: left;">sinyal dan sensor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">24</td>
+<td style="text-align: center;">0,20</td>
+<td style="text-align: center;">84&nbsp;mΩ</td>
+<td style="text-align: center;">1,7&nbsp;A</td>
+<td style="text-align: left;">sensor yang jauh</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">22</td>
+<td style="text-align: center;">0,33</td>
+<td style="text-align: center;">53&nbsp;mΩ</td>
+<td style="text-align: center;">3,5&nbsp;A</td>
+<td style="text-align: left;">jalur 5&nbsp;V, kipas, pompa kecil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0,52</td>
+<td style="text-align: center;">33&nbsp;mΩ</td>
+<td style="text-align: center;">5,5&nbsp;A</td>
+<td style="text-align: left;">jalur 12&nbsp;V, pemanas</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">18</td>
+<td style="text-align: center;">0,82</td>
+<td style="text-align: center;">21&nbsp;mΩ</td>
+<td style="text-align: center;">8&nbsp;A</td>
+<td style="text-align: left;">jalur 12&nbsp;V yang panjang</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 12.2 (Tegangan yang hilang di kabel)</span></div><div class="kotak-isi">
+<p>Kabel sepanjang <span class="math inline">\(\ell\)</span> meter dengan hambatan <span class="math inline">\(r\)</span> ohm tiap meter dilewati arus dua kali, yaitu pergi dan pulang. Kalau sambungan-sambungannya berhambatan <span class="math inline">\(R_s\)</span>, tegangan yang hilang adalah</p>
+<p><span class="math display">\[V_h = I\,(2\,\ell\,r + R_s).\]</span></p>
+<p>Di mata kuliah ini, tegangan yang hilang paling banyak 3% dari tegangan catunya.</p>
+<p>Sumber: hukum Ohm (Sifat 2.1) untuk kabel yang tersusun seri. Batas 3% adalah aturan mata kuliah ini.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.3 (Kabel pemanas yang hangat)</span></div><div class="kotak-isi">
+<p>Fajar menyambungkan pemanas 12&nbsp;V 2&nbsp;A dengan kabel jumper AWG 28 sepanjang 0,5&nbsp;m. Di jalurnya ada empat sambungan, masing-masing 20&nbsp;mΩ. Berapa tegangan yang hilang? Bandingkan dengan kabel AWG 20.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: center;">AWG 28</th>
+<th style="text-align: center;">AWG 20</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">kabel pulang-pergi, <span class="math inline">\(2 \cdot 0{,}5 \cdot r\)</span></td>
+<td style="text-align: center;">0,213&nbsp;Ω</td>
+<td style="text-align: center;">0,033&nbsp;Ω</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">empat sambungan</td>
+<td style="text-align: center;">0,080&nbsp;Ω</td>
+<td style="text-align: center;">0,080&nbsp;Ω</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">tegangan yang hilang pada 2&nbsp;A</td>
+<td style="text-align: center;">0,59&nbsp;V</td>
+<td style="text-align: center;">0,23&nbsp;V</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">dibandingkan dengan 12&nbsp;V</td>
+<td style="text-align: center;">4,9%</td>
+<td style="text-align: center;">1,9%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">panas di kabel dan sambungan</td>
+<td style="text-align: center;">1,17&nbsp;W</td>
+<td style="text-align: center;">0,45&nbsp;W</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kabel jumper gagal dua kali. Tegangan yang hilang melewati 3%, dan arusnya hampir tiga kali batas 0,7&nbsp;A pada <a href="#tbl-awg" class="quarto-xref">Tabel&nbsp;<span>12.2</span></a>. Pemanasnya memang tetap hangat, tetapi kabelnya juga. Pada AWG 20, sisa kehilangannya sebagian besar ada di sambungan, bukan di kabel.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel tipis memerah, kabel tebal tetap biasa"><img src="assets/img/il12-kabelhangat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.4 (Pompa yang jauh)</span></div><div class="kotak-isi">
+<p>Pompa 12&nbsp;V 1&nbsp;A berada 8&nbsp;m dari adaptornya. Kabel mana yang dipilih kalau hambatan sambungannya diabaikan? Adakah cara lain?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Batasnya <span class="math inline">\(3\% \cdot 12 = 0{,}36\)</span>&nbsp;V. Kabel pulang-pergi panjangnya 16&nbsp;m, jadi hambatan tiap meternya paling besar <span class="math inline">\(0{,}36 : (1 \cdot 16) = 22{,}5\)</span>&nbsp;mΩ. Yang memenuhi adalah AWG 18. Cara lain yang sering lebih murah: letakkan adaptor dan papan di dekat pompa, lalu kirim datanya lewat Wi-Fi. Data tidak kehilangan tegangan di perjalanan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Adaptor, papan, dan pompa bersama di kebun, dan datanya sampai ke rumah lewat Wi-Fi"><img src="assets/img/il12-pompajauh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div id="fig-jalurdaya" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Adaptor 12 volt menuju sekring 4 ampere, lalu bercabang dua. Cabang pertama kabel tebal menuju pemanas lewat modul MOSFET. Cabang kedua lewat sekring 0,5 ampere menuju modul buck 5 volt, lalu ESP32 dan sensor. Kabel ground dari modul MOSFET, modul buck, ESP32, dan sensor masing-masing kembali ke satu titik di dekat adaptor.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-jalurdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-jalurdaya.svg" class="img-fluid figure-img" alt="Adaptor 12 volt menuju sekring 4 ampere, lalu bercabang dua. Cabang pertama kabel tebal menuju pemanas lewat modul MOSFET. Cabang kedua lewat sekring 0,5 ampere menuju modul buck 5 volt, lalu ESP32 dan sensor. Kabel ground dari modul MOSFET, modul buck, ESP32, dan sensor masing-masing kembali ke satu titik di dekat adaptor.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-jalurdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.2: Jalur daya kotak penetas. Setiap beban mendapat cabangnya sendiri, dan semua ground bertemu di satu titik.
+</figcaption>
+</figure>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><a href="#fig-jalurdaya" class="quarto-xref">Gambar&nbsp;<span>12.2</span></a> memakai dua hal yang sudah kamu kenal, yaitu ground bintang dari Bab 7 dan sekring dari Bab 3. Yang baru adalah urutannya. Sekring berada paling depan, percabangannya sesudah sekring, dan arus pemanas tidak pernah melewati kabel milik ESP32. Guna sekring kecil di cabang kedua dijelaskan pada Contoh 12.6.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat kabel hitam bertemu di satu titik seperti bintang"><img src="assets/img/il12-bintang.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Pilih Kabel (sekitar 8 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Masukkan angka Contoh 12.3, lalu cocokkan hasilnya.</li>
+<li>Naikkan arusnya sampai kabel AWG 22 gagal. Batas mana yang lebih dahulu dilewati, tegangan atau arus?</li>
+<li>Masukkan jarak dan arus beban proyekmu. Tulis ukuran kabelnya di denahmu.</li>
+</ol>
+<div class="sim" data-sim="pilihkabel"></div>
+</div></div>
+</section>
+<section id="sec-konektorkotak" class="level2" data-number="12.4">
+<h2 data-number="12.4" class="anchored" data-anchor-id="sec-konektorkotak"><span class="header-section-number">12.4</span> Konektor, sekring, dan kotak</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kabel yang disolder mati tidak bisa dilepas saat pemanasnya perlu diganti. Konektor memberi tempat yang memang dirancang untuk dilepas dan dipasang. Setiap konektor punya batas arus, sama seperti kabel.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Lima macam konektor berjajar"><img src="assets/img/il12-colokan.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-konektor" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-konektor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.3: Konektor yang sering dipakai
+</figcaption>
+<div aria-describedby="tbl-konektor-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 25%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Konektor</th>
+<th style="text-align: left;">Arus</th>
+<th style="text-align: left;">Dipakai untuk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">lubang breadboard</td>
+<td style="text-align: left;">paling besar 1&nbsp;A (Bab 3)</td>
+<td style="text-align: left;">percobaan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">pin header dan kabel jumper</td>
+<td style="text-align: left;">sinyal saja</td>
+<td style="text-align: left;">ESP32 dan modul sensor</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">JST-XH, jarak 2,5&nbsp;mm</td>
+<td style="text-align: left;">3&nbsp;A dengan kabel AWG 22 <span class="citation" data-cites="jst-xh">(<a href="bab01.html#ref-jst-xh" role="doc-biblioref">J.S.T. Mfg. Co., Ltd., t.t.</a>)</span></td>
+<td style="text-align: left;">sensor, kipas, pompa kecil</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">colokan DC 5,5&nbsp;mm</td>
+<td style="text-align: left;">2,5&nbsp;A pada tipe PJ-102A <span class="citation" data-cites="samesky-pj102a">(<a href="bab01.html#ref-samesky-pj102a" role="doc-biblioref">Same Sky 2025</a>)</span></td>
+<td style="text-align: left;">adaptor untuk sistem kecil</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">terminal sekrup 5,08&nbsp;mm</td>
+<td style="text-align: left;">10 sampai 15&nbsp;A menurut tipenya <span class="citation" data-cites="ost-terminal">(<a href="bab01.html#ref-ost-terminal" role="doc-biblioref">On-Shore Technology, t.t.</a>)</span></td>
+<td style="text-align: left;">adaptor, pemanas, pompa besar</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.5 (Konektor untuk kotak penetas)</span></div><div class="kotak-isi">
+<p>Pilih konektor untuk: (i) adaptor yang menanggung 2,1&nbsp;A, (ii) termistor yang harus bisa dilepas saat kotak dicuci, dan (iii) pemanas 2&nbsp;A.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> (i) Colokan DC sanggup 2,5&nbsp;A, tetapi sisanya tipis. Terminal sekrup lebih tenang. (ii) JST-XH dua pin. Konektor ini hanya bisa masuk satu arah dan dudukannya rapat, jadi jarang lepas karena getaran. (iii) Terminal sekrup. JST-XH memang sanggup 3&nbsp;A, tetapi hanya kalau kabelnya AWG 22.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Adaptor, termistor, dan pemanas masing-masing dengan konektornya"><img src="assets/img/il12-pilihkonektor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 12.3 (Sekring menjaga kabel)</span></div><div class="kotak-isi">
+<p>Nilai sekring harus lebih besar daripada arus kerja terbesar, dan tidak boleh melewati batas arus kabel paling tipis yang berada di belakangnya.</p>
+<p>Sumber: aturan pemilihan sekring di Bab 3, dilengkapi dengan <a href="#tbl-awg" class="quarto-xref">Tabel&nbsp;<span>12.2</span></a>.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.6 (Sekring yang tidak menjaga siapa pun)</span></div><div class="kotak-isi">
+<p>Arus terbesar kotak penetas 2,12&nbsp;A. Fajar memilih sekring 4&nbsp;A, sesuai dengan aturan 1,5&nbsp;kali. Dari sekring itu keluar kabel AWG 20 ke pemanas dan kabel AWG 26 ke modul buck. Apa yang terjadi kalau kabel ke modul buck terjepit dan menyentuh ground?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Kabel AWG 26 dibatasi 1,1&nbsp;A, sedangkan sekringnya baru putus di atas 4&nbsp;A. Kalau korsletingnya tidak sempurna dan arusnya 3&nbsp;A, sekring tetap utuh dan kabelnya yang memanas. Ada dua obat: ganti kabel itu dengan AWG 20 juga, atau beri cabang modul buck sekring kecilnya sendiri, misalnya 0,5&nbsp;A.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kabel tipis berasap di belakang sekring yang masih utuh"><img src="assets/img/il12-sekringkabel.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kotak proyek bukan hiasan. Kotak menahan tarikan kabel, menjauhkan jari dari terminal, dan menahan percikan air. Beri lubang udara di dekat modul yang hangat, ikat kabel di dalam supaya tarikannya tidak sampai ke solder, dan letakkan sensor suhu di luar daerah yang hangat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kotak plastik dengan lubang udara, penahan kabel, dan sensor di luar"><img src="assets/img/il12-kotak.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: adaptor dibuka supaya muat di dalam kotak</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Bagian dalam adaptor bertegangan 220&nbsp;V, dan sebagian kapasitornya masih menyimpan muatan setelah dicabut. Adaptor selalu utuh dan berada di luar kotak. Yang masuk ke kotakmu hanya 12&nbsp;V atau 5&nbsp;V.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Adaptor yang dibuka paksa dengan tanda bahaya listrik"><img src="assets/img/il12-adaptor.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-anggaranfinal" class="level2" data-number="12.5">
+<h2 data-number="12.5" class="anchored" data-anchor-id="sec-anggaranfinal"><span class="header-section-number">12.5</span> Anggaran daya final</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Di proposal, anggaran dayamu disusun dari lembar data. Itu perkiraan yang baik untuk memilih adaptor. Sekarang alatnya sudah ada di depanmu, jadi angkanya tidak perlu ditebak lagi. Ukur pada empat keadaan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kertas proposal dengan angka perkiraan di sebelah multimeter"><img src="assets/img/il12-tebakukur.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 12.3 (Empat keadaan ukur)</span></div><div class="kotak-isi">
+<p>Arus sistem diukur pada empat keadaan: <strong>diam</strong>, yaitu program berjalan tanpa bekerja; <strong>sensor membaca</strong>; <strong>aktuator menyala</strong>; dan <strong>Wi-Fi mengirim</strong>. Keempatnya diukur di tempat yang sama, yaitu tepat sesudah sekring.</p>
+<p>Sumber: aturan mata kuliah ini, sesuai dengan RTM 04.</p>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.7 (Berapa lama aki menyelamatkan telur?)</span></div><div class="kotak-isi">
+<p>Hasil ukur kotak penetas di sisi 12&nbsp;V: diam 42&nbsp;mA, sensor membaca 42&nbsp;mA, pemanas menyala 2,04&nbsp;A, dan Wi-Fi mengirim 68&nbsp;mA. Pemanas menyala 73% dari waktunya. Aki cadangannya 12&nbsp;V 7&nbsp;Ah. Berapa arus rata-ratanya, dan berapa lama aki itu bertahan?</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">pemanas sendiri: <span class="math inline">\(2{,}04 - 0{,}04 = 2{,}00\)</span>&nbsp;A</td>
+<td style="text-align: left;">Selain pemanas, papan juga ikut terukur.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">rata-rata pemanas: <span class="math inline">\(0{,}73 \cdot 2{,}00 = 1{,}46\)</span>&nbsp;A</td>
+<td style="text-align: left;">Sifat 7.3.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">papan: sekitar 0,05&nbsp;A</td>
+<td style="text-align: left;">Di antara 42 dan 68&nbsp;mA.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">jumlah: <span class="math inline">\(1{,}46 + 0{,}05 = 1{,}51\)</span>&nbsp;A</td>
+<td style="text-align: left;">Keduanya di sisi 12&nbsp;V, jadi boleh dijumlahkan.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(0{,}7 \cdot 7 : 1{,}51 \approx 3{,}2\)</span>&nbsp;jam</td>
+<td style="text-align: left;">Faktor 0,7 dari Bab 2.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Dua angka pertama sama, karena membaca termistor hampir tidak memerlukan arus. Hasil seperti itu bukan kesalahan ukur, jadi tulis apa adanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Aki dan kotak penetas dengan jam yang menunjuk tiga jam"><img src="assets/img/il12-akitelur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.8 (Berhemat di tempat yang boros)</span></div><div class="kotak-isi">
+<p>Fajar ingin akinya bertahan lebih lama. Usulan pertama: mematikan Wi-Fi dan OLED. Usulan kedua: menambah gabus, sehingga kehilangan panasnya turun dari 1,7 menjadi 1,0&nbsp;W untuk setiap derajat selisih. Suhu kotak rata-rata 10,25&nbsp;°C di atas ruangan. Mana yang lebih menolong?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Papan hanya memakai <span class="math inline">\(0{,}05 : 1{,}51 \approx 3\%\)</span> dari semuanya. Kalau dimatikan sama sekali pun, umur aki bertambah hanya sekitar 7&nbsp;menit. Dengan gabus, pemanas rata-rata perlu <span class="math inline">\(1{,}0 \cdot 10{,}25 = 10{,}25\)</span>&nbsp;W, yaitu 0,85&nbsp;A. Jumlahnya 0,90&nbsp;A, dan aki bertahan <span class="math inline">\(4{,}9 : 0{,}90 \approx 5{,}4\)</span>&nbsp;jam. Anggaran daya menunjukkan di mana penghematan ada gunanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua batang: pemanas sangat tinggi, papan sangat rendah"><img src="assets/img/il12-boros.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-tidurdalam" class="level2" data-number="12.6">
+<h2 data-number="12.6" class="anchored" data-anchor-id="sec-tidurdalam"><span class="header-section-number">12.6</span> Tidur di antara dua pekerjaan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Wulan punya masalah yang berbeda. Sensor tinggi airnya berada di atap, jauh dari stopkontak, dan memakai baterai. Air tandon berubah pelan, jadi cukup diukur setiap 10&nbsp;menit. Di antara dua pengukuran, papannya tidak mengerjakan apa pun, tetapi tetap memakai sekitar 100&nbsp;mA.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tandon di atap dengan sensor dan baterai kecil, tanpa kabel listrik"><img src="assets/img/il12-tandon.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 12.4 (Tidur dalam)</span></div><div class="kotak-isi">
+<p><strong>Tidur dalam</strong> (<em>deep sleep</em>) adalah keadaan ketika prosesor, sebagian besar memori, dan Wi-Fi dimatikan. Yang tetap hidup terutama pengatur waktu dan sedikit memori yang disebut <strong>memori RTC</strong>. Saat waktunya tiba, chip bangun dan programnya dimulai lagi dari <code>setup()</code>.</p>
+<p>Sumber: <span class="citation" data-cites="espressif-tidur">Espressif Systems (<a href="bab01.html#ref-espressif-tidur" role="doc-biblioref">t.t.-b</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Karena selalu mulai dari <code>setup()</code>, semua pekerjaan ditulis di sana, dan <code>loop()</code> dibiarkan kosong. Variabel biasa hilang setiap kali tidur. Yang harus diingat diberi tanda <code>RTC_DATA_ATTR</code>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="ESP32 bangun, bekerja di setup, lalu tidur lagi"><img src="assets/img/il12-setuplagi.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-sifat"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Sifat 12.4 (Arus rata-rata sistem yang tidur)</span></div><div class="kotak-isi">
+<p>Kalau setiap <span class="math inline">\(T\)</span>&nbsp;detik papan bangun selama <span class="math inline">\(t_b\)</span>&nbsp;detik dengan arus <span class="math inline">\(I_b\)</span>, lalu tidur dengan arus <span class="math inline">\(I_t\)</span>, arus rata-ratanya adalah</p>
+<p><span class="math display">\[I_{rata} = \frac{t_b\, I_b + (T - t_b)\, I_t}{T}.\]</span></p>
+<p>Sumber: Sifat 7.3 dengan dua keadaan.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Segayung air masuk ke ember dalam sekejap. Keran yang menetes kelihatannya tidak berarti, tetapi kalau ditinggal semalam, isi embernya bisa lebih banyak. Bekerja itu seperti gayung, dan tidur seperti keran yang menetes. Keduanya dibandingkan pada <a href="#fig-siklustidur" class="quarto-xref">Gambar&nbsp;<span>12.3</span></a>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Ember diisi satu gayung air, dan ember lain diisi keran yang menetes semalaman"><img src="assets/img/il12-menetes.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-siklustidur" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Grafik arus terhadap waktu selama 10 menit. Di awal ada batang tinggi 130 miliampere yang sangat sempit selama 6 detik. Sisanya garis rendah 4,7 miliampere sepanjang 594 detik. Tertulis luas kerja 780 dan luas tidur 2.792 miliampere-detik.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-siklustidur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-siklustidur.svg" class="img-fluid figure-img" alt="Grafik arus terhadap waktu selama 10 menit. Di awal ada batang tinggi 130 miliampere yang sangat sempit selama 6 detik. Sisanya garis rendah 4,7 miliampere sepanjang 594 detik. Tertulis luas kerja 780 dan luas tidur 2.792 miliampere-detik.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-siklustidur-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.3: Arus sebuah siklus. Luas daerah yang berwarna menentukan umur baterai, dan luas tidurnya bisa lebih besar daripada luas kerjanya.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.9 (Pemantau tandon Wulan)</span></div><div class="kotak-isi">
+<p>Papan bangun 6&nbsp;detik dengan arus rata-rata 130&nbsp;mA, lalu tidur sampai 10&nbsp;menit berikutnya. Baterainya 2.600&nbsp;mAh. Hitung umurnya untuk (i) papan yang tidak pernah tidur, 100&nbsp;mA, (ii) papan pengembangan yang memakai 4,7&nbsp;mA saat tidur, dan (iii) papan hemat yang memakai 0,13&nbsp;mA saat tidur.</p>
+<p><strong>Penyelesaian.</strong> Dengan faktor 0,7, kapasitas yang dipakai <span class="math inline">\(0{,}7 \cdot 2600 = 1820\)</span>&nbsp;mAh.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 52%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Papan</th>
+<th style="text-align: left;">Arus rata-rata</th>
+<th style="text-align: center;">Umur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(i) tidak tidur</td>
+<td style="text-align: left;">100&nbsp;mA</td>
+<td style="text-align: center;">18&nbsp;jam</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(ii) pengembangan</td>
+<td style="text-align: left;"><span class="math inline">\((6 \cdot 130 + 594 \cdot 4{,}7) : 600 = 5{,}95\)</span>&nbsp;mA</td>
+<td style="text-align: center;">306&nbsp;jam, sekitar 13 hari</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">(iii) hemat</td>
+<td style="text-align: left;"><span class="math inline">\((6 \cdot 130 + 594 \cdot 0{,}13) : 600 = 1{,}43\)</span>&nbsp;mA</td>
+<td style="text-align: center;">1.273&nbsp;jam, sekitar 53 hari</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Chip ESP32 sendiri hanya memakai sekitar 0,01&nbsp;mA saat tidur <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>. Sisanya dipakai regulator, chip USB, dan lampu daya di papannya. Angka 4,7&nbsp;mA dan 0,13&nbsp;mA adalah hasil ukur dua papan yang berbeda <span class="citation" data-cites="baer-esp32">(<a href="bab01.html#ref-baer-esp32" role="doc-biblioref"><span class="nocase">grillbaer</span>, t.t.</a>)</span>. Ukur papanmu sendiri, karena angkanya tidak tercetak di mana pun.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tiga kalender: kurang dari sehari, tiga belas hari, dan lima puluh tiga hari"><img src="assets/img/il12-tigabaterai.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.10 (Apakah tidur lebih lama selalu menolong?)</span></div><div class="kotak-isi">
+<p>Wulan memperpanjang jaraknya dari 10&nbsp;menit menjadi 60&nbsp;menit. Berapa umur baterainya sekarang pada kedua papan itu?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Papan pengembangan: <span class="math inline">\((780 + 3594 \cdot 4{,}7) : 3600 = 4{,}91\)</span>&nbsp;mA, umurnya naik dari 12,7 menjadi 15,4 hari. Papan hemat: <span class="math inline">\((780 + 3594 \cdot 0{,}13) : 3600 = 0{,}35\)</span>&nbsp;mA, umurnya sekitar 219 hari. Pada papan pertama, 96% arusnya dipakai untuk tidur. Selama itu tidak diperbaiki, memperpanjang jarak hampir tidak ada gunanya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan pertama bertambah sedikit, papan kedua bertambah banyak"><img src="assets/img/il12-tidurlama.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.11 (Siapa yang boleh tidur?)</span></div><div class="kotak-isi">
+<p>Tentukan mana yang boleh tidur dalam: (i) pemantau tandon, (ii) kotak penetas, (iii) alarm kebocoran gas, dan (iv) pencatat suhu kulkas vaksin setiap 5&nbsp;menit.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> (i) Boleh, karena air berubah pelan. (ii) Tidak, karena pemanasnya harus diawasi terus. Aktuator yang menyala tidak boleh ditinggal tidur. (iii) Tidak, karena bahaya tidak menunggu jadwal. (iv) Boleh, asalkan kulkasnya diatur alatnya sendiri dan papanmu hanya mencatat. Pertanyaannya selalu sama: apa yang bisa terjadi selama papannya tidak melihat?</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat alat: dua tidur, dua tetap terjaga"><img src="assets/img/il12-bolehtidur.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Papan yang Tidur (sekitar 8 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Masukkan angka Contoh 12.9, lalu cocokkan ketiga umurnya.</li>
+<li>Pilih papan pengembangan, lalu geser jaraknya dari 1 sampai 60&nbsp;menit. Mulai menit ke berapa umurnya hampir tidak bertambah?</li>
+<li>Persingkat waktu bangunnya dari 6 menjadi 3&nbsp;detik. Pada papan mana hal itu lebih berguna?</li>
+</ol>
+<div class="sim" data-sim="tidurpapan"></div>
+</div></div>
+<p>Program berikut adalah pemantau tandon yang lengkap. Perhatikan bahwa di sini menunggu Wi-Fi diperbolehkan, tetapi waktunya dibatasi 8&nbsp;detik.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pemantau tandon: bangun, ukur, kirim, lalu tidur</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFi.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;MQTT.h&gt;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"rahasia.h"</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> TRIG <span class="op">=</span> <span class="dv">26</span><span class="op">,</span> ECHO <span class="op">=</span> <span class="dv">27</span><span class="op">;</span>               <span class="co">// Echo lewat pembagi tegangan</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">uint64_t</span> JARAK_TIDUR <span class="op">=</span> <span class="dv">600</span><span class="bu">ULL</span> <span class="op">*</span> <span class="dv">1000000</span><span class="bu">ULL</span><span class="op">;</span>   <span class="co">// 10 menit, mikrodetik</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> TOPIK <span class="op">=</span> <span class="st">"uvers-sts/a07/tandon"</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>RTC_DATA_ATTR <span class="dt">int</span> bangunKe <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>               <span class="co">// tetap diingat selama tidur</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="dt">float</span> bacaJarak<span class="op">(</span><span class="dt">float</span> suhuUdara<span class="op">)</span> <span class="op">{</span>            <span class="co">// sama dengan Bab 6</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>TRIG<span class="op">,</span> LOW<span class="op">);</span>  delayMicroseconds<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>TRIG<span class="op">,</span> HIGH<span class="op">);</span> delayMicroseconds<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>TRIG<span class="op">,</span> LOW<span class="op">);</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> t <span class="op">=</span> pulseIn<span class="op">(</span>ECHO<span class="op">,</span> HIGH<span class="op">,</span> <span class="dv">25000</span><span class="op">);</span></span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>t <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="cf">return</span> NAN<span class="op">;</span></span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> <span class="op">(</span><span class="fl">331.4</span> <span class="op">+</span> <span class="fl">0.6</span> <span class="op">*</span> suhuUdara<span class="op">)</span> <span class="op">*</span> t <span class="op">/</span> <span class="fl">20000.0</span><span class="op">;</span></span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>TRIG<span class="op">,</span> OUTPUT<span class="op">);</span> pinMode<span class="op">(</span>ECHO<span class="op">,</span> INPUT<span class="op">);</span></span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>  bangunKe<span class="op">++;</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> cm <span class="op">=</span> bacaJarak<span class="op">(</span><span class="fl">30.0</span><span class="op">);</span>                 <span class="co">// ukur dahulu, Wi-Fi belum menyala</span></span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span>begin<span class="op">(</span>WIFI_NAMA<span class="op">,</span> WIFI_SANDI<span class="op">);</span></span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">!=</span> WL_CONNECTED <span class="op">&amp;&amp;</span> millis<span class="op">()</span> <span class="op">&lt;</span> <span class="dv">8000</span><span class="op">)</span> delay<span class="op">(</span><span class="dv">50</span><span class="op">);</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">==</span> WL_CONNECTED<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    WiFiClient jaringan<span class="op">;</span></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    MQTTClient mqtt<span class="op">(</span><span class="dv">256</span><span class="op">);</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    mqtt<span class="op">.</span>begin<span class="op">(</span><span class="st">"broker.hivemq.com"</span><span class="op">,</span> jaringan<span class="op">);</span></span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>mqtt<span class="op">.</span><span class="fu">connect</span><span class="op">(</span><span class="st">"uvers-sts/a07/tandon-esp"</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>      String s <span class="op">=</span> isnan<span class="op">(</span>cm<span class="op">)</span> <span class="op">?</span> String<span class="op">(</span><span class="st">"null"</span><span class="op">)</span> <span class="op">:</span> String<span class="op">(</span>cm<span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>      mqtt<span class="op">.</span>publish<span class="op">(</span>TOPIK<span class="op">,</span> <span class="st">"{</span><span class="sc">\"</span><span class="st">jarak</span><span class="sc">\"</span><span class="st">:"</span> <span class="op">+</span> s <span class="op">+</span> <span class="st">",</span><span class="sc">\"</span><span class="st">ke</span><span class="sc">\"</span><span class="st">:"</span> <span class="op">+</span> bangunKe <span class="op">+</span> <span class="st">"}"</span><span class="op">,</span> <span class="kw">true</span><span class="op">,</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>      mqtt<span class="op">.</span><span class="fu">disconnect</span><span class="op">();</span></span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span><span class="fu">disconnect</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span></span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>  esp_sleep_enable_timer_wakeup<span class="op">(</span>JARAK_TIDUR<span class="op">);</span></span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>  esp_deep_sleep_start<span class="op">();</span>                     <span class="co">// program berhenti di sini</span></span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{}</span>                                <span class="co">// tidak pernah dijalankan</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Yang tidur hanya ESP32. HC-SR04 tetap mendapat 5&nbsp;V dan tetap memakai arus sepanjang malam. Kalau hasil ukurmu saat tidur lebih besar daripada perkiraan, beri daya sensor lewat modul MOSFET, supaya sensornya ikut mati.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Papan tidur, tetapi sensor ultrasoniknya masih berbunyi"><img src="assets/img/il12-sensorterjaga.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Tanpa batas 8&nbsp;detik, satu hari tanpa internet membuat papan terus terjaga, dan muatan yang cukup untuk 13 hari habis dalam satu hari itu. Sifat 11.1 tetap berlaku di sini dengan bentuk yang lain: internet yang mati tidak boleh menghabiskan bateraimu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Pintu Wi-Fi dengan jam 8 detik di atasnya"><img src="assets/img/il12-batasdelapan.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rakitblok" class="level2" data-number="12.7">
+<h2 data-number="12.7" class="anchored" data-anchor-id="sec-rakitblok"><span class="header-section-number">12.7</span> Praktik 1: merakit per blok, lalu memeriksa jalurnya</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Merakit semuanya lalu menyalakannya sekali adalah cara tercepat untuk tidak tahu apa yang salah. Rakit satu blok, periksa, baru sambungkan blok berikutnya. Kalau sesuatu mati, penyebabnya hampir pasti ada di blok yang terakhir. Waktunya sekitar 45&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat blok disusun satu per satu, masing-masing dengan tanda centang"><img src="assets/img/il12-perblok.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-urutanrakit" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-urutanrakit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.4: Urutan merakit
+</figcaption>
+<div aria-describedby="tbl-urutanrakit-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 36%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Langkah</th>
+<th style="text-align: left;">Yang dirakit</th>
+<th style="text-align: left;">Yang diperiksa sebelum lanjut</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">1</td>
+<td style="text-align: left;">jalur daya: colokan, sekring, modul buck</td>
+<td style="text-align: left;">keluaran buck 5,0&nbsp;V, tanpa beban apa pun</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">2</td>
+<td style="text-align: left;">ESP32</td>
+<td style="text-align: left;">3V3 terbaca 3,3&nbsp;V, dan program terunggah</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">3</td>
+<td style="text-align: left;">satu sensor</td>
+<td style="text-align: left;">angkanya masuk akal di Serial Monitor</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">4</td>
+<td style="text-align: left;">penggerak tanpa bebannya</td>
+<td style="text-align: left;">lampu modul berganti saat pinnya berganti</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">5</td>
+<td style="text-align: left;">beban</td>
+<td style="text-align: left;">bekerja, dan kabelnya tidak hangat setelah satu menit</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">6</td>
+<td style="text-align: left;">tombol, sakelar pengaman, dan OLED</td>
+<td style="text-align: left;">keadaan <code>AMAN</code> bisa dicapai</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Sebelum setiap blok diberi daya, jalurnya diperiksa dengan multimeter. Daya harus mati, dan kabel USB harus dicabut.</p>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 12.5 (Uji kontinuitas)</span></div><div class="kotak-isi">
+<p><strong>Uji kontinuitas</strong> (<em>continuity test</em>) adalah pemeriksaan apakah dua titik tersambung, dengan mengalirkan arus kecil dari multimeter ke rangkaian yang tidak berdaya. Multimeter berbunyi kalau hambatannya di bawah ambang alat itu, yang biasanya tidak lebih dari 50&nbsp;Ω.</p>
+<p>Sumber: <span class="citation" data-cites="fluke-kontinuitas">Fluke Corporation (<a href="bab01.html#ref-fluke-kontinuitas" role="doc-biblioref">t.t.</a>)</span>.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Uji yang lengkap punya dua daftar. Daftar pertama berisi pasangan yang harus berbunyi, dan daftar kedua berisi pasangan yang harus diam. Kebanyakan orang hanya mengerjakan daftar pertama, padahal yang merusak papan ada di daftar kedua. <a href="#fig-titikperiksa" class="quarto-xref">Gambar&nbsp;<span>12.4</span></a> menunjukkan keduanya untuk kotak penetas.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua daftar: harus berbunyi dan harus diam"><img src="assets/img/il12-duadaftar.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="fig-titikperiksa" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Denah kotak dengan sepuluh titik. Garis hijau menghubungkan 12 volt sebelum dan sesudah sekring, ground adaptor dan ground ESP32, D34 dan termistor, D25 dan masukan modul MOSFET. Garis merah menghubungkan 12 volt ke ground, 5 volt ke ground, 3V3 ke ground, dan D34 ke D25.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-titikperiksa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/img/fig-titikperiksa.svg" class="img-fluid figure-img" alt="Denah kotak dengan sepuluh titik. Garis hijau menghubungkan 12 volt sebelum dan sesudah sekring, ground adaptor dan ground ESP32, D34 dan termistor, D25 dan masukan modul MOSFET. Garis merah menghubungkan 12 volt ke ground, 5 volt ke ground, 3V3 ke ground, dan D34 ke D25.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-titikperiksa-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Gambar&nbsp;12.4: Titik-titik yang diperiksa pada kotak penetas. Garis hijau harus berbunyi, garis merah harus diam.
+</figcaption>
+</figure>
+</div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.12 (Membaca hasil uji)</span></div><div class="kotak-isi">
+<p>Fajar menguji kotaknya yang mati. Hasilnya: (i) 12&nbsp;V sebelum dan sesudah sekring berbunyi, (ii) 12&nbsp;V ke ground diam, (iii) 5&nbsp;V ke ground berbunyi sekejap, lalu diam, dan (iv) ground adaptor ke ground ESP32 diam. Mana yang bermasalah?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> (i) Sehat, sekringnya utuh. (ii) Sehat, tidak ada korsleting. (iii) Sehat. Bunyi sekejap berasal dari kapasitor yang sedang terisi arus multimeter. (iv) Bermasalah, karena pasangan ini harus berbunyi. Itulah ujung kabel yang lepas dua milimeter tadi.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat hasil uji, satu di antaranya bertanda silang"><img src="assets/img/il12-hasiluji.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.13 (Berbunyi, tetapi rapuh)</span></div><div class="kotak-isi">
+<p>Sebuah sambungan ke pompa berhambatan 3&nbsp;Ω karena soldernya retak. Multimeter tetap berbunyi. Apa yang terjadi ketika pompa 5&nbsp;V dinyalakan? Anggap arusnya tetap 0,4&nbsp;A.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Tegangan yang hilang di sambungan itu <span class="math inline">\(0{,}4 \cdot 3 = 1{,}2\)</span>&nbsp;V, jadi pompanya hanya mendapat 3,8&nbsp;V. Bunyi hanya berarti hambatannya di bawah ambang, bukan bahwa sambungannya baik. Karena itu, untuk jalur beban ada pemeriksaan kedua: nyalakan bebannya, lalu ukur tegangan di antara kedua ujung sambungan. Yang sehat hanya beberapa puluh milivolt.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Multimeter berbunyi pada sambungan retak, pompanya lemah"><img src="assets/img/il12-rapuh.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-coba"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Coba Sendiri: Detektif Jalur (sekitar 8 menit)</span></div><div class="kotak-isi">
+<ol>
+<li>Sentuhkan kedua ujung multimeter ke dua titik, lalu dengarkan hasilnya.</li>
+<li>Temukan kerusakannya dengan paling banyak delapan pengukuran, lalu pilih kesimpulanmu.</li>
+<li>Selesaikan lima papan. Berapa pengukuran yang kamu perlukan rata-rata?</li>
+</ol>
+<div class="sim" data-sim="detektifjalur"></div>
+</div></div>
+<div class="sim" data-kuis="umum" data-judul="Boleh dinyalakan?">
+<script type="application/json">
+{"opsi": {"a": "Boleh", "b": "Hubungan singkat", "c": "Jalur putus", "d": "Tertukar"},
+ "soal": [
+  {"q": "12 V ke ground berbunyi terus", "a": "b", "why": "Sekring akan putus, atau kabelnya memanas. Cari sentuhannya dahulu."},
+  {"q": "5 V ke ground berbunyi sekejap, lalu diam", "a": "a", "why": "Itu kapasitor yang sedang terisi, bukan korsleting."},
+  {"q": "GND ESP32 ke GND modul MOSFET diam", "a": "c", "why": "Tanpa ground bersama, modulnya tidak mengerti perintah ESP32."},
+  {"q": "D25 berbunyi ke termistor, dan D34 berbunyi ke modul MOSFET", "a": "d", "why": "Kedua kabel sinyalnya bertukar tempat."},
+  {"q": "Kedua sisi sekring diam", "a": "c", "why": "Sekringnya putus, atau tidak duduk di rumahnya."},
+  {"q": "3V3 ke ground berbunyi terus", "a": "b", "why": "Regulator papan ESP32 dipaksa bekerja sekuatnya dan cepat panas."},
+  {"q": "Semua yang harus berbunyi berbunyi, dan semua yang harus diam diam", "a": "a", "why": "Nyalakan blok pertama, lalu ukur tegangannya."}
+ ]}
+</script>
+</div>
+</section>
+<section id="sec-empatarus" class="level2" data-number="12.8">
+<h2 data-number="12.8" class="anchored" data-anchor-id="sec-empatarus"><span class="header-section-number">12.8</span> Praktik 2: mengukur arus pada empat keadaan</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Multimeter disisipkan secara seri tepat sesudah sekring, seperti di Bab 2. Pindahkan ujung merah ke lubang 10&nbsp;A, karena arusnya bisa melewati batas lubang mA. Waktunya sekitar 25&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Multimeter disisipkan di antara sekring dan rangkaian"><img src="assets/img/il12-disisipkan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: kabel USB masih terpasang</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kalau kabel USB masih tersambung ke laptop, sebagian arus papan datang dari sana dan tidak melewati multimeter. Angkanya terlalu kecil, bahkan bisa nol. Cabut USB sebelum mengukur, lalu pakai lampu di papan sebagai penanda keadaan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Arus datang dari adaptor dan dari kabel USB sekaligus"><img src="assets/img/il12-duasumber.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Program ini menahan setiap keadaan selama 15&nbsp;detik supaya kamu sempat membaca angkanya. Lampu di papan berkedip satu kali untuk keadaan pertama, dua kali untuk keadaan kedua, dan seterusnya. Ganti <code>analogRead()</code> dengan cara membaca sensormu sendiri.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Empat keadaan ukur, masing-masing 15 detik</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFi.h&gt;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;WiFiUdp.h&gt;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">"rahasia.h"</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> LAMPU <span class="op">=</span> <span class="dv">2</span><span class="op">,</span> SENSOR <span class="op">=</span> <span class="dv">34</span><span class="op">,</span> BEBAN <span class="op">=</span> <span class="dv">25</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>WiFiUDP udp<span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="dt">uint8_t</span> isi<span class="op">[</span><span class="dv">500</span><span class="op">];</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span>                                    <span class="co">// 0 diam, 1 baca, 2 beban, 3 Wi-Fi</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>BEBAN<span class="op">,</span> LOW<span class="op">);</span> pinMode<span class="op">(</span>BEBAN<span class="op">,</span> OUTPUT<span class="op">);</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  pinMode<span class="op">(</span>LAMPU<span class="op">,</span> OUTPUT<span class="op">);</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;=</span> k<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span>              <span class="co">// penanda keadaan</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    digitalWrite<span class="op">(</span>LAMPU<span class="op">,</span> HIGH<span class="op">);</span> delay<span class="op">(</span><span class="dv">200</span><span class="op">);</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>    digitalWrite<span class="op">(</span>LAMPU<span class="op">,</span> LOW<span class="op">);</span>  delay<span class="op">(</span><span class="dv">200</span><span class="op">);</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>BEBAN<span class="op">,</span> k <span class="op">==</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>k <span class="op">==</span> <span class="dv">3</span><span class="op">)</span> WiFi<span class="op">.</span>begin<span class="op">(</span>WIFI_NAMA<span class="op">,</span> WIFI_SANDI<span class="op">);</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> mulai <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> mulai <span class="op">&lt;</span> <span class="dv">15000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>k <span class="op">==</span> <span class="dv">1</span><span class="op">)</span> analogRead<span class="op">(</span>SENSOR<span class="op">);</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>k <span class="op">==</span> <span class="dv">3</span> <span class="op">&amp;&amp;</span> WiFi<span class="op">.</span>status<span class="op">()</span> <span class="op">==</span> WL_CONNECTED<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>      udp<span class="op">.</span>beginPacket<span class="op">(</span>WiFi<span class="op">.</span>broadcastIP<span class="op">(),</span> <span class="dv">9</span><span class="op">);</span> <span class="co">// port 9: diterima lalu dibuang</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>      udp<span class="op">.</span>write<span class="op">(</span>isi<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>isi<span class="op">));</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>      udp<span class="op">.</span>endPacket<span class="op">();</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span>k <span class="op">==</span> <span class="dv">3</span> <span class="op">?</span> <span class="dv">20</span> <span class="op">:</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>  digitalWrite<span class="op">(</span>BEBAN<span class="op">,</span> LOW<span class="op">);</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>  WiFi<span class="op">.</span><span class="fu">disconnect</span><span class="op">(</span><span class="kw">true</span><span class="op">);</span>                      <span class="co">// Wi-Fi dimatikan lagi</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>  k <span class="op">=</span> <span class="op">(</span>k <span class="op">+</span> <span class="dv">1</span><span class="op">)</span> <span class="op">%</span> <span class="dv">4</span><span class="op">;</span></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.14 (Lonjakan yang tidak terlihat)</span></div><div class="kotak-isi">
+<p>Pada keadaan keempat, multimeter menunjukkan 120&nbsp;mA di sisi 5&nbsp;V. Lembar data menyebut ESP32 bisa memakai 240&nbsp;mA saat mengirim. Mana yang benar, dan mana yang dipakai untuk memilih catu daya?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Keduanya benar. Multimeter menampilkan rata-rata, sedangkan pengirim Wi-Fi hanya menyala sebentar-sebentar dalam hitungan milidetik. Untuk umur baterai, pakai 120&nbsp;mA. Untuk memilih catu daya, pakai 240&nbsp;mA <span class="citation" data-cites="espressif-esp32">(<a href="bab01.html#ref-espressif-esp32" role="doc-biblioref">Espressif Systems 2026</a>)</span>, karena catu dayanya harus sanggup pada saat yang paling berat.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Garis arus dengan lonjakan sempit, dan multimeter yang menunjukkan rata-ratanya"><img src="assets/img/il12-lonjakan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Catat hasilnya di tabel seperti <a href="#tbl-empatkeadaan" class="quarto-xref">Tabel&nbsp;<span>12.5</span></a>, lalu susun anggaran daya finalmu dengan cara Contoh 12.7. Tulis juga selisihnya dengan angka di proposal.</p>
+<div id="tbl-empatkeadaan" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-empatkeadaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.5: Lembar ukur empat keadaan
+</figcaption>
+<div aria-describedby="tbl-empatkeadaan-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Keadaan</th>
+<th style="text-align: center;">Arus terukur</th>
+<th style="text-align: center;">Bagian waktu</th>
+<th style="text-align: center;">Sumbangan ke rata-rata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">diam</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">sensor membaca</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">aktuator menyala</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Wi-Fi mengirim</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+<section id="sec-ujigoyang" class="level2" data-number="12.9">
+<h2 data-number="12.9" class="anchored" data-anchor-id="sec-ujigoyang"><span class="header-section-number">12.9</span> Praktik 3: menggoyang sistem yang hidup</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sistem yang hanya hidup kalau tidak disentuh belum selesai. Pegang papannya, goyangkan pelan selama 10&nbsp;detik, ketuk mejanya, lalu tarik setiap kabel dengan ringan. Aktuatornya tidak boleh berkedip. Waktunya sekitar 30&nbsp;menit.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua tangan menggoyang kotak, lampunya tetap menyala"><img src="assets/img/il12-goyang.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Gangguan yang lamanya beberapa milidetik tidak terlihat oleh mata. Program berikut mencatatnya. Program ini juga menulis mengapa papannya terakhir kali memulai ulang <span class="citation" data-cites="espressif-reset">(<a href="bab01.html#ref-espressif-reset" role="doc-biblioref">Espressif Systems, t.t.-a</a>)</span>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Pencatat goyang: menghitung bacaan yang terputus selama 10 detik</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;esp_system.h&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">int</span> SENSOR <span class="op">=</span> <span class="dv">34</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="at">const</span> <span class="dt">char</span><span class="op">*</span> sebabMulai<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="cf">switch</span> <span class="op">(</span>esp_reset_reason<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_POWERON<span class="op">:</span>   <span class="cf">return</span> <span class="st">"daya baru menyala atau tombol EN"</span><span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_BROWNOUT<span class="op">:</span>  <span class="cf">return</span> <span class="st">"tegangan sempat turun"</span><span class="op">;</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_PANIC<span class="op">:</span>     <span class="cf">return</span> <span class="st">"program rusak"</span><span class="op">;</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_TASK_WDT<span class="op">:</span>  <span class="cf">return</span> <span class="st">"loop() terlalu lama"</span><span class="op">;</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">case</span> ESP_RST_DEEPSLEEP<span class="op">:</span> <span class="cf">return</span> <span class="st">"bangun dari tidur dalam"</span><span class="op">;</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">default</span><span class="op">:</span>                <span class="cf">return</span> <span class="st">"sebab lain"</span><span class="op">;</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"mulai karena: </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> sebabMulai<span class="op">());</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="dt">int</span> n <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> putus <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> rendah <span class="op">=</span> <span class="dv">4095</span><span class="op">,</span> tinggi <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> mulai <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> <span class="op">(</span>millis<span class="op">()</span> <span class="op">-</span> mulai <span class="op">&lt;</span> <span class="dv">10000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> a <span class="op">=</span> analogRead<span class="op">(</span>SENSOR<span class="op">);</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>a <span class="op">&lt;</span> <span class="dv">100</span> <span class="op">||</span> a <span class="op">&gt;</span> <span class="dv">4000</span><span class="op">)</span> putus<span class="op">++;</span>         <span class="co">// batas yang sama dengan Bab 9</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span> <span class="op">{</span> rendah <span class="op">=</span> min<span class="op">(</span>rendah<span class="op">,</span> a<span class="op">);</span> tinggi <span class="op">=</span> max<span class="op">(</span>tinggi<span class="op">,</span> a<span class="op">);</span> <span class="op">}</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>    n<span class="op">++;</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>    delay<span class="op">(</span><span class="dv">2</span><span class="op">);</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%d</span><span class="st"> bacaan, </span><span class="sc">%d</span><span class="st"> terputus, rentang </span><span class="sc">%d</span><span class="st"> sampai </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>                n<span class="op">,</span> putus<span class="op">,</span> rendah<span class="op">,</span> tinggi<span class="op">);</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.15 (Tiga puluh tujuh dari lima ribu)</span></div><div class="kotak-isi">
+<p>Sebelum digoyang, pencatat menulis <code>5000 bacaan, 0 terputus, rentang 1718 sampai 1745</code>. Saat digoyang, hasilnya <code>5000 bacaan, 37 terputus, rentang 1402 sampai 1990</code>. Apakah sambungannya lolos? Filter median dari Bab 10 toh akan membuang bacaan yang salah.</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Tidak lolos. Sebelum digoyang tidak ada yang terputus, jadi 37 bacaan itu, yaitu sekitar 74&nbsp;milidetik, berasal dari sambungan yang longgar. Rentangnya juga melebar dari 27 menjadi 588 angka. Filter menyembunyikan gejalanya hari ini, sedangkan sambungannya akan makin longgar minggu depan. Betulkan kabelnya, lalu goyang lagi sampai angkanya kembali 0.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Deretan titik dengan beberapa titik merah saat kotak digoyang"><img src="assets/img/il12-pencatat.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Kalau pencatat menulis <code>tegangan sempat turun</code>, masalahnya bukan goyangan. Catu dayanya tidak kuat, atau arus beban menumpang di kabel milik ESP32. Kembali ke <a href="#fig-jalurdaya" class="quarto-xref">Gambar&nbsp;<span>12.2</span></a> dan Sifat 12.2.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Tegangan 5 V melorot saat pompa mulai berputar, papan memulai ulang"><img src="assets/img/il12-turun.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Titik periksa pada minggu ke-12: tabel uji kontinuitasmu berisi dua daftar, tabel arusmu berisi empat keadaan, dan sistemmu tetap hidup selama 10&nbsp;detik digoyang. Tunjukkan ketiganya kepada dosen di lab, lalu rekam videonya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Daftar periksa dengan tiga tanda centang"><img src="assets/img/il12-titikperiksa.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-sumberdaya" class="level2" data-number="12.10">
+<h2 data-number="12.10" class="anchored" data-anchor-id="sec-sumberdaya"><span class="header-section-number">12.10</span> Memilih sumber daya (baca mandiri)</h2>
+<div class="kotak kotak-mandiri"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Bacaan mandiri</span></div><div class="kotak-isi">
+<p>Subbab ini dan tiga subbab berikutnya dibaca di rumah. Semuanya tetap bagian dari capaian minggu ini, kecuali bagian PCB yang merupakan pengayaan.</p>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Pertanyaan pertamanya selalu sama: adakah stopkontak di dekatnya? Kalau ada, pakai adaptor dan berhentilah berpikir. Baterai baru dipilih kalau stopkontaknya benar-benar tidak ada, atau kalau sistemnya harus tetap hidup saat listrik padam.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Adaptor, bank daya, baterai, aki, dan panel surya berjajar"><img src="assets/img/il12-limasumber.svg" alt="" width="346" height="259"></div>
+</div>
+<div id="tbl-sumberdaya" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-sumberdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.6: Lima sumber daya
+</figcaption>
+<div aria-describedby="tbl-sumberdaya-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 37%">
+<col style="width: 37%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Sumber</th>
+<th style="text-align: left;">Kelebihan</th>
+<th style="text-align: left;">Yang harus diingat</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">adaptor 5&nbsp;V atau 12&nbsp;V</td>
+<td style="text-align: left;">murah, tidak pernah habis</td>
+<td style="text-align: left;">pilih 1,5&nbsp;kali arus terbesar</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">bank daya</td>
+<td style="text-align: left;">siap pakai, sudah ada pelindungnya</td>
+<td style="text-align: left;">sebagian mati sendiri kalau arusnya kecil, jadi tidak cocok untuk papan yang tidur</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">baterai litium-ion satu sel</td>
+<td style="text-align: left;">ringan, 3,0 sampai 4,2&nbsp;V</td>
+<td style="text-align: left;">wajib memakai modul pengisi dan pelindung</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">aki 12&nbsp;V</td>
+<td style="text-align: left;">sanggup arus besar</td>
+<td style="text-align: left;">berat, dan harus diisi ulang secara berkala</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">panel surya mini</td>
+<td style="text-align: left;">mengisi baterai di luar ruang</td>
+<td style="text-align: left;">hanya bekerja beberapa jam sehari</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div class="kotak kotak-salah"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kesalahan umum: baterai litium diperlakukan seperti baterai jam</span></div><div class="kotak-isi">
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Baterai litium-ion bisa terbakar kalau tertusuk, terjepit, atau diisi berlebihan. Jangan mengisinya tanpa dijaga, jangan memakainya kalau menggembung atau penyok, dan jangan menyoldernya langsung <span class="citation" data-cites="cmu-litium">(<a href="bab01.html#ref-cmu-litium" role="doc-biblioref">Carnegie Mellon University 2025</a>)</span>. Pakai modul yang punya pelindung, dan beri tahu dosen sebelum memasangnya di proyekmu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Baterai menggembung bertanda silang, dan baterai di wadah tahan api"><img src="assets/img/il12-litium.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.16 (Modul pengisi yang terlalu kuat)</span></div><div class="kotak-isi">
+<p>Modul pengisi TP4056 biasanya diatur 1&nbsp;A dengan resistor 1,2&nbsp;kΩ. Dimas memakainya untuk baterai kecil 500&nbsp;mAh. Mengapa itu berbahaya, dan resistor berapa yang lebih tepat?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Arus 1&nbsp;A untuk baterai 500&nbsp;mAh berarti dua kali kapasitasnya, padahal kebanyakan sel kecil hanya boleh diisi dengan arus setara kapasitasnya atau kurang. Baca batas itu di lembar data selnya. Menurut lembar data TP4056 <span class="citation" data-cites="tp4056">(<a href="bab01.html#ref-tp4056" role="doc-biblioref">NanJing Top Power ASIC Corp., t.t.</a>)</span>, resistor 4&nbsp;kΩ memberi 300&nbsp;mA, yaitu 0,6&nbsp;kali kapasitasnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Modul pengisi kecil dengan resistor yang diganti"><img src="assets/img/il12-tp4056.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.17 (Panel surya untuk tandon Wulan)</span></div><div class="kotak-isi">
+<p>Pemantau tandon dengan papan pengembangan memakai rata-rata 5,95&nbsp;mA pada 5&nbsp;V. Berapa watt panel yang diperlukan? Anggap mataharinya setara 3&nbsp;jam penuh sehari pada musim mendung, dan separuh energinya hilang di perjalanan.</p>
+<p><strong>Penyelesaian.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 57%">
+<col style="width: 42%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Langkah</th>
+<th style="text-align: left;">Alasan</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(5 \cdot 0{,}00595 \cdot 24 \approx 0{,}71\)</span>&nbsp;Wh sehari</td>
+<td style="text-align: left;">Energi yang dipakai.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(0{,}71 : 0{,}5 \approx 1{,}43\)</span>&nbsp;Wh sehari</td>
+<td style="text-align: left;">Yang harus dihasilkan panel.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(1{,}43 : 3 \approx 0{,}48\)</span>&nbsp;W</td>
+<td style="text-align: left;">Daya panelnya.</td>
+</tr>
+</tbody>
+</table>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Panel 1&nbsp;W sudah memberi cadangan dua kali lipat, dan baterai 2.600&nbsp;mAh menyimpan persediaan sekitar 13 hari. Angka jam penuh untuk lokasimu bisa dicari di Global Solar Atlas <span class="citation" data-cites="gsa">(<a href="bab01.html#ref-gsa" role="doc-biblioref">World Bank Group and Solargis, t.t.</a>)</span>.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Panel kecil di atap di samping tandon, sebagian langit mendung"><img src="assets/img/il12-panel.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-ina219" class="level2" data-number="12.11">
+<h2 data-number="12.11" class="anchored" data-anchor-id="sec-ina219"><span class="header-section-number">12.11</span> Mengukur arus dengan INA219 (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Multimeter hanya bisa dipasang selama praktik. <strong>INA219</strong> adalah modul yang mengukur arus dan tegangan terus-menerus, lalu mengirimnya lewat I2C. Dengan modul ini, sistemmu bisa melaporkan pemakaian dayanya sendiri.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Modul kecil disisipkan di jalur plus, angkanya tampil di layar"><img src="assets/img/il12-ina219.svg" alt="" width="346" height="259"></div>
+</div>
+<p>Cara kerjanya memakai hukum Ohm. Arus dilewatkan pada resistor yang sangat kecil dan sangat teliti, yang disebut <strong>resistor shunt</strong>. Tegangan di antara kedua ujungnya diukur, lalu dibagi hambatannya.</p>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.18 (Batas ukur INA219)</span></div><div class="kotak-isi">
+<p>Modul INA219 yang umum memakai resistor shunt 0,1&nbsp;Ω. Chipnya mengukur tegangan shunt sampai 320&nbsp;mV dengan langkah 10&nbsp;µV <span class="citation" data-cites="ti-ina219">(<a href="bab01.html#ref-ti-ina219" role="doc-biblioref">Texas Instruments 2015</a>)</span>. Berapa arus terbesar dan langkah terkecilnya? Cocokkah untuk pemantau tandon?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Arus terbesarnya <span class="math inline">\(0{,}32 : 0{,}1 = 3{,}2\)</span>&nbsp;A, dan langkahnya <span class="math inline">\(0{,}00001 : 0{,}1 = 0{,}1\)</span>&nbsp;mA. Untuk arus tidur 4,7&nbsp;mA, langkah itu cukup. Untuk papan hemat yang tidur dengan 0,13&nbsp;mA, angkanya hanya satu atau dua langkah, jadi tidak bisa dipercaya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Resistor kecil dengan tegangan kecil di kedua ujungnya"><img src="assets/img/il12-shunt.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<p>Program berikut menjumlahkan arus sedikit demi sedikit, sehingga yang kamu dapat adalah muatan yang benar-benar terpakai.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode cpp code-with-copy"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Penghitung muatan: arus dijumlahkan menjadi mAh</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Wire.h&gt;</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;Adafruit_INA219.h&gt;</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>Adafruit_INA219 ina<span class="op">;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> mAh <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="dt">unsigned</span> <span class="dt">long</span> lama <span class="op">=</span> <span class="dv">0</span><span class="op">,</span> tampil <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> setup<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  Serial<span class="op">.</span>begin<span class="op">(</span><span class="dv">115200</span><span class="op">);</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(!</span>ina<span class="op">.</span>begin<span class="op">())</span> Serial<span class="op">.</span>println<span class="op">(</span><span class="st">"INA219 tidak ditemukan"</span><span class="op">);</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  lama <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> loop<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>  <span class="dt">unsigned</span> <span class="dt">long</span> kini <span class="op">=</span> millis<span class="op">();</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">float</span> mA <span class="op">=</span> ina<span class="op">.</span>getCurrent_mA<span class="op">();</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>  mAh <span class="op">+=</span> mA <span class="op">*</span> <span class="op">(</span>kini <span class="op">-</span> lama<span class="op">)</span> <span class="op">/</span> <span class="fl">3600000.0</span><span class="op">;</span>      <span class="co">// milidetik menjadi jam</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>  lama <span class="op">=</span> kini<span class="op">;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> <span class="op">(</span>kini <span class="op">-</span> tampil <span class="op">&gt;=</span> <span class="dv">1000</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>    tampil <span class="op">=</span> kini<span class="op">;</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>    Serial<span class="op">.</span>printf<span class="op">(</span><span class="st">"</span><span class="sc">%.1f</span><span class="st"> mA, </span><span class="sc">%.2f</span><span class="st"> V, </span><span class="sc">%.3f</span><span class="st"> mAh</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> mA<span class="op">,</span> ina<span class="op">.</span>getBusVoltage_V<span class="op">(),</span> mAh<span class="op">);</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>  <span class="op">}</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>  delay<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.19 (Dari mAh menjadi rata-rata)</span></div><div class="kotak-isi">
+<p>Penghitung muatan dipasang di pemantau lemari selama 6&nbsp;jam 30&nbsp;menit. Di akhir tertulis 552,5&nbsp;mAh. Berapa arus rata-ratanya? Mengapa cara ini lebih baik daripada membaca multimeter sepuluh kali?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Rata-ratanya <span class="math inline">\(552{,}5 : 6{,}5 = 85\)</span>&nbsp;mA. Sepuluh bacaan bisa kebetulan jatuh saat kipasnya mati semua. Penjumlahan ini ikut menghitung setiap kipas yang menyala, setiap pengiriman, dan setiap hal yang lupa kamu masukkan ke anggaran.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Jam dan angka mAh yang terus bertambah"><img src="assets/img/il12-hitungmuatan.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+</section>
+<section id="sec-papanpcb" class="level2" data-number="12.12">
+<h2 data-number="12.12" class="anchored" data-anchor-id="sec-papanpcb"><span class="header-section-number">12.12</span> Papan permanen dan PCB (baca mandiri, pengayaan)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Sesudah breadboard ada dua anak tangga lagi. Papan permanen berlubang (<em>perfboard</em>) disambung dengan solder dan kabel kecil. PCB dibuat pabrik menurut gambarmu, jadi kabelnya sudah menjadi jalur tembaga di papan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Breadboard, papan berlubang, dan PCB hijau berjajar"><img src="assets/img/il12-tigapapan.svg" alt="" width="346" height="259"></div>
+</div>
+<div class="kotak kotak-definisi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Definisi 12.6 (Papan sirkuit cetak)</span></div><div class="kotak-isi">
+<p><strong>Papan sirkuit cetak</strong> (<em>printed circuit board</em>, disingkat PCB) adalah papan isolator dengan jalur tembaga yang menghubungkan komponen menurut skemanya.</p>
+<p>Sumber: <span class="citation" data-cites="scherz2016">Scherz dan Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016</a>)</span>.</p>
+</div></div>
+<p>Cara merakit di papan permanen, kalau kamu memilihnya:</p>
+<ol>
+<li>Uji dahulu seluruh rangkaian di breadboard sampai benar.</li>
+<li>Letakkan komponen tanpa solder, mulai dari pin header untuk ESP32. ESP32 tidak disolder langsung, supaya bisa diganti.</li>
+<li>Buat dua jalur daya di tepi papan dengan kawat tebal, satu untuk plus dan satu untuk ground.</li>
+<li>Solder dari komponen yang paling pendek ke yang paling tinggi.</li>
+<li>Uji kontinuitas setiap selesai satu jaringan, bukan setelah semuanya selesai.</li>
+</ol>
+<div class="kotak kotak-contoh"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Contoh 12.20 (Selebar apa jalur untuk pemanas?)</span></div><div class="kotak-isi">
+<p>Untuk jalur di permukaan papan dengan tembaga setebal 35 µm, standar IPC-2221 bisa ditulis sebagai rumus <span class="citation" data-cites="digikey-jalur">(<a href="bab01.html#ref-digikey-jalur" role="doc-biblioref">DigiKey, t.t.</a>)</span>. Kalau suhunya boleh naik 10&nbsp;°C, jalur 1&nbsp;A memerlukan lebar 0,30&nbsp;mm, dan jalur 2&nbsp;A memerlukan 0,78&nbsp;mm. Mengapa arus dua kali lipat memerlukan lebih dari dua kali lebar?</p>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p><strong>Penyelesaian.</strong> Panas sebanding dengan kuadrat arus, jadi arus dua kali lipat membuat panas empat kali lipat pada jalur yang sama. Jalur harus dilebarkan supaya hambatannya turun, sekaligus supaya permukaannya cukup luas untuk membuang panas. Untuk pemanas 2&nbsp;A, gambar jalur 1,5&nbsp;mm supaya ada cadangan.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Dua jalur tembaga: satu sempit, satu lebih dari dua kali lebarnya"><img src="assets/img/il12-jalurlebar.svg" alt="" width="346" height="259"></div>
+</div>
+</div></div>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Membuat PCB sendiri terdiri atas empat langkah: menggambar skema, menyusun tata letak, menjalankan pemeriksaan aturan, lalu mengirim berkasnya ke pabrik. Papannya masih harus dibuat dan dikirim, dan gambar pertama hampir selalu punya kesalahan. Untuk proyek semester ini waktunya terlalu sempit, jadi simpan untuk skripsimu.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Empat langkah: skema, tata letak, pemeriksaan aturan, dan pesanan"><img src="assets/img/il12-langkahpcb.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-perbaikisolder" class="level2" data-number="12.13">
+<h2 data-number="12.13" class="anchored" data-anchor-id="sec-perbaikisolder"><span class="header-section-number">12.13</span> Memeriksa dan memperbaiki solder (baca mandiri)</h2>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Enam cacat solder dan obatnya sudah ada di <a href="bab03.html#tbl-cacat" class="quarto-xref">Tabel&nbsp;<span>3.7</span></a> di Bab 3. Di sini kamu belajar menemukannya. Setiap sambungan diperiksa tiga kali: dilihat, digoyang, lalu diukur.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Kaca pembesar, jari yang menggoyang, dan multimeter"><img src="assets/img/il12-tigauji.svg" alt="" width="346" height="259"></div>
+</div>
+<ol>
+<li><strong>Dilihat</strong> dengan kaca pembesar atau kamera ponsel. Yang baik mengilap dan melengkung seperti kaki gunung.</li>
+<li><strong>Digoyang</strong> dengan pinset sambil dilihat. Pin yang bergerak di dalam timah berarti sambungannya retak.</li>
+<li><strong>Diukur</strong> saat bebannya menyala. Tegangan di antara pin dan kabelnya paling banyak beberapa puluh milivolt.</li>
+</ol>
+<div class="visual visual-samping visual-1">
+<div class="visual-teks">
+<p>Untuk memperbaiki, cabut dayanya dahulu. Panaskan sambungan, sedot timah lamanya, beri sedikit fluks, lalu solder lagi dengan timah baru. Aturan keselamatan Lisensi Solder tetap berlaku: kacamata, aliran udara, dan cuci tangan sesudahnya.</p>
+</div>
+<div class="visual-gambar" role="img" aria-label="Timah lama disedot, lalu sambungan dipanaskan lagi dengan timah baru"><img src="assets/img/il12-ganti.svg" alt="" width="346" height="259"></div>
+</div>
+</section>
+<section id="sec-rangkuman12" class="level2" data-number="12.14">
+<h2 data-number="12.14" class="anchored" data-anchor-id="sec-rangkuman12"><span class="header-section-number">12.14</span> Rangkuman</h2>
+<ul>
+<li>Sistem mati kalau satu sambungan lepas. Kuatkan sambungannya, dan kurangi banyaknya.</li>
+<li>Gambar denahnya dahulu. Pisahkan daerah daya, otak, sensor, dan aktuator.</li>
+<li>Kabel yang tipis dan panjang menghilangkan tegangan sebesar <span class="math inline">\(I\,(2\,\ell\,r + R_s)\)</span>. Batasnya 3%.</li>
+<li>Sekring menjaga kabel. Nilainya di atas arus kerja, dan di bawah batas kabel paling tipis di belakangnya.</li>
+<li>Anggaran daya final disusun dari arus yang diukur pada empat keadaan.</li>
+<li>Berhematlah di bagian yang paling boros. Anggaran daya menunjukkan bagian yang mana.</li>
+<li>Papan yang tidur masih memakai arus. Pada papan pengembangan, arus tidurnya sering lebih menentukan daripada arus kerjanya.</li>
+<li>Uji kontinuitas punya dua daftar: yang harus berbunyi, dan yang harus diam.</li>
+<li>Sistem yang selesai adalah sistem yang tetap hidup saat digoyang.</li>
+</ul>
+<p>Semua lambang baru di bab ini beserta cara membacanya dirangkum pada <a href="#tbl-lambang12" class="quarto-xref">Tabel&nbsp;<span>12.7</span></a>.</p>
+<div id="tbl-lambang12" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-lambang12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabel&nbsp;12.7: Cara membaca lambang di Bab 12
+</figcaption>
+<div aria-describedby="tbl-lambang12-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Lambang</th>
+<th style="text-align: left;">Dibaca</th>
+<th style="text-align: left;">Arti</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(p\)</span></td>
+<td style="text-align: left;">pe kecil</td>
+<td style="text-align: left;">peluang satu sambungan selamat</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(P\)</span></td>
+<td style="text-align: left;">pe besar</td>
+<td style="text-align: left;">peluang semua sambungan selamat</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(n\)</span></td>
+<td style="text-align: left;">en</td>
+<td style="text-align: left;">banyaknya sambungan</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\ell\)</span></td>
+<td style="text-align: left;">el</td>
+<td style="text-align: left;">panjang kabel satu arah, dalam meter</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(r\)</span></td>
+<td style="text-align: left;">er kecil</td>
+<td style="text-align: left;">hambatan kabel tiap meter</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(R_s\)</span></td>
+<td style="text-align: left;">er es</td>
+<td style="text-align: left;">hambatan semua sambungan</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(V_h\)</span></td>
+<td style="text-align: left;">ve ha</td>
+<td style="text-align: left;">tegangan yang hilang</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(T\)</span></td>
+<td style="text-align: left;">te</td>
+<td style="text-align: left;">jarak antara dua kali bangun</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(t_b\)</span></td>
+<td style="text-align: left;">te be</td>
+<td style="text-align: left;">lama bangun</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(I_b\)</span>, <span class="math inline">\(I_t\)</span></td>
+<td style="text-align: left;">i be, i te</td>
+<td style="text-align: left;">arus saat bangun, dan arus saat tidur</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>Istilah penting: tata letak, titik uji, AWG, tegangan yang hilang, konektor, terminal sekrup, empat keadaan ukur, anggaran daya final, tidur dalam, memori RTC, uji kontinuitas, uji goyang, modul pengisi, resistor shunt, papan permanen, papan sirkuit cetak.</p>
+<div class="kotak kotak-misi"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Misi minggu ini</span></div><div class="kotak-isi">
+<p>Minggu ini kamu menyelesaikan Tugas 4, yaitu bagian 2A dan 2B. Seluruh Tugas 4 dikumpulkan dalam satu PDF, tujuh hari setelah pertemuan ke-12. Petunjuk lengkapnya ada di RTM 04 di Edlink.</p>
+<ul class="task-list">
+<li><label><input type="checkbox">2A Denah tata letak di kertas, lalu rangkaian utuh di breadboard yang rapi atau papan permanen.</label></li>
+<li><label><input type="checkbox">2A Label pada kabel, dan warna yang berbeda untuk daya, ground, dan sinyal.</label></li>
+<li><label><input type="checkbox">2A Foto yang jelas, dan video 10&nbsp;detik saat rangkaian digoyang pelan dan sistemnya tetap hidup.</label></li>
+<li><label><input type="checkbox">2B Tabel uji kontinuitas untuk jalur daya, ground, dan sinyal utama.</label></li>
+<li><label><input type="checkbox">2B Arus pada empat keadaan, dan anggaran daya akhir. Kalau memakai baterai, perkirakan umurnya.</label></li>
+<li><label><input type="checkbox">L Draf bagian Metode untuk komunikasi data, dasbor, perakitan, dan catu daya.</label></li>
+<li><label><input type="checkbox">Baca Subbab <a href="#sec-sumberdaya" class="quarto-xref"><span>12.10</span></a> sampai <a href="#sec-perbaikisolder" class="quarto-xref"><span>12.13</span></a>, lalu kerjakan Latihan bab ini.</label></li>
+</ul>
+</div></div>
+</section>
+<section id="sec-cek-paham12" class="level2" data-number="12.15">
+<h2 data-number="12.15" class="anchored" data-anchor-id="sec-cek-paham12"><span class="header-section-number">12.15</span> Cek Paham</h2>
+<p>Jawab dulu dengan kata-katamu sendiri, baru lihat kuncinya.</p>
+<ol>
+<li>Mengapa mengurangi banyaknya sambungan sama pentingnya dengan menguatkan setiap sambungan?</li>
+<li>Mengapa panjang kabel dikalikan dua pada Sifat 12.2?</li>
+<li>Sekring dikatakan menjaga kabel, bukan beban. Apa maksudnya?</li>
+<li>Mengapa memperpanjang jarak bangun hampir tidak menolong papan pengembangan?</li>
+<li>Mengapa variabel biasa tidak bisa dipakai untuk menghitung berapa kali papan sudah bangun?</li>
+<li>Mengapa uji kontinuitas perlu daftar pasangan yang harus diam?</li>
+<li>Sebuah sambungan berbunyi saat diuji, tetapi pompanya lemah. Apa pemeriksaan berikutnya?</li>
+</ol>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Cek Paham</span></summary><div class="kotak-isi">
+<ol>
+<li>Peluang selamat dipangkatkan dengan banyaknya sambungan. Sambungan yang tidak ada tidak bisa lepas.</li>
+<li>Arus harus pergi lewat kabel plus dan pulang lewat kabel ground, jadi kedua kabel sama-sama menghilangkan tegangan.</li>
+<li>Beban yang rusak sudah rusak sebelum sekring putus. Yang diselamatkan sekring adalah kabel, supaya tidak memanas dan terbakar ketika arusnya berlebihan.</li>
+<li>Hampir semua arusnya dipakai untuk tidur, dan arus tidur itu tetap ada berapa pun jaraknya.</li>
+<li>Tidur dalam mematikan memori biasa, dan program dimulai lagi dari <code>setup()</code>. Hitungannya kembali ke nol, kecuali disimpan di memori RTC.</li>
+<li>Korsleting adalah sambungan yang seharusnya tidak ada. Korsleting hanya ketahuan kalau pasangan yang harus diam juga diuji.</li>
+<li>Nyalakan bebannya, lalu ukur tegangan di antara kedua ujung sambungan. Sambungan yang sehat hanya kehilangan beberapa puluh milivolt.</li>
+</ol>
+</div></details>
+</section>
+<section id="sec-latihan12" class="level2" data-number="12.16">
+<h2 data-number="12.16" class="anchored" data-anchor-id="sec-latihan12"><span class="header-section-number">12.16</span> Latihan</h2>
+<p>Latihan ini tidak dinilai. Kerjakan sendiri, lalu cocokkan dengan kunci.</p>
+<div class="kotak kotak-latihan"><div class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Latihan Bab 12</span></div><div class="kotak-isi">
+<ol>
+<li>Sebuah rakitan punya 15 kabel jumper, dan setiap ujungnya selamat dengan peluang 99,5%. Berapa peluang semuanya selamat?</li>
+<li>Setiap ujung kabel selamat dengan peluang 99%. Paling banyak berapa ujung supaya peluang semuanya selamat tidak kurang dari 90%?</li>
+<li>Kipas 12&nbsp;V 0,5&nbsp;A berjarak 3&nbsp;m. Hambatan sambungannya diabaikan. Apakah kabel AWG 26 memenuhi kedua batas mata kuliah ini? Kalau tidak, mana yang memenuhi?</li>
+<li>Jalur 5&nbsp;V mengalirkan 0,8&nbsp;A sejauh 1&nbsp;m. Berapa hambatan tiap meter yang masih boleh, dan AWG berapa yang dipilih?</li>
+<li>Pilih konektor untuk (i) pompa 12&nbsp;V 3&nbsp;A dengan kabel AWG 20, (ii) sensor tiga kabel yang sering dilepas, dan (iii) adaptor 5&nbsp;V 1&nbsp;A.</li>
+<li>Arus terbesar sebuah sistem 1,4&nbsp;A. Tersedia sekring 1&nbsp;A, 2&nbsp;A, 3&nbsp;A, dan 5&nbsp;A. Mana yang dipilih, dan AWG berapa yang paling tipis untuk kabel di belakangnya?</li>
+<li>Tafsirkan hasil titik uji ini: (i) 12&nbsp;V ada sebelum sekring, tetapi 0&nbsp;V sesudahnya, (ii) buck memberi 5,0&nbsp;V, tetapi pin 3V3 hanya 1,2&nbsp;V dan papannya panas, dan (iii) D34 selalu 3,3&nbsp;V, dengan termistor di sisi 3V3.</li>
+<li>Sebuah sistem memakai 60&nbsp;mA saat diam. Saat sensor membaca arusnya 75&nbsp;mA, 10% dari waktu. Pompanya menambah 300&nbsp;mA, 4% dari waktu. Saat Wi-Fi mengirim arusnya 130&nbsp;mA, 5% dari waktu. Berapa rata-ratanya, dan berapa lama baterai 5.000&nbsp;mAh bertahan dengan faktor 0,7?</li>
+<li>Pada soal 8, bagian mana yang sebaiknya dihemat lebih dahulu? Jelaskan dengan angka.</li>
+<li>Papan bangun 4&nbsp;detik dengan 150&nbsp;mA setiap 5&nbsp;menit, dan tidur dengan 0,13&nbsp;mA. Baterainya 3.000&nbsp;mAh. Berapa hari umurnya?</li>
+<li>Ulangi soal 10 untuk papan yang tidur dengan 8&nbsp;mA. Berapa persen muatannya dipakai untuk tidur?</li>
+<li>Bolehkah tidur dalam: (i) pencatat curah hujan harian, (ii) pintu kandang yang sedang menutup, dan (iii) penyiram yang menyiram 20&nbsp;detik setiap pagi? Tulis syaratnya.</li>
+<li>Tafsirkan hasil uji kontinuitas: (i) 5&nbsp;V ke ground berbunyi terus, (ii) D34 ke D25 berbunyi, (iii) kedua sisi sekring diam, dan (iv) 12&nbsp;V ke ground berbunyi sekejap.</li>
+<li>Sebuah sambungan berhambatan 2&nbsp;Ω di jalur kipas 12&nbsp;V 0,25&nbsp;A. Apakah multimeter berbunyi? Berapa tegangan yang hilang, dan berapa panasnya?</li>
+<li>Multimeter menunjukkan 0,00&nbsp;A, padahal sistemnya jelas menyala. Sebutkan dua kemungkinan penyebabnya.</li>
+<li>INA219 dengan shunt 0,1&nbsp;Ω membaca 45&nbsp;mV. Berapa arusnya? Pada alat lain, penghitung muatan menulis 1.150&nbsp;mAh setelah 12&nbsp;jam 30&nbsp;menit. Berapa arus rata-ratanya?</li>
+<li>Kerjakan juga tujuh hasil uji “Boleh dinyalakan?” pada Subbab <a href="#sec-rakitblok" class="quarto-xref"><span>12.7</span></a>.</li>
+</ol>
+</div></div>
+<details class="kotak kotak-kunci"><summary class="kotak-judul"><span class="kotak-ikon" aria-hidden="true"></span><span class="kotak-teks">Kunci Latihan</span></summary><div class="kotak-isi">
+<ol>
+<li>Ujungnya 30, jadi <span class="math inline">\(0{,}995^{30} \approx 0{,}86\)</span>.</li>
+<li><span class="math inline">\(0{,}99^{10} \approx 0{,}904\)</span> dan <span class="math inline">\(0{,}99^{11} \approx 0{,}895\)</span>, jadi paling banyak 10 ujung, yaitu lima kabel.</li>
+<li>Arusnya memenuhi, karena 0,5&nbsp;A di bawah 1,1&nbsp;A. Tegangan yang hilang <span class="math inline">\(0{,}5 \cdot 2 \cdot 3 \cdot 0{,}134 \approx 0{,}40\)</span>&nbsp;V, yaitu 3,4%, jadi tidak memenuhi. AWG 24 kehilangan 0,25&nbsp;V, yaitu 2,1%, jadi memenuhi.</li>
+<li>Batasnya <span class="math inline">\(3\% \cdot 5 = 0{,}15\)</span>&nbsp;V, jadi <span class="math inline">\(r \le 0{,}15 : (0{,}8 \cdot 2) \approx 94\)</span>&nbsp;mΩ tiap meter. AWG 24, yang juga sanggup 1,7&nbsp;A.</li>
+<li>(i) Terminal sekrup, karena 3&nbsp;A tepat di batas JST-XH, dan konektor itu tidak dibuat untuk AWG 20. (ii) JST-XH tiga pin. (iii) Colokan DC, karena 1&nbsp;A jauh di bawah 2,5&nbsp;A.</li>
+<li><span class="math inline">\(1{,}5 \cdot 1{,}4 = 2{,}1\)</span>&nbsp;A, jadi sekring 3&nbsp;A. Kabelnya harus sanggup lebih dari 3&nbsp;A, jadi paling tipis AWG 22.</li>
+<li>(i) Sekringnya putus atau tidak duduk. Cari dahulu mengapa putus. (ii) Jalur 3,3&nbsp;V dibebani terlalu berat atau korsleting. Cabut daya segera. (iii) Resistor tetapnya atau sambungan ground-nya putus.</li>
+<li><span class="math inline">\(60 + 0{,}10 \cdot 15 + 0{,}04 \cdot 300 + 0{,}05 \cdot 70 = 77\)</span>&nbsp;mA. Umurnya <span class="math inline">\(0{,}7 \cdot 5000 : 77 \approx 45\)</span>&nbsp;jam.</li>
+<li>Keadaan diam, karena 60 dari 77&nbsp;mA, yaitu 78%, dipakai saat sistem tidak bekerja. Pompanya hanya 12&nbsp;mA.</li>
+<li><span class="math inline">\((4 \cdot 150 + 296 \cdot 0{,}13) : 300 \approx 2{,}13\)</span>&nbsp;mA. Umurnya <span class="math inline">\(2100 : 2{,}13 \approx 987\)</span>&nbsp;jam, sekitar 41 hari.</li>
+<li><span class="math inline">\((600 + 296 \cdot 8) : 300 \approx 9{,}9\)</span>&nbsp;mA, jadi umurnya sekitar 212&nbsp;jam atau 9 hari. Yang dipakai untuk tidur <span class="math inline">\(2368 : 2968 \approx 80\%\)</span>.</li>
+<li>(i) Boleh, asalkan alat pengumpul airnya bekerja tanpa papan. (ii) Tidak, karena sakelar batasnya harus diawasi sampai pintunya berhenti. (iii) Boleh, asalkan papan tetap terjaga selama pompa menyala, dan pompanya dipastikan mati sebelum tidur.</li>
+<li>(i) Korsleting, jangan dinyalakan. (ii) Jembatan solder atau kabel yang bersentuhan. (iii) Sekringnya putus. (iv) Sehat, itu kapasitor yang terisi.</li>
+<li>Berbunyi, karena 2&nbsp;Ω jauh di bawah ambangnya. Yang hilang <span class="math inline">\(0{,}25 \cdot 2 = 0{,}5\)</span>&nbsp;V, dan panasnya <span class="math inline">\(0{,}25^2 \cdot 2 \approx 0{,}13\)</span>&nbsp;W di satu titik kecil.</li>
+<li>Kabel USB masih memberi daya, atau multimeternya tidak berada di jalur arus, misalnya dipasang di cabang yang lain.</li>
+<li><span class="math inline">\(0{,}045 : 0{,}1 = 0{,}45\)</span>&nbsp;A. Rata-rata alat yang lain <span class="math inline">\(1150 : 12{,}5 = 92\)</span>&nbsp;mA.</li>
+<li>(1) Hubungan singkat. (2) Boleh. (3) Jalur putus. (4) Tertukar. (5) Jalur putus. (6) Hubungan singkat. (7) Boleh.</li>
+</ol>
+</div></details>
+</section>
+<section id="selanjutnya-di-bab-13" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="selanjutnya-di-bab-13">Selanjutnya di Bab 13</h2>
+<p>Sistemmu sekarang utuh, rapi, dan tahan digoyang. Namun, apakah angka yang dibacanya benar? Dua termistor dari kantong yang sama bisa berselisih satu derajat, dan keduanya terlihat yakin. Di Bab 13 kamu membandingkan sensormu dengan acuan, lalu mengajarinya berkata jujur.</p>
+<p>Bacaan lanjutan: <span class="citation" data-cites="scherz2016">Scherz dan Monk (<a href="bab01.html#ref-scherz2016" role="doc-biblioref">2016</a>)</span> untuk cara merakit dan memilih kabel, serta dokumen <span class="citation" data-cites="espressif-tidur">Espressif Systems (<a href="bab01.html#ref-espressif-tidur" role="doc-biblioref">t.t.-b</a>)</span> untuk cara bangun selain dengan waktu.</p>
+</section>
+<section id="daftar-pustaka-bab-12" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="daftar-pustaka-bab-12">Daftar Pustaka Bab 12</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-cmu-litium" class="csl-entry" role="listitem">
+Carnegie Mellon University. 2025. <span>“<span>Lithium Ion Battery Safety Guideline</span>.”</span> <a href="https://www.cmu.edu/ehs/Laboratory-Safety/chemical-safety/documents/ehs-guideline---lithium-ion-battery-safety.pdf">https://www.cmu.edu/ehs/Laboratory-Safety/chemical-safety/documents/ehs-guideline---lithium-ion-battery-safety.pdf</a>.
+</div>
+<div id="ref-digikey-jalur" class="csl-entry" role="listitem">
+DigiKey. t.t. <span>“<span>PCB Trace Width Calculator</span>.”</span> Diakses 31 Desember 2026. <a href="https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-pcb-trace-width">https://www.digikey.com/en/resources/conversion-calculators/conversion-calculator-pcb-trace-width</a>.
+</div>
+<div id="ref-espressif-esp32" class="csl-entry" role="listitem">
+Espressif Systems. 2026. <em>ESP32 Series Datasheet</em>. Espressif Systems. <a href="https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf">https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf</a>.
+</div>
+<div id="ref-espressif-reset" class="csl-entry" role="listitem">
+Espressif Systems. t.t.-a. <span>“<span>Miscellaneous System APIs</span>.”</span> Diakses 31 Desember 2026. <a href="https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/system/system.html">https://docs.espressif.com/projects/esp-idf/en/v4.4.8/esp32/api-reference/system/system.html</a>.
+</div>
+<div id="ref-espressif-tidur" class="csl-entry" role="listitem">
+Espressif Systems. t.t.-b. <span>“<span>Sleep Modes</span>.”</span> Diakses 31 Desember 2026. <a href="https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html">https://docs.espressif.com/projects/esp-idf/en/stable/esp32/api-reference/system/sleep_modes.html</a>.
+</div>
+<div id="ref-fluke-kontinuitas" class="csl-entry" role="listitem">
+Fluke Corporation. t.t. <span>“<span>What Is Continuity?</span>”</span> Diakses 31 Desember 2026. <a href="https://www.fluke.com/en-us/learn/blog/electrical/what-is-continuity">https://www.fluke.com/en-us/learn/blog/electrical/what-is-continuity</a>.
+</div>
+<div id="ref-baer-esp32" class="csl-entry" role="listitem">
+<span class="nocase">grillbaer</span>. t.t. <span>“<span>esp32-power-consumption-test</span>.”</span> Diakses 31 Desember 2026. <a href="https://github.com/grillbaer/esp32-power-consumption-test">https://github.com/grillbaer/esp32-power-consumption-test</a>.
+</div>
+<div id="ref-jst-xh" class="csl-entry" role="listitem">
+J.S.T. Mfg. Co., Ltd. t.t. <em><span>XH Connector</span></em>. <a href="https://pcb.mit.edu/labs/lab_01_KiCAD/eXH.pdf">https://pcb.mit.edu/labs/lab_01_KiCAD/eXH.pdf</a>.
+</div>
+<div id="ref-tp4056" class="csl-entry" role="listitem">
+NanJing Top Power ASIC Corp. t.t. <em><span>TP4056 1A Standalone Linear Li-Ion Battery Charger</span></em>. <a href="https://www.mikrocontroller.net/attachment/480347/TP4056_Current.pdf">https://www.mikrocontroller.net/attachment/480347/TP4056_Current.pdf</a>.
+</div>
+<div id="ref-nbs-kabel" class="csl-entry" role="listitem">
+National Bureau of Standards. 1966. <em><span>Copper Wire Tables</span></em>. NBS Handbook 100. U.S. Department of Commerce. <a href="https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf">https://nvlpubs.nist.gov/nistpubs/Legacy/hb/nbshandbook100.pdf</a>.
+</div>
+<div id="ref-hyperphysics-awg" class="csl-entry" role="listitem">
+Nave, Carl R. t.t. <span>“<span>American Wire Gauge (AWG) Sizes and Resistances</span>.”</span> Diakses 31 Desember 2026. <a href="https://hyperphysics.gsu.edu/hbase/Tables/wirega.html">https://hyperphysics.gsu.edu/hbase/Tables/wirega.html</a>.
+</div>
+<div id="ref-ost-terminal" class="csl-entry" role="listitem">
+On-Shore Technology. t.t. <em><span>Terminal Blocks</span></em>. <a href="https://media.digikey.com/PDF/New%20Cat%20Page/US2012/On-Shore%20Technology/Terminal%20Blocks.pdf">https://media.digikey.com/PDF/New%20Cat%20Page/US2012/On-Shore%20Technology/Terminal%20Blocks.pdf</a>.
+</div>
+<div id="ref-samesky-pj102a" class="csl-entry" role="listitem">
+Same Sky. 2025. <em><span>PJ-102A DC Power Jack</span></em>. <a href="https://www.sameskydevices.com/product/resource/pj-102a.pdf">https://www.sameskydevices.com/product/resource/pj-102a.pdf</a>.
+</div>
+<div id="ref-scherz2016" class="csl-entry" role="listitem">
+Scherz, Paul, dan Simon Monk. 2016. <em>Practical Electronics for Inventors</em>. 4 ed. McGraw-Hill.
+</div>
+<div id="ref-ti-ina219" class="csl-entry" role="listitem">
+Texas Instruments. 2015. <em><span>INA219 Zero-Drift, Bidirectional Current/Power Monitor with I2C Interface</span></em>. <a href="https://www.ti.com/product/INA219">https://www.ti.com/product/INA219</a>.
+</div>
+<div id="ref-gsa" class="csl-entry" role="listitem">
+World Bank Group and Solargis. t.t. <span>“<span>Global Solar Atlas</span>.”</span> Diakses 31 Desember 2026. <a href="https://globalsolaratlas.info">https://globalsolaratlas.info</a>.
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script src="assets/js/bahasa.js" defer=""></script>
+<script src="assets/js/baca.js" defer=""></script>
+<script src="assets/js/loop.js" defer=""></script>
+<script src="assets/js/listrik.js" defer=""></script>
+<script src="assets/js/komponen.js" defer=""></script>
+<script src="assets/js/mikro.js" defer=""></script>
+<script src="assets/js/komunikasi.js" defer=""></script>
+<script src="assets/js/sensor.js" defer=""></script>
+<script src="assets/js/rencana.js" defer=""></script>
+<script src="assets/js/penetas.js" defer=""></script>
+<script src="assets/js/otomasi.js" defer=""></script>
+<script src="assets/js/saring.js" defer=""></script>
+<script src="assets/js/internet.js" defer=""></script>
+<script src="assets/js/rakit.js" defer=""></script>
+<script src="assets/js/analisis.js" defer=""></script>
+<script src="assets/js/ujilapangan.js" defer=""></script>
+<script src="assets/js/kalibrasi.js" defer=""></script>
+<script src="assets/js/kuis-umum.js" defer=""></script>
+<script src="assets/js/kelas.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Alihkan mode gelap");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Alihkan mode gelap");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Disalin!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Disalin!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Kode yang dapat digulir","output":"Keluaran yang dapat digulir"};
+  </script>
+<nav class="page-navigation" aria-label="Halaman">
+  <div class="nav-page nav-page-previous">
+      <a href="./bab11.html" class="pagination-link" aria-label="Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Otomasi Masuk Internet: Wi-Fi, HTTP, MQTT, dan Dasbor</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./bab13.html" class="pagination-link" aria-label="Sensormu Bohong? Kalibrasi!">
+        <span class="nav-page-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Sensormu Bohong? Kalibrasi!</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Buku Ajar Sistem Tertanam dan Sensor · Universitas Universal</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
